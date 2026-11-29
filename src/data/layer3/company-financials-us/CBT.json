@@ -3,19 +3,38 @@
   "companyName": "Cabot Corporation",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 982000000,
-    "yoy": 6.4,
-    "grossMargin": 18.74,
-    "operatingMargin": 9.98,
-    "netMargin": 0.61,
-    "eps": 0.12,
-    "pe": 17.53,
-    "pb": 2.21,
-    "marketCap": 3618358784
+    "quarter": 4,
+    "revenue": 1009000000,
+    "yoy": 12.2,
+    "grossMargin": 20.22,
+    "operatingMargin": 11.99,
+    "netMargin": 6.54,
+    "eps": 1.25,
+    "pe": 18.51,
+    "pb": 2.34,
+    "marketCap": 3824101120
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-09-30",
+        "revenue": 3744000000,
+        "grossProfit": 809000000,
+        "operatingIncome": 477000000,
+        "netIncome": 213000000,
+        "eps": 4.02,
+        "grossMargin": 21.61,
+        "operatingMargin": 12.74,
+        "netMargin": 5.69,
+        "native": {
+          "revenue": 3744000000,
+          "grossProfit": 809000000,
+          "operatingIncome": 477000000,
+          "netIncome": 213000000
+        },
+        "revenueYoY": 0.8
+      },
       {
         "year": 2025,
         "periodEnd": "2025-09-30",
@@ -93,6 +112,26 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-09-30",
+        "revenue": 1009000000,
+        "grossProfit": 204000000,
+        "operatingIncome": 121000000,
+        "netIncome": 66000000,
+        "eps": 1.25,
+        "grossMargin": 20.22,
+        "operatingMargin": 11.99,
+        "netMargin": 6.54,
+        "native": {
+          "revenue": 1009000000,
+          "grossProfit": 204000000,
+          "operatingIncome": 121000000,
+          "netIncome": 66000000
+        },
+        "revenueYoY": 12.2
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -191,7 +230,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-11-22",
+  "lastUpdated": "2026-11-29",
   "dataQuality": "medium",
   "dataSource": "yahoo-finance",
   "financialCurrency": "USD",

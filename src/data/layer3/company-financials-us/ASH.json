@@ -3,19 +3,38 @@
   "companyName": "Ashland Inc.",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 497000000,
-    "yoy": 7.3,
-    "grossMargin": 34.21,
-    "operatingMargin": 8.25,
-    "netMargin": 3.22,
-    "eps": 0.35,
-    "pe": 131.64,
-    "pb": 1.8,
-    "marketCap": 3315439872
+    "quarter": 4,
+    "revenue": 498000000,
+    "yoy": 4.4,
+    "grossMargin": 35.94,
+    "operatingMargin": 7.63,
+    "netMargin": -3.21,
+    "eps": -0.35,
+    "pe": 129.44,
+    "pb": 1.77,
+    "marketCap": 3262914816
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-09-30",
+        "revenue": 1863000000,
+        "grossProfit": 601000000,
+        "operatingIncome": 109000000,
+        "netIncome": 4000000,
+        "eps": 0.09,
+        "grossMargin": 32.26,
+        "operatingMargin": 5.85,
+        "netMargin": 0.21,
+        "native": {
+          "revenue": 1863000000,
+          "grossProfit": 601000000,
+          "operatingIncome": 109000000,
+          "netIncome": 4000000
+        },
+        "revenueYoY": 2.1
+      },
       {
         "year": 2025,
         "periodEnd": "2025-09-30",
@@ -93,6 +112,26 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-09-30",
+        "revenue": 498000000,
+        "grossProfit": 179000000,
+        "operatingIncome": 38000000,
+        "netIncome": -16000000,
+        "eps": -0.35,
+        "grossMargin": 35.94,
+        "operatingMargin": 7.63,
+        "netMargin": -3.21,
+        "native": {
+          "revenue": 498000000,
+          "grossProfit": 179000000,
+          "operatingIncome": 38000000,
+          "netIncome": -16000000
+        },
+        "revenueYoY": 4.4
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -191,7 +230,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-11-22",
+  "lastUpdated": "2026-11-29",
   "dataQuality": "medium",
   "dataSource": "yahoo-finance",
   "financialCurrency": "USD",

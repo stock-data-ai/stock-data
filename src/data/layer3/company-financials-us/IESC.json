@@ -3,19 +3,38 @@
   "companyName": "IES Holdings, Inc.",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 1242697000,
-    "yoy": 39.6,
-    "grossMargin": 27.41,
-    "operatingMargin": 14.36,
-    "netMargin": 12.31,
-    "eps": 3.79,
-    "pe": 13.87,
-    "pb": 5.06,
-    "marketCap": 6617694208
+    "quarter": 4,
+    "revenue": 1389976000,
+    "yoy": 54.8,
+    "grossMargin": 26.9,
+    "operatingMargin": 15.54,
+    "netMargin": 13.11,
+    "eps": null,
+    "pe": 13.49,
+    "pb": 5.05,
+    "marketCap": 7129867264
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-09-30",
+        "revenue": 4477915000,
+        "grossProfit": 1189334000,
+        "operatingIncome": 605007000,
+        "netIncome": 536604000,
+        "eps": 13.24,
+        "grossMargin": 26.56,
+        "operatingMargin": 13.51,
+        "netMargin": 11.98,
+        "native": {
+          "revenue": 4477915000,
+          "grossProfit": 1189334000,
+          "operatingIncome": 605007000,
+          "netIncome": 536604000
+        },
+        "revenueYoY": 32.8
+      },
       {
         "year": 2025,
         "periodEnd": "2025-09-30",
@@ -93,6 +112,26 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-09-30",
+        "revenue": 1389976000,
+        "grossProfit": 373870000,
+        "operatingIncome": 215967000,
+        "netIncome": 182282000,
+        "eps": null,
+        "grossMargin": 26.9,
+        "operatingMargin": 15.54,
+        "netMargin": 13.11,
+        "native": {
+          "revenue": 1389976000,
+          "grossProfit": 373870000,
+          "operatingIncome": 215967000,
+          "netIncome": 182282000
+        },
+        "revenueYoY": 54.8
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -191,7 +230,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-11-22",
+  "lastUpdated": "2026-11-29",
   "dataQuality": "medium",
   "dataSource": "yahoo-finance",
   "financialCurrency": "USD",
