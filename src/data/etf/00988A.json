@@ -53,6 +53,16 @@
       "sharesChange": 0
     },
     {
+      "name": "奇鋐",
+      "weight": 4.5,
+      "shares": 550000,
+      "code": "3017",
+      "previousWeight": 4.09,
+      "weightChange": 0.41,
+      "previousShares": 550000,
+      "sharesChange": 0
+    },
+    {
       "name": "AMAZON.COM INC(亞馬遜公司)",
       "weight": 4.5,
       "shares": 190000,
@@ -83,13 +93,13 @@
       "sharesChange": 0
     },
     {
-      "name": "奇鋐",
-      "weight": 4.09,
-      "shares": 550000,
-      "code": "3017",
-      "previousWeight": 4.09,
-      "weightChange": 0.0,
-      "previousShares": 550000,
+      "name": "創意",
+      "weight": 3.78,
+      "shares": 240000,
+      "code": "3443",
+      "previousWeight": 3.56,
+      "weightChange": 0.22,
+      "previousShares": 240000,
       "sharesChange": 0
     },
     {
@@ -103,13 +113,13 @@
       "sharesChange": 0
     },
     {
-      "name": "創意",
-      "weight": 3.56,
-      "shares": 240000,
-      "code": "3443",
-      "previousWeight": 3.56,
-      "weightChange": 0.0,
-      "previousShares": 240000,
+      "name": "南亞",
+      "weight": 3.43,
+      "shares": 4800000,
+      "code": "1303",
+      "previousWeight": 3.18,
+      "weightChange": 0.25,
+      "previousShares": 4800000,
       "sharesChange": 0
     },
     {
@@ -120,16 +130,6 @@
       "previousWeight": 3.3,
       "weightChange": 0.0,
       "previousShares": 120000,
-      "sharesChange": 0
-    },
-    {
-      "name": "南亞",
-      "weight": 3.18,
-      "shares": 4800000,
-      "code": "1303",
-      "previousWeight": 3.18,
-      "weightChange": 0.0,
-      "previousShares": 4800000,
       "sharesChange": 0
     },
     {
@@ -154,21 +154,21 @@
     },
     {
       "name": "台積電",
-      "weight": 3.02,
+      "weight": 3.01,
       "shares": 480000,
       "code": "2330",
       "previousWeight": 3.02,
-      "weightChange": 0.0,
+      "weightChange": -0.01,
       "previousShares": 480000,
       "sharesChange": 0
     },
     {
       "name": "欣興",
-      "weight": 2.31,
+      "weight": 2.54,
       "shares": 1350000,
       "code": "3037",
       "previousWeight": 2.31,
-      "weightChange": 0.0,
+      "weightChange": 0.23,
       "previousShares": 1350000,
       "sharesChange": 0
     },
@@ -184,21 +184,21 @@
     },
     {
       "name": "聯發科",
-      "weight": 2.21,
+      "weight": 2.24,
       "shares": 207000,
       "code": "2454",
       "previousWeight": 2.21,
-      "weightChange": 0.0,
+      "weightChange": 0.03,
       "previousShares": 207000,
       "sharesChange": 0
     },
     {
       "name": "日月光投控",
-      "weight": 2.14,
+      "weight": 2.24,
       "shares": 1500000,
       "code": "3711",
       "previousWeight": 2.14,
-      "weightChange": 0.0,
+      "weightChange": 0.1,
       "previousShares": 1500000,
       "sharesChange": 0
     },
@@ -254,21 +254,21 @@
     },
     {
       "name": "旺矽",
-      "weight": 1.21,
+      "weight": 1.32,
       "shares": 110000,
       "code": "6223",
       "previousWeight": 1.21,
-      "weightChange": 0.0,
+      "weightChange": 0.11,
       "previousShares": 110000,
       "sharesChange": 0
     },
     {
       "name": "貿聯-KY",
-      "weight": 0.95,
+      "weight": 1.05,
       "shares": 200000,
       "code": "3665",
       "previousWeight": 0.95,
-      "weightChange": 0.0,
+      "weightChange": 0.1,
       "previousShares": 200000,
       "sharesChange": 0
     },
@@ -284,32 +284,32 @@
     },
     {
       "name": "ADVANTEST CORP",
-      "weight": 0.87,
+      "weight": 0.91,
       "shares": 60000,
       "foreignCode": "6857 JP",
       "previousWeight": 0.87,
-      "weightChange": 0.0,
+      "weightChange": 0.04,
       "previousShares": 60000,
       "sharesChange": 0
     },
     {
-      "name": "Samsung Electro-Mechanics co(009150 ks)",
-      "weight": 0.55,
-      "shares": 10000,
-      "foreignCode": "009150 KS",
-      "previousWeight": 0.55,
-      "weightChange": 0.0,
-      "previousShares": 10000,
-      "sharesChange": 0
-    },
-    {
       "name": "SHIFT INC",
-      "weight": 0.54,
+      "weight": 0.57,
       "shares": 800000,
       "foreignCode": "3697 JP",
       "previousWeight": 0.54,
-      "weightChange": 0.0,
+      "weightChange": 0.03,
       "previousShares": 800000,
+      "sharesChange": 0
+    },
+    {
+      "name": "Samsung Electro-Mechanics co(009150 ks)",
+      "weight": 0.57,
+      "shares": 10000,
+      "foreignCode": "009150 KS",
+      "previousWeight": 0.55,
+      "weightChange": 0.02,
+      "previousShares": 10000,
       "sharesChange": 0
     },
     {
@@ -6256,176 +6256,200 @@
       {
         "name": "MICROSOFT CORP(微軟公司)",
         "weight": 7.6,
-        "shares": 160000
+        "shares": 160000,
+        "foreignCode": "MSFT US"
       },
       {
         "name": "SPACE EXPLORATION TECHN-CL A",
         "weight": 7.05,
-        "shares": 570000
+        "shares": 570000,
+        "foreignCode": "SPCX US"
       },
       {
         "name": "PALANTIR TECHNOLOGIES INC-A",
         "weight": 6.51,
-        "shares": 410000
+        "shares": 410000,
+        "foreignCode": "PLTR US"
       },
       {
         "name": "APPLE INC(蘋果公司)",
         "weight": 6.21,
-        "shares": 180000
-      },
-      {
-        "name": "AMAZON.COM INC(亞馬遜公司)",
-        "weight": 4.5,
-        "shares": 190000
-      },
-      {
-        "name": "OKTA INC",
-        "weight": 4.4,
-        "shares": 225000
-      },
-      {
-        "name": "PALO ALTO NETWORKS INC",
-        "weight": 4.32,
-        "shares": 125000
+        "shares": 180000,
+        "foreignCode": "AAPL US"
       },
       {
         "name": "奇鋐",
-        "weight": 4.09,
+        "weight": 4.5,
         "shares": 550000,
         "code": "3017"
       },
       {
-        "name": "NETSKOPE INC-CL A",
-        "weight": 3.59,
-        "shares": 1400000
+        "name": "AMAZON.COM INC(亞馬遜公司)",
+        "weight": 4.5,
+        "shares": 190000,
+        "foreignCode": "AMZN US"
+      },
+      {
+        "name": "OKTA INC",
+        "weight": 4.4,
+        "shares": 225000,
+        "foreignCode": "OKTA US"
+      },
+      {
+        "name": "PALO ALTO NETWORKS INC",
+        "weight": 4.32,
+        "shares": 125000,
+        "foreignCode": "PANW US"
       },
       {
         "name": "創意",
-        "weight": 3.56,
+        "weight": 3.78,
         "shares": 240000,
         "code": "3443"
       },
       {
-        "name": "CLOUDFLARE INC - CLASS A",
-        "weight": 3.3,
-        "shares": 120000
+        "name": "NETSKOPE INC-CL A",
+        "weight": 3.59,
+        "shares": 1400000,
+        "foreignCode": "NTSK US"
       },
       {
         "name": "南亞",
-        "weight": 3.18,
+        "weight": 3.43,
         "shares": 4800000,
         "code": "1303"
       },
       {
+        "name": "CLOUDFLARE INC - CLASS A",
+        "weight": 3.3,
+        "shares": 120000,
+        "foreignCode": "NET US"
+      },
+      {
         "name": "ADVANCED MICRO DEVICES.amd us(超微半導體公司)",
         "weight": 3.15,
-        "shares": 80000
+        "shares": 80000,
+        "foreignCode": "AMD US"
       },
       {
         "name": "CROWDSTRIKE HOLDINGS INC - A",
         "weight": 3.15,
-        "shares": 155000
+        "shares": 155000,
+        "foreignCode": "CRWD US"
       },
       {
         "name": "台積電",
-        "weight": 3.02,
+        "weight": 3.01,
         "shares": 480000,
         "code": "2330"
       },
       {
         "name": "欣興",
-        "weight": 2.31,
+        "weight": 2.54,
         "shares": 1350000,
         "code": "3037"
       },
       {
         "name": "ZSCALER INC",
         "weight": 2.24,
-        "shares": 100145
+        "shares": 100145,
+        "foreignCode": "ZS US"
       },
       {
         "name": "聯發科",
-        "weight": 2.21,
+        "weight": 2.24,
         "shares": 207000,
         "code": "2454"
       },
       {
         "name": "日月光投控",
-        "weight": 2.14,
+        "weight": 2.24,
         "shares": 1500000,
         "code": "3711"
       },
       {
         "name": "MODERNA INC",
         "weight": 2.14,
-        "shares": 100000
+        "shares": 100000,
+        "foreignCode": "MRNA US"
       },
       {
         "name": "SNOWFLAKE INC-CLASS A(Snowflake公司)",
         "weight": 2.08,
-        "shares": 80000
+        "shares": 80000,
+        "foreignCode": "SNOW US"
       },
       {
         "name": "BLOOM ENERGY CORP- A",
         "weight": 2.08,
-        "shares": 140000
+        "shares": 140000,
+        "foreignCode": "BE US"
       },
       {
         "name": "META PLATFORMS INC(Meta平台公司)",
         "weight": 1.48,
-        "shares": 25000
+        "shares": 25000,
+        "foreignCode": "META US"
       },
       {
         "name": "APPLOVIN CORP-CLASS A",
         "weight": 1.47,
-        "shares": 40000
+        "shares": 40000,
+        "foreignCode": "APP US"
       },
       {
         "name": "旺矽",
-        "weight": 1.21,
+        "weight": 1.32,
         "shares": 110000,
         "code": "6223"
       },
       {
         "name": "貿聯-KY",
-        "weight": 0.95,
+        "weight": 1.05,
         "shares": 200000,
         "code": "3665"
       },
       {
         "name": "TESLA INC(特斯拉公司)",
         "weight": 0.92,
-        "shares": 25000
+        "shares": 25000,
+        "foreignCode": "TSLA US"
       },
       {
         "name": "ADVANTEST CORP",
-        "weight": 0.87,
-        "shares": 60000
-      },
-      {
-        "name": "Samsung Electro-Mechanics co(009150 ks)",
-        "weight": 0.55,
-        "shares": 10000
+        "weight": 0.91,
+        "shares": 60000,
+        "foreignCode": "6857 JP"
       },
       {
         "name": "SHIFT INC",
-        "weight": 0.54,
-        "shares": 800000
+        "weight": 0.57,
+        "shares": 800000,
+        "foreignCode": "3697 JP"
+      },
+      {
+        "name": "Samsung Electro-Mechanics co(009150 ks)",
+        "weight": 0.57,
+        "shares": 10000,
+        "foreignCode": "009150 KS"
       },
       {
         "name": "DON QUIJOTE CO LTD",
         "weight": 0.52,
-        "shares": 1000000
+        "shares": 1000000,
+        "foreignCode": "7532 JP"
       },
       {
         "name": "MICRON TECHNOLOGY INC",
         "weight": 0.44,
-        "shares": 7500
+        "shares": 7500,
+        "foreignCode": "MU US"
       },
       {
         "name": "VISA INC-CLASS A SHARES",
         "weight": 0.16,
-        "shares": 4000
+        "shares": 4000,
+        "foreignCode": "V US"
       }
     ]
   },
