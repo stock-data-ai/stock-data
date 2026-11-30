@@ -15,9 +15,9 @@
     "pe": 16.04,
     "pb": 3.87,
     "dividendYield": 2.9,
-    "marginBalance": 395,
+    "marginBalance": 404,
     "shortBalance": 18,
-    "sblBalance": 180
+    "sblBalance": 181
   },
   "historical": {
     "annual": [
@@ -9842,6 +9842,14 @@
         "shortBuy": 0,
         "shortSell": 0,
         "shortBalance": 18
+      },
+      "2026-11-30": {
+        "marginBuy": 18,
+        "marginSell": 9,
+        "marginBalance": 404,
+        "shortBuy": 0,
+        "shortSell": 0,
+        "shortBalance": 18
       }
     },
     "securitiesLending": {
@@ -11045,6 +11053,13 @@
       "2026-11-27": {
         "sblBalance": 180,
         "sblShortSales": 0,
+        "sblReturns": 0,
+        "sblAdjustments": 0,
+        "sblAvailable": 2
+      },
+      "2026-11-30": {
+        "sblBalance": 181,
+        "sblShortSales": 1,
         "sblReturns": 0,
         "sblAdjustments": 0,
         "sblAvailable": 2
