@@ -1,9 +1,9 @@
 {
   "latest": {
     "marketCap": 16909933007.5,
-    "marginBalance": 8860,
-    "shortBalance": 78,
-    "sblBalance": 9756,
+    "marginBalance": 8776,
+    "shortBalance": 81,
+    "sblBalance": 9777,
     "year": 2026,
     "quarter": 3,
     "revenue": 29744129000.0,
@@ -1675,6 +1675,14 @@
         "shortBuy": 1,
         "shortSell": 1,
         "shortBalance": 78
+      },
+      "2026-12-01": {
+        "marginBuy": 49,
+        "marginSell": 125,
+        "marginBalance": 8776,
+        "shortBuy": 0,
+        "shortSell": 3,
+        "shortBalance": 81
       }
     },
     "securitiesLending": {
@@ -2011,6 +2019,13 @@
         "sblBalance": 9756,
         "sblShortSales": 20,
         "sblReturns": 0,
+        "sblAdjustments": 0,
+        "sblAvailable": 20
+      },
+      "2026-12-01": {
+        "sblBalance": 9777,
+        "sblShortSales": 22,
+        "sblReturns": 1,
         "sblAdjustments": 0,
         "sblAvailable": 20
       }
