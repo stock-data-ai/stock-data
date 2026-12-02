@@ -33,6 +33,7 @@ from finance_tools.core.trading_day import is_tw_trading_day
 from finance_tools.core.timezone import taipei_now
 from finance_tools.core.roc_date import roc_to_iso
 from finance_tools.core.tw_codes import is_tw_stock
+from finance_tools.domains.margin_open_data.fetcher import fetch_twse as fetch_twse_margin
 from finance_tools.utils.finmind import fetch_finmind
 from finance_tools.utils.http_fetch import get_json as http_get_json
 from finance_tools.utils.stock_info import stock_info
@@ -367,12 +368,13 @@ def ref_data():
         print(f"[ref_data] 上櫃發行股數取得失敗，該市場週轉率將缺值: {e}")
     pb = _bwibbu_all(os.path.join(CACHE, "pb.json"), "PBratio", "ref_data")
     margin = {}
-    for r in fj("https://openapi.twse.com.tw/v1/exchangeReport/MI_MARGN"):
-        fin, fin_lim = _f(r.get("融資今日餘額")), _f(r.get("融資限額"))
-        sht, sht_lim = _f(r.get("融券今日餘額")), _f(r.get("融券限額"))
+    # 融資融券開放資料只有 domains/margin_open_data 一個入口（空白回 None，與 _f 同）
+    for code, r in fetch_twse_margin().items():
+        fin, fin_lim = r["bal"], r["limit"]
+        sht, sht_lim = r["shortBal"], r["shortLimit"]
         if not fin or fin <= 0:
             continue
-        margin[r["股票代號"]] = {
+        margin[code] = {
             "rq": (sht / fin * 100) if sht is not None else None,           # 券資比
             "fin_use": (fin / fin_lim * 100) if fin_lim else None,          # 融資使用率
             "sht_use": (sht / sht_lim * 100) if (sht is not None and sht_lim) else None,   # 融券使用率

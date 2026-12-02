@@ -55,6 +55,8 @@ jobs:
               # 內部人申報、停券的端點只回最新一天，這兩班漏了那天就補不回來
               {'label': '09:00 Market Events（早班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 9,  'minute': 0},
               {'label': '19:00 Market Events（晚班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 19, 'minute': 0},
+              {'label': '05:45 Margin Snapshot｜融資快照',            'workflow_name': 'Margin Snapshot｜融資快照（開放資料）', 'hour': 5,  'minute': 45, 'days': [2,3,4,5,6]},
+              {'label': '13:45 Margin Snapshot｜融資快照（補班）',    'workflow_name': 'Margin Snapshot｜融資快照（開放資料）', 'hour': 13, 'minute': 45, 'days': [2,3,4,5,6]},
               # 平日每日更新、融資融券：worker 每 10 分鐘問 FinMind，資料到齊才 dispatch（最晚 21:00／22:30
               # 照派一班），所以視窗從開始等的時間算起。籌碼題材接在每日更新成功之後（workflow_run）。
               {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},

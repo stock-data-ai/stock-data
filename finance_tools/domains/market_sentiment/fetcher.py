@@ -7,7 +7,7 @@ Data sources:
 - Institutional 上市: FinMind TaiwanStockTotalInstitutionalInvestors（單位：元）
 - Institutional 上櫃: https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary
 - Margin 上市:       FinMind TaiwanStockTotalMarginPurchaseShortSale（張／元）
-- Margin 上櫃:       https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance（張）
+- Margin 上櫃:       櫃買 tpex_mainboard_margin_balance（張），經 domains/margin_open_data（兩個 repo 唯一的融資開放資料入口）
 
 **上市部分不再直接抓證交所網站**：2026-08-26 證交所來函後移除。`www.twse.com.tw`
 的 BFI82U／MI_MARGN 屬其網站使用條款明文禁止爬取的範圍，與 openapi.twse.com.tw
@@ -28,8 +28,8 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from finance_tools.utils.http_fetch import get_json as http_get_json
-from finance_tools.core.roc_date import iso_to_roc
 from finance_tools.utils.finmind import fetch_finmind
+from finance_tools.domains.margin_open_data.fetcher import fetch_tpex as fetch_tpex_margin
 
 logger = logging.getLogger(__name__)
 
@@ -38,21 +38,6 @@ class MarketSentimentFetcher:
     TPEX_INSTITUTIONAL_URL = (
         "https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary"
     )
-    # 櫃買 OpenAPI（開放資料）。只回最新一日、無日期參數，所以呼叫端要自己核對
-    # Date 欄是不是所請求的那天——見 _fetch_tpex_margin_single。
-    TPEX_MARGIN_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance"
-    # 加總用欄位。券賣＝融券建倉、券買（ShortConvering，官方欄名就是這個拼字）＝回補，
-    # 對應到輸出的 shortBalance.buy／sell 是**刻意相反**的，不要「順手改正」。
-    TPEX_MARGIN_FIELDS = {
-        "prev_margin": "MarginPurchaseBalancePreviousDay",
-        "margin_buy": "MarginPurchase",
-        "margin_sell": "MarginSales",
-        "margin_balance": "MarginPurchaseBalance",
-        "prev_short": "ShortSaleBalancePreviousDay",
-        "short_sell": "ShortSale",
-        "short_buy": "ShortConvering",
-        "short_balance": "ShortSaleBalance",
-    }
     FINMIND_MARGIN_DATASET = "TaiwanStockTotalMarginPurchaseShortSale"
     # FinMind 的 name 欄位 → 我們的欄位名（都取 TodayBalance = 當日餘額）
     FINMIND_MARGIN_FIELDS = {
@@ -238,28 +223,28 @@ class MarketSentimentFetcher:
         OpenAPI 沒有日期參數、只回最新一日，所以這裡自己核對 `Date` 欄——原實作刻意禁止
         跨日 fallback（避免把前一日數字標成 date_str），這個性質要保住。
         """
-        roc = iso_to_roc(dt.strftime("%Y-%m-%d"))
         try:
-            rows = [r for r in (http_get_json(self.TPEX_MARGIN_URL, headers=self.headers, timeout=20) or []) if str(r.get("Date", "")).strip() == roc]
-            if not rows:
+            day, rows = fetch_tpex_margin()
+            if day != dt.strftime("%Y-%m-%d"):
                 return None
 
-            def total(field: str) -> int:
-                return sum(int(self._parse_yuan(r.get(field, 0)) or 0) for r in rows)
+            def total(key: str) -> int:
+                return sum(int(r[key] or 0) for r in rows.values())
 
-            agg = {k: total(v) for k, v in self.TPEX_MARGIN_FIELDS.items()}
+            # 券賣（shortSell）＝融券建倉、券買（shortBuy）＝回補，
+            # 對應到輸出的 shortBalance.buy／sell 是**刻意相反**的，不要「順手改正」。
             return {
                 "longBalance": {
-                    "change": agg["margin_balance"] - agg["prev_margin"],
-                    "buy": agg["margin_buy"],
-                    "sell": agg["margin_sell"],
-                    "balance": agg["margin_balance"],
+                    "change": total("bal") - total("prev"),
+                    "buy": total("buy"),
+                    "sell": total("sell"),
+                    "balance": total("bal"),
                 },
                 "shortBalance": {
-                    "change": agg["short_balance"] - agg["prev_short"],
-                    "buy": agg["short_sell"],   # 券賣 = 融券建倉
-                    "sell": agg["short_buy"],   # 券買 = 融券回補
-                    "balance": agg["short_balance"],
+                    "change": total("shortBal") - total("shortPrev"),
+                    "buy": total("shortSell"),   # 券賣 = 融券建倉
+                    "sell": total("shortBuy"),   # 券買 = 融券回補
+                    "balance": total("shortBal"),
                 },
             }
         except Exception:

@@ -67,6 +67,9 @@ const CRON_MAP: Record<string, CronJob> = {
   // 必須早於 stock_map 讀取的 09:15／19:15（update-insider-transfers.yml）。每天都跑：內部人申報週末也可能有。
   '0 1 * * *':            { workflow: 'market-events.yml' },                                        // 台灣 09:00 每天（早班）
   '0 11 * * *':           { workflow: 'market-events.yml' },                                        // 台灣 19:00 每天（晚班：含停券、經營權）
+  // 融資快照（開放資料），給 stock_map 融資維持率 06:10 早班；13:45 補班給 14:00。週二～週六＝前一交易日的資料。
+  '45 21 * * 2,3,4,5,6':  { workflow: 'margin-open-data.yml' },                                    // 台灣 05:45 週二到週六
+  '45 5 * * 3,4,5,6,7':   { workflow: 'margin-open-data.yml' },                                    // 台灣 13:45 週二到週六（補班）
 };
 
 // ── Health check ─────────────────────────────────────────────────────────────
