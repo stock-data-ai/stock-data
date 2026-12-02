@@ -34,5 +34,7 @@ crons = [
   "55 13 * * 2,3,4,5,6", # market-sentiment          台灣 21:55 週一到週五（第四次，融資融券公布後）
   "30 1 * * *",           # revenue-announcements     台灣 09:30 每天（worker 只在 1～13、15～20 號派；後段是月中核對）
   "0 19 * * 1",           # cleanup-workflow-runs     台灣 03:00 週一（CF 1=Sun, UTC Sun 19:00 = TW Mon 03:00）
+  "0 1 * * *",            # market-events             台灣 09:00 每天（早班；stock_map 09:15 讀）
+  "0 11 * * *",           # market-events             台灣 19:00 每天（晚班；stock_map 19:15 讀）
   "0 15 * * *",           # health-check              台灣 23:00 每天
 ]

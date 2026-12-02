@@ -5,9 +5,17 @@ from pathlib import Path
 
 import pytest
 
-from finance_tools.core.tw_codes import is_tw_stock
+from finance_tools.core.tw_codes import is_tw_etf, is_tw_stock
 
 REPO = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize("code,want", [
+    ("0050", True), ("00878", True), ("006208", True), ("00981A", True), ("00981a", True),
+    ("2330", False), ("0050X1", False), ("005", False), ("0012345", False), ("", False),
+])
+def test_is_tw_etf(code, want):
+    assert is_tw_etf(code) is want
 
 
 @pytest.mark.parametrize("code,want", [

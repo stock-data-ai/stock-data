@@ -52,6 +52,9 @@ jobs:
               # 注意本清單的 days 是 Python %w（0=Sun），與 Cloudflare cron 的 1=Sun 差一位。
               {'label': '20:00 MOPS Scraper｜重大訊息（每天一班）',    'workflow_name': 'MOPS Scraper｜公開資訊觀測站爬蟲',                             'hour': 20, 'minute': 0},
               {'label': '19:05 Generate Disposition Forecast',       'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 19, 'minute': 5,  'days': [1,2,3,4,5]},
+              # 內部人申報、停券的端點只回最新一天，這兩班漏了那天就補不回來
+              {'label': '09:00 Market Events（早班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 9,  'minute': 0},
+              {'label': '19:00 Market Events（晚班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 19, 'minute': 0},
               # 平日每日更新、融資融券：worker 每 10 分鐘問 FinMind，資料到齊才 dispatch（最晚 21:00／22:30
               # 照派一班），所以視窗從開始等的時間算起。籌碼題材接在每日更新成功之後（workflow_run）。
               {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},

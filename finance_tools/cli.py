@@ -23,6 +23,7 @@ Commands:
   compute-big-holders   - 計算大戶加碼排行並輸出 weekly_big_holders.json。
   prune-financials      - 刪掉已不在 companies-all.json 名單上的財報檔（下市清除）。
   archive-history       - 把舊年度的三大法人／大戶明細搬進 archive，主檔只留當年＋前一年。
+  update-market-events  - 市場事件（內部人申報、停券、暫停交易與股東會、經營權異動、除權息），早晚兩班。
 
 Common Options:
   --code CODE           - 處理單一公司（股票代碼）。
@@ -78,6 +79,7 @@ from finance_tools.scripts.prune_financials import run as run_prune_financials
 from finance_tools.scripts.archive_historical_data import main as run_archive_history
 from finance_tools.scripts.generate_chip_topic import run as run_generate_chip_topic
 from finance_tools.scripts.generate_disposition_forecast import run as run_generate_disposition_forecast
+from finance_tools.market_events.run import run as run_market_events
 
 def add_common_arguments(parser, include_force=False, include_rerun=False):
     """Adds common filtering arguments to a subparser."""
@@ -246,6 +248,18 @@ def main():
     )
     parser_disp.add_argument("--dry-run", action="store_true", help="產出至 /tmp 但不推送至 stock_map。")
     parser_disp.set_defaults(func=lambda args: run_generate_disposition_forecast(dry_run=args.dry_run))
+
+    # --- 'update-market-events' command ---
+    parser_events = subparsers.add_parser(
+        "update-market-events",
+        help="台股市場事件：內部人申報、停券、暫停交易與股東會、經營權異動、除權息（依台北時間分早晚班）。",
+    )
+    parser_events.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔。")
+    parser_events.add_argument("--only", nargs="+", metavar="NAME",
+                               help="只跑這幾項（insider-transfers short-cover-events corporate-events control-changes exright-calendar）。")
+    parser_events.add_argument("--refetch-rss", action="store_true", help="股東會 RSS 的公告全文全部重抓（改了解析規則時用）。")
+    parser_events.add_argument("--force", action="store_true", help="除權息：未來筆數驟減的體檢擋下時手動放行。")
+    parser_events.set_defaults(func=lambda args: sys.exit(run_market_events(args)))
 
     args = parser.parse_args()
     

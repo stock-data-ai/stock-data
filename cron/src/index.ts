@@ -63,6 +63,10 @@ const CRON_MAP: Record<string, CronJob> = {
   // 全天的申報，公布日記「前一天」就對；晚上再跑一班只會拿到同一份表或日期記錯。
   '30 1 * * *':           { workflow: 'revenue-announcements.yml', monthDays: [...range(1, 13), ...range(15, 20)] }, // 台灣 09:30 每月 1～13、15～20 號
   '0 19 * * 1':           { workflow: 'cleanup-workflow-runs.yml' },                                // 台灣 03:00 週一（CF 1=Sun, UTC Sun 19:00 = TW Mon 03:00）
+  // 市場事件（內部人申報、停券、股東會、經營權、除權息），2026-12 從 stock_map 搬來。
+  // 必須早於 stock_map 讀取的 09:15／19:15（update-insider-transfers.yml）。每天都跑：內部人申報週末也可能有。
+  '0 1 * * *':            { workflow: 'market-events.yml' },                                        // 台灣 09:00 每天（早班）
+  '0 11 * * *':           { workflow: 'market-events.yml' },                                        // 台灣 19:00 每天（晚班：含停券、經營權）
 };
 
 // ── Health check ─────────────────────────────────────────────────────────────

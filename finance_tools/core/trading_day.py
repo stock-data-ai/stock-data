@@ -1,7 +1,7 @@
 """台股交易日——兩個 repo 的**唯一實作**：休市日曆的維護、證交所休市表的解析、交易日判斷都在這裡。
 
-日曆檔 `src/data/market/tw-trading-calendar.json`（GitHub Pages 公開；stock_map 的
-`scripts/finance/short_cover_events.py` 讀同一份，再經 `/live/short-cover-events.json` 給前端）：
+日曆檔 `src/data/market/tw-trading-calendar.json`（GitHub Pages 公開；本 repo 的
+`finance_tools/market_events/short_cover.py` 讀同一份，再經 stock_map `/live/short-cover-events.json` 給前端）：
 
     years        日曆涵蓋的年份。**只增不減**：證交所休市表只列「當年」（11 月起換成隔年），
                  以前每支程式各自即時抓，一換年 2026 年的休市日就全部消失（2026-11-13 起）。

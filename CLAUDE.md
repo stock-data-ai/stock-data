@@ -122,6 +122,10 @@ GitHub Pages (public static JSON API)
   `company-financials/{code}.json`，一個領域一個 `merge_*`）、`fetch_orchestrator.py`（批次協調）、
   `check_quality.py`（資料品質＋下市殘留偵測）、`financials_update.py`、`marketcap_inst_update.py`
 - **disposition/** — 處置股預測（獨立於 domains，自成一套流程）
+- **market_events/** — 台股市場事件（內部人申報轉讓、停券、暫停交易與股東會、經營權異動、除權息預告），
+  `update-market-events`，`market-events.yml` 台北 09:00／19:00。輸出 `src/data/market/events/` 本身就是累積狀態
+  （內部人申報、停券的端點只回最新一天），**不可刪、不可整份覆寫**。stock_map 09:15／19:15 讀取後發布到 `/live`，
+  所以欄位是 `/live` 已發布契約：只能新增，不改名、不刪、不改型別
 - **us_financials/** — 美股財報，與台股走不同管線。**名單讀 companies-all.json 的美股代號**
   （＝有題材分析的美股），不讀任何手寫清單：2026-09-11 以前讀 `us-tickers.json`（5/27 的 198 檔），
   之後新增分析的 432 家從來沒抓過財報。不在名單上的檔會被清掉（上限 max(20, 2%)）。

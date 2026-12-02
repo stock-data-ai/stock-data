@@ -8,8 +8,14 @@
 import re
 
 _TW_STOCK_RE = re.compile(r"[1-9]\d{3}")
+_TW_ETF_RE = re.compile(r"00\d{2,4}[A-Z]?", re.IGNORECASE)
 
 
 def is_tw_stock(code: str) -> bool:
     """台股個股：四碼數字、首碼不是 0（2330）。ETF（00 開頭）、特別股（2881A）、權證、可轉債都不算。"""
     return bool(_TW_STOCK_RE.fullmatch(code or ""))
+
+
+def is_tw_etf(code: str) -> bool:
+    """台股 ETF：00 開頭、共 4～6 碼數字，可帶一個字母尾碼（0050、00878、00981A）。同 stock_map `isTwEtf`。"""
+    return bool(_TW_ETF_RE.fullmatch(code or ""))
