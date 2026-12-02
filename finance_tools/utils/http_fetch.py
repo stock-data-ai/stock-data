@@ -19,6 +19,7 @@ requests 報 `ChunkedEncodingError`。**不是網路抖動**：同一支端點�
 
 **只做 GET、只做續傳**。不做重試策略（呼叫端各自已有，語意也不同）、不做快取。
 第一次請求就失敗（還沒拿到任何 byte）時照常拋出，交給呼叫端既有的重試。
+個別網站的 TLS 調整（觀測站舊站）在 tls.py，全域生效，這裡不用管。
 """
 import http.client
 import json
@@ -80,7 +81,8 @@ def get_bytes(url: str, headers: Optional[Mapping[str, str]] = None, timeout: fl
 
 
 def get_json(url: str, headers: Optional[Mapping[str, str]] = None, timeout: float = 30) -> Any:
-    return json.loads(get_bytes(url, headers=headers, timeout=timeout).decode("utf-8"))
+    # utf-8-sig：證交所 openapi 偶爾在開頭多帶 BOM（2026-11-26、11-30），json 會直接拒收
+    return json.loads(get_bytes(url, headers=headers, timeout=timeout).decode("utf-8-sig"))
 
 
 def _total_length(resp) -> Optional[int]:

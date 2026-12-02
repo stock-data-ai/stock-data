@@ -19,14 +19,24 @@ CERTIFICATE_VERIFY_FAILED，重試再多次也一樣（不是網路抖動，是�
 fetcher 的 context 參數則是漏一支就繼續紅，且新寫的抓取程式還會再踩一次。
 
 已設好的環境變數不覆蓋 —— CI 或使用者若刻意指定 bundle，那是更高層的決定。
+
+個別網站的例外見 `context_for`，由 `install_host_tls()` 裝成全域 urllib opener：任何 `urlopen`／`urlretrieve`
+（沒自帶 context 的）連到那些網域都自動套用，不必逐支 fetcher 改。
+
+stock_map 的抓取程式也直接用這一份（經 stock_map/scripts/lib/stock_data.py 的 `use_finance_tools`），
+不再複製；Node 那邊的 NODE_EXTRA_CA_CERTS 也指向這裡的 assets/certs。
 """
 import atexit
+import functools
+import http.client
 import logging
 import os
 import ssl
 import tempfile
 from pathlib import Path
 from typing import Optional
+import urllib.request
+from urllib.parse import urlsplit
 
 logger = logging.getLogger(__name__)
 
@@ -45,18 +55,24 @@ def install_ca_bundle() -> Optional[str]:
     if all(os.environ.get(v) for v in _ENV_VARS):
         return None
 
+    # 底：有 certifi 用它；沒有（stock_map 的 GitHub Actions 刻意不裝套件）退回系統憑證庫。
+    # 不能只放自備的中繼憑證——SSL_CERT_FILE 會整個取代預設信任庫，其他網站就全連不上。
     try:
         import certifi
+        base = certifi.where()
     except ImportError:
-        logger.warning("找不到 certifi，略過 CA bundle 合併（櫃買可能會憑證驗證失敗）")
-        return None
+        paths = ssl.get_default_verify_paths()
+        base = next((f for f in (paths.cafile, paths.openssl_cafile) if f and Path(f).exists()), None)
+        if base is None:
+            logger.warning("找不到 certifi 也找不到系統憑證庫，略過 CA bundle 合併（櫃買可能會憑證驗證失敗）")
+            return None
 
     extras = sorted(_EXTRA_CERTS_DIR.glob("*.pem"))
     if not extras:
         return None
 
     try:
-        parts = [Path(certifi.where()).read_text(encoding="utf-8")]
+        parts = [Path(base).read_text(encoding="utf-8")]
         parts += [p.read_text(encoding="utf-8") for p in extras]
 
         # delete=False + atexit：bundle 要活到 process 結束（每次連線都會重讀檔案）。
@@ -103,3 +119,34 @@ def _patch_default_context(bundle: str) -> None:
     # 只換 create_default_context 的話 urllib 完全不受影響（實測仍舊驗證失敗），必須一起換。
     if getattr(ssl, "_create_default_https_context", None) is original:
         ssl._create_default_https_context = create_default_context
+
+
+# 觀測站舊站的 TLS 設定只過得了 OpenSSL 安全等級 1：Python 預設（等級 2）握手直接被拒
+# （SSLV3_ALERT_HANDSHAKE_FAILURE，2026-12-01 起；curl 照常）。只對這些網域放寬，其餘維持預設。
+# 仍驗證憑證與網域，只是接受較舊的加密套件與簽章。
+_LEGACY_TLS_HOSTS = {"mopsov.twse.com.tw"}
+
+
+@functools.cache
+def _legacy_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+    return ctx
+
+
+def context_for(url: str) -> Optional[ssl.SSLContext]:
+    """這個網址要用的 SSL context；一般網站回 None（用 urllib 預設）。"""
+    return _legacy_context() if urlsplit(url).hostname in _LEGACY_TLS_HOSTS else None
+
+
+class _PerHostHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        ctx = context_for(req.full_url)
+        if ctx is None:
+            return super().https_open(req)
+        return self.do_open(http.client.HTTPSConnection, req, context=ctx)
+
+
+def install_host_tls() -> None:
+    """把依網域挑 context 的 opener 裝成 urllib 全域預設。requests 不受影響（目前沒有用 requests 連這些網域）。"""
+    urllib.request.install_opener(urllib.request.build_opener(_PerHostHTTPSHandler))

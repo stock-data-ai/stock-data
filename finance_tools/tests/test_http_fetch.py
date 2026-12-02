@@ -1,6 +1,7 @@
 """http_fetch 續傳：模擬櫃買「傳到一半就斷」（離線，假的 urlopen）。"""
 import http.client
 import json
+import ssl
 import urllib.error
 
 import pytest
@@ -99,3 +100,18 @@ def test_connection_reset_mid_body_keeps_what_was_received(monkeypatch):
     calls = _fake_server(monkeypatch, cut_at=200_000, reset=True)
     assert http_fetch.get_bytes("https://x/y") == PAYLOAD
     assert calls[:2] == [None, "bytes=200000-"]
+
+
+def test_get_json_accepts_utf8_bom(monkeypatch):
+    """證交所 openapi 偶爾在開頭多帶 BOM（2026-11-26、11-30），json.loads 會直接拒收。"""
+    monkeypatch.setattr(http_fetch, "get_bytes", lambda url, headers=None, timeout=30: b"\xef\xbb\xbf[1]")
+    assert http_fetch.get_json("https://openapi.twse.com.tw/v1/x") == [1]
+
+
+def test_legacy_tls_only_for_listed_hosts():
+    """只有觀測站舊站放寬安全等級；其餘網站用 urllib 預設（回 None）。"""
+    from finance_tools.utils.tls import context_for
+    assert context_for("https://openapi.twse.com.tw/v1/x") is None
+    assert context_for("https://www.tpex.org.tw/openapi/v1/x") is None
+    ctx = context_for("https://mopsov.twse.com.tw/nas/rss/mopsrss201002.xml")
+    assert ctx is not None and ctx.verify_mode == ssl.CERT_REQUIRED and ctx.check_hostname
