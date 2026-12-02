@@ -52,6 +52,7 @@ const STEPS = [
     { workflow: 'market-sentiment.yml', step: 'Commit sentiment data' },
     { workflow: 'market-events.yml', step: 'Commit and push' },
     { workflow: 'margin-open-data.yml', step: 'Commit and push' },
+    { workflow: 'company-roster.yml', step: 'Commit and push' },
     { workflow: 'revenue-announcements.yml', step: 'Commit' },
     { workflow: 'update-us-financials.yml', step: 'Commit and push' },
     { workflow: 'weekly-dividend-update.yml', step: 'Commit updated data' },
@@ -215,9 +216,9 @@ test('every fixed push loop is exercised by this table', async () => {
         `these push loops have no behavioural test: ${uncovered.join(', ')}`);
     // 14＝原本 13 個＋2026-10-30 財報更新後建基本面快照那一個
     // 15＝2026-11-11 月中核對併進月營收 workflow，少一個
-    // 16＝2026-12 市場事件從 stock_map 搬來（market-events.yml）；17＝融資快照（margin-open-data.yml）
-    assert.equal(loops.length, 17, 'seventeen push loops in total — sixteen in STEPS, one already-correct reference');
-    assert.equal(STEPS.length, 16, 'STEPS must list all sixteen loops');
+    // 16＝2026-12 市場事件從 stock_map 搬來（market-events.yml）；17＝融資快照；18＝名冊快照（company-roster.yml）
+    assert.equal(loops.length, 18, 'eighteen push loops in total — seventeen in STEPS, one already-correct reference');
+    assert.equal(STEPS.length, 17, 'STEPS must list all seventeen loops');
 });
 
 test('an ambiguous step name without a job is rejected rather than silently resolved', () => {

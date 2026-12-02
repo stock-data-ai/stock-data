@@ -25,6 +25,7 @@ Commands:
   archive-history       - 把舊年度的三大法人／大戶明細搬進 archive，主檔只留當年＋前一年。
   update-market-events  - 市場事件（內部人申報、停券、暫停交易與股東會、經營權異動、除權息），早晚兩班。
   update-margin-snapshot - 融資快照（證交所／櫃買開放資料），給 stock_map 融資維持率。
+  update-company-roster - 名冊快照（上市／上櫃／興櫃公司基本資料 CSV），給 stock_map 名冊與英文名。
 
 Common Options:
   --code CODE           - 處理單一公司（股票代碼）。
@@ -82,6 +83,7 @@ from finance_tools.scripts.generate_chip_topic import run as run_generate_chip_t
 from finance_tools.scripts.generate_disposition_forecast import run as run_generate_disposition_forecast
 from finance_tools.market_events.run import run as run_market_events
 from finance_tools.domains.margin_open_data.tasks import run_update_margin_snapshot
+from finance_tools.domains.company_roster.tasks import run_update_company_roster
 
 def add_common_arguments(parser, include_force=False, include_rerun=False):
     """Adds common filtering arguments to a subparser."""
@@ -270,6 +272,14 @@ def main():
     )
     parser_msnap.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔。")
     parser_msnap.set_defaults(func=lambda args: sys.exit(run_update_margin_snapshot(args)))
+
+    # --- 'update-company-roster' command ---
+    parser_roster = subparsers.add_parser(
+        "update-company-roster",
+        help="名冊快照：上市／上櫃／興櫃公司基本資料 CSV 原樣存進 src/data/market/tw-company-roster/，給 stock_map 名冊。",
+    )
+    parser_roster.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔。")
+    parser_roster.set_defaults(func=lambda args: sys.exit(run_update_company_roster(args)))
 
     args = parser.parse_args()
     

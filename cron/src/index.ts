@@ -70,6 +70,8 @@ const CRON_MAP: Record<string, CronJob> = {
   // 融資快照（開放資料），給 stock_map 融資維持率 06:10 早班；13:45 補班給 14:00。週二～週六＝前一交易日的資料。
   '45 21 * * 2,3,4,5,6':  { workflow: 'margin-open-data.yml' },                                    // 台灣 05:45 週二到週六
   '45 5 * * 3,4,5,6,7':   { workflow: 'margin-open-data.yml' },                                    // 台灣 13:45 週二到週六（補班）
+  // 名冊快照（上市櫃公司基本資料 CSV），給 stock_map 名冊（週日 08:30 重建，平日可手動）與英文名對照表。
+  '30 23 * * *':          { workflow: 'company-roster.yml' },                                       // 台灣 07:30 每天
 };
 
 // ── Health check ─────────────────────────────────────────────────────────────

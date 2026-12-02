@@ -3,26 +3,12 @@ import logging
 import json
 import urllib.request
 import finance_tools.config as config
-from finance_tools.utils.http_fetch import get_json as http_get_json
+from finance_tools.domains.company_roster.fetcher import SOURCES as ROSTER_SOURCES, fetch_rows as fetch_roster
 from finance_tools.utils.rerun_manager import RerunManager
 from finance_tools.core.tw_codes import is_tw_stock
 
 logger = logging.getLogger(__name__)
 
-# 官方現存名單三份（上市／上櫃／興櫃）。用來抓「檔案還在、公司已經不在名單上」的殘留。
-_LISTING_SOURCES = [
-    "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
-    "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
-    "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_R",
-]
-# TPEx 會重置機房 IP 的預設 Python UA，一定要帶瀏覽器 UA（見 domains/insider/fetcher.py）
-_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json",
-}
 
 
 def _report_delisted(output_dir):
@@ -34,18 +20,15 @@ def _report_delisted(output_dir):
     2026-09-06 首次執行抓到 18 個，其中 12 個的 `companyName` 已退化成代號本身
     （2867 三商壽、3454 晶睿、5371 中強光電、6806 森崴能源等）。
     """
+    # 官方現存名單三份（上市／上櫃／興櫃），抓取只有 domains/company_roster 一個入口
     live = set()
-    for url in _LISTING_SOURCES:
+    for board, _ in ROSTER_SOURCES:
         try:
-            # 櫃買大檔會傳到一半斷線，要用續傳版（見 utils/http_fetch.py）
-            rows = http_get_json(url, headers=_HEADERS, timeout=60)
+            rows = fetch_roster(board)
         except Exception as e:
-            logger.warning(f"下市殘留檢查：{url} 抓取失敗（{e}），本次跳過")
+            logger.warning(f"下市殘留檢查：{board} 名單抓取失敗（{e}），本次跳過")
             return
-        for r in rows:
-            code = (r.get("公司代號") or r.get("SecuritiesCompanyCode") or "").strip()
-            if code:
-                live.add(code)
+        live.update(r["公司代號"] for r in rows if r["公司代號"])
 
     orphans = []
     for filename in sorted(os.listdir(output_dir)):

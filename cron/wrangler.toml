@@ -38,5 +38,6 @@ crons = [
   "0 11 * * *",           # market-events             台灣 19:00 每天（晚班；stock_map 19:15 讀）
   "45 21 * * 2,3,4,5,6",  # margin-open-data          台灣 05:45 週二到週六（stock_map 06:10 讀）
   "45 5 * * 3,4,5,6,7",   # margin-open-data          台灣 13:45 週二到週六（補班）
+  "30 23 * * *",          # company-roster            台灣 07:30 每天（stock_map 週日 08:30 重建名冊）
   "0 15 * * *",           # health-check              台灣 23:00 每天
 ]

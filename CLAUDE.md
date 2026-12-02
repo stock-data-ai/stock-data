@@ -115,7 +115,7 @@ GitHub Pages (public static JSON API)
     比對前一律正規化。漏掉會讓整年的營業現金流對不上（2021 年曾因此缺 823 家）。
 - **domains/** — 一個資料領域一個資料夾，內含 `fetcher.py`（抓＋正規化）與 `tasks.py`（CLI 任務）。
   財報類（financials／revenue／balance_sheet）沒有 fetcher.py，抓取統一走 `core/market_fetch.py`。
-  現有：`balance_sheet`、`company_info`、`dividends`、`financials`、`insider`、
+  現有：`balance_sheet`、`company_info`、`company_roster`（上市櫃公司基本資料 t187ap03 CSV：兩個 repo 唯一的抓取入口，品質檢查、處置股預測與給 stock_map 名冊的原樣快照都用它）、`dividends`、`financials`、`insider`、
   `institutional_investors`、`margin_open_data`（證交所／櫃買融資開放資料：兩個 repo 唯一的抓取入口，市場情緒、處置股預測與給 stock_map 的融資快照都用它）、`margin_trading`、`market_sentiment`、`revenue`、`revenue_announcements`（月營收公布日，觀測站彙總表＋月中開放資料核對）、
   `securities_lending`、`shareholder`、`valuation`
 - **orchestration/** — `company_processor.py`（逐家組裝）、`data_assembler.py`（把各領域的結果併進

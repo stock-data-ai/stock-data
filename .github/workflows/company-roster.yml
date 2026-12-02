@@ -1,0 +1,71 @@
+name: Company Roster｜名冊快照（上市櫃公司基本資料）
+
+# finance_tools/domains/company_roster：公開資訊觀測站 t187ap03 三份 CSV 原樣存進 src/data/market/tw-company-roster/。
+# stock_map 的名冊更新（weekly-update-companies.yml，週日 08:30，平日也可手動）與英文名對照表讀這份，
+# 所以每天台北 07:30 跑。排程在 cron worker（cron/src/index.ts 的 CRON_MAP、cron/wrangler.toml）。
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: company-roster
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Update company roster
+        run: |
+          set -o pipefail
+          uv run finance_tools/cli.py update-company-roster 2>&1 | tee /tmp/roster.log
+
+      - name: 執行摘要
+        if: always()
+        run: |
+          {
+            echo "## 名冊快照 — $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+            echo ''
+            echo '```'
+            cat /tmp/roster.log 2>/dev/null || echo '（無輸出）'
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/market/tw-company-roster/
+          if git diff --cached --quiet; then
+            echo "無變更"
+            exit 0
+          fi
+          git commit -m "data: 名冊快照 $(TZ=Asia/Taipei date +'%Y-%m-%d')"
+          # 有限重試＋失敗明確結束。這些檔只有這支在寫，不加 -X ours／theirs。
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::推送失敗三次，名冊快照沒有發布"
+          exit 1

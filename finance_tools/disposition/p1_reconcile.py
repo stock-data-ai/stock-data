@@ -33,6 +33,7 @@ from finance_tools.core.trading_day import is_tw_trading_day
 from finance_tools.core.timezone import taipei_now
 from finance_tools.core.roc_date import roc_to_iso
 from finance_tools.core.tw_codes import is_tw_stock
+from finance_tools.domains.company_roster.fetcher import fetch_rows as fetch_roster
 from finance_tools.domains.margin_open_data.fetcher import fetch_twse as fetch_twse_margin
 from finance_tools.utils.finmind import fetch_finmind
 from finance_tools.utils.http_fetch import get_json as http_get_json
@@ -332,10 +333,11 @@ def sector_pe():
     if os.path.exists(scp):
         sector = json.load(open(scp))
     else:
-        sector = {r["公司代號"]: r.get("產業別", "") for r in fj("https://openapi.twse.com.tw/v1/opendata/t187ap03_L")}
+        # 公司基本資料只有 domains/company_roster 一個入口（t187ap03 CSV）
+        sector = {r["公司代號"]: r.get("產業別", "") for r in fetch_roster("listed")}
         try:
-            for r in fj("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"):
-                sector.setdefault(r["SecuritiesCompanyCode"], "OTC" + str(r.get("SecuritiesIndustryCode", "")))
+            for r in fetch_roster("otc"):
+                sector.setdefault(r["公司代號"], "OTC" + str(r.get("產業別", "")))
         except Exception:
             pass
         json.dump(sector, open(scp, "w"))
@@ -345,7 +347,7 @@ def ref_data():
     """發行股數(TWSE t187ap03_L)、PB、margin(券資比/使用率)。
     openapi 皆為最新日 → 回測近似、forward 準確（款6 PB、款7 margin）。"""
     shares = {}
-    for r in fj("https://openapi.twse.com.tw/v1/opendata/t187ap03_L"):
+    for r in fetch_roster("listed"):
         s = _f(r.get("已發行普通股數或TDR原股發行股數"))
         if s:
             shares[r["公司代號"]] = s
