@@ -215,6 +215,14 @@ def test_insider_tpex_aliases_and_total_shares_fallback():
     assert insider_transfers.normalize({'出表日期': '', '公司代號': '2330'}, 'twse') is None
 
 
+def test_insider_blank_row_means_no_filings_not_error():
+    # 2026-12-02 上市、上櫃都沒人申報，端點各回一筆空白列
+    assert insider_transfers.is_no_filing_day([{'出表日期': '1151202', '公司代號': '', '姓名': ''}])
+    assert insider_transfers.is_no_filing_day([{'Date': '1151202', 'SecuritiesCompanyCode': '', 'CompanyName': ''}])
+    assert not insider_transfers.is_no_filing_day([])
+    assert not insider_transfers.is_no_filing_day([{'unexpected': 'x'}])
+
+
 def test_insider_accumulate_dedups_corrects_zero_and_rolls_window():
     base = dict(code='2330', person='甲', method='一般交易', name='', market='twse', role='', holding=0,
                 pctOfHolding=None, validFrom=None, validTo=None)

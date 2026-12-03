@@ -107,6 +107,12 @@ def normalize(row: dict, market: str) -> dict | None:
     }
 
 
+def is_no_filing_day(rows) -> bool:
+    """當天沒人申報時，兩個端點都只回一筆「有出表日期、公司代號空白」的空白列（2026-12-02 實際如此）。"""
+    return (isinstance(rows, list) and bool(rows)
+            and all(not pick(r, "code") and pick(r, "date") for r in rows))
+
+
 def dedup_key(t: dict) -> tuple:
     """同一人同一天可能申報多筆（不同轉讓方式），方式與股數都要進 key。"""
     return (t["date"], t["code"], t["person"], t["method"], t["shares"])
@@ -160,11 +166,18 @@ def run(dry_run: bool = False) -> int:
             continue
         ok = [t for t in (normalize(r, market) for r in rows) if t]
         print(f"  {market}：{len(rows)} 筆 → 正規化 {len(ok)} 筆")
+        if not ok and not is_no_filing_day(rows):
+            # 空陣列或欄位對不上：不是「當天沒人申報」，是來源出問題
+            print(f"⚠️  {market} 回應沒有可用的申報，也不是「查無申報」的空白列")
+            failed.append(market)
         fetched.extend(ok)
 
-    if not fetched:
+    if failed and not fetched:
         print("❌ 兩邊都沒有資料，不寫檔")
         return 1
+    if not fetched:
+        # 照常寫檔：generatedAt 更新，20:30 推播才分得出「今天沒人申報」與「這班掛了」
+        print("  兩邊當天都沒有人申報轉讓（端點只回出表日期的空白列）")
 
     existing = load(OUT, {"lastUpdated": None, "windowDays": WINDOW_DAYS, "transfers": []})
     today = taipei_today()
