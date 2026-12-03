@@ -3,6 +3,7 @@ name: Monthly Revenue｜月營收（公布＋月中核對）
 # 月營收只有這一支 workflow，由 cron worker 每天 09:30 派一班（見 cron/src/index.ts）：
 #   1～13 號：比對觀測站彙總表，記下新公布的公司與公布日（行事曆「營收」分頁），
 #             同時把數字補進財報檔，公司頁同一班就更新
+#             晚班 commit 後推「月營收創歷史新高」（stock_map /api/cron/push-revenue-highs）
 #   15～20 號：開放資料一換到上個月就核對、修正並寄結果信；核對過的月份直接結束，20 號還沒換月就寄信
 # 要做哪一件由 `revenue-monthly` 依日期判斷。週日的財報更新（FinMind）照跑，同一個月份以那邊為準覆蓋。
 # 全市場基本面快照（選股）不在這裡重建：平日 21:30 融資那班與週日財報更新都會建。
@@ -92,8 +93,55 @@ jobs:
           echo "::error::推送失敗三次，月營收資料沒有發布出去"
           exit 1
 
+      # 晚班（台灣 12:00 以後）commit 後推「月營收創歷史新高」。判斷與文案在 stock_map
+      # （/api/cron/push-revenue-highs，與行事曆同一個 isRecordHigh），這裡只負責觸發。
+      # 月份檔沒變（沒 commit）也照打：今早早班補抓的公司要在晚班這則一起推。
+      # 帶剛寫出的 updatedAt：Pages 還沒部署到這版會回「尚未部署」，等一分鐘再試。
+      # 防重複由 endpoint 的 pushLog（key＝台北日期）把關。
+      - name: 推播月營收創新高
+        id: push_highs
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '3'
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          HOUR=$(TZ=Asia/Taipei date +%-H)
+          DAY=$(TZ=Asia/Taipei date +%-d)
+          if [ "$HOUR" -lt 12 ] || [ "$DAY" -gt 13 ]; then
+            echo "早班或不在申報期，不推"; exit 0
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "缺 CRON_SECRET，跳過推播"; exit 0
+          fi
+          MONTH=$(TZ=Asia/Taipei date -d "$(TZ=Asia/Taipei date +%Y-%m-01) -1 day" +%Y-%m)
+          FILE="src/data/market/revenue-announcements/$MONTH.json"
+          [ -f "$FILE" ] || { echo "沒有 $FILE，不推"; exit 0; }
+          UPDATED=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('updatedAt',''))" "$FILE")
+          for i in $(seq 1 12); do
+            RESP=$(curl -sS -w '\n%{http_code}' -X POST \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              -H "Content-Type: application/json" \
+              -d "{\"updatedAt\":\"$UPDATED\"}" \
+              "https://aistockmap.com/api/cron/push-revenue-highs")
+            CODE=$(echo "$RESP" | tail -n1)
+            BODY=$(echo "$RESP" | sed '$d')
+            echo "[$i/12] HTTP $CODE $BODY"
+            [ "$CODE" = "200" ] || { echo "❌ 推播失敗 HTTP $CODE"; exit 1; }
+            case "$BODY" in
+              *尚未部署*) sleep 60 ;;
+              *) echo "✅ 定案"; exit 0 ;;
+            esac
+          done
+          echo "⏱ 等滿 12 分鐘 Pages 仍未部署，今晚沒推"; exit 1
+
       - name: 結果信寄送失敗
         if: steps.run.outputs.code == '3'
         run: |
           echo "::error::核對已完成並 commit，但結果信沒寄出去"
+          exit 1
+
+      - name: 推播失敗
+        if: steps.push_highs.outcome == 'failure'
+        run: |
+          echo "::error::月營收資料已發布，但創新高推播沒送出（見「推播月營收創新高」步驟）"
           exit 1
