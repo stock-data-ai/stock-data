@@ -5,9 +5,9 @@
   "managementFee": 1.19,
   "dividendFrequency": "不配息",
   "inceptionDate": "2018-10-31",
-  "fundSize": 55.86,
+  "fundSize": 53.64,
   "issuer": "中國信託投信",
-  "beneficiaryCount": 12319,
+  "beneficiaryCount": 12399,
   "description": "中信中國50正2 (00753L) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00753L.TW"
@@ -15,64 +15,56 @@
   "topHoldings": [
     {
       "name": "MSCI中國",
-      "weight": 191.61,
-      "shares": 11822,
+      "weight": 194.3,
+      "shares": 12240,
       "foreignCode": "202612MUR",
-      "previousWeight": 191.08,
-      "weightChange": 0.53,
-      "previousShares": 12153,
-      "sharesChange": -331
+      "previousWeight": 191.61,
+      "weightChange": 2.69,
+      "previousShares": 11822,
+      "sharesChange": 418
     },
     {
       "name": "MARGIN",
-      "weight": 65.07,
-      "shares": 103339958,
+      "weight": 65.85,
+      "shares": 108745171,
       "foreignCode": "M_USD",
-      "previousWeight": 63.47,
-      "weightChange": 1.6,
-      "previousShares": 107133657,
-      "sharesChange": -3793699
+      "previousWeight": 65.07,
+      "weightChange": 0.78,
+      "previousShares": 103339958,
+      "sharesChange": 5405213
     },
     {
       "name": "CASH",
-      "weight": 16.09,
-      "shares": 844237015,
+      "weight": 15.21,
+      "shares": 827915857,
       "foreignCode": "C_NTD",
-      "previousWeight": 14.7,
-      "weightChange": 1.39,
-      "previousShares": 818634641,
-      "sharesChange": 25602374
+      "previousWeight": 16.09,
+      "weightChange": -0.88,
+      "previousShares": 844237015,
+      "sharesChange": -16321158
     },
     {
       "name": "CASH",
-      "weight": 11.15,
+      "weight": 10.72,
       "shares": 17702950,
       "foreignCode": "C_USD",
-      "previousWeight": 14.04,
-      "weightChange": -2.89,
-      "previousShares": 23702950,
-      "sharesChange": -6000000
+      "previousWeight": 11.15,
+      "weightChange": -0.43,
+      "previousShares": 17702950,
+      "sharesChange": 0
     },
     {
       "name": "中國信託MSCI中外資自由50 ETF",
-      "weight": 8.51,
+      "weight": 8.2,
       "shares": 21760000,
       "code": "00752",
-      "previousWeight": 8.13,
-      "weightChange": 0.38,
+      "previousWeight": 8.51,
+      "weightChange": -0.31,
       "previousShares": 21760000,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-11": [
-      {
-        "name": "中信中國50",
-        "weight": 7.38,
-        "shares": 24760000,
-        "code": "00752"
-      }
-    ],
     "2026-05-14": [
       {
         "name": "中信中國50",
@@ -788,8 +780,36 @@
         "shares": 21760000,
         "code": "00752"
       }
+    ],
+    "2026-12-03": [
+      {
+        "name": "MSCI中國",
+        "weight": 194.3,
+        "shares": 12240
+      },
+      {
+        "name": "MARGIN",
+        "weight": 65.85,
+        "shares": 108745171
+      },
+      {
+        "name": "CASH",
+        "weight": 15.21,
+        "shares": 827915857
+      },
+      {
+        "name": "CASH",
+        "weight": 10.72,
+        "shares": 17702950
+      },
+      {
+        "name": "中國信託MSCI中外資自由50 ETF",
+        "weight": 8.2,
+        "shares": 21760000,
+        "code": "00752"
+      }
     ]
   },
-  "lastUpdated": "2026-11-26",
+  "lastUpdated": "2026-12-03",
   "trailingYield": 0.0
 }

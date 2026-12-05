@@ -7,29 +7,23 @@
   "managementFee": 0.81,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-04-13",
-  "fundSize": 1.6,
+  "fundSize": 1.62,
   "issuer": "國泰投信",
-  "beneficiaryCount": 50,
+  "beneficiaryCount": 51,
   "description": null,
   "topHoldings": [
     {
       "name": "美國超長期政府債券",
-      "weight": 101.12,
-      "shares": -44,
+      "weight": 99.6,
+      "shares": -46,
       "foreignCode": "202703UB",
-      "previousWeight": 100.43,
-      "weightChange": 0.69,
-      "previousShares": -46,
-      "sharesChange": 2
+      "previousWeight": 101.12,
+      "weightChange": -1.52,
+      "previousShares": -44,
+      "sharesChange": -2
     }
   ],
   "holdingsHistory": {
-    "2026-05-05": [
-      {
-        "name": "美國超長期政府債券",
-        "weight": 100.43
-      }
-    ],
     "2026-05-14": [
       {
         "name": "美國超長期政府債券",
@@ -227,8 +221,15 @@
         "weight": 101.12,
         "shares": -44
       }
+    ],
+    "2026-12-03": [
+      {
+        "name": "美國超長期政府債券",
+        "weight": 99.6,
+        "shares": -46
+      }
     ]
   },
-  "lastUpdated": "2026-11-26",
+  "lastUpdated": "2026-12-03",
   "trailingYield": 0.0
 }

@@ -7,40 +7,33 @@
   "managementFee": 0.32,
   "dividendFrequency": "半年配",
   "inceptionDate": "2026-02-06",
-  "fundSize": 16.65,
+  "fundSize": 16.13,
   "issuer": "國泰投信",
-  "beneficiaryCount": 9475,
+  "beneficiaryCount": 9449,
   "description": null,
   "topHoldings": [
     {
       "name": "DAIWA ETF - TSE REIT INDEX",
-      "weight": 99.46,
+      "weight": 98.71,
       "shares": 4668287,
       "foreignCode": "1488.JP",
-      "previousWeight": 98.58,
-      "weightChange": 0.88,
-      "previousShares": 4952332,
-      "sharesChange": -284045
+      "previousWeight": 99.46,
+      "weightChange": -0.75,
+      "previousShares": 4668287,
+      "sharesChange": 0
     },
     {
       "name": "東京證券交易所不動產投資信託指數期貨合約",
       "weight": 0.55,
       "shares": 27,
       "foreignCode": "202612REIT",
-      "previousWeight": 1.44,
-      "weightChange": -0.89,
-      "previousShares": 75,
-      "sharesChange": -48
+      "previousWeight": 0.55,
+      "weightChange": 0.0,
+      "previousShares": 27,
+      "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-12": [
-      {
-        "name": "iFreeETF Tokyo Stock Exchange REIT Index",
-        "weight": 97.81,
-        "shares": 6717277
-      }
-    ],
     "2026-05-15": [
       {
         "name": "iFreeETF Tokyo Stock Exchange REIT Index",
@@ -363,7 +356,19 @@
         "weight": 0.55,
         "shares": 27
       }
+    ],
+    "2026-12-04": [
+      {
+        "name": "DAIWA ETF - TSE REIT INDEX",
+        "weight": 98.71,
+        "shares": 4668287
+      },
+      {
+        "name": "東京證券交易所不動產投資信託指數期貨合約",
+        "weight": 0.55,
+        "shares": 27
+      }
     ]
   },
-  "lastUpdated": "2026-11-27"
+  "lastUpdated": "2026-12-04"
 }

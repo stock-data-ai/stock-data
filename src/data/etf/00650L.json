@@ -7,59 +7,53 @@
   "managementFee": 1.12,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-01-27",
-  "fundSize": 13.81,
+  "fundSize": 13.36,
   "issuer": "復華投信",
-  "beneficiaryCount": 2229,
+  "beneficiaryCount": 2275,
   "description": null,
   "topHoldings": [
     {
       "name": "恆生指數期貨",
-      "weight": 199.8,
-      "shares": 577,
+      "weight": 200.37,
+      "shares": 567,
       "foreignCode": "202612HSI",
-      "previousWeight": 199.75,
-      "weightChange": 0.05,
-      "previousShares": 572,
-      "sharesChange": 5
+      "previousWeight": 199.8,
+      "weightChange": 0.57,
+      "previousShares": 577,
+      "sharesChange": -10
     },
     {
       "name": "MARGIN",
-      "weight": 68.0,
-      "shares": 222659712,
+      "weight": 66.81,
+      "shares": 210348762,
       "foreignCode": "M_HKD",
-      "previousWeight": 67.35,
-      "weightChange": 0.65,
-      "previousShares": 216353682,
-      "sharesChange": 6306030
+      "previousWeight": 68.0,
+      "weightChange": -1.19,
+      "previousShares": 222659712,
+      "sharesChange": -12310950
     },
     {
       "name": "AFTER DEDUCTING SECURITIES PURCHASES AMOUNT",
-      "weight": 31.71,
-      "shares": 436817823,
+      "weight": 32.81,
+      "shares": 435455465,
       "foreignCode": "DA_NTD",
-      "previousWeight": 32.33,
-      "weightChange": -0.62,
+      "previousWeight": 31.71,
+      "weightChange": 1.1,
       "previousShares": 436817823,
-      "sharesChange": 0
+      "sharesChange": -1362358
     },
     {
       "name": "MARGIN",
-      "weight": 0.3,
+      "weight": 0.31,
       "shares": 4161662,
       "foreignCode": "M_NTD",
-      "previousWeight": 0.31,
-      "weightChange": -0.01,
+      "previousWeight": 0.3,
+      "weightChange": 0.01,
       "previousShares": 4161662,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-12": [
-      {
-        "name": "202605 恆生指數期貨",
-        "weight": 200.18
-      }
-    ],
     "2026-05-15": [
       {
         "name": "202605 恆生指數期貨",
@@ -627,8 +621,30 @@
         "weight": 0.3,
         "shares": 4161662
       }
+    ],
+    "2026-12-04": [
+      {
+        "name": "恆生指數期貨",
+        "weight": 200.37,
+        "shares": 567
+      },
+      {
+        "name": "MARGIN",
+        "weight": 66.81,
+        "shares": 210348762
+      },
+      {
+        "name": "AFTER DEDUCTING SECURITIES PURCHASES AMOUNT",
+        "weight": 32.81,
+        "shares": 435455465
+      },
+      {
+        "name": "MARGIN",
+        "weight": 0.31,
+        "shares": 4161662
+      }
     ]
   },
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-12-04",
   "trailingYield": 0.0
 }

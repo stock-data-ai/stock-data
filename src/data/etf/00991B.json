@@ -7,19 +7,19 @@
   "managementFee": 0.35,
   "dividendFrequency": null,
   "inceptionDate": "2026-08-03",
-  "fundSize": 61.94,
+  "fundSize": 61.49,
   "issuer": "貝萊德投信",
   "trailingYield": null,
-  "beneficiaryCount": 454,
+  "beneficiaryCount": 458,
   "description": null,
   "topHoldings": [
     {
       "name": "SOPAIPILLA INVESTOR LLC RegS",
-      "weight": 2.97,
+      "weight": 2.98,
       "shares": 5600000,
       "foreignCode": "TXEDCI_20481130",
-      "previousWeight": 2.99,
-      "weightChange": -0.02,
+      "previousWeight": 2.97,
+      "weightChange": 0.01,
       "previousShares": 5600000,
       "sharesChange": 0
     },
@@ -28,8 +28,8 @@
       "weight": 1.15,
       "shares": 2250000,
       "foreignCode": "HD_20400915",
-      "previousWeight": 1.16,
-      "weightChange": -0.01,
+      "previousWeight": 1.15,
+      "weightChange": 0.0,
       "previousShares": 2250000,
       "sharesChange": 0
     },
@@ -55,22 +55,12 @@
     },
     {
       "name": "WELLS FARGO & COMPANY MTN",
-      "weight": 1.04,
+      "weight": 1.03,
       "shares": 2300000,
       "foreignCode": "WFC_20510404",
       "previousWeight": 1.04,
-      "weightChange": 0.0,
+      "weightChange": -0.01,
       "previousShares": 2300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
-      "weight": 0.96,
-      "shares": 1900000,
-      "foreignCode": "ABIBB_20490123",
-      "previousWeight": 0.96,
-      "weightChange": 0.0,
-      "previousShares": 1900000,
       "sharesChange": 0
     },
     {
@@ -84,6 +74,16 @@
       "sharesChange": 0
     },
     {
+      "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
+      "weight": 0.91,
+      "shares": 1800000,
+      "foreignCode": "ABIBB_20490123",
+      "previousWeight": 0.96,
+      "weightChange": -0.05,
+      "previousShares": 1900000,
+      "sharesChange": -100000
+    },
+    {
       "name": "ABBVIE INC",
       "weight": 0.89,
       "shares": 1800000,
@@ -91,16 +91,6 @@
       "previousWeight": 0.89,
       "weightChange": 0.0,
       "previousShares": 1800000,
-      "sharesChange": 0
-    },
-    {
-      "name": "DUKE ENERGY FLORIDA LLC",
-      "weight": 0.88,
-      "shares": 1550000,
-      "foreignCode": "DUK_20380615",
-      "previousWeight": 0.89,
-      "weightChange": -0.01,
-      "previousShares": 1550000,
       "sharesChange": 0
     },
     {
@@ -118,9 +108,29 @@
       "weight": 0.83,
       "shares": 1750000,
       "foreignCode": "WFC_20431102",
-      "previousWeight": 0.84,
-      "weightChange": -0.01,
+      "previousWeight": 0.83,
+      "weightChange": 0.0,
       "previousShares": 1750000,
+      "sharesChange": 0
+    },
+    {
+      "name": "DUKE ENERGY FLORIDA LLC",
+      "weight": 0.8,
+      "shares": 1400000,
+      "foreignCode": "DUK_20380615",
+      "previousWeight": 0.88,
+      "weightChange": -0.08,
+      "previousShares": 1550000,
+      "sharesChange": -150000
+    },
+    {
+      "name": "ABBOTT LABORATORIES",
+      "weight": 0.79,
+      "shares": 1600000,
+      "foreignCode": "ABT_20560315",
+      "previousWeight": 0.79,
+      "weightChange": 0.0,
+      "previousShares": 1600000,
       "sharesChange": 0
     },
     {
@@ -134,33 +144,13 @@
       "sharesChange": 0
     },
     {
-      "name": "ABBOTT LABORATORIES",
-      "weight": 0.79,
-      "shares": 1600000,
-      "foreignCode": "ABT_20560315",
-      "previousWeight": 0.79,
-      "weightChange": 0.0,
-      "previousShares": 1600000,
-      "sharesChange": 0
-    },
-    {
       "name": "SALESFORCE INC",
       "weight": 0.76,
       "shares": 1500000,
       "foreignCode": "CRM_20560315",
-      "previousWeight": 0.77,
-      "weightChange": -0.01,
-      "previousShares": 1500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "JPMORGAN CHASE & CO",
-      "weight": 0.73,
-      "shares": 1300000,
-      "foreignCode": "JPM_20380515",
-      "previousWeight": 0.73,
+      "previousWeight": 0.76,
       "weightChange": 0.0,
-      "previousShares": 1300000,
+      "previousShares": 1500000,
       "sharesChange": 0
     },
     {
@@ -184,14 +174,34 @@
       "sharesChange": 0
     },
     {
+      "name": "GOLDMAN SACHS GROUP INC/THE",
+      "weight": 0.65,
+      "shares": 1350000,
+      "foreignCode": "GS_20451119",
+      "previousWeight": 0.6,
+      "weightChange": 0.05,
+      "previousShares": 1250000,
+      "sharesChange": 100000
+    },
+    {
+      "name": "JPMORGAN CHASE & CO",
+      "weight": 0.65,
+      "shares": 1150000,
+      "foreignCode": "JPM_20380515",
+      "previousWeight": 0.73,
+      "weightChange": -0.08,
+      "previousShares": 1300000,
+      "sharesChange": -150000
+    },
+    {
       "name": "GLAXOSMITHKLINE CAPITAL INC",
-      "weight": 0.67,
-      "shares": 1200000,
+      "weight": 0.62,
+      "shares": 1100000,
       "foreignCode": "GSK_20380515",
       "previousWeight": 0.67,
-      "weightChange": 0.0,
+      "weightChange": -0.05,
       "previousShares": 1200000,
-      "sharesChange": 0
+      "sharesChange": -100000
     },
     {
       "name": "MARS INC RegS",
@@ -214,16 +224,6 @@
       "sharesChange": 0
     },
     {
-      "name": "GOLDMAN SACHS GROUP INC/THE",
-      "weight": 0.6,
-      "shares": 1250000,
-      "foreignCode": "GS_20451119",
-      "previousWeight": 0.61,
-      "weightChange": -0.01,
-      "previousShares": 1250000,
-      "sharesChange": 0
-    },
-    {
       "name": "HSBC HOLDINGS PLC",
       "weight": 0.6,
       "shares": 1100000,
@@ -238,18 +238,18 @@
       "weight": 0.6,
       "shares": 1000000,
       "foreignCode": "BAC_20380514",
-      "previousWeight": 0.61,
-      "weightChange": -0.01,
+      "previousWeight": 0.6,
+      "weightChange": 0.0,
       "previousShares": 1000000,
       "sharesChange": 0
     },
     {
       "name": "BRISTOL-MYERS SQUIBB CO",
-      "weight": 0.6,
+      "weight": 0.59,
       "shares": 1200000,
       "foreignCode": "BMY_20540222",
-      "previousWeight": 0.59,
-      "weightChange": 0.01,
+      "previousWeight": 0.6,
+      "weightChange": -0.01,
       "previousShares": 1200000,
       "sharesChange": 0
     },
@@ -278,8 +278,8 @@
       "weight": 0.58,
       "shares": 1200000,
       "foreignCode": "BHP_20430930",
-      "previousWeight": 0.57,
-      "weightChange": 0.01,
+      "previousWeight": 0.58,
+      "weightChange": 0.0,
       "previousShares": 1200000,
       "sharesChange": 0
     },
@@ -324,16 +324,6 @@
       "sharesChange": 0
     },
     {
-      "name": "MORGAN STANLEY",
-      "weight": 0.56,
-      "shares": 1000000,
-      "foreignCode": "MS_20420724",
-      "previousWeight": 0.56,
-      "weightChange": 0.0,
-      "previousShares": 1000000,
-      "sharesChange": 0
-    },
-    {
       "name": "GOLDMAN SACHS GROUP INC/THE",
       "weight": 0.55,
       "shares": 1000000,
@@ -375,11 +365,11 @@
     },
     {
       "name": "ONCOR ELECTRIC DELIVERY COMPANY LL RegS",
-      "weight": 0.52,
+      "weight": 0.51,
       "shares": 1000000,
       "foreignCode": "ONCRTX_20560315",
-      "previousWeight": 0.51,
-      "weightChange": 0.01,
+      "previousWeight": 0.52,
+      "weightChange": -0.01,
       "previousShares": 1000000,
       "sharesChange": 0
     },
@@ -388,16 +378,6 @@
       "weight": 0.51,
       "shares": 1000000,
       "foreignCode": "JPM_20420106",
-      "previousWeight": 0.51,
-      "weightChange": 0.0,
-      "previousShares": 1000000,
-      "sharesChange": 0
-    },
-    {
-      "name": "JPMORGAN CHASE & CO",
-      "weight": 0.51,
-      "shares": 1000000,
-      "foreignCode": "JPM_20451129",
       "previousWeight": 0.51,
       "weightChange": 0.0,
       "previousShares": 1000000,
@@ -414,12 +394,32 @@
       "sharesChange": 0
     },
     {
+      "name": "MORGAN STANLEY",
+      "weight": 0.5,
+      "shares": 900000,
+      "foreignCode": "MS_20420724",
+      "previousWeight": 0.56,
+      "weightChange": -0.06,
+      "previousShares": 1000000,
+      "sharesChange": -100000
+    },
+    {
       "name": "MORGAN STANLEY MTN",
       "weight": 0.49,
       "shares": 1000000,
       "foreignCode": "MS_20510324",
       "previousWeight": 0.49,
       "weightChange": 0.0,
+      "previousShares": 1000000,
+      "sharesChange": 0
+    },
+    {
+      "name": "JPMORGAN CHASE & CO",
+      "weight": 0.49,
+      "shares": 1000000,
+      "foreignCode": "JPM_20451129",
+      "previousWeight": 0.51,
+      "weightChange": -0.02,
       "previousShares": 1000000,
       "sharesChange": 0
     },
@@ -524,11 +524,11 @@
       "sharesChange": 0
     },
     {
-      "name": "ABBOTT LABORATORIES",
-      "weight": 0.45,
+      "name": "UBS GROUP AG RegS",
+      "weight": 0.44,
       "shares": 900000,
-      "foreignCode": "ABT_20660315",
-      "previousWeight": 0.44,
+      "foreignCode": "UBS_20470506",
+      "previousWeight": 0.43,
       "weightChange": 0.01,
       "previousShares": 900000,
       "sharesChange": 0
@@ -544,22 +544,22 @@
       "sharesChange": 0
     },
     {
+      "name": "ABBOTT LABORATORIES",
+      "weight": 0.44,
+      "shares": 900000,
+      "foreignCode": "ABT_20660315",
+      "previousWeight": 0.45,
+      "weightChange": -0.01,
+      "previousShares": 900000,
+      "sharesChange": 0
+    },
+    {
       "name": "PFIZER INVESTMENT ENTERPRISES PTE",
       "weight": 0.43,
       "shares": 900000,
       "foreignCode": "PFE_20430519",
       "previousWeight": 0.43,
       "weightChange": 0.0,
-      "previousShares": 900000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UBS GROUP AG RegS",
-      "weight": 0.43,
-      "shares": 900000,
-      "foreignCode": "UBS_20470506",
-      "previousWeight": 0.44,
-      "weightChange": -0.01,
       "previousShares": 900000,
       "sharesChange": 0
     },
@@ -584,16 +584,6 @@
       "sharesChange": 0
     },
     {
-      "name": "METLIFE INC",
-      "weight": 0.39,
-      "shares": 850000,
-      "foreignCode": "MET_20520715",
-      "previousWeight": 0.39,
-      "weightChange": 0.0,
-      "previousShares": 850000,
-      "sharesChange": 0
-    },
-    {
       "name": "CONSOLIDATED EDISON COMPANY OF NEW",
       "weight": 0.39,
       "shares": 700000,
@@ -604,14 +594,24 @@
       "sharesChange": 0
     },
     {
+      "name": "METLIFE INC",
+      "weight": 0.39,
+      "shares": 850000,
+      "foreignCode": "MET_20520715",
+      "previousWeight": 0.39,
+      "weightChange": 0.0,
+      "previousShares": 850000,
+      "sharesChange": 0
+    },
+    {
       "name": "PFIZER INVESTMENT ENTERPRISES PTE",
       "weight": 0.39,
       "shares": 850000,
       "foreignCode": "PFE_20630519",
-      "previousWeight": 0.34,
-      "weightChange": 0.05,
-      "previousShares": 750000,
-      "sharesChange": 100000
+      "previousWeight": 0.39,
+      "weightChange": 0.0,
+      "previousShares": 850000,
+      "sharesChange": 0
     },
     {
       "name": "PHILIP MORRIS INTERNATIONAL INC",
@@ -664,16 +664,6 @@
       "sharesChange": 0
     },
     {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.37,
-      "shares": 700000,
-      "foreignCode": "ED_20521115",
-      "previousWeight": 0.37,
-      "weightChange": 0.0,
-      "previousShares": 700000,
-      "sharesChange": 0
-    },
-    {
       "name": "CONOCOPHILLIPS CO",
       "weight": 0.37,
       "shares": 750000,
@@ -684,6 +674,16 @@
       "sharesChange": 0
     },
     {
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+      "weight": 0.37,
+      "shares": 700000,
+      "foreignCode": "ED_20521115",
+      "previousWeight": 0.37,
+      "weightChange": 0.0,
+      "previousShares": 700000,
+      "sharesChange": 0
+    },
+    {
       "name": "ENI SPA RegS",
       "weight": 0.37,
       "shares": 750000,
@@ -691,16 +691,6 @@
       "previousWeight": 0.37,
       "weightChange": 0.0,
       "previousShares": 750000,
-      "sharesChange": 0
-    },
-    {
-      "name": "INTESA SANPAOLO SPA RegS",
-      "weight": 0.37,
-      "shares": 600000,
-      "foreignCode": "ISPIM_20531128",
-      "previousWeight": 0.37,
-      "weightChange": 0.0,
-      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -720,16 +710,6 @@
       "foreignCode": "UPS_20550514",
       "previousWeight": 0.36,
       "weightChange": 0.0,
-      "previousShares": 700000,
-      "sharesChange": 0
-    },
-    {
-      "name": "HONEYWELL AEROSPACE INC",
-      "weight": 0.36,
-      "shares": 700000,
-      "foreignCode": "HONA_20660316",
-      "previousWeight": 0.35,
-      "weightChange": 0.01,
       "previousShares": 700000,
       "sharesChange": 0
     },
@@ -754,6 +734,16 @@
       "sharesChange": 0
     },
     {
+      "name": "INTESA SANPAOLO SPA RegS",
+      "weight": 0.36,
+      "shares": 600000,
+      "foreignCode": "ISPIM_20531128",
+      "previousWeight": 0.37,
+      "weightChange": -0.01,
+      "previousShares": 600000,
+      "sharesChange": 0
+    },
+    {
       "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
       "weight": 0.36,
       "shares": 700000,
@@ -768,8 +758,8 @@
       "weight": 0.36,
       "shares": 750000,
       "foreignCode": "APH_20551115",
-      "previousWeight": 0.35,
-      "weightChange": 0.01,
+      "previousWeight": 0.36,
+      "weightChange": 0.0,
       "previousShares": 750000,
       "sharesChange": 0
     },
@@ -784,6 +774,16 @@
       "sharesChange": 0
     },
     {
+      "name": "HONEYWELL AEROSPACE INC",
+      "weight": 0.35,
+      "shares": 700000,
+      "foreignCode": "HONA_20660316",
+      "previousWeight": 0.36,
+      "weightChange": -0.01,
+      "previousShares": 700000,
+      "sharesChange": 0
+    },
+    {
       "name": "UNITEDHEALTH GROUP INC",
       "weight": 0.35,
       "shares": 700000,
@@ -791,26 +791,6 @@
       "previousWeight": 0.35,
       "weightChange": 0.0,
       "previousShares": 700000,
-      "sharesChange": 0
-    },
-    {
-      "name": "TEXAS INSTRUMENTS INC",
-      "weight": 0.35,
-      "shares": 800000,
-      "foreignCode": "TXN_20630518",
-      "previousWeight": 0.35,
-      "weightChange": 0.0,
-      "previousShares": 800000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UNITED PARCEL SERVICE INC",
-      "weight": 0.34,
-      "shares": 600000,
-      "foreignCode": "UPS_20380115",
-      "previousWeight": 0.34,
-      "weightChange": 0.0,
-      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -826,8 +806,38 @@
     {
       "name": "UNITED PARCEL SERVICE INC",
       "weight": 0.34,
+      "shares": 600000,
+      "foreignCode": "UPS_20380115",
+      "previousWeight": 0.34,
+      "weightChange": 0.0,
+      "previousShares": 600000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNITED PARCEL SERVICE INC",
+      "weight": 0.34,
       "shares": 700000,
       "foreignCode": "UPS_20500401",
+      "previousWeight": 0.34,
+      "weightChange": 0.0,
+      "previousShares": 700000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COCA-COLA CO",
+      "weight": 0.34,
+      "shares": 700000,
+      "foreignCode": "KO_20550114",
+      "previousWeight": 0.34,
+      "weightChange": 0.0,
+      "previousShares": 700000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COCA-COLA CO",
+      "weight": 0.34,
+      "shares": 700000,
+      "foreignCode": "KO_20640513",
       "previousWeight": 0.34,
       "weightChange": 0.0,
       "previousShares": 700000,
@@ -854,33 +864,33 @@
       "sharesChange": 0
     },
     {
-      "name": "THE WALT DISNEY COMPANY",
+      "name": "THE CIGNA GROUP",
       "weight": 0.34,
+      "shares": 700000,
+      "foreignCode": "CI_20540215",
+      "previousWeight": 0,
+      "weightChange": 0.34,
+      "previousShares": 0,
+      "sharesChange": 700000
+    },
+    {
+      "name": "CISCO SYSTEMS INC",
+      "weight": 0.33,
       "shares": 600000,
-      "foreignCode": "DIS_20371115",
-      "previousWeight": 0.34,
+      "foreignCode": "CSCO_20390215",
+      "previousWeight": 0.33,
       "weightChange": 0.0,
       "previousShares": 600000,
       "sharesChange": 0
     },
     {
-      "name": "COCA-COLA CO",
-      "weight": 0.34,
-      "shares": 700000,
-      "foreignCode": "KO_20550114",
-      "previousWeight": 0.34,
-      "weightChange": 0.0,
-      "previousShares": 700000,
-      "sharesChange": 0
-    },
-    {
-      "name": "COCA-COLA CO",
-      "weight": 0.34,
-      "shares": 700000,
-      "foreignCode": "KO_20640513",
-      "previousWeight": 0.34,
-      "weightChange": 0.0,
-      "previousShares": 700000,
+      "name": "COMCAST CORPORATION",
+      "weight": 0.33,
+      "shares": 600000,
+      "foreignCode": "CMCSA_20370315",
+      "previousWeight": 0.32,
+      "weightChange": 0.01,
+      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -891,16 +901,6 @@
       "previousWeight": 0.33,
       "weightChange": 0.0,
       "previousShares": 650000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CISCO SYSTEMS INC",
-      "weight": 0.33,
-      "shares": 600000,
-      "foreignCode": "CSCO_20390215",
-      "previousWeight": 0.33,
-      "weightChange": 0.0,
-      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -934,16 +934,6 @@
       "sharesChange": 0
     },
     {
-      "name": "COMCAST CORPORATION",
-      "weight": 0.32,
-      "shares": 600000,
-      "foreignCode": "CMCSA_20370315",
-      "previousWeight": 0.33,
-      "weightChange": -0.01,
-      "previousShares": 600000,
-      "sharesChange": 0
-    },
-    {
       "name": "ABBVIE INC",
       "weight": 0.32,
       "shares": 600000,
@@ -951,6 +941,16 @@
       "previousWeight": 0.32,
       "weightChange": 0.0,
       "previousShares": 600000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BURLINGTON NORTHERN SANTA FE LLC",
+      "weight": 0.31,
+      "shares": 650000,
+      "foreignCode": "BNSF_20540415",
+      "previousWeight": 0.3,
+      "weightChange": 0.01,
+      "previousShares": 650000,
       "sharesChange": 0
     },
     {
@@ -964,22 +964,12 @@
       "sharesChange": 0
     },
     {
-      "name": "COMMONWEALTH EDISON COMPANY",
-      "weight": 0.31,
-      "shares": 600000,
-      "foreignCode": "EXC_20560601",
-      "previousWeight": 0.31,
-      "weightChange": 0.0,
-      "previousShares": 600000,
-      "sharesChange": 0
-    },
-    {
       "name": "QUALCOMM INCORPORATED",
       "weight": 0.31,
       "shares": 600000,
       "foreignCode": "QCOM_20530520",
-      "previousWeight": 0.32,
-      "weightChange": -0.01,
+      "previousWeight": 0.31,
+      "weightChange": 0.0,
       "previousShares": 600000,
       "sharesChange": 0
     },
@@ -994,13 +984,23 @@
       "sharesChange": 0
     },
     {
-      "name": "INTUIT INC",
+      "name": "BASIN ELECTRIC POWER COOPERATIVE I",
       "weight": 0.3,
-      "shares": 650000,
-      "foreignCode": "INTU_20530915",
-      "previousWeight": 0.3,
-      "weightChange": 0.0,
-      "previousShares": 650000,
+      "shares": 600000,
+      "foreignCode": "BASINE_20551015",
+      "previousWeight": 0.15,
+      "weightChange": 0.15,
+      "previousShares": 300000,
+      "sharesChange": 300000
+    },
+    {
+      "name": "COMMONWEALTH EDISON COMPANY",
+      "weight": 0.3,
+      "shares": 600000,
+      "foreignCode": "EXC_20560601",
+      "previousWeight": 0.31,
+      "weightChange": -0.01,
+      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -1024,42 +1024,42 @@
       "sharesChange": 0
     },
     {
-      "name": "CASH",
-      "weight": 0.3,
-      "shares": 568782,
-      "foreignCode": "C_USD",
-      "previousWeight": 0,
-      "weightChange": 0.3,
-      "previousShares": 0,
-      "sharesChange": 568782
+      "name": "HOME DEPOT INC",
+      "weight": 0.29,
+      "shares": 600000,
+      "foreignCode": "HD_20540625",
+      "previousWeight": 0.29,
+      "weightChange": 0.0,
+      "previousShares": 600000,
+      "sharesChange": 0
     },
     {
-      "name": "ATMOS ENERGY CORPORATION",
-      "weight": 0.3,
-      "shares": 650000,
-      "foreignCode": "ATO_20541215",
-      "previousWeight": 0.3,
+      "name": "COCA-COLA CO",
+      "weight": 0.29,
+      "shares": 600000,
+      "foreignCode": "KO_20540513",
+      "previousWeight": 0.29,
       "weightChange": 0.0,
+      "previousShares": 600000,
+      "sharesChange": 0
+    },
+    {
+      "name": "INTUIT INC",
+      "weight": 0.29,
+      "shares": 650000,
+      "foreignCode": "INTU_20530915",
+      "previousWeight": 0.3,
+      "weightChange": -0.01,
       "previousShares": 650000,
       "sharesChange": 0
     },
     {
       "name": "BURLINGTON NORTHERN SANTA FE LLC",
-      "weight": 0.3,
-      "shares": 650000,
-      "foreignCode": "BNSF_20540415",
-      "previousWeight": 0.3,
-      "weightChange": 0.0,
-      "previousShares": 650000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BURLINGTON NORTHERN SANTA FE LLC",
-      "weight": 0.3,
+      "weight": 0.29,
       "shares": 600000,
       "foreignCode": "BNSF_20550315",
       "previousWeight": 0.3,
-      "weightChange": 0.0,
+      "weightChange": -0.01,
       "previousShares": 600000,
       "sharesChange": 0
     },
@@ -1084,6 +1084,16 @@
       "sharesChange": 0
     },
     {
+      "name": "THE WALT DISNEY COMPANY",
+      "weight": 0.29,
+      "shares": 500000,
+      "foreignCode": "DIS_20371115",
+      "previousWeight": 0.34,
+      "weightChange": -0.05,
+      "previousShares": 600000,
+      "sharesChange": -100000
+    },
+    {
       "name": "COMCAST CORPORATION",
       "weight": 0.29,
       "shares": 700000,
@@ -1091,26 +1101,6 @@
       "previousWeight": 0.29,
       "weightChange": 0.0,
       "previousShares": 700000,
-      "sharesChange": 0
-    },
-    {
-      "name": "HOME DEPOT INC",
-      "weight": 0.29,
-      "shares": 600000,
-      "foreignCode": "HD_20540625",
-      "previousWeight": 0.29,
-      "weightChange": 0.0,
-      "previousShares": 600000,
-      "sharesChange": 0
-    },
-    {
-      "name": "COCA-COLA CO",
-      "weight": 0.29,
-      "shares": 600000,
-      "foreignCode": "KO_20540513",
-      "previousWeight": 0.29,
-      "weightChange": 0.0,
-      "previousShares": 600000,
       "sharesChange": 0
     },
     {
@@ -1144,16 +1134,6 @@
       "sharesChange": 0
     },
     {
-      "name": "SUMITOMO MITSUI FINANCIAL(FXD-FRN)",
-      "weight": 0.28,
-      "shares": 550000,
-      "foreignCode": "SUMIBK_20470707",
-      "previousWeight": 0.28,
-      "weightChange": 0.0,
-      "previousShares": 550000,
-      "sharesChange": 0
-    },
-    {
       "name": "TRAVELERS COMPANIES INC MTN",
       "weight": 0.28,
       "shares": 500000,
@@ -1164,12 +1144,42 @@
       "sharesChange": 0
     },
     {
+      "name": "SUMITOMO MITSUI FINANCIAL(FXD-FRN)",
+      "weight": 0.28,
+      "shares": 550000,
+      "foreignCode": "SUMIBK_20470707",
+      "previousWeight": 0.28,
+      "weightChange": 0.0,
+      "previousShares": 550000,
+      "sharesChange": 0
+    },
+    {
       "name": "RIO TINTO FINANCE (USA) PLC",
       "weight": 0.28,
       "shares": 600000,
       "foreignCode": "RIOLN_20530309",
       "previousWeight": 0.28,
       "weightChange": 0.0,
+      "previousShares": 600000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ABBOTT LABORATORIES",
+      "weight": 0.28,
+      "shares": 500000,
+      "foreignCode": "ABT_20390401",
+      "previousWeight": 0.28,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "KIMBERLY CLARK RegS",
+      "weight": 0.28,
+      "shares": 600000,
+      "foreignCode": "KMB_20530322",
+      "previousWeight": 0.27,
+      "weightChange": 0.01,
       "previousShares": 600000,
       "sharesChange": 0
     },
@@ -1194,11 +1204,11 @@
       "sharesChange": 0
     },
     {
-      "name": "ABBOTT LABORATORIES",
-      "weight": 0.28,
+      "name": "HSBC HOLDINGS PLC",
+      "weight": 0.27,
       "shares": 500000,
-      "foreignCode": "ABT_20390401",
-      "previousWeight": 0.28,
+      "foreignCode": "HSBC_20420114",
+      "previousWeight": 0.27,
       "weightChange": 0.0,
       "previousShares": 500000,
       "sharesChange": 0
@@ -1214,16 +1224,6 @@
       "sharesChange": 0
     },
     {
-      "name": "CITIGROUP INC",
-      "weight": 0.27,
-      "shares": 500000,
-      "foreignCode": "C_20420130",
-      "previousWeight": 0.26,
-      "weightChange": 0.01,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
       "name": "DOMINION ENERGY SOUTH CAROLINA INC",
       "weight": 0.27,
       "shares": 500000,
@@ -1234,26 +1234,6 @@
       "sharesChange": 0
     },
     {
-      "name": "HSBC HOLDINGS PLC",
-      "weight": 0.27,
-      "shares": 500000,
-      "foreignCode": "HSBC_20420114",
-      "previousWeight": 0.27,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "KIMBERLY CLARK RegS",
-      "weight": 0.27,
-      "shares": 600000,
-      "foreignCode": "KMB_20530322",
-      "previousWeight": 0.27,
-      "weightChange": 0.0,
-      "previousShares": 600000,
-      "sharesChange": 0
-    },
-    {
       "name": "SOUTHERN CALIFORNIA GAS COMPANY",
       "weight": 0.27,
       "shares": 500000,
@@ -1261,6 +1241,26 @@
       "previousWeight": 0.27,
       "weightChange": 0.0,
       "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 0.27,
+      "shares": 600000,
+      "foreignCode": "TXN_20630518",
+      "previousWeight": 0.35,
+      "weightChange": -0.08,
+      "previousShares": 800000,
+      "sharesChange": -200000
+    },
+    {
+      "name": "UNITED PARCEL SERVICE INC",
+      "weight": 0.27,
+      "shares": 550000,
+      "foreignCode": "UPS_20540522",
+      "previousWeight": 0.27,
+      "weightChange": 0.0,
+      "previousShares": 550000,
       "sharesChange": 0
     },
     {
@@ -1275,16 +1275,6 @@
     },
     {
       "name": "UNITED PARCEL SERVICE INC",
-      "weight": 0.27,
-      "shares": 550000,
-      "foreignCode": "UPS_20540522",
-      "previousWeight": 0.27,
-      "weightChange": 0.0,
-      "previousShares": 550000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UNITED PARCEL SERVICE INC",
       "weight": 0.26,
       "shares": 500000,
       "foreignCode": "UPS_20650514",
@@ -1294,10 +1284,60 @@
       "sharesChange": 0
     },
     {
-      "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+      "name": "UNITEDHEALTH GROUP INC",
       "weight": 0.26,
       "shares": 500000,
-      "foreignCode": "XEL_20540601",
+      "foreignCode": "UNH_20530215",
+      "previousWeight": 0.25,
+      "weightChange": 0.01,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.26,
+      "shares": 400000,
+      "foreignCode": "D_20381115",
+      "previousWeight": 0.26,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CITIGROUP INC",
+      "weight": 0.26,
+      "shares": 500000,
+      "foreignCode": "C_20420130",
+      "previousWeight": 0.27,
+      "weightChange": -0.01,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "MIDAMERICAN ENERGY COMPANY",
+      "weight": 0.26,
+      "shares": 500000,
+      "foreignCode": "BRKHEC_20540915",
+      "previousWeight": 0.26,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BROADCOM INC",
+      "weight": 0.26,
+      "shares": 550000,
+      "foreignCode": "AVGO_20560115",
+      "previousWeight": 0.26,
+      "weightChange": 0.0,
+      "previousShares": 550000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+      "weight": 0.26,
+      "shares": 500000,
+      "foreignCode": "ED_20560615",
       "previousWeight": 0.26,
       "weightChange": 0.0,
       "previousShares": 500000,
@@ -1314,80 +1354,10 @@
       "sharesChange": 0
     },
     {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.26,
-      "shares": 500000,
-      "foreignCode": "ED_20560615",
-      "previousWeight": 0.26,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.26,
-      "shares": 400000,
-      "foreignCode": "D_20381115",
-      "previousWeight": 0.27,
-      "weightChange": -0.01,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BROADCOM INC",
-      "weight": 0.26,
-      "shares": 550000,
-      "foreignCode": "AVGO_20560115",
-      "previousWeight": 0.26,
-      "weightChange": 0.0,
-      "previousShares": 550000,
-      "sharesChange": 0
-    },
-    {
-      "name": "MIDAMERICAN ENERGY COMPANY",
-      "weight": 0.26,
-      "shares": 500000,
-      "foreignCode": "BRKHEC_20540915",
-      "previousWeight": 0.26,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BAKER HUGHES HOLDINGS LLC",
+      "name": "MASSACHUSETTS MUTUAL LIFE INSURANC RegS",
       "weight": 0.25,
       "shares": 500000,
-      "foreignCode": "BKR_20400915",
-      "previousWeight": 0.25,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CASH",
-      "weight": 0.25,
-      "shares": 15476006,
-      "foreignCode": "C_NTD",
-      "previousWeight": 0.5,
-      "weightChange": -0.25,
-      "previousShares": 30557166,
-      "sharesChange": -15081160
-    },
-    {
-      "name": "CITIGROUP INC",
-      "weight": 0.25,
-      "shares": 500000,
-      "foreignCode": "C_20410326",
-      "previousWeight": 0.25,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "COMMONWEALTH BANK OF AUSTRALIA MTN RegS",
-      "weight": 0.25,
-      "shares": 500000,
-      "foreignCode": "CBAAU_20460314",
+      "foreignCode": "MASSMU_20560601",
       "previousWeight": 0.25,
       "weightChange": 0.0,
       "previousShares": 500000,
@@ -1414,10 +1384,20 @@
       "sharesChange": 0
     },
     {
-      "name": "MASSACHUSETTS MUTUAL LIFE INSURANC RegS",
+      "name": "CITIGROUP INC",
       "weight": 0.25,
       "shares": 500000,
-      "foreignCode": "MASSMU_20560601",
+      "foreignCode": "C_20410326",
+      "previousWeight": 0.25,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COMMONWEALTH BANK OF AUSTRALIA MTN RegS",
+      "weight": 0.25,
+      "shares": 500000,
+      "foreignCode": "CBAAU_20460314",
       "previousWeight": 0.25,
       "weightChange": 0.0,
       "previousShares": 500000,
@@ -1437,16 +1417,6 @@
       "name": "UNITEDHEALTH GROUP INC",
       "weight": 0.25,
       "shares": 500000,
-      "foreignCode": "UNH_20530215",
-      "previousWeight": 0.25,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UNITEDHEALTH GROUP INC",
-      "weight": 0.25,
-      "shares": 500000,
       "foreignCode": "UNH_20640715",
       "previousWeight": 0.25,
       "weightChange": 0.0,
@@ -1454,22 +1424,12 @@
       "sharesChange": 0
     },
     {
-      "name": "TRAVELERS COMPANIES INC",
-      "weight": 0.24,
+      "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+      "weight": 0.25,
       "shares": 500000,
-      "foreignCode": "TRV_20530525",
-      "previousWeight": 0.25,
+      "foreignCode": "XEL_20540601",
+      "previousWeight": 0.26,
       "weightChange": -0.01,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "KENTUCKY UTILITIES CO",
-      "weight": 0.24,
-      "shares": 500000,
-      "foreignCode": "PPL_20401101",
-      "previousWeight": 0.24,
-      "weightChange": 0.0,
       "previousShares": 500000,
       "sharesChange": 0
     },
@@ -1484,10 +1444,60 @@
       "sharesChange": 0
     },
     {
-      "name": "MARSH & MCLENNAN COMPANIES INC",
+      "name": "TREASURY BOND (OTR)",
+      "weight": 0.24,
+      "shares": 450000,
+      "foreignCode": "TBOND",
+      "previousWeight": 0,
+      "weightChange": 0.24,
+      "previousShares": 0,
+      "sharesChange": 450000
+    },
+    {
+      "name": "TRAVELERS COMPANIES INC",
       "weight": 0.24,
       "shares": 500000,
-      "foreignCode": "MRSH_20550315",
+      "foreignCode": "TRV_20530525",
+      "previousWeight": 0.24,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "DUKE ENERGY CAROLINAS LLC",
+      "weight": 0.24,
+      "shares": 500000,
+      "foreignCode": "DUK_20530115",
+      "previousWeight": 0.24,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNION ELECTRIC CO",
+      "weight": 0.24,
+      "shares": 500000,
+      "foreignCode": "AEE_20530315",
+      "previousWeight": 0.24,
+      "weightChange": 0.0,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BAKER HUGHES HOLDINGS LLC",
+      "weight": 0.24,
+      "shares": 500000,
+      "foreignCode": "BKR_20400915",
+      "previousWeight": 0.25,
+      "weightChange": -0.01,
+      "previousShares": 500000,
+      "sharesChange": 0
+    },
+    {
+      "name": "AMERICAN WATER CAPITAL CORP",
+      "weight": 0.24,
+      "shares": 500000,
+      "foreignCode": "AWK_20540301",
       "previousWeight": 0.24,
       "weightChange": 0.0,
       "previousShares": 500000,
@@ -1514,61 +1524,11 @@
       "sharesChange": 0
     },
     {
-      "name": "DUKE ENERGY CAROLINAS LLC",
+      "name": "MARSH & MCLENNAN COMPANIES INC",
       "weight": 0.24,
       "shares": 500000,
-      "foreignCode": "DUK_20530115",
+      "foreignCode": "MRSH_20550315",
       "previousWeight": 0.24,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "AMERICAN WATER CAPITAL CORP",
-      "weight": 0.24,
-      "shares": 500000,
-      "foreignCode": "AWK_20540301",
-      "previousWeight": 0.24,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UNION ELECTRIC CO",
-      "weight": 0.24,
-      "shares": 500000,
-      "foreignCode": "AEE_20530315",
-      "previousWeight": 0.19,
-      "weightChange": 0.05,
-      "previousShares": 400000,
-      "sharesChange": 100000
-    },
-    {
-      "name": "NEVADA POWER COMPANY",
-      "weight": 0.23,
-      "shares": 450000,
-      "foreignCode": "BRKHEC_20540315",
-      "previousWeight": 0.23,
-      "weightChange": 0.0,
-      "previousShares": 450000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONOCOPHILLIPS CO",
-      "weight": 0.23,
-      "shares": 500000,
-      "foreignCode": "COP_20530515",
-      "previousWeight": 0.23,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
-      "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
-      "weight": 0.23,
-      "shares": 500000,
-      "foreignCode": "IBM_20440205",
-      "previousWeight": 0.23,
       "weightChange": 0.0,
       "previousShares": 500000,
       "sharesChange": 0
@@ -1594,61 +1554,31 @@
       "sharesChange": 0
     },
     {
-      "name": "PAYPAL HOLDINGS INC",
+      "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
       "weight": 0.23,
       "shares": 500000,
-      "foreignCode": "PYPL_20520601",
+      "foreignCode": "IBM_20440205",
       "previousWeight": 0.23,
       "weightChange": 0.0,
       "previousShares": 500000,
       "sharesChange": 0
     },
     {
-      "name": "SAN DIEGO GAS & ELECTRIC CO",
-      "weight": 0.22,
-      "shares": 450000,
-      "foreignCode": "SRE_20540415",
-      "previousWeight": 0.22,
+      "name": "CONOCOPHILLIPS CO",
+      "weight": 0.23,
+      "shares": 500000,
+      "foreignCode": "COP_20530515",
+      "previousWeight": 0.23,
       "weightChange": 0.0,
-      "previousShares": 450000,
+      "previousShares": 500000,
       "sharesChange": 0
     },
     {
-      "name": "GENERAL ELECTRIC CO MTN",
-      "weight": 0.22,
-      "shares": 400000,
-      "foreignCode": "GE_20380114",
-      "previousWeight": 0.22,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "HEALTH CARE SERVICE CORP RegS",
-      "weight": 0.22,
+      "name": "NEVADA POWER COMPANY",
+      "weight": 0.23,
       "shares": 450000,
-      "foreignCode": "HCSERV_20540615",
-      "previousWeight": 0.22,
-      "weightChange": 0.0,
-      "previousShares": 450000,
-      "sharesChange": 0
-    },
-    {
-      "name": "EATON CORPORATION",
-      "weight": 0.22,
-      "shares": 450000,
-      "foreignCode": "ETN_20560306",
-      "previousWeight": 0.22,
-      "weightChange": 0.0,
-      "previousShares": 450000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ENTERGY LOUISIANA LLC",
-      "weight": 0.22,
-      "shares": 450000,
-      "foreignCode": "ETR_20560415",
-      "previousWeight": 0.22,
+      "foreignCode": "BRKHEC_20540315",
+      "previousWeight": 0.23,
       "weightChange": 0.0,
       "previousShares": 450000,
       "sharesChange": 0
@@ -1674,70 +1604,80 @@
       "sharesChange": 0
     },
     {
-      "name": "DEERE & CO",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "DE_20550119",
-      "previousWeight": 0.16,
-      "weightChange": 0.05,
-      "previousShares": 300000,
-      "sharesChange": 100000
+      "name": "EATON CORPORATION",
+      "weight": 0.22,
+      "shares": 450000,
+      "foreignCode": "ETN_20560306",
+      "previousWeight": 0.22,
+      "weightChange": 0.0,
+      "previousShares": 450000,
+      "sharesChange": 0
     },
     {
-      "name": "DUKE ENERGY FLORIDA LLC",
-      "weight": 0.21,
+      "name": "ENTERGY LOUISIANA LLC",
+      "weight": 0.22,
+      "shares": 450000,
+      "foreignCode": "ETR_20560415",
+      "previousWeight": 0.22,
+      "weightChange": 0.0,
+      "previousShares": 450000,
+      "sharesChange": 0
+    },
+    {
+      "name": "HEALTH CARE SERVICE CORP RegS",
+      "weight": 0.22,
+      "shares": 450000,
+      "foreignCode": "HCSERV_20540615",
+      "previousWeight": 0.22,
+      "weightChange": 0.0,
+      "previousShares": 450000,
+      "sharesChange": 0
+    },
+    {
+      "name": "GENERAL ELECTRIC CO MTN",
+      "weight": 0.22,
       "shares": 400000,
-      "foreignCode": "DUK_20521115",
-      "previousWeight": 0.21,
+      "foreignCode": "GE_20380114",
+      "previousWeight": 0.22,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "ABBVIE INC",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "ABBV_20380915",
-      "previousWeight": 0.26,
-      "weightChange": -0.05,
+      "name": "SAN DIEGO GAS & ELECTRIC CO",
+      "weight": 0.22,
+      "shares": 450000,
+      "foreignCode": "SRE_20540415",
+      "previousWeight": 0.22,
+      "weightChange": 0.0,
+      "previousShares": 450000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PAYPAL HOLDINGS INC",
+      "weight": 0.22,
+      "shares": 500000,
+      "foreignCode": "PYPL_20520601",
+      "previousWeight": 0.23,
+      "weightChange": -0.01,
       "previousShares": 500000,
-      "sharesChange": -100000
+      "sharesChange": 0
     },
     {
-      "name": "ATMOS ENERGY CORPORATION",
+      "name": "PROLOGIS LP",
       "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "ATO_20531115",
+      "shares": 450000,
+      "foreignCode": "PLD_20540315",
       "previousWeight": 0.21,
       "weightChange": 0.0,
-      "previousShares": 400000,
+      "previousShares": 450000,
       "sharesChange": 0
     },
     {
-      "name": "BURLINGTON NORTHERN SANTA FE LLC",
+      "name": "GILEAD SCIENCES INC",
       "weight": 0.21,
       "shares": 400000,
-      "foreignCode": "BNSF_20560315",
-      "previousWeight": 0.2,
-      "weightChange": 0.01,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BURLINGTON NORTHERN SANTA FE LLC",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "BNSF_20400501",
-      "previousWeight": 0.21,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "COMMONWEALTH EDISON COMPANY",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "EXC_20550601",
+      "foreignCode": "GILD_20411201",
       "previousWeight": 0.21,
       "weightChange": 0.0,
       "previousShares": 400000,
@@ -1754,40 +1694,10 @@
       "sharesChange": 0
     },
     {
-      "name": "GILEAD SCIENCES INC",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "GILD_20411201",
-      "previousWeight": 0.21,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "INTERNATIONAL BUSINESS MACHINES CO",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "IBM_20391130",
-      "previousWeight": 0.21,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
       "name": "MIZUHO FINANCIAL GROUP (FXD-FXD)",
       "weight": 0.21,
       "shares": 400000,
       "foreignCode": "MIZUHO_20470713",
-      "previousWeight": 0.21,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PEPSICO INC",
-      "weight": 0.21,
-      "shares": 400000,
-      "foreignCode": "PEP_20400115",
       "previousWeight": 0.21,
       "weightChange": 0.0,
       "previousShares": 400000,
@@ -1804,22 +1714,262 @@
       "sharesChange": 0
     },
     {
-      "name": "PROLOGIS LP",
+      "name": "DEERE & CO",
       "weight": 0.21,
-      "shares": 450000,
-      "foreignCode": "PLD_20540315",
+      "shares": 400000,
+      "foreignCode": "DE_20550119",
       "previousWeight": 0.21,
       "weightChange": 0.0,
-      "previousShares": 450000,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "DUKE ENERGY FLORIDA LLC",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "DUK_20521115",
+      "previousWeight": 0.21,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "THE CIGNA GROUP",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "CI_20560115",
+      "previousWeight": 0,
+      "weightChange": 0.21,
+      "previousShares": 0,
+      "sharesChange": 400000
+    },
+    {
+      "name": "BURLINGTON NORTHERN SANTA FE LLC",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "BNSF_20560315",
+      "previousWeight": 0.21,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BURLINGTON NORTHERN SANTA FE LLC",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "BNSF_20400501",
+      "previousWeight": 0.21,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ATMOS ENERGY CORPORATION",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "ATO_20531115",
+      "previousWeight": 0.21,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ABBVIE INC",
+      "weight": 0.21,
+      "shares": 400000,
+      "foreignCode": "ABBV_20380915",
+      "previousWeight": 0.21,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNION ELECTRIC CO",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "AEE_20560915",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "INDIANA MICHIGAN POWER CO",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "AEP_20560315",
+      "previousWeight": 0.1,
+      "weightChange": 0.1,
+      "previousShares": 200000,
+      "sharesChange": 200000
+    },
+    {
+      "name": "BROOKFIELD FINANCE INC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "BNCN_20540304",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "AMERICAN WATER CAPITAL CORP",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "AWK_20550901",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BHP BILLITON FINANCE (USA) LTD",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "BHP_20550905",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BAE SYSTEMS PLC RegS",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "BALN_20540326",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONOCOPHILLIPS CO",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "COP_20650115",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CATERPILLAR INC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "CAT_20410527",
+      "previousWeight": 0.16,
+      "weightChange": 0.04,
+      "previousShares": 300000,
+      "sharesChange": 100000
+    },
+    {
+      "name": "DTE ELECTRIC COMPANY",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "DTE_20550515",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PACIFIC LIFE INSURANCE COMPANY RegS",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "PACLIF_20550915",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "MARSH & MCLENNAN COMPANIES INC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "MRSH_20530915",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "MERCK & CO INC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "MRK_20551204",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "MARS INC RegS",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "MARS_20650501",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "KKR GROUP FINANCE CO II LLC RegS",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "KKR_20430201",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ENTERGY LOUISIANA LLC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "ETR_20550315",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COMMONWEALTH EDISON COMPANY",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "EXC_20550601",
+      "previousWeight": 0.21,
+      "weightChange": -0.01,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "HONEYWELL AEROSPACE INC",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "HONA_20460316",
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "weight": 0.2,
+      "shares": 400000,
+      "foreignCode": "IBM_20391130",
+      "previousWeight": 0.21,
+      "weightChange": -0.01,
+      "previousShares": 400000,
       "sharesChange": 0
     },
     {
       "name": "LOUISVILLE GAS AND ELECTRIC COMPAN",
-      "weight": 0.21,
+      "weight": 0.2,
       "shares": 400000,
       "foreignCode": "PPL_20550815",
-      "previousWeight": 0.2,
-      "weightChange": 0.01,
+      "previousWeight": 0.21,
+      "weightChange": -0.01,
       "previousShares": 400000,
       "sharesChange": 0
     },
@@ -1848,147 +1998,137 @@
       "weight": 0.2,
       "shares": 400000,
       "foreignCode": "UNP_20541201",
-      "previousWeight": 0.25,
+      "previousWeight": 0.2,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "NORTHERN STATES POWER COMPANY (MIN",
+      "weight": 0.19,
+      "shares": 400000,
+      "foreignCode": "XEL_20540315",
+      "previousWeight": 0.19,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PUBLIC STORAGE OPERATING CO",
+      "weight": 0.19,
+      "shares": 400000,
+      "foreignCode": "PSA_20530801",
+      "previousWeight": 0.19,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PROLOGIS LP",
+      "weight": 0.19,
+      "shares": 400000,
+      "foreignCode": "PLD_20530615",
+      "previousWeight": 0.19,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "KENTUCKY UTILITIES CO",
+      "weight": 0.19,
+      "shares": 400000,
+      "foreignCode": "PPL_20401101",
+      "previousWeight": 0.24,
       "weightChange": -0.05,
       "previousShares": 500000,
       "sharesChange": -100000
     },
     {
-      "name": "MARSH & MCLENNAN COMPANIES INC",
-      "weight": 0.2,
+      "name": "COMMONWEALTH EDISON COMPANY",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "MRSH_20530915",
-      "previousWeight": 0.2,
+      "foreignCode": "EXC_20530201",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "MERCK & CO INC",
-      "weight": 0.2,
+      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "MRK_20551204",
-      "previousWeight": 0.2,
+      "foreignCode": "EIX_20550301",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "PACIFIC LIFE INSURANCE COMPANY RegS",
-      "weight": 0.2,
+      "name": "KLA CORP",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "PACLIF_20550915",
-      "previousWeight": 0.2,
+      "foreignCode": "KLAC_20620715",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "MARS INC RegS",
-      "weight": 0.2,
+      "name": "NETFLIX INC",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "MARS_20650501",
-      "previousWeight": 0.2,
+      "foreignCode": "NFLX_20540815",
+      "previousWeight": 0.15,
+      "weightChange": 0.04,
+      "previousShares": 300000,
+      "sharesChange": 100000
+    },
+    {
+      "name": "THE WALT DISNEY COMPANY",
+      "weight": 0.19,
+      "shares": 350000,
+      "foreignCode": "DIS_20410215",
+      "previousWeight": 0.19,
+      "weightChange": 0.0,
+      "previousShares": 350000,
+      "sharesChange": 0
+    },
+    {
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.19,
+      "shares": 400000,
+      "foreignCode": "D_20550915",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "KKR GROUP FINANCE CO II LLC RegS",
-      "weight": 0.2,
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "KKR_20430201",
-      "previousWeight": 0.2,
+      "foreignCode": "D_20540115",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "HONEYWELL AEROSPACE INC",
-      "weight": 0.2,
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "HONA_20460316",
-      "previousWeight": 0.2,
+      "foreignCode": "D_20540815",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "ENTERGY LOUISIANA LLC",
-      "weight": 0.2,
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "ETR_20550315",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BROOKFIELD FINANCE INC",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "BNCN_20540304",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BHP BILLITON FINANCE (USA) LTD",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "BHP_20550905",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BAE SYSTEMS PLC RegS",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "BALN_20540326",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "UNION ELECTRIC CO",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "AEE_20560915",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "AMERICAN WATER CAPITAL CORP",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "AWK_20550901",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "DTE ELECTRIC COMPANY",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "DTE_20550515",
-      "previousWeight": 0.2,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONOCOPHILLIPS CO",
-      "weight": 0.2,
-      "shares": 400000,
-      "foreignCode": "COP_20650115",
-      "previousWeight": 0.2,
+      "foreignCode": "D_20530401",
+      "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
@@ -2024,66 +2164,6 @@
       "sharesChange": 0
     },
     {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "D_20550915",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "THE WALT DISNEY COMPANY",
-      "weight": 0.19,
-      "shares": 350000,
-      "foreignCode": "DIS_20410215",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 350000,
-      "sharesChange": 0
-    },
-    {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "D_20530401",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "D_20540115",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "D_20540815",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "APOLLO GLOBAL MANAGEMENT INC",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "APO_20540521",
-      "previousWeight": 0.2,
-      "weightChange": -0.01,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
       "name": "BRISTOL-MYERS SQUIBB CO",
       "weight": 0.19,
       "shares": 400000,
@@ -2094,93 +2174,23 @@
       "sharesChange": 0
     },
     {
-      "name": "COMMONWEALTH EDISON COMPANY",
+      "name": "APOLLO GLOBAL MANAGEMENT INC",
       "weight": 0.19,
       "shares": 400000,
-      "foreignCode": "EXC_20530201",
+      "foreignCode": "APO_20540521",
       "previousWeight": 0.19,
       "weightChange": 0.0,
       "previousShares": 400000,
       "sharesChange": 0
     },
     {
-      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "EIX_20550301",
-      "previousWeight": 0.24,
-      "weightChange": -0.05,
-      "previousShares": 500000,
-      "sharesChange": -100000
-    },
-    {
-      "name": "KLA CORP",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "KLAC_20620715",
-      "previousWeight": 0.18,
-      "weightChange": 0.01,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PROLOGIS LP",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "PLD_20530615",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PUBLIC STORAGE OPERATING CO",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "PSA_20530801",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "NORTHERN STATES POWER COMPANY (MIN",
-      "weight": 0.19,
-      "shares": 400000,
-      "foreignCode": "XEL_20540315",
-      "previousWeight": 0.19,
-      "weightChange": 0.0,
-      "previousShares": 400000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SIMON PROPERTY GROUP LP",
+      "name": "BARCLAYS PLC",
       "weight": 0.18,
       "shares": 350000,
-      "foreignCode": "SPG_20530308",
-      "previousWeight": 0.23,
-      "weightChange": -0.05,
-      "previousShares": 450000,
-      "sharesChange": -100000
-    },
-    {
-      "name": "UNITEDHEALTH GROUP INC",
-      "weight": 0.18,
-      "shares": 300000,
-      "foreignCode": "UNH_20380215",
+      "foreignCode": "BACR_20550312",
       "previousWeight": 0.18,
       "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "TEXAS INSTRUMENTS INC",
-      "weight": 0.18,
-      "shares": 400000,
-      "foreignCode": "TXN_20530314",
-      "previousWeight": 0.18,
-      "weightChange": 0.0,
-      "previousShares": 400000,
+      "previousShares": 350000,
       "sharesChange": 0
     },
     {
@@ -2204,11 +2214,51 @@
       "sharesChange": 0
     },
     {
-      "name": "BARCLAYS PLC",
+      "name": "SIMON PROPERTY GROUP LP",
       "weight": 0.18,
       "shares": 350000,
-      "foreignCode": "BACR_20550312",
+      "foreignCode": "SPG_20530308",
       "previousWeight": 0.18,
+      "weightChange": 0.0,
+      "previousShares": 350000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNITEDHEALTH GROUP INC",
+      "weight": 0.18,
+      "shares": 300000,
+      "foreignCode": "UNH_20380215",
+      "previousWeight": 0.18,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 0.18,
+      "shares": 400000,
+      "foreignCode": "TXN_20530314",
+      "previousWeight": 0.18,
+      "weightChange": 0.0,
+      "previousShares": 400000,
+      "sharesChange": 0
+    },
+    {
+      "name": "TEXAS INSTRUMENTS INC",
+      "weight": 0.17,
+      "shares": 350000,
+      "foreignCode": "TXN_20540208",
+      "previousWeight": 0.17,
+      "weightChange": 0.0,
+      "previousShares": 350000,
+      "sharesChange": 0
+    },
+    {
+      "name": "RAYMOND JAMES FINANCIAL INC.",
+      "weight": 0.17,
+      "shares": 350000,
+      "foreignCode": "RJF_20550911",
+      "previousWeight": 0.17,
       "weightChange": 0.0,
       "previousShares": 350000,
       "sharesChange": 0
@@ -2234,6 +2284,16 @@
       "sharesChange": 0
     },
     {
+      "name": "CSX CORP",
+      "weight": 0.17,
+      "shares": 300000,
+      "foreignCode": "CSX_20370501",
+      "previousWeight": 0.17,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
       "name": "DUKE ENERGY INDIANA LLC",
       "weight": 0.17,
       "shares": 350000,
@@ -2245,53 +2305,53 @@
     },
     {
       "name": "CSX CORP",
-      "weight": 0.17,
-      "shares": 300000,
-      "foreignCode": "CSX_20370501",
-      "previousWeight": 0.17,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CSX CORP",
-      "weight": 0.17,
+      "weight": 0.16,
       "shares": 300000,
       "foreignCode": "CSX_20400430",
       "previousWeight": 0.17,
+      "weightChange": -0.01,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "GLAXOSMITHKLINE CAPITAL INC",
+      "weight": 0.16,
+      "shares": 300000,
+      "foreignCode": "GSK_20560915",
+      "previousWeight": 0.16,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "TEXAS INSTRUMENTS INC",
-      "weight": 0.17,
-      "shares": 350000,
-      "foreignCode": "TXN_20540208",
-      "previousWeight": 0.17,
-      "weightChange": 0.0,
-      "previousShares": 350000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SIMON PROPERTY GROUP LP",
-      "weight": 0.17,
+      "name": "METLIFE INC",
+      "weight": 0.16,
       "shares": 300000,
-      "foreignCode": "SPG_20540115",
-      "previousWeight": 0.11,
-      "weightChange": 0.06,
-      "previousShares": 200000,
-      "sharesChange": 100000
+      "foreignCode": "MET_20410206",
+      "previousWeight": 0.16,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
     },
     {
-      "name": "RAYMOND JAMES FINANCIAL INC.",
-      "weight": 0.17,
-      "shares": 350000,
-      "foreignCode": "RJF_20550911",
-      "previousWeight": 0.17,
+      "name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+      "weight": 0.16,
+      "shares": 300000,
+      "foreignCode": "MUFG_20470724",
+      "previousWeight": 0.16,
       "weightChange": 0.0,
-      "previousShares": 350000,
+      "previousShares": 300000,
       "sharesChange": 0
+    },
+    {
+      "name": "PEPSICO INC",
+      "weight": 0.16,
+      "shares": 300000,
+      "foreignCode": "PEP_20400115",
+      "previousWeight": 0.21,
+      "weightChange": -0.05,
+      "previousShares": 400000,
+      "sharesChange": -100000
     },
     {
       "name": "ALABAMA POWER COMPANY",
@@ -2314,360 +2374,20 @@
       "sharesChange": 0
     },
     {
-      "name": "CATERPILLAR INC",
+      "name": "TRANE TECHNOLOGIES HOLDCO INC",
       "weight": 0.16,
       "shares": 300000,
-      "foreignCode": "CAT_20410527",
-      "previousWeight": 0.16,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
+      "foreignCode": "TT_20430615",
+      "previousWeight": 0.11,
+      "weightChange": 0.05,
+      "previousShares": 200000,
+      "sharesChange": 100000
     },
     {
-      "name": "ABBOTT LABORATORIES",
-      "weight": 0.16,
-      "shares": 300000,
-      "foreignCode": "ABT_20400527",
-      "previousWeight": 0.16,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "GLAXOSMITHKLINE CAPITAL INC",
-      "weight": 0.16,
-      "shares": 300000,
-      "foreignCode": "GSK_20560915",
-      "previousWeight": 0.16,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "METLIFE INC",
-      "weight": 0.16,
-      "shares": 300000,
-      "foreignCode": "MET_20410206",
-      "previousWeight": 0.21,
-      "weightChange": -0.05,
-      "previousShares": 400000,
-      "sharesChange": -100000
-    },
-    {
-      "name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
-      "weight": 0.16,
-      "shares": 300000,
-      "foreignCode": "MUFG_20470724",
-      "previousWeight": 0.16,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "OKLAHOMA GAS AND ELECTRIC COMPANY",
+      "name": "SUMITOMO MITSUI FINANCIAL GROUP IN",
       "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "OGE_20530401",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PEPSICO INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "PEP_20540717",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "NETFLIX INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "NFLX_20540815",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SERVICENOW INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "NOW_20560515",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "LOCKHEED MARTIN CORPORATION",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "LMT_20631115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "MANULIFE FINANCIAL CORP",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "MFCCN_20460304",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "MERCK & CO INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "MRK_20460522",
-      "previousWeight": 0.16,
-      "weightChange": -0.01,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "KIMBERLY CLARK RegS",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "KMB_20430322",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "GILEAD SCIENCES INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "GILD_20641115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "HSBC BANK USA NA MTN",
-      "weight": 0.15,
-      "shares": 250000,
-      "foreignCode": "HSBC_20390115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 250000,
-      "sharesChange": 0
-    },
-    {
-      "name": "DUKE ENERGY CAROLINAS LLC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "DUK_20540115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "EOG RESOURCES INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "EOG_20541201",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ERAC USA FINANCE LLC RegS",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ENTERP_20420315",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ED_20551115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ENTERGY MISSISSIPPI LLC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ETR_20550415",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ENTERGY LOUISIANA LLC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ETR_20540315",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ABBVIE INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ABBV_20440315",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "INDIANAPOLIS POWER & LIGHT CO RegS",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "AES_20540401",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ATMOS ENERGY CORPORATION",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ATO_20521015",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BROOKFIELD ASSET MANAGEMENT LTD",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "BAMCN_20550915",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BASIN ELECTRIC POWER COOPERATIVE I",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "BASINE_20551015",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BURLINGTON NORTHERN SANTA FE LLC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "BNSF_20410301",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "BROOKFIELD FINANCE INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "BNCN_20550303",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "COMMONSPIRIT HEALTH",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "CATMED_20550901",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CSX CORP",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "CSX_20410415",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONOCOPHILLIPS CO",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "COP_20550115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ED_20531115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "ED_20540515",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "DTE ELECTRIC COMPANY",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "DTE_20560301",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "THE WALT DISNEY COMPANY",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "DIS_20431001",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "D_20560315",
+      "foreignCode": "SUMIBK_20460708",
       "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
@@ -2678,9 +2398,19 @@
       "weight": 0.15,
       "shares": 300000,
       "foreignCode": "SRE_20560601",
-      "previousWeight": 0.16,
-      "weightChange": -0.01,
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
       "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "TARGET CORPORATION",
+      "weight": 0.15,
+      "shares": 250000,
+      "foreignCode": "TGT_20380115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 250000,
       "sharesChange": 0
     },
     {
@@ -2688,16 +2418,6 @@
       "weight": 0.15,
       "shares": 300000,
       "foreignCode": "RIOLN_20650314",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PFIZER INC",
-      "weight": 0.15,
-      "shares": 300000,
-      "foreignCode": "PFE_20651115",
       "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
@@ -2724,71 +2444,301 @@
       "sharesChange": 0
     },
     {
-      "name": "TARGET CORPORATION",
-      "weight": 0.15,
-      "shares": 250000,
-      "foreignCode": "TGT_20380115",
-      "previousWeight": 0.15,
-      "weightChange": 0.0,
-      "previousShares": 250000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SUMITOMO MITSUI FINANCIAL GROUP IN",
+      "name": "PFIZER INC",
       "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "SUMIBK_20460708",
+      "foreignCode": "PFE_20651115",
       "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "TOTALENERGIES CAPITAL SA",
-      "weight": 0.14,
+      "name": "PEPSICO INC",
+      "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "TTEFP_20640910",
-      "previousWeight": 0.14,
+      "foreignCode": "PEP_20540717",
+      "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "UNITEDHEALTH GROUP INC",
-      "weight": 0.14,
+      "name": "OKLAHOMA GAS AND ELECTRIC COMPANY",
+      "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "UNH_20530415",
-      "previousWeight": 0.14,
+      "foreignCode": "OGE_20530401",
+      "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "UNITED PARCEL SERVICE INC",
-      "weight": 0.14,
+      "name": "SERVICENOW INC",
+      "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "UPS_20530303",
-      "previousWeight": 0.14,
+      "foreignCode": "NOW_20560515",
+      "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "PUBLIC SERVICE COMPANY OF COLORADO",
-      "weight": 0.14,
+      "name": "MERCK & CO INC",
+      "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "XEL_20530401",
-      "previousWeight": 0.14,
+      "foreignCode": "MRK_20460522",
+      "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
     },
     {
-      "name": "COMCAST CORPORATION",
-      "weight": 0.14,
+      "name": "MANULIFE FINANCIAL CORP",
+      "weight": 0.15,
       "shares": 300000,
-      "foreignCode": "CMCSA_20540601",
-      "previousWeight": 0.14,
+      "foreignCode": "MFCCN_20460304",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "LOCKHEED MARTIN CORPORATION",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "LMT_20631115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "KIMBERLY CLARK RegS",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "KMB_20430322",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "EOG RESOURCES INC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "EOG_20541201",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "GILEAD SCIENCES INC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "GILD_20641115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ED_20551115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "DUKE ENERGY CAROLINAS LLC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "DUK_20540115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ED_20531115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ED_20540515",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ENTERGY MISSISSIPPI LLC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ETR_20550415",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ENTERGY LOUISIANA LLC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ETR_20540315",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ERAC USA FINANCE LLC RegS",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ENTERP_20420315",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CSX CORP",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "CSX_20410415",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "D_20560315",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "THE WALT DISNEY COMPANY",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "DIS_20431001",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "DTE ELECTRIC COMPANY",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "DTE_20560301",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COMMONSPIRIT HEALTH",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "CATMED_20550901",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONOCOPHILLIPS CO",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "COP_20550115",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ATMOS ENERGY CORPORATION",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ATO_20521015",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "INDIANAPOLIS POWER & LIGHT CO RegS",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "AES_20540401",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ABBOTT LABORATORIES",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ABT_20400527",
+      "previousWeight": 0.16,
+      "weightChange": -0.01,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ABBVIE INC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "ABBV_20440315",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BROOKFIELD ASSET MANAGEMENT LTD",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "BAMCN_20550915",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BROOKFIELD FINANCE INC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "BNCN_20550303",
+      "previousWeight": 0.15,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BURLINGTON NORTHERN SANTA FE LLC",
+      "weight": 0.15,
+      "shares": 300000,
+      "foreignCode": "BNSF_20410301",
+      "previousWeight": 0.15,
       "weightChange": 0.0,
       "previousShares": 300000,
       "sharesChange": 0
@@ -2798,6 +2748,26 @@
       "weight": 0.14,
       "shares": 300000,
       "foreignCode": "BRKHEC_20431115",
+      "previousWeight": 0.14,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ANALOG DEVICES INC",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "ADI_20540401",
+      "previousWeight": 0.09,
+      "weightChange": 0.05,
+      "previousShares": 200000,
+      "sharesChange": 100000
+    },
+    {
+      "name": "AEP TRANSMISSION COMPANY LLC",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "AEP_20530315",
       "previousWeight": 0.14,
       "weightChange": 0.0,
       "previousShares": 300000,
@@ -2814,12 +2784,32 @@
       "sharesChange": 0
     },
     {
-      "name": "AEP TRANSMISSION COMPANY LLC",
+      "name": "ATMOS ENERGY CORPORATION",
       "weight": 0.14,
       "shares": 300000,
-      "foreignCode": "AEP_20530315",
-      "previousWeight": 0.14,
-      "weightChange": 0.0,
+      "foreignCode": "ATO_20541215",
+      "previousWeight": 0.3,
+      "weightChange": -0.16,
+      "previousShares": 650000,
+      "sharesChange": -350000
+    },
+    {
+      "name": "HSBC BANK USA NA MTN",
+      "weight": 0.14,
+      "shares": 250000,
+      "foreignCode": "HSBC_20390115",
+      "previousWeight": 0.15,
+      "weightChange": -0.01,
+      "previousShares": 250000,
+      "sharesChange": 0
+    },
+    {
+      "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "IBM_20540205",
+      "previousWeight": 0.13,
+      "weightChange": 0.01,
       "previousShares": 300000,
       "sharesChange": 0
     },
@@ -2864,6 +2854,46 @@
       "sharesChange": 0
     },
     {
+      "name": "TOTALENERGIES CAPITAL SA",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "TTEFP_20640910",
+      "previousWeight": 0.14,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PUBLIC SERVICE COMPANY OF COLORADO",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "XEL_20530401",
+      "previousWeight": 0.14,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNITED PARCEL SERVICE INC",
+      "weight": 0.14,
+      "shares": 300000,
+      "foreignCode": "UPS_20530303",
+      "previousWeight": 0.14,
+      "weightChange": 0.0,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNITEDHEALTH GROUP INC",
+      "weight": 0.13,
+      "shares": 300000,
+      "foreignCode": "UNH_20530415",
+      "previousWeight": 0.14,
+      "weightChange": -0.01,
+      "previousShares": 300000,
+      "sharesChange": 0
+    },
+    {
       "name": "LEGG MASON INC",
       "weight": 0.13,
       "shares": 250000,
@@ -2878,8 +2908,8 @@
       "weight": 0.13,
       "shares": 250000,
       "foreignCode": "MMM_20370315",
-      "previousWeight": 0.14,
-      "weightChange": -0.01,
+      "previousWeight": 0.13,
+      "weightChange": 0.0,
       "previousShares": 250000,
       "sharesChange": 0
     },
@@ -2894,14 +2924,14 @@
       "sharesChange": 0
     },
     {
-      "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
       "weight": 0.13,
-      "shares": 300000,
-      "foreignCode": "IBM_20540205",
-      "previousWeight": 0.13,
-      "weightChange": 0.0,
-      "previousShares": 300000,
-      "sharesChange": 0
+      "shares": 250000,
+      "foreignCode": "ED_20561201",
+      "previousWeight": 0,
+      "weightChange": 0.13,
+      "previousShares": 0,
+      "sharesChange": 250000
     },
     {
       "name": "APPLIED MATERIALS INC",
@@ -2911,6 +2941,16 @@
       "previousWeight": 0.13,
       "weightChange": 0.0,
       "previousShares": 250000,
+      "sharesChange": 0
+    },
+    {
+      "name": "COMCAST CORPORATION",
+      "weight": 0.13,
+      "shares": 300000,
+      "foreignCode": "CMCSA_20540601",
+      "previousWeight": 0.14,
+      "weightChange": -0.01,
+      "previousShares": 300000,
       "sharesChange": 0
     },
     {
@@ -2928,6 +2968,26 @@
       "weight": 0.12,
       "shares": 250000,
       "foreignCode": "BX_20440615",
+      "previousWeight": 0.12,
+      "weightChange": 0.0,
+      "previousShares": 250000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ESTEE LAUDER COMPANIES INC. (THE)",
+      "weight": 0.12,
+      "shares": 250000,
+      "foreignCode": "EL_20530515",
+      "previousWeight": 0.12,
+      "weightChange": 0.0,
+      "previousShares": 250000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CONNECTICUT LIGHT AND POWER COMPAN",
+      "weight": 0.12,
+      "shares": 250000,
+      "foreignCode": "ES_20530115",
       "previousWeight": 0.12,
       "weightChange": 0.0,
       "previousShares": 250000,
@@ -2954,26 +3014,6 @@
       "sharesChange": 0
     },
     {
-      "name": "CONNECTICUT LIGHT AND POWER COMPAN",
-      "weight": 0.12,
-      "shares": 250000,
-      "foreignCode": "ES_20530115",
-      "previousWeight": 0.12,
-      "weightChange": 0.0,
-      "previousShares": 250000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ESTEE LAUDER COMPANIES INC. (THE)",
-      "weight": 0.12,
-      "shares": 250000,
-      "foreignCode": "EL_20530515",
-      "previousWeight": 0.12,
-      "weightChange": 0.0,
-      "previousShares": 250000,
-      "sharesChange": 0
-    },
-    {
       "name": "SIMON PROPERTY GROUP LP",
       "weight": 0.12,
       "shares": 200000,
@@ -2994,16 +3034,6 @@
       "sharesChange": 0
     },
     {
-      "name": "PAYPAL HOLDINGS INC",
-      "weight": 0.11,
-      "shares": 250000,
-      "foreignCode": "PYPL_20620601",
-      "previousWeight": 0.11,
-      "weightChange": 0.0,
-      "previousShares": 250000,
-      "sharesChange": 0
-    },
-    {
       "name": "UNITEDHEALTH GROUP INC",
       "weight": 0.11,
       "shares": 200000,
@@ -3014,13 +3044,23 @@
       "sharesChange": 0
     },
     {
-      "name": "TRANE TECHNOLOGIES HOLDCO INC",
+      "name": "SIMON PROPERTY GROUP LP",
       "weight": 0.11,
       "shares": 200000,
-      "foreignCode": "TT_20430615",
+      "foreignCode": "SPG_20540115",
+      "previousWeight": 0.17,
+      "weightChange": -0.06,
+      "previousShares": 300000,
+      "sharesChange": -100000
+    },
+    {
+      "name": "PAYPAL HOLDINGS INC",
+      "weight": 0.11,
+      "shares": 250000,
+      "foreignCode": "PYPL_20620601",
       "previousWeight": 0.11,
       "weightChange": 0.0,
-      "previousShares": 200000,
+      "previousShares": 250000,
       "sharesChange": 0
     },
     {
@@ -3034,10 +3074,10 @@
       "sharesChange": 0
     },
     {
-      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+      "name": "POTOMAC ELECTRIC POWER CO",
       "weight": 0.11,
       "shares": 200000,
-      "foreignCode": "EIX_20380201",
+      "foreignCode": "EXC_20371115",
       "previousWeight": 0.11,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3054,10 +3094,10 @@
       "sharesChange": 0
     },
     {
-      "name": "POTOMAC ELECTRIC POWER CO",
+      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
       "weight": 0.11,
       "shares": 200000,
-      "foreignCode": "EXC_20371115",
+      "foreignCode": "EIX_20380201",
       "previousWeight": 0.11,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3124,20 +3164,20 @@
       "sharesChange": 0
     },
     {
-      "name": "NORTHERN NATURAL GAS COMPANY RegS",
+      "name": "BRISTOL-MYERS SQUIBB CO",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "BRKHEC_20540201",
+      "foreignCode": "BMY_20440222",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
       "sharesChange": 0
     },
     {
-      "name": "BRISTOL-MYERS SQUIBB CO",
+      "name": "NORTHERN NATURAL GAS COMPANY RegS",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "BMY_20440222",
+      "foreignCode": "BRKHEC_20540201",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3164,16 +3204,6 @@
       "sharesChange": 0
     },
     {
-      "name": "INDIANA MICHIGAN POWER CO",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "AEP_20560315",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
       "name": "AMEREN ILLINOIS COMPANY",
       "weight": 0.1,
       "shares": 200000,
@@ -3184,20 +3214,10 @@
       "sharesChange": 0
     },
     {
-      "name": "DUKE ENERGY CAROLINAS LLC",
+      "name": "DTE ELECTRIC COMPANY",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "DUK_20400215",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "ED_20550315",
+      "foreignCode": "DTE_20530401",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3214,10 +3234,10 @@
       "sharesChange": 0
     },
     {
-      "name": "DTE ELECTRIC COMPANY",
+      "name": "DUKE ENERGY CAROLINAS LLC",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "DTE_20530401",
+      "foreignCode": "DUK_20400215",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3264,20 +3284,10 @@
       "sharesChange": 0
     },
     {
-      "name": "BALTIMORE GAS AND ELECTRIC CO",
+      "name": "CONSOLIDATED EDISON COMPANY OF NEW",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "EXC_20530601",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ENTERGY ARKANSAS LLC",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "ETR_20560115",
+      "foreignCode": "ED_20550315",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3304,16 +3314,6 @@
       "sharesChange": 0
     },
     {
-      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "EIX_20531201",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
       "name": "ERAC USA FINANCE LLC RegS",
       "weight": 0.1,
       "shares": 200000,
@@ -3324,12 +3324,22 @@
       "sharesChange": 0
     },
     {
-      "name": "JPMORGAN CHASE & CO",
+      "name": "ENTERGY ARKANSAS LLC",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "JPM_20401015",
+      "foreignCode": "ETR_20560115",
       "previousWeight": 0.1,
       "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "IBM_20550210",
+      "previousWeight": 0.09,
+      "weightChange": 0.01,
       "previousShares": 200000,
       "sharesChange": 0
     },
@@ -3354,10 +3364,10 @@
       "sharesChange": 0
     },
     {
-      "name": "LOCKHEED MARTIN CORPORATION",
+      "name": "JPMORGAN CHASE & CO",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "LMT_20550215",
+      "foreignCode": "JPM_20401015",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3408,8 +3418,8 @@
       "weight": 0.1,
       "shares": 200000,
       "foreignCode": "MRK_20560522",
-      "previousWeight": 0.11,
-      "weightChange": -0.01,
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
       "previousShares": 200000,
       "sharesChange": 0
     },
@@ -3434,6 +3444,26 @@
       "sharesChange": 0
     },
     {
+      "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "XEL_20560815",
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "UNITED PARCEL SERVICE INC",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "UPS_20400401",
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
       "name": "UNITED PARCEL SERVICE INC",
       "weight": 0.1,
       "shares": 200000,
@@ -3444,10 +3474,40 @@
       "sharesChange": 0
     },
     {
-      "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+      "name": "GEORGIA POWER COMPANY",
       "weight": 0.1,
       "shares": 200000,
-      "foreignCode": "XEL_20560815",
+      "foreignCode": "SO_20551001",
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "SRE_20530601",
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "SRE_20540401",
+      "previousWeight": 0.1,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "PUGET SOUND ENERGY INC",
+      "weight": 0.1,
+      "shares": 200000,
+      "foreignCode": "PSD_20550915",
       "previousWeight": 0.1,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3484,56 +3544,6 @@
       "sharesChange": 0
     },
     {
-      "name": "UNITED PARCEL SERVICE INC",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "UPS_20400401",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "PUGET SOUND ENERGY INC",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "PSD_20550915",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SOUTHERN CALIFORNIA GAS COMPANY",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "SRE_20530601",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "SOUTHERN CALIFORNIA GAS COMPANY",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "SRE_20540401",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "GEORGIA POWER COMPANY",
-      "weight": 0.1,
-      "shares": 200000,
-      "foreignCode": "SO_20551001",
-      "previousWeight": 0.1,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
       "name": "SAN DIEGO GAS & ELECTRIC CO",
       "weight": 0.09,
       "shares": 200000,
@@ -3564,16 +3574,6 @@
       "sharesChange": 0
     },
     {
-      "name": "KIMBERLY CLARK RegS",
-      "weight": 0.09,
-      "shares": 200000,
-      "foreignCode": "KMB_20630322",
-      "previousWeight": 0.09,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
       "name": "MERCK & CO INC",
       "weight": 0.09,
       "shares": 200000,
@@ -3584,12 +3584,32 @@
       "sharesChange": 0
     },
     {
-      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "name": "KIMBERLY CLARK RegS",
       "weight": 0.09,
       "shares": 200000,
-      "foreignCode": "IBM_20550210",
+      "foreignCode": "KMB_20630322",
       "previousWeight": 0.09,
       "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "LOCKHEED MARTIN CORPORATION",
+      "weight": 0.09,
+      "shares": 200000,
+      "foreignCode": "LMT_20550215",
+      "previousWeight": 0.1,
+      "weightChange": -0.01,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "BALTIMORE GAS AND ELECTRIC CO",
+      "weight": 0.09,
+      "shares": 200000,
+      "foreignCode": "EXC_20530601",
+      "previousWeight": 0.1,
+      "weightChange": -0.01,
       "previousShares": 200000,
       "sharesChange": 0
     },
@@ -3598,6 +3618,26 @@
       "weight": 0.09,
       "shares": 200000,
       "foreignCode": "EXC_20540915",
+      "previousWeight": 0.09,
+      "weightChange": 0.0,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+      "weight": 0.09,
+      "shares": 200000,
+      "foreignCode": "EIX_20531201",
+      "previousWeight": 0.1,
+      "weightChange": -0.01,
+      "previousShares": 200000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CHURCH & DWIGHT CO INC",
+      "weight": 0.09,
+      "shares": 200000,
+      "foreignCode": "CHD_20520615",
       "previousWeight": 0.09,
       "weightChange": 0.0,
       "previousShares": 200000,
@@ -3614,34 +3654,34 @@
       "sharesChange": 0
     },
     {
-      "name": "CHURCH & DWIGHT CO INC",
+      "name": "CASH",
       "weight": 0.09,
-      "shares": 200000,
-      "foreignCode": "CHD_20520615",
-      "previousWeight": 0.09,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
-    },
-    {
-      "name": "ANALOG DEVICES INC",
-      "weight": 0.09,
-      "shares": 200000,
-      "foreignCode": "ADI_20540401",
-      "previousWeight": 0.09,
-      "weightChange": 0.0,
-      "previousShares": 200000,
-      "sharesChange": 0
+      "shares": 169038,
+      "foreignCode": "C_USD",
+      "previousWeight": 0.3,
+      "weightChange": -0.21,
+      "previousShares": 568782,
+      "sharesChange": -399744
     },
     {
       "name": "POLAR TANKERS INC RegS",
       "weight": 0.08,
       "shares": 157165,
       "foreignCode": "COP_20370510",
-      "previousWeight": 0.09,
-      "weightChange": -0.01,
+      "previousWeight": 0.08,
+      "weightChange": 0.0,
       "previousShares": 157165,
       "sharesChange": 0
+    },
+    {
+      "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+      "weight": 0.08,
+      "shares": 150000,
+      "foreignCode": "EPD_20391015",
+      "previousWeight": 0,
+      "weightChange": 0.08,
+      "previousShares": 0,
+      "sharesChange": 150000
     },
     {
       "name": "NATIONAL LIFE INSURANCE CO RegS",
@@ -3694,16 +3734,6 @@
       "sharesChange": 0
     },
     {
-      "name": "MIDAMERICAN ENERGY COMPANY",
-      "weight": 0.05,
-      "shares": 100000,
-      "foreignCode": "BRKHEC_20550201",
-      "previousWeight": 0.05,
-      "weightChange": 0.0,
-      "previousShares": 100000,
-      "sharesChange": 0
-    },
-    {
       "name": "DUKE ENERGY FLORIDA LLC",
       "weight": 0.05,
       "shares": 100000,
@@ -3714,20 +3744,10 @@
       "sharesChange": 0
     },
     {
-      "name": "PFIZER INC",
+      "name": "MIDAMERICAN ENERGY COMPANY",
       "weight": 0.05,
       "shares": 100000,
-      "foreignCode": "PFE_20551115",
-      "previousWeight": 0.05,
-      "weightChange": 0.0,
-      "previousShares": 100000,
-      "sharesChange": 0
-    },
-    {
-      "name": "LOCKHEED MARTIN CORPORATION",
-      "weight": 0.05,
-      "shares": 100000,
-      "foreignCode": "LMT_20640215",
+      "foreignCode": "BRKHEC_20550201",
       "previousWeight": 0.05,
       "weightChange": 0.0,
       "previousShares": 100000,
@@ -3744,10 +3764,10 @@
       "sharesChange": 0
     },
     {
-      "name": "ENTERGY LOUISIANA LLC",
+      "name": "LOCKHEED MARTIN CORPORATION",
       "weight": 0.05,
       "shares": 100000,
-      "foreignCode": "ETR_20560915",
+      "foreignCode": "LMT_20640215",
       "previousWeight": 0.05,
       "weightChange": 0.0,
       "previousShares": 100000,
@@ -3758,6 +3778,16 @@
       "weight": 0.05,
       "shares": 100000,
       "foreignCode": "EPD_20450215",
+      "previousWeight": 0.05,
+      "weightChange": 0.0,
+      "previousShares": 100000,
+      "sharesChange": 0
+    },
+    {
+      "name": "ENTERGY LOUISIANA LLC",
+      "weight": 0.05,
+      "shares": 100000,
+      "foreignCode": "ETR_20560915",
       "previousWeight": 0.05,
       "weightChange": 0.0,
       "previousShares": 100000,
@@ -3792,6 +3822,26 @@
       "weightChange": 0.0,
       "previousShares": 100000,
       "sharesChange": 0
+    },
+    {
+      "name": "PFIZER INC",
+      "weight": 0.05,
+      "shares": 100000,
+      "foreignCode": "PFE_20551115",
+      "previousWeight": 0.05,
+      "weightChange": 0.0,
+      "previousShares": 100000,
+      "sharesChange": 0
+    },
+    {
+      "name": "CASH",
+      "weight": 0.01,
+      "shares": 315135,
+      "foreignCode": "C_NTD",
+      "previousWeight": 0.25,
+      "weightChange": -0.24,
+      "previousShares": 15476006,
+      "sharesChange": -15160871
     }
   ],
   "holdingsHistory": {
@@ -13219,7 +13269,1924 @@
         "weight": 0.05,
         "shares": 100000
       }
+    ],
+    "2026-12-03": [
+      {
+        "name": "SOPAIPILLA INVESTOR LLC RegS",
+        "weight": 2.98,
+        "shares": 5600000
+      },
+      {
+        "name": "HOME DEPOT INC",
+        "weight": 1.15,
+        "shares": 2250000
+      },
+      {
+        "name": "MARS INC RegS",
+        "weight": 1.12,
+        "shares": 2250000
+      },
+      {
+        "name": "PFIZER INVESTMENT ENTERPRISES PTE",
+        "weight": 1.11,
+        "shares": 2350000
+      },
+      {
+        "name": "WELLS FARGO & COMPANY MTN",
+        "weight": 1.03,
+        "shares": 2300000
+      },
+      {
+        "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
+        "weight": 0.92,
+        "shares": 1400000
+      },
+      {
+        "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
+        "weight": 0.91,
+        "shares": 1800000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.89,
+        "shares": 1800000
+      },
+      {
+        "name": "HONEYWELL AEROSPACE INC",
+        "weight": 0.83,
+        "shares": 1650000
+      },
+      {
+        "name": "WELLS FARGO & COMPANY",
+        "weight": 0.83,
+        "shares": 1750000
+      },
+      {
+        "name": "DUKE ENERGY FLORIDA LLC",
+        "weight": 0.8,
+        "shares": 1400000
+      },
+      {
+        "name": "ABBOTT LABORATORIES",
+        "weight": 0.79,
+        "shares": 1600000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.79,
+        "shares": 1550000
+      },
+      {
+        "name": "SALESFORCE INC",
+        "weight": 0.76,
+        "shares": 1500000
+      },
+      {
+        "name": "ASTRAZENECA PLC",
+        "weight": 0.72,
+        "shares": 1250000
+      },
+      {
+        "name": "GOLDMAN SACHS GROUP INC/THE MTN",
+        "weight": 0.69,
+        "shares": 1300000
+      },
+      {
+        "name": "GOLDMAN SACHS GROUP INC/THE",
+        "weight": 0.65,
+        "shares": 1350000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.65,
+        "shares": 1150000
+      },
+      {
+        "name": "GLAXOSMITHKLINE CAPITAL INC",
+        "weight": 0.62,
+        "shares": 1100000
+      },
+      {
+        "name": "MARS INC RegS",
+        "weight": 0.61,
+        "shares": 1200000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.61,
+        "shares": 1200000
+      },
+      {
+        "name": "HSBC HOLDINGS PLC",
+        "weight": 0.6,
+        "shares": 1100000
+      },
+      {
+        "name": "BANK OF AMERICA CORP",
+        "weight": 0.6,
+        "shares": 1000000
+      },
+      {
+        "name": "BRISTOL-MYERS SQUIBB CO",
+        "weight": 0.59,
+        "shares": 1200000
+      },
+      {
+        "name": "GOLDMAN SACHS GROUP INC/THE",
+        "weight": 0.59,
+        "shares": 1200000
+      },
+      {
+        "name": "MORGAN STANLEY MTN",
+        "weight": 0.59,
+        "shares": 1150000
+      },
+      {
+        "name": "BHP BILLITON FINANCE (USA) LTD",
+        "weight": 0.58,
+        "shares": 1200000
+      },
+      {
+        "name": "CITIGROUP INC",
+        "weight": 0.58,
+        "shares": 900000
+      },
+      {
+        "name": "CISCO SYSTEMS INC",
+        "weight": 0.58,
+        "shares": 1100000
+      },
+      {
+        "name": "UBS GROUP AG RegS",
+        "weight": 0.58,
+        "shares": 1200000
+      },
+      {
+        "name": "MORGAN STANLEY MTN",
+        "weight": 0.57,
+        "shares": 1200000
+      },
+      {
+        "name": "GOLDMAN SACHS GROUP INC/THE",
+        "weight": 0.55,
+        "shares": 1000000
+      },
+      {
+        "name": "CISCO SYSTEMS INC",
+        "weight": 0.55,
+        "shares": 1150000
+      },
+      {
+        "name": "GOLDMAN SACHS GROUP INC/THE",
+        "weight": 0.54,
+        "shares": 1100000
+      },
+      {
+        "name": "MARSH & MCLENNAN COMPANIES INC",
+        "weight": 0.53,
+        "shares": 1100000
+      },
+      {
+        "name": "ONCOR ELECTRIC DELIVERY COMPANY LL RegS",
+        "weight": 0.51,
+        "shares": 1000000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.51,
+        "shares": 1000000
+      },
+      {
+        "name": "COMCAST CORPORATION",
+        "weight": 0.51,
+        "shares": 1200000
+      },
+      {
+        "name": "MORGAN STANLEY",
+        "weight": 0.5,
+        "shares": 900000
+      },
+      {
+        "name": "MORGAN STANLEY MTN",
+        "weight": 0.49,
+        "shares": 1000000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.49,
+        "shares": 1000000
+      },
+      {
+        "name": "SUMITOMO MITSUI FINANCIAL GROUP IN",
+        "weight": 0.49,
+        "shares": 950000
+      },
+      {
+        "name": "WELLS FARGO & COMPANY (FXD-FRN) MTN",
+        "weight": 0.49,
+        "shares": 1000000
+      },
+      {
+        "name": "PFIZER INC",
+        "weight": 0.48,
+        "shares": 800000
+      },
+      {
+        "name": "LOCKHEED MARTIN CORPORATION",
+        "weight": 0.48,
+        "shares": 950000
+      },
+      {
+        "name": "BARCLAYS PLC",
+        "weight": 0.48,
+        "shares": 1000000
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.47,
+        "shares": 900000
+      },
+      {
+        "name": "BAKER HUGHES HOLDINGS LLC",
+        "weight": 0.46,
+        "shares": 900000
+      },
+      {
+        "name": "CONOCOPHILLIPS",
+        "weight": 0.46,
+        "shares": 800000
+      },
+      {
+        "name": "NORTHERN STATES POWER COMPANY (MIN",
+        "weight": 0.46,
+        "shares": 1000000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.45,
+        "shares": 900000
+      },
+      {
+        "name": "UBS GROUP AG RegS",
+        "weight": 0.44,
+        "shares": 900000
+      },
+      {
+        "name": "CITIGROUP INC",
+        "weight": 0.44,
+        "shares": 900000
+      },
+      {
+        "name": "ABBOTT LABORATORIES",
+        "weight": 0.44,
+        "shares": 900000
+      },
+      {
+        "name": "PFIZER INVESTMENT ENTERPRISES PTE",
+        "weight": 0.43,
+        "shares": 900000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.42,
+        "shares": 800000
+      },
+      {
+        "name": "ERAC USA FINANCE LLC RegS",
+        "weight": 0.41,
+        "shares": 700000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.39,
+        "shares": 700000
+      },
+      {
+        "name": "METLIFE INC",
+        "weight": 0.39,
+        "shares": 850000
+      },
+      {
+        "name": "PFIZER INVESTMENT ENTERPRISES PTE",
+        "weight": 0.39,
+        "shares": 850000
+      },
+      {
+        "name": "PHILIP MORRIS INTERNATIONAL INC",
+        "weight": 0.39,
+        "shares": 700000
+      },
+      {
+        "name": "WYETH LLC",
+        "weight": 0.38,
+        "shares": 700000
+      },
+      {
+        "name": "BANK OF AMERICA CORP",
+        "weight": 0.38,
+        "shares": 700000
+      },
+      {
+        "name": "BANK OF AMERICA CORP MTN",
+        "weight": 0.37,
+        "shares": 700000
+      },
+      {
+        "name": "ARCH CAPITAL GROUP LTD",
+        "weight": 0.37,
+        "shares": 700000
+      },
+      {
+        "name": "CONOCOPHILLIPS CO",
+        "weight": 0.37,
+        "shares": 750000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.37,
+        "shares": 700000
+      },
+      {
+        "name": "ENI SPA RegS",
+        "weight": 0.37,
+        "shares": 750000
+      },
+      {
+        "name": "WELLS FARGO BANK NA MTN",
+        "weight": 0.37,
+        "shares": 650000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.36,
+        "shares": 700000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS LLC",
+        "weight": 0.36,
+        "shares": 700000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.36,
+        "shares": 700000
+      },
+      {
+        "name": "INTESA SANPAOLO SPA RegS",
+        "weight": 0.36,
+        "shares": 600000
+      },
+      {
+        "name": "ANHEUSER-BUSCH INBEV WORLDWIDE INC",
+        "weight": 0.36,
+        "shares": 700000
+      },
+      {
+        "name": "AMPHENOL CORPORATION",
+        "weight": 0.36,
+        "shares": 750000
+      },
+      {
+        "name": "BANK OF AMERICA CORP MTN",
+        "weight": 0.36,
+        "shares": 750000
+      },
+      {
+        "name": "HONEYWELL AEROSPACE INC",
+        "weight": 0.35,
+        "shares": 700000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.35,
+        "shares": 700000
+      },
+      {
+        "name": "TOTALENERGIES CAPITAL SA",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.34,
+        "shares": 600000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "COCA-COLA CO",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "COCA-COLA CO",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "SALESFORCE INC",
+        "weight": 0.34,
+        "shares": 650000
+      },
+      {
+        "name": "THE CIGNA GROUP",
+        "weight": 0.34,
+        "shares": 700000
+      },
+      {
+        "name": "CISCO SYSTEMS INC",
+        "weight": 0.33,
+        "shares": 600000
+      },
+      {
+        "name": "COMCAST CORPORATION",
+        "weight": 0.33,
+        "shares": 600000
+      },
+      {
+        "name": "MIZUHO BANK LTD RegS",
+        "weight": 0.33,
+        "shares": 650000
+      },
+      {
+        "name": "TOTALENERGIES CAPITAL SA",
+        "weight": 0.33,
+        "shares": 700000
+      },
+      {
+        "name": "RIO TINTO FINANCE (USA) PLC",
+        "weight": 0.33,
+        "shares": 650000
+      },
+      {
+        "name": "TOTALENERGIES CAPITAL SA",
+        "weight": 0.32,
+        "shares": 650000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.32,
+        "shares": 600000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.31,
+        "shares": 650000
+      },
+      {
+        "name": "SALESFORCE INC",
+        "weight": 0.31,
+        "shares": 600000
+      },
+      {
+        "name": "QUALCOMM INCORPORATED",
+        "weight": 0.31,
+        "shares": 600000
+      },
+      {
+        "name": "RIO TINTO FINANCE (USA) LTD",
+        "weight": 0.3,
+        "shares": 600000
+      },
+      {
+        "name": "BASIN ELECTRIC POWER COOPERATIVE I",
+        "weight": 0.3,
+        "shares": 600000
+      },
+      {
+        "name": "COMMONWEALTH EDISON COMPANY",
+        "weight": 0.3,
+        "shares": 600000
+      },
+      {
+        "name": "ENI SPA RegS",
+        "weight": 0.3,
+        "shares": 600000
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.3,
+        "shares": 600000
+      },
+      {
+        "name": "HOME DEPOT INC",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "COCA-COLA CO",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "INTUIT INC",
+        "weight": 0.29,
+        "shares": 650000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "THE WALT DISNEY COMPANY",
+        "weight": 0.29,
+        "shares": 500000
+      },
+      {
+        "name": "COMCAST CORPORATION",
+        "weight": 0.29,
+        "shares": 700000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.29,
+        "shares": 500000
+      },
+      {
+        "name": "WASTE MANAGEMENT INC",
+        "weight": 0.29,
+        "shares": 600000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.28,
+        "shares": 600000
+      },
+      {
+        "name": "TRAVELERS COMPANIES INC MTN",
+        "weight": 0.28,
+        "shares": 500000
+      },
+      {
+        "name": "SUMITOMO MITSUI FINANCIAL(FXD-FRN)",
+        "weight": 0.28,
+        "shares": 550000
+      },
+      {
+        "name": "RIO TINTO FINANCE (USA) PLC",
+        "weight": 0.28,
+        "shares": 600000
+      },
+      {
+        "name": "ABBOTT LABORATORIES",
+        "weight": 0.28,
+        "shares": 500000
+      },
+      {
+        "name": "KIMBERLY CLARK RegS",
+        "weight": 0.28,
+        "shares": 600000
+      },
+      {
+        "name": "INTERNATIONAL BUSINESS MACHINES CO",
+        "weight": 0.28,
+        "shares": 650000
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.28,
+        "shares": 500000
+      },
+      {
+        "name": "HSBC HOLDINGS PLC",
+        "weight": 0.27,
+        "shares": 500000
+      },
+      {
+        "name": "CHUBB INA HOLDINGS LLC",
+        "weight": 0.27,
+        "shares": 500000
+      },
+      {
+        "name": "DOMINION ENERGY SOUTH CAROLINA INC",
+        "weight": 0.27,
+        "shares": 500000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+        "weight": 0.27,
+        "shares": 500000
+      },
+      {
+        "name": "TEXAS INSTRUMENTS INC",
+        "weight": 0.27,
+        "shares": 600000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.27,
+        "shares": 550000
+      },
+      {
+        "name": "WELLS FARGO BANK NA",
+        "weight": 0.27,
+        "shares": 500000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.26,
+        "shares": 400000
+      },
+      {
+        "name": "CITIGROUP INC",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "MIDAMERICAN ENERGY COMPANY",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "BROADCOM INC",
+        "weight": 0.26,
+        "shares": 550000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.26,
+        "shares": 500000
+      },
+      {
+        "name": "MASSACHUSETTS MUTUAL LIFE INSURANC RegS",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "GILEAD SCIENCES INC",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "GILEAD SCIENCES INC",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "CITIGROUP INC",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "COMMONWEALTH BANK OF AUSTRALIA MTN RegS",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "ONCOR ELECTRIC DELIVERY COMPANY LL",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+        "weight": 0.25,
+        "shares": 500000
+      },
+      {
+        "name": "NORTHERN STATES POWER COMPANY (MIN",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "TREASURY BOND (OTR)",
+        "weight": 0.24,
+        "shares": 450000
+      },
+      {
+        "name": "TRAVELERS COMPANIES INC",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS LLC",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "UNION ELECTRIC CO",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "BAKER HUGHES HOLDINGS LLC",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "AMERICAN WATER CAPITAL CORP",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "INTERNATIONAL BUSINESS MACHINES CO",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "EOG RESOURCES INC",
+        "weight": 0.24,
+        "shares": 450000
+      },
+      {
+        "name": "MARSH & MCLENNAN COMPANIES INC",
+        "weight": 0.24,
+        "shares": 500000
+      },
+      {
+        "name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "weight": 0.23,
+        "shares": 450000
+      },
+      {
+        "name": "LLOYDS BANKING GROUP PLC MTN",
+        "weight": 0.23,
+        "shares": 450000
+      },
+      {
+        "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
+        "weight": 0.23,
+        "shares": 500000
+      },
+      {
+        "name": "CONOCOPHILLIPS CO",
+        "weight": 0.23,
+        "shares": 500000
+      },
+      {
+        "name": "NEVADA POWER COMPANY",
+        "weight": 0.23,
+        "shares": 450000
+      },
+      {
+        "name": "CUMMINS INC",
+        "weight": 0.22,
+        "shares": 450000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.22,
+        "shares": 400000
+      },
+      {
+        "name": "EATON CORPORATION",
+        "weight": 0.22,
+        "shares": 450000
+      },
+      {
+        "name": "ENTERGY LOUISIANA LLC",
+        "weight": 0.22,
+        "shares": 450000
+      },
+      {
+        "name": "HEALTH CARE SERVICE CORP RegS",
+        "weight": 0.22,
+        "shares": 450000
+      },
+      {
+        "name": "GENERAL ELECTRIC CO MTN",
+        "weight": 0.22,
+        "shares": 400000
+      },
+      {
+        "name": "SAN DIEGO GAS & ELECTRIC CO",
+        "weight": 0.22,
+        "shares": 450000
+      },
+      {
+        "name": "PAYPAL HOLDINGS INC",
+        "weight": 0.22,
+        "shares": 500000
+      },
+      {
+        "name": "PROLOGIS LP",
+        "weight": 0.21,
+        "shares": 450000
+      },
+      {
+        "name": "GILEAD SCIENCES INC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "MIZUHO FINANCIAL GROUP (FXD-FXD)",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "DEERE & CO",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "DUKE ENERGY FLORIDA LLC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "THE CIGNA GROUP",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "ATMOS ENERGY CORPORATION",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.21,
+        "shares": 400000
+      },
+      {
+        "name": "UNION ELECTRIC CO",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "INDIANA MICHIGAN POWER CO",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "BROOKFIELD FINANCE INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "AMERICAN WATER CAPITAL CORP",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "BHP BILLITON FINANCE (USA) LTD",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "BAE SYSTEMS PLC RegS",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "CONOCOPHILLIPS CO",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "CATERPILLAR INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "DTE ELECTRIC COMPANY",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "PACIFIC LIFE INSURANCE COMPANY RegS",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "MARSH & MCLENNAN COMPANIES INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "MARS INC RegS",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "KKR GROUP FINANCE CO II LLC RegS",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "ENTERGY LOUISIANA LLC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "COMMONWEALTH EDISON COMPANY",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "HONEYWELL AEROSPACE INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "INTERNATIONAL BUSINESS MACHINES CO",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "LOUISVILLE GAS AND ELECTRIC COMPAN",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "STANDARD CHARTERED PLC RegS",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "THERMO FISHER SCIENTIFIC INC",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "UNION PACIFIC CORPORATION",
+        "weight": 0.2,
+        "shares": 400000
+      },
+      {
+        "name": "NORTHERN STATES POWER COMPANY (MIN",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "PUBLIC STORAGE OPERATING CO",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "PROLOGIS LP",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "KENTUCKY UTILITIES CO",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "COMMONWEALTH EDISON COMPANY",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "KLA CORP",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "NETFLIX INC",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "THE WALT DISNEY COMPANY",
+        "weight": 0.19,
+        "shares": 350000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "CISCO SYSTEMS INC",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "CSL FINANCE PLC RegS",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "CARGILL INC RegS",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "BRISTOL-MYERS SQUIBB CO",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "APOLLO GLOBAL MANAGEMENT INC",
+        "weight": 0.19,
+        "shares": 400000
+      },
+      {
+        "name": "BARCLAYS PLC",
+        "weight": 0.18,
+        "shares": 350000
+      },
+      {
+        "name": "KIMBERLY-CLARK CORPORATION",
+        "weight": 0.18,
+        "shares": 300000
+      },
+      {
+        "name": "GENERAL ELECTRIC CO MTN",
+        "weight": 0.18,
+        "shares": 300000
+      },
+      {
+        "name": "SIMON PROPERTY GROUP LP",
+        "weight": 0.18,
+        "shares": 350000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.18,
+        "shares": 300000
+      },
+      {
+        "name": "TEXAS INSTRUMENTS INC",
+        "weight": 0.18,
+        "shares": 400000
+      },
+      {
+        "name": "TEXAS INSTRUMENTS INC",
+        "weight": 0.17,
+        "shares": 350000
+      },
+      {
+        "name": "RAYMOND JAMES FINANCIAL INC.",
+        "weight": 0.17,
+        "shares": 350000
+      },
+      {
+        "name": "BHP BILLITON FINANCE (USA) LTD",
+        "weight": 0.17,
+        "shares": 350000
+      },
+      {
+        "name": "INDIANA MICHIGAN POWER CO",
+        "weight": 0.17,
+        "shares": 350000
+      },
+      {
+        "name": "CSX CORP",
+        "weight": 0.17,
+        "shares": 300000
+      },
+      {
+        "name": "DUKE ENERGY INDIANA LLC",
+        "weight": 0.17,
+        "shares": 350000
+      },
+      {
+        "name": "CSX CORP",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "GLAXOSMITHKLINE CAPITAL INC",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "METLIFE INC",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "PEPSICO INC",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "ALABAMA POWER COMPANY",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "GEORGIA POWER COMPANY",
+        "weight": 0.16,
+        "shares": 350000
+      },
+      {
+        "name": "TRANE TECHNOLOGIES HOLDCO INC",
+        "weight": 0.16,
+        "shares": 300000
+      },
+      {
+        "name": "SUMITOMO MITSUI FINANCIAL GROUP IN",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "TARGET CORPORATION",
+        "weight": 0.15,
+        "shares": 250000
+      },
+      {
+        "name": "RIO TINTO FINANCE (USA) PLC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "PPL ELECTRIC UTILITIES CORPORATION",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "KENTUCKY UTILITIES COMPANY",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "PFIZER INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "PEPSICO INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "OKLAHOMA GAS AND ELECTRIC COMPANY",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "SERVICENOW INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "MANULIFE FINANCIAL CORP",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "LOCKHEED MARTIN CORPORATION",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "KIMBERLY CLARK RegS",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "EOG RESOURCES INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "GILEAD SCIENCES INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS LLC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ENTERGY MISSISSIPPI LLC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ENTERGY LOUISIANA LLC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ERAC USA FINANCE LLC RegS",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "CSX CORP",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "THE WALT DISNEY COMPANY",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "DTE ELECTRIC COMPANY",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "COMMONSPIRIT HEALTH",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "CONOCOPHILLIPS CO",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ATMOS ENERGY CORPORATION",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "INDIANAPOLIS POWER & LIGHT CO RegS",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ABBOTT LABORATORIES",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "BROOKFIELD ASSET MANAGEMENT LTD",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "BROOKFIELD FINANCE INC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE LLC",
+        "weight": 0.15,
+        "shares": 300000
+      },
+      {
+        "name": "BERKSHIRE HATHAWAY ENERGY CO",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "ANALOG DEVICES INC",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "AEP TRANSMISSION COMPANY LLC",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "AMPHENOL CORPORATION",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "ATMOS ENERGY CORPORATION",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "HSBC BANK USA NA MTN",
+        "weight": 0.14,
+        "shares": 250000
+      },
+      {
+        "name": "IBM INTERNATIONAL CAPITAL PTE LTD",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "KKR GROUP FINANCE CO III LLC RegS",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "NUCOR CORP",
+        "weight": 0.14,
+        "shares": 250000
+      },
+      {
+        "name": "PUBLIC SERVICE ELECTRIC AND GAS CO MTN",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "PACIFIC LIFECORP RegS",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "TOTALENERGIES CAPITAL SA",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "PUBLIC SERVICE COMPANY OF COLORADO",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.14,
+        "shares": 300000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.13,
+        "shares": 300000
+      },
+      {
+        "name": "LEGG MASON INC",
+        "weight": 0.13,
+        "shares": 250000
+      },
+      {
+        "name": "3M CO MTN",
+        "weight": 0.13,
+        "shares": 250000
+      },
+      {
+        "name": "IDAHO POWER COMPANY MTN",
+        "weight": 0.13,
+        "shares": 250000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.13,
+        "shares": 250000
+      },
+      {
+        "name": "APPLIED MATERIALS INC",
+        "weight": 0.13,
+        "shares": 250000
+      },
+      {
+        "name": "COMCAST CORPORATION",
+        "weight": 0.13,
+        "shares": 300000
+      },
+      {
+        "name": "CARLYLE HOLDINGS II FINANCE LLC RegS",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "BLACKSTONE HOLDINGS FINANCE CO LLC RegS",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "ESTEE LAUDER COMPANIES INC. (THE)",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "CONNECTICUT LIGHT AND POWER COMPAN",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "HONEYWELL INTERNATIONAL INC",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "MONONGAHELA POWER CO RegS",
+        "weight": 0.12,
+        "shares": 250000
+      },
+      {
+        "name": "SIMON PROPERTY GROUP LP",
+        "weight": 0.12,
+        "shares": 200000
+      },
+      {
+        "name": "SUMITOMO MITSUI FINANCIAL GROUP IN",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "SIMON PROPERTY GROUP LP",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "PAYPAL HOLDINGS INC",
+        "weight": 0.11,
+        "shares": 250000
+      },
+      {
+        "name": "WESTERN AND SOUTHERN LIFE INSURANC RegS",
+        "weight": 0.11,
+        "shares": 250000
+      },
+      {
+        "name": "POTOMAC ELECTRIC POWER CO",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "CHUBB INA HOLDINGS LLC",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "AMERICAN WATER CAPITAL CORP",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "MIDAMERICAN ENERGY HLDGS",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "BURLINGTON NORTHERN SANTA FE CORPO",
+        "weight": 0.11,
+        "shares": 200000
+      },
+      {
+        "name": "BRISTOL-MYERS SQUIBB CO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "NORTHERN NATURAL GAS COMPANY RegS",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "BARCLAYS PLC (FXD TO FLOAT)",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "ABBVIE INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "AMEREN ILLINOIS COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "DTE ELECTRIC COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "DUKE ENERGY PROGRESS LLC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS LLC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "VIRGINIA ELECTRIC AND POWER COMPAN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "CISCO SYSTEMS INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "CONOCOPHILLIPS CO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "CONSOLIDATED EDISON COMPANY OF NEW",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON CO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "ERAC USA FINANCE LLC RegS",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "ENTERGY ARKANSAS LLC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "INTERNATIONAL BUSINESS MACHINES CO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "MASSACHUSETTS MUTUAL LIFE INSURANC RegS",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "JPMORGAN CHASE & CO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUBLIC SERVICE ELECTRIC AND GAS CO MTN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUBLIC SERVICE ELECTRIC AND GAS CO MTN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUBLIC SERVICE ELECTRIC AND GAS CO MTN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "REALTY INCOME CORPORATION",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUBLIC SERVICE COMPANY OF COLORADO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUBLIC SERVICE COMPANY OF COLORADO",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHWESTERN PUBLIC SERVICE COMPAN",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "UNITED PARCEL SERVICE INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "GEORGIA POWER COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA GAS COMPANY",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "PUGET SOUND ENERGY INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "THERMO FISHER SCIENTIFIC INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "TRAVELERS COMPANIES INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "TRAVELERS COMPANIES INC",
+        "weight": 0.1,
+        "shares": 200000
+      },
+      {
+        "name": "SAN DIEGO GAS & ELECTRIC CO",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "MERCK & CO INC",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "KIMBERLY CLARK RegS",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "LOCKHEED MARTIN CORPORATION",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "BALTIMORE GAS AND ELECTRIC CO",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "PECO ENERGY CO",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "SOUTHERN CALIFORNIA EDISON COMPANY",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "CHURCH & DWIGHT CO INC",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "COMCAST CORPORATION",
+        "weight": 0.09,
+        "shares": 200000
+      },
+      {
+        "name": "CASH",
+        "weight": 0.09,
+        "shares": 169038
+      },
+      {
+        "name": "POLAR TANKERS INC RegS",
+        "weight": 0.08,
+        "shares": 157165
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.08,
+        "shares": 150000
+      },
+      {
+        "name": "NATIONAL LIFE INSURANCE CO RegS",
+        "weight": 0.08,
+        "shares": 200000
+      },
+      {
+        "name": "MARSH & MCLENNAN COMPANIES INC",
+        "weight": 0.07,
+        "shares": 150000
+      },
+      {
+        "name": "SOUTH CAROLINA ELECTRIC & GAS CO",
+        "weight": 0.06,
+        "shares": 100000
+      },
+      {
+        "name": "DUKE ENERGY CAROLINAS",
+        "weight": 0.06,
+        "shares": 100000
+      },
+      {
+        "name": "ABBOTT LABORATORIES",
+        "weight": 0.06,
+        "shares": 100000
+      },
+      {
+        "name": "DUKE ENERGY FLORIDA LLC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "MIDAMERICAN ENERGY COMPANY",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "METLIFE INC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "LOCKHEED MARTIN CORPORATION",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "ENTERPRISE PRODUCTS OPERATING LLC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "ENTERGY LOUISIANA LLC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "HOME DEPOT INC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "UNITEDHEALTH GROUP INC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "PPL ELECTRIC UTILITIES CORPORATION",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "PFIZER INC",
+        "weight": 0.05,
+        "shares": 100000
+      },
+      {
+        "name": "CASH",
+        "weight": 0.01,
+        "shares": 315135
+      }
     ]
   },
-  "lastUpdated": "2026-11-26"
+  "lastUpdated": "2026-12-03"
 }

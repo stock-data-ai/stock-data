@@ -7,43 +7,33 @@
   "managementFee": 1.22,
   "dividendFrequency": "不配息",
   "inceptionDate": "2014-11-25",
-  "fundSize": 1.47,
+  "fundSize": 1.48,
   "issuer": "富邦投信",
-  "beneficiaryCount": 716,
+  "beneficiaryCount": 709,
   "description": null,
   "topHoldings": [
     {
       "name": "富時中國A50指數",
-      "weight": 88.24,
-      "shares": -299,
+      "weight": 87.95,
+      "shares": -312,
       "foreignCode": "202612SFCZ6F",
-      "previousWeight": 87.79,
-      "weightChange": 0.45,
-      "previousShares": -323,
-      "sharesChange": 24
+      "previousWeight": 88.24,
+      "weightChange": -0.29,
+      "previousShares": -299,
+      "sharesChange": -13
     },
     {
       "name": "富邦上証ETF期貨",
-      "weight": 12.0,
+      "weight": 11.74,
       "shares": -45,
       "foreignCode": "202612WOAFZ6F",
-      "previousWeight": 11.14,
-      "weightChange": 0.86,
+      "previousWeight": 12.0,
+      "weightChange": -0.26,
       "previousShares": -45,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-12": [
-      {
-        "name": "2026/05富時中國A50指數",
-        "weight": 85.55
-      },
-      {
-        "name": "2026/05富邦上証ETF期貨",
-        "weight": 14.76
-      }
-    ],
     "2026-05-15": [
       {
         "name": "2026/05富時中國A50指數",
@@ -381,8 +371,20 @@
         "weight": 12.0,
         "shares": -45
       }
+    ],
+    "2026-12-04": [
+      {
+        "name": "富時中國A50指數",
+        "weight": 87.95,
+        "shares": -312
+      },
+      {
+        "name": "富邦上証ETF期貨",
+        "weight": 11.74,
+        "shares": -45
+      }
     ]
   },
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-12-04",
   "trailingYield": 0.0
 }

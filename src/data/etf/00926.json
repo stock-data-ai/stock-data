@@ -5,9 +5,9 @@
   "managementFee": 0.83,
   "dividendFrequency": "年配",
   "inceptionDate": "2023-06-02",
-  "fundSize": 27.19,
+  "fundSize": 30.2,
   "issuer": "凱基投信",
-  "beneficiaryCount": 9000,
+  "beneficiaryCount": 8999,
   "description": "凱基全球菁英55 (00926) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00926.TW"
@@ -15,843 +15,566 @@
   "topHoldings": [
     {
       "name": "Apple",
-      "weight": 17.28,
-      "shares": 39363,
+      "weight": 16.15,
+      "shares": 43163,
       "foreignCode": "AAPL_US",
-      "previousWeight": 17.1,
-      "weightChange": 0.18,
-      "previousShares": 39263,
-      "sharesChange": 100
+      "previousWeight": 17.28,
+      "weightChange": -1.13,
+      "previousShares": 39363,
+      "sharesChange": 3800
     },
     {
       "name": "MICROSOFT",
-      "weight": 11.77,
-      "shares": 19460,
+      "weight": 10.49,
+      "shares": 20810,
       "foreignCode": "MSFT_US",
-      "previousWeight": 12.07,
-      "weightChange": -0.3,
-      "previousShares": 19410,
-      "sharesChange": 50
+      "previousWeight": 11.77,
+      "weightChange": -1.28,
+      "previousShares": 19460,
+      "sharesChange": 1350
     },
     {
       "name": "NVIDIA Corp",
-      "weight": 10.53,
-      "shares": 57123,
+      "weight": 10.39,
+      "shares": 63923,
       "foreignCode": "NVDA_US",
-      "previousWeight": 10.4,
-      "weightChange": 0.13,
+      "previousWeight": 10.53,
+      "weightChange": -0.14,
       "previousShares": 57123,
-      "sharesChange": 0
+      "sharesChange": 6800
     },
     {
       "name": "ELI LILLY & CO",
-      "weight": 7.15,
-      "shares": 4157,
+      "weight": 6.84,
+      "shares": 4557,
       "foreignCode": "LLY_US",
-      "previousWeight": 7.01,
-      "weightChange": 0.14,
+      "previousWeight": 7.15,
+      "weightChange": -0.31,
       "previousShares": 4157,
-      "sharesChange": 0
+      "sharesChange": 400
     },
     {
       "name": "BROADCOM LTD",
-      "weight": 4.52,
-      "shares": 12161,
+      "weight": 5.37,
+      "shares": 14461,
       "foreignCode": "AVGO_US",
-      "previousWeight": 5.26,
-      "weightChange": -0.74,
+      "previousWeight": 4.52,
+      "weightChange": 0.85,
       "previousShares": 12161,
-      "sharesChange": 0
-    },
-    {
-      "name": "Visa Inc",
-      "weight": 4.34,
-      "shares": 8291,
-      "foreignCode": "V_US",
-      "previousWeight": 4.16,
-      "weightChange": 0.18,
-      "previousShares": 8291,
-      "sharesChange": 0
+      "sharesChange": 2300
     },
     {
       "name": "Alphabet INC-CL A",
-      "weight": 4.33,
-      "shares": 12847,
+      "weight": 4.52,
+      "shares": 14347,
       "foreignCode": "GOOGL_US",
-      "previousWeight": 4.37,
-      "weightChange": -0.04,
+      "previousWeight": 4.33,
+      "weightChange": 0.19,
       "previousShares": 12847,
-      "sharesChange": 0
+      "sharesChange": 1500
     },
     {
-      "name": "Mastercard Inc",
-      "weight": 3.24,
-      "shares": 3972,
-      "foreignCode": "MA_US",
-      "previousWeight": 3.0,
-      "weightChange": 0.24,
-      "previousShares": 3842,
-      "sharesChange": 130
-    },
-    {
-      "name": "AbbVie Inc",
-      "weight": 3.14,
-      "shares": 8635,
-      "foreignCode": "ABBV_US",
-      "previousWeight": 3.05,
-      "weightChange": 0.09,
-      "previousShares": 8635,
-      "sharesChange": 0
-    },
-    {
-      "name": "MINI-SP指數",
-      "weight": 2.22,
-      "shares": 5,
-      "foreignCode": "202612ES",
-      "previousWeight": 2.24,
-      "weightChange": -0.02,
-      "previousShares": 5,
-      "sharesChange": 0
+      "name": "Visa Inc",
+      "weight": 4.22,
+      "shares": 9091,
+      "foreignCode": "V_US",
+      "previousWeight": 4.34,
+      "weightChange": -0.12,
+      "previousShares": 8291,
+      "sharesChange": 800
     },
     {
       "name": "Micron Technology Inc",
-      "weight": 2.18,
-      "shares": 2934,
+      "weight": 3.44,
+      "shares": 4184,
       "foreignCode": "MU_US",
-      "previousWeight": 2.53,
-      "weightChange": -0.35,
+      "previousWeight": 2.18,
+      "weightChange": 1.26,
       "previousShares": 2934,
-      "sharesChange": 0
+      "sharesChange": 1250
+    },
+    {
+      "name": "MINI-SP指數",
+      "weight": 3.2,
+      "shares": 8,
+      "foreignCode": "202612ES",
+      "previousWeight": 2.22,
+      "weightChange": 0.98,
+      "previousShares": 5,
+      "sharesChange": 3
+    },
+    {
+      "name": "Mastercard Inc",
+      "weight": 3.17,
+      "shares": 4406,
+      "foreignCode": "MA_US",
+      "previousWeight": 3.24,
+      "weightChange": -0.07,
+      "previousShares": 3972,
+      "sharesChange": 434
+    },
+    {
+      "name": "AbbVie Inc",
+      "weight": 2.95,
+      "shares": 9578,
+      "foreignCode": "ABBV_US",
+      "previousWeight": 3.14,
+      "weightChange": -0.19,
+      "previousShares": 8635,
+      "sharesChange": 943
     },
     {
       "name": "Roche Holding AG",
-      "weight": 2.13,
-      "shares": 3598,
+      "weight": 2.08,
+      "shares": 4011,
       "foreignCode": "ROP_SW",
-      "previousWeight": 2.07,
-      "weightChange": 0.06,
-      "previousShares": 3508,
-      "sharesChange": 90
+      "previousWeight": 2.13,
+      "weightChange": -0.05,
+      "previousShares": 3598,
+      "sharesChange": 413
     },
     {
       "name": "Meta Platforms Inc",
-      "weight": 2.01,
-      "shares": 2668,
+      "weight": 1.99,
+      "shares": 2946,
       "foreignCode": "META_US",
-      "previousWeight": 1.98,
-      "weightChange": 0.03,
+      "previousWeight": 2.01,
+      "weightChange": -0.02,
       "previousShares": 2668,
-      "sharesChange": 0
+      "sharesChange": 278
     },
     {
       "name": "Gilead Sciences",
-      "weight": 1.32,
-      "shares": 6060,
+      "weight": 1.23,
+      "shares": 6633,
       "foreignCode": "GILD_US",
-      "previousWeight": 1.23,
-      "weightChange": 0.09,
-      "previousShares": 5900,
-      "sharesChange": 160
+      "previousWeight": 1.32,
+      "weightChange": -0.09,
+      "previousShares": 6060,
+      "sharesChange": 573
     },
     {
       "name": "The Procter & Gamble",
-      "weight": 1.21,
-      "shares": 5662,
+      "weight": 1.2,
+      "shares": 6367,
       "foreignCode": "PG_US",
-      "previousWeight": 1.19,
-      "weightChange": 0.02,
+      "previousWeight": 1.21,
+      "weightChange": -0.01,
       "previousShares": 5662,
-      "sharesChange": 0
+      "sharesChange": 705
     },
     {
       "name": "Coca-Cola Company",
-      "weight": 1.16,
-      "shares": 9609,
+      "weight": 1.09,
+      "shares": 10652,
       "foreignCode": "KO_US",
-      "previousWeight": 1.12,
-      "weightChange": 0.04,
-      "previousShares": 9359,
-      "sharesChange": 250
+      "previousWeight": 1.16,
+      "weightChange": -0.07,
+      "previousShares": 9609,
+      "sharesChange": 1043
     },
     {
       "name": "Philip Morris",
-      "weight": 0.86,
-      "shares": 3788,
+      "weight": 0.85,
+      "shares": 4178,
       "foreignCode": "PM_US",
-      "previousWeight": 0.88,
-      "weightChange": -0.02,
+      "previousWeight": 0.86,
+      "weightChange": -0.01,
       "previousShares": 3788,
-      "sharesChange": 0
+      "sharesChange": 390
     },
     {
       "name": "Novo Nordisk A/S",
-      "weight": 0.81,
-      "shares": 16413,
+      "weight": 0.83,
+      "shares": 18398,
       "foreignCode": "NOVOB_DC",
-      "previousWeight": 0.8,
-      "weightChange": 0.01,
+      "previousWeight": 0.81,
+      "weightChange": 0.02,
       "previousShares": 16413,
-      "sharesChange": 0
+      "sharesChange": 1985
     },
     {
       "name": "S&P Global Inc",
       "weight": 0.8,
-      "shares": 1399,
+      "shares": 1599,
       "foreignCode": "SPGI_US",
-      "previousWeight": 0.77,
-      "weightChange": 0.03,
+      "previousWeight": 0.8,
+      "weightChange": 0.0,
       "previousShares": 1399,
-      "sharesChange": 0
+      "sharesChange": 200
     },
     {
       "name": "CATERPILLAR INC",
-      "weight": 0.74,
-      "shares": 1100,
+      "weight": 0.8,
+      "shares": 1250,
       "foreignCode": "CAT_US",
       "previousWeight": 0.74,
-      "weightChange": 0.0,
+      "weightChange": 0.06,
       "previousShares": 1100,
-      "sharesChange": 0
+      "sharesChange": 150
     },
     {
       "name": "Prologis Inc",
-      "weight": 0.72,
-      "shares": 4620,
+      "weight": 0.69,
+      "shares": 4988,
       "foreignCode": "PLD_US",
-      "previousWeight": 0.67,
-      "weightChange": 0.05,
-      "previousShares": 4370,
-      "sharesChange": 250
+      "previousWeight": 0.72,
+      "weightChange": -0.03,
+      "previousShares": 4620,
+      "sharesChange": 368
     },
     {
       "name": "AppLovin Corp",
-      "weight": 0.61,
-      "shares": 1299,
+      "weight": 0.63,
+      "shares": 1463,
       "foreignCode": "APP_US",
       "previousWeight": 0.61,
-      "weightChange": 0.0,
-      "previousShares": 1299,
-      "sharesChange": 0
-    },
-    {
-      "name": "Altria Group Inc",
-      "weight": 0.6,
-      "shares": 6331,
-      "foreignCode": "MO_US",
-      "previousWeight": 0.57,
-      "weightChange": 0.03,
-      "previousShares": 6081,
-      "sharesChange": 250
-    },
-    {
-      "name": "Equinix Inc",
-      "weight": 0.59,
-      "shares": 487,
-      "foreignCode": "EQIX_US",
-      "previousWeight": 0.62,
-      "weightChange": -0.03,
-      "previousShares": 487,
-      "sharesChange": 0
-    },
-    {
-      "name": "Investor AB",
-      "weight": 0.57,
-      "shares": 11538,
-      "foreignCode": "INVEB_SS",
-      "previousWeight": 0.58,
-      "weightChange": -0.01,
-      "previousShares": 11338,
-      "sharesChange": 200
-    },
-    {
-      "name": "Linde PLC",
-      "weight": 0.56,
-      "shares": 872,
-      "foreignCode": "LIN_US",
-      "previousWeight": 0.56,
-      "weightChange": 0.0,
-      "previousShares": 872,
-      "sharesChange": 0
-    },
-    {
-      "name": "McDonald's",
-      "weight": 0.55,
-      "shares": 1568,
-      "foreignCode": "MCD_US",
-      "previousWeight": 0.53,
       "weightChange": 0.02,
-      "previousShares": 1568,
-      "sharesChange": 0
-    },
-    {
-      "name": "British American Tobacco PLC",
-      "weight": 0.55,
-      "shares": 7441,
-      "foreignCode": "BATS_LN",
-      "previousWeight": 0.52,
-      "weightChange": 0.03,
-      "previousShares": 7241,
-      "sharesChange": 200
+      "previousShares": 1299,
+      "sharesChange": 164
     },
     {
       "name": "ConocoPhillips",
-      "weight": 0.54,
-      "shares": 3212,
+      "weight": 0.61,
+      "shares": 4112,
       "foreignCode": "COP_US",
-      "previousWeight": 0.52,
-      "weightChange": 0.02,
-      "previousShares": 3112,
-      "sharesChange": 100
+      "previousWeight": 0.54,
+      "weightChange": 0.07,
+      "previousShares": 3212,
+      "sharesChange": 900
     },
     {
-      "name": "Duke Energy Corp",
-      "weight": 0.54,
-      "shares": 3293,
-      "foreignCode": "DUK_US",
-      "previousWeight": 0.53,
-      "weightChange": 0.01,
-      "previousShares": 3293,
-      "sharesChange": 0
+      "name": "Home Depot Inc/The",
+      "weight": 0.61,
+      "shares": 1599,
+      "foreignCode": "HD_US",
+      "previousWeight": 0.54,
+      "weightChange": 0.07,
+      "previousShares": 1219,
+      "sharesChange": 380
     },
     {
       "name": "Amphenol",
-      "weight": 0.54,
-      "shares": 5960,
+      "weight": 0.58,
+      "shares": 6571,
       "foreignCode": "APH_US",
-      "previousWeight": 0.56,
-      "weightChange": -0.02,
+      "previousWeight": 0.54,
+      "weightChange": 0.04,
       "previousShares": 5960,
-      "sharesChange": 0
+      "sharesChange": 611
     },
     {
-      "name": "NextEra Energy Inc",
-      "weight": 0.54,
-      "shares": 5120,
-      "foreignCode": "NEE_US",
-      "previousWeight": 0.52,
-      "weightChange": 0.02,
-      "previousShares": 4960,
-      "sharesChange": 160
+      "name": "Altria Group Inc",
+      "weight": 0.57,
+      "shares": 6886,
+      "foreignCode": "MO_US",
+      "previousWeight": 0.6,
+      "weightChange": -0.03,
+      "previousShares": 6331,
+      "sharesChange": 555
+    },
+    {
+      "name": "Investor AB",
+      "weight": 0.55,
+      "shares": 12619,
+      "foreignCode": "INVEB_SS",
+      "previousWeight": 0.57,
+      "weightChange": -0.02,
+      "previousShares": 11538,
+      "sharesChange": 1081
     },
     {
       "name": "Iberdrola SA",
       "weight": 0.54,
-      "shares": 17669,
+      "shares": 19440,
       "foreignCode": "IBE_SM",
-      "previousWeight": 0.55,
-      "weightChange": -0.01,
+      "previousWeight": 0.54,
+      "weightChange": 0.0,
       "previousShares": 17669,
-      "sharesChange": 0
-    },
-    {
-      "name": "Home Depot Inc/The",
-      "weight": 0.54,
-      "shares": 1219,
-      "foreignCode": "HD_US",
-      "previousWeight": 0.51,
-      "weightChange": 0.03,
-      "previousShares": 1219,
-      "sharesChange": 0
-    },
-    {
-      "name": "Public Storage",
-      "weight": 0.54,
-      "shares": 1296,
-      "foreignCode": "PSA_US",
-      "previousWeight": 0.5,
-      "weightChange": 0.04,
-      "previousShares": 1216,
-      "sharesChange": 80
+      "sharesChange": 1771
     },
     {
       "name": "Royal Caribbean Cruises Ltd",
       "weight": 0.54,
-      "shares": 1395,
+      "shares": 1495,
       "foreignCode": "RCL_US",
-      "previousWeight": 0.53,
-      "weightChange": 0.01,
+      "previousWeight": 0.54,
+      "weightChange": 0.0,
       "previousShares": 1395,
+      "sharesChange": 100
+    },
+    {
+      "name": "The Williams Companies Inc",
+      "weight": 0.53,
+      "shares": 6608,
+      "foreignCode": "WMB_US",
+      "previousWeight": 0.46,
+      "weightChange": 0.07,
+      "previousShares": 5626,
+      "sharesChange": 982
+    },
+    {
+      "name": "NextEra Energy Inc",
+      "weight": 0.53,
+      "shares": 5595,
+      "foreignCode": "NEE_US",
+      "previousWeight": 0.54,
+      "weightChange": -0.01,
+      "previousShares": 5120,
+      "sharesChange": 475
+    },
+    {
+      "name": "Equinix Inc",
+      "weight": 0.53,
+      "shares": 487,
+      "foreignCode": "EQIX_US",
+      "previousWeight": 0.59,
+      "weightChange": -0.06,
+      "previousShares": 487,
       "sharesChange": 0
     },
     {
-      "name": "Simon Property Group Inc",
-      "weight": 0.54,
-      "shares": 1858,
-      "foreignCode": "SPG_US",
-      "previousWeight": 0.52,
-      "weightChange": 0.02,
-      "previousShares": 1858,
-      "sharesChange": 0
+      "name": "Duke Energy Corp",
+      "weight": 0.52,
+      "shares": 3679,
+      "foreignCode": "DUK_US",
+      "previousWeight": 0.54,
+      "weightChange": -0.02,
+      "previousShares": 3293,
+      "sharesChange": 386
+    },
+    {
+      "name": "British American Tobacco PLC",
+      "weight": 0.52,
+      "shares": 8146,
+      "foreignCode": "BATS_LN",
+      "previousWeight": 0.55,
+      "weightChange": -0.03,
+      "previousShares": 7441,
+      "sharesChange": 705
+    },
+    {
+      "name": "McDonald's",
+      "weight": 0.52,
+      "shares": 1700,
+      "foreignCode": "MCD_US",
+      "previousWeight": 0.55,
+      "weightChange": -0.03,
+      "previousShares": 1568,
+      "sharesChange": 132
     },
     {
       "name": "THE SOUTHERN COMPANY",
-      "weight": 0.53,
-      "shares": 4549,
+      "weight": 0.52,
+      "shares": 5032,
       "foreignCode": "SO_US",
       "previousWeight": 0.53,
-      "weightChange": 0.0,
+      "weightChange": -0.01,
       "previousShares": 4549,
-      "sharesChange": 0
+      "sharesChange": 483
     },
     {
-      "name": "TJX Cos Inc/The",
+      "name": "Union Pacific Corp",
       "weight": 0.52,
-      "shares": 2902,
-      "foreignCode": "TJX_US",
-      "previousWeight": 0.5,
-      "weightChange": 0.02,
-      "previousShares": 2902,
+      "shares": 1593,
+      "foreignCode": "UNP_US",
+      "previousWeight": 0.51,
+      "weightChange": 0.01,
+      "previousShares": 1386,
+      "sharesChange": 207
+    },
+    {
+      "name": "Simon Property Group Inc",
+      "weight": 0.51,
+      "shares": 2037,
+      "foreignCode": "SPG_US",
+      "previousWeight": 0.54,
+      "weightChange": -0.03,
+      "previousShares": 1858,
+      "sharesChange": 179
+    },
+    {
+      "name": "Public Storage",
+      "weight": 0.51,
+      "shares": 1399,
+      "foreignCode": "PSA_US",
+      "previousWeight": 0.54,
+      "weightChange": -0.03,
+      "previousShares": 1296,
+      "sharesChange": 103
+    },
+    {
+      "name": "American Electric Power Co Inc",
+      "weight": 0.51,
+      "shares": 3601,
+      "foreignCode": "AEP_US",
+      "previousWeight": 0.52,
+      "weightChange": -0.01,
+      "previousShares": 3321,
+      "sharesChange": 280
+    },
+    {
+      "name": "American Tower",
+      "weight": 0.51,
+      "shares": 2606,
+      "foreignCode": "AMT_US",
+      "previousWeight": 0.52,
+      "weightChange": -0.01,
+      "previousShares": 2303,
+      "sharesChange": 303
+    },
+    {
+      "name": "Linde PLC",
+      "weight": 0.5,
+      "shares": 872,
+      "foreignCode": "LIN_US",
+      "previousWeight": 0.56,
+      "weightChange": -0.06,
+      "previousShares": 872,
       "sharesChange": 0
     },
     {
       "name": "Illinois Tool Works Inc",
-      "weight": 0.52,
-      "shares": 1475,
+      "weight": 0.49,
+      "shares": 1600,
       "foreignCode": "ITW_US",
-      "previousWeight": 0.51,
-      "weightChange": 0.01,
+      "previousWeight": 0.52,
+      "weightChange": -0.03,
       "previousShares": 1475,
-      "sharesChange": 0
-    },
-    {
-      "name": "American Electric Power Co Inc",
-      "weight": 0.52,
-      "shares": 3321,
-      "foreignCode": "AEP_US",
-      "previousWeight": 0.52,
-      "weightChange": 0.0,
-      "previousShares": 3321,
-      "sharesChange": 0
-    },
-    {
-      "name": "American Tower",
-      "weight": 0.52,
-      "shares": 2303,
-      "foreignCode": "AMT_US",
-      "previousWeight": 0.52,
-      "weightChange": 0.0,
-      "previousShares": 2303,
-      "sharesChange": 0
-    },
-    {
-      "name": "EOG Resources",
-      "weight": 0.51,
-      "shares": 2772,
-      "foreignCode": "EOG_US",
-      "previousWeight": 0.52,
-      "weightChange": -0.01,
-      "previousShares": 2772,
-      "sharesChange": 0
+      "sharesChange": 125
     },
     {
       "name": "Moody's Corp",
-      "weight": 0.51,
-      "shares": 847,
+      "weight": 0.49,
+      "shares": 947,
       "foreignCode": "MCO_US",
-      "previousWeight": 0.5,
-      "weightChange": 0.01,
+      "previousWeight": 0.51,
+      "weightChange": -0.02,
       "previousShares": 847,
-      "sharesChange": 0
+      "sharesChange": 100
     },
     {
-      "name": "Union Pacific Corp",
-      "weight": 0.51,
-      "shares": 1386,
-      "foreignCode": "UNP_US",
-      "previousWeight": 0.5,
-      "weightChange": 0.01,
-      "previousShares": 1386,
-      "sharesChange": 0
+      "name": "EOG Resources",
+      "weight": 0.49,
+      "shares": 3042,
+      "foreignCode": "EOG_US",
+      "previousWeight": 0.51,
+      "weightChange": -0.02,
+      "previousShares": 2772,
+      "sharesChange": 270
     },
     {
       "name": "Canadian Natural Resources Ltd",
-      "weight": 0.47,
-      "shares": 8315,
+      "weight": 0.49,
+      "shares": 9673,
       "foreignCode": "CNQ_CN",
-      "previousWeight": 0.46,
-      "weightChange": 0.01,
+      "previousWeight": 0.47,
+      "weightChange": 0.02,
       "previousShares": 8315,
-      "sharesChange": 0
-    },
-    {
-      "name": "The Williams Companies Inc",
-      "weight": 0.46,
-      "shares": 5626,
-      "foreignCode": "WMB_US",
-      "previousWeight": 0.46,
-      "weightChange": 0.0,
-      "previousShares": 5626,
-      "sharesChange": 0
+      "sharesChange": 1358
     },
     {
       "name": "Wheaton Precious Metals Corp",
-      "weight": 0.43,
-      "shares": 2846,
+      "weight": 0.49,
+      "shares": 3296,
       "foreignCode": "WPM_CN",
-      "previousWeight": 0.41,
-      "weightChange": 0.02,
+      "previousWeight": 0.43,
+      "weightChange": 0.06,
       "previousShares": 2846,
-      "sharesChange": 0
+      "sharesChange": 450
     },
     {
       "name": "Newmont Corporation",
-      "weight": 0.42,
-      "shares": 3353,
+      "weight": 0.48,
+      "shares": 4003,
       "foreignCode": "NEM_US",
       "previousWeight": 0.42,
-      "weightChange": 0.0,
+      "weightChange": 0.06,
       "previousShares": 3353,
-      "sharesChange": 0
+      "sharesChange": 650
+    },
+    {
+      "name": "TJX Cos Inc/The",
+      "weight": 0.47,
+      "shares": 3147,
+      "foreignCode": "TJX_US",
+      "previousWeight": 0.52,
+      "weightChange": -0.05,
+      "previousShares": 2902,
+      "sharesChange": 245
     },
     {
       "name": "Agnico Eagle Mines Ltd",
-      "weight": 0.4,
-      "shares": 2019,
+      "weight": 0.46,
+      "shares": 2369,
       "foreignCode": "AEM_CN",
       "previousWeight": 0.4,
-      "weightChange": 0.0,
+      "weightChange": 0.06,
       "previousShares": 2019,
-      "sharesChange": 0
+      "sharesChange": 350
+    },
+    {
+      "name": "Rio Tinto PLC",
+      "weight": 0.42,
+      "shares": 4870,
+      "foreignCode": "RIO_LN",
+      "previousWeight": 0.37,
+      "weightChange": 0.05,
+      "previousShares": 4170,
+      "sharesChange": 700
+    },
+    {
+      "name": "HERMES INTERNATIONAL",
+      "weight": 0.41,
+      "shares": 273,
+      "foreignCode": "RMS_FP",
+      "previousWeight": 0.38,
+      "weightChange": 0.03,
+      "previousShares": 223,
+      "sharesChange": 50
+    },
+    {
+      "name": "BOOKING HOLDINGS INC",
+      "weight": 0.39,
+      "shares": 2469,
+      "foreignCode": "BKNG_US",
+      "previousWeight": 0.36,
+      "weightChange": 0.03,
+      "previousShares": 1969,
+      "sharesChange": 500
+    },
+    {
+      "name": "Netflix",
+      "weight": 0.39,
+      "shares": 6113,
+      "foreignCode": "NFLX_US",
+      "previousWeight": 0.37,
+      "weightChange": 0.02,
+      "previousShares": 5108,
+      "sharesChange": 1005
     },
     {
       "name": "Howmet Aerospace Inc",
-      "weight": 0.38,
+      "weight": 0.36,
       "shares": 1459,
       "foreignCode": "HWM_US",
-      "previousWeight": 0.4,
+      "previousWeight": 0.38,
       "weightChange": -0.02,
       "previousShares": 1459,
       "sharesChange": 0
     },
     {
-      "name": "HERMES INTERNATIONAL",
-      "weight": 0.38,
-      "shares": 223,
-      "foreignCode": "RMS_FP",
-      "previousWeight": 0.39,
-      "weightChange": -0.01,
-      "previousShares": 223,
-      "sharesChange": 0
-    },
-    {
-      "name": "Rio Tinto PLC",
-      "weight": 0.37,
-      "shares": 4170,
-      "foreignCode": "RIO_LN",
-      "previousWeight": 0.39,
-      "weightChange": -0.02,
-      "previousShares": 4170,
-      "sharesChange": 0
-    },
-    {
-      "name": "Netflix",
-      "weight": 0.37,
-      "shares": 5108,
-      "foreignCode": "NFLX_US",
-      "previousWeight": 0.37,
-      "weightChange": 0.0,
-      "previousShares": 5108,
-      "sharesChange": 0
-    },
-    {
-      "name": "BOOKING HOLDINGS INC",
-      "weight": 0.36,
-      "shares": 1969,
-      "foreignCode": "BKNG_US",
-      "previousWeight": 0.36,
-      "weightChange": 0.0,
-      "previousShares": 1969,
-      "sharesChange": 0
-    },
-    {
       "name": "Texas Pacific Land Corp",
-      "weight": 0.36,
+      "weight": 0.33,
       "shares": 1124,
       "foreignCode": "TPL_US",
-      "previousWeight": 0.39,
+      "previousWeight": 0.36,
       "weightChange": -0.03,
       "previousShares": 1124,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-11": [
-      {
-        "name": "Alphabet - Class A Common Stock",
-        "weight": 15.06,
-        "shares": 26874
-      },
-      {
-        "name": "NVIDIA",
-        "weight": 9.45,
-        "shares": 29857
-      },
-      {
-        "name": "Apple",
-        "weight": 7.83,
-        "shares": 18553
-      },
-      {
-        "name": "Microsoft",
-        "weight": 5.82,
-        "shares": 9775
-      },
-      {
-        "name": "Meta",
-        "weight": 4.94,
-        "shares": 5727
-      },
-      {
-        "name": "Exxon Mobil",
-        "weight": 4.76,
-        "shares": 22080
-      },
-      {
-        "name": "Amazon",
-        "weight": 4.59,
-        "shares": 11846
-      },
-      {
-        "name": "Broadcom",
-        "weight": 3.58,
-        "shares": 5800
-      },
-      {
-        "name": "Eli Lilly",
-        "weight": 3.15,
-        "shares": 2259
-      },
-      {
-        "name": "Procter & Gamble",
-        "weight": 2.59,
-        "shares": 12549
-      },
-      {
-        "name": "Coca-Cola",
-        "weight": 2.12,
-        "shares": 18670
-      },
-      {
-        "name": "Philip Morris International Inc.",
-        "weight": 2.08,
-        "shares": 7909
-      },
-      {
-        "name": "Visa",
-        "weight": 2.05,
-        "shares": 4391
-      },
-      {
-        "name": "Linde",
-        "weight": 1.8,
-        "shares": 2476
-      },
-      {
-        "name": "Mastercard",
-        "weight": 1.58,
-        "shares": 2197
-      },
-      {
-        "name": "Caterpillar",
-        "weight": 1.51,
-        "shares": 1127
-      },
-      {
-        "name": "Netflix",
-        "weight": 1.35,
-        "shares": 10995
-      },
-      {
-        "name": "Roche Holding AG",
-        "weight": 1.16,
-        "shares": 1967
-      },
-      {
-        "name": "ASML Holding NV",
-        "weight": 1.11,
-        "shares": 500
-      },
-      {
-        "name": "ConocoPhillips",
-        "weight": 1.08,
-        "shares": 6484
-      },
-      {
-        "name": "Merck",
-        "weight": 1.05,
-        "shares": 6539
-      },
-      {
-        "name": "British American Tobacco PLC",
-        "weight": 1.0,
-        "shares": 11703
-      },
-      {
-        "name": "Newmont",
-        "weight": 0.95,
-        "shares": 5482
-      },
-      {
-        "name": "Altria Group",
-        "weight": 0.84,
-        "shares": 8495
-      },
-      {
-        "name": "Agnico Eagle Mines Ltd",
-        "weight": 0.75,
-        "shares": 2632
-      },
-      {
-        "name": "NextEra Energy",
-        "weight": 0.71,
-        "shares": 5210
-      },
-      {
-        "name": "Canadian Natural Resources Ltd",
-        "weight": 0.67,
-        "shares": 10280
-      },
-      {
-        "name": "Williams",
-        "weight": 0.66,
-        "shares": 6191
-      },
-      {
-        "name": "Gilead Sciences",
-        "weight": 0.64,
-        "shares": 3350
-      },
-      {
-        "name": "Novo Nordisk A/S",
-        "weight": 0.6,
-        "shares": 8773
-      },
-      {
-        "name": "Home Depot",
-        "weight": 0.58,
-        "shares": 1287
-      },
-      {
-        "name": "Iberdrola SA",
-        "weight": 0.56,
-        "shares": 16700
-      },
-      {
-        "name": "Barrick Mining Corp",
-        "weight": 0.56,
-        "shares": 8321
-      },
-      {
-        "name": "Amphenol",
-        "weight": 0.56,
-        "shares": 3145
-      },
-      {
-        "name": "Union Pacific",
-        "weight": 0.56,
-        "shares": 1468
-      },
-      {
-        "name": "EOG Resources, Inc.",
-        "weight": 0.55,
-        "shares": 2843
-      },
-      {
-        "name": "Applovin",
-        "weight": 0.52,
-        "shares": 760
-      },
-      {
-        "name": "Public Storage",
-        "weight": 0.49,
-        "shares": 1096
-      },
-      {
-        "name": "S&P Global",
-        "weight": 0.48,
-        "shares": 788
-      },
-      {
-        "name": "Wheaton Precious Metals Corp",
-        "weight": 0.47,
-        "shares": 2249
-      },
-      {
-        "name": "Southern",
-        "weight": 0.47,
-        "shares": 3474
-      },
-      {
-        "name": "Investor AB",
-        "weight": 0.47,
-        "shares": 8100
-      },
-      {
-        "name": "Constellation",
-        "weight": 0.47,
-        "shares": 1079
-      },
-      {
-        "name": "Cie Financiere Richemont SA",
-        "weight": 0.46,
-        "shares": 1600
-      },
-      {
-        "name": "VICI Properties",
-        "weight": 0.46,
-        "shares": 10955
-      },
-      {
-        "name": "Booking Holdings",
-        "weight": 0.45,
-        "shares": 1975
-      },
-      {
-        "name": "Moody's",
-        "weight": 0.45,
-        "shares": 697
-      },
-      {
-        "name": "National Grid plc",
-        "weight": 0.44,
-        "shares": 17400
-      },
-      {
-        "name": "American Tower",
-        "weight": 0.44,
-        "shares": 1705
-      },
-      {
-        "name": "Prologis",
-        "weight": 0.44,
-        "shares": 2118
-      },
-      {
-        "name": "Simon Property Group Inc.",
-        "weight": 0.42,
-        "shares": 1458
-      },
-      {
-        "name": "Illinois Tool Works Inc.",
-        "weight": 0.41,
-        "shares": 1120
-      },
-      {
-        "name": "Parker Hannifin",
-        "weight": 0.4,
-        "shares": 320
-      },
-      {
-        "name": "HERMES INTERNATIONAL",
-        "weight": 0.38,
-        "shares": 138
-      },
-      {
-        "name": "McDonald's",
-        "weight": 0.38,
-        "shares": 963
-      }
-    ],
     "2026-05-14": [
       {
         "name": "Alphabet - Class A Common Stock",
@@ -9054,8 +8777,290 @@
         "weight": 0.36,
         "shares": 1124
       }
+    ],
+    "2026-12-03": [
+      {
+        "name": "Apple",
+        "weight": 16.15,
+        "shares": 43163
+      },
+      {
+        "name": "MICROSOFT",
+        "weight": 10.49,
+        "shares": 20810
+      },
+      {
+        "name": "NVIDIA Corp",
+        "weight": 10.39,
+        "shares": 63923
+      },
+      {
+        "name": "ELI LILLY & CO",
+        "weight": 6.84,
+        "shares": 4557
+      },
+      {
+        "name": "BROADCOM LTD",
+        "weight": 5.37,
+        "shares": 14461
+      },
+      {
+        "name": "Alphabet INC-CL A",
+        "weight": 4.52,
+        "shares": 14347
+      },
+      {
+        "name": "Visa Inc",
+        "weight": 4.22,
+        "shares": 9091
+      },
+      {
+        "name": "Micron Technology Inc",
+        "weight": 3.44,
+        "shares": 4184
+      },
+      {
+        "name": "MINI-SP指數",
+        "weight": 3.2,
+        "shares": 8
+      },
+      {
+        "name": "Mastercard Inc",
+        "weight": 3.17,
+        "shares": 4406
+      },
+      {
+        "name": "AbbVie Inc",
+        "weight": 2.95,
+        "shares": 9578
+      },
+      {
+        "name": "Roche Holding AG",
+        "weight": 2.08,
+        "shares": 4011
+      },
+      {
+        "name": "Meta Platforms Inc",
+        "weight": 1.99,
+        "shares": 2946
+      },
+      {
+        "name": "Gilead Sciences",
+        "weight": 1.23,
+        "shares": 6633
+      },
+      {
+        "name": "The Procter & Gamble",
+        "weight": 1.2,
+        "shares": 6367
+      },
+      {
+        "name": "Coca-Cola Company",
+        "weight": 1.09,
+        "shares": 10652
+      },
+      {
+        "name": "Philip Morris",
+        "weight": 0.85,
+        "shares": 4178
+      },
+      {
+        "name": "Novo Nordisk A/S",
+        "weight": 0.83,
+        "shares": 18398
+      },
+      {
+        "name": "S&P Global Inc",
+        "weight": 0.8,
+        "shares": 1599
+      },
+      {
+        "name": "CATERPILLAR INC",
+        "weight": 0.8,
+        "shares": 1250
+      },
+      {
+        "name": "Prologis Inc",
+        "weight": 0.69,
+        "shares": 4988
+      },
+      {
+        "name": "AppLovin Corp",
+        "weight": 0.63,
+        "shares": 1463
+      },
+      {
+        "name": "ConocoPhillips",
+        "weight": 0.61,
+        "shares": 4112
+      },
+      {
+        "name": "Home Depot Inc/The",
+        "weight": 0.61,
+        "shares": 1599
+      },
+      {
+        "name": "Amphenol",
+        "weight": 0.58,
+        "shares": 6571
+      },
+      {
+        "name": "Altria Group Inc",
+        "weight": 0.57,
+        "shares": 6886
+      },
+      {
+        "name": "Investor AB",
+        "weight": 0.55,
+        "shares": 12619
+      },
+      {
+        "name": "Iberdrola SA",
+        "weight": 0.54,
+        "shares": 19440
+      },
+      {
+        "name": "Royal Caribbean Cruises Ltd",
+        "weight": 0.54,
+        "shares": 1495
+      },
+      {
+        "name": "The Williams Companies Inc",
+        "weight": 0.53,
+        "shares": 6608
+      },
+      {
+        "name": "NextEra Energy Inc",
+        "weight": 0.53,
+        "shares": 5595
+      },
+      {
+        "name": "Equinix Inc",
+        "weight": 0.53,
+        "shares": 487
+      },
+      {
+        "name": "Duke Energy Corp",
+        "weight": 0.52,
+        "shares": 3679
+      },
+      {
+        "name": "British American Tobacco PLC",
+        "weight": 0.52,
+        "shares": 8146
+      },
+      {
+        "name": "McDonald's",
+        "weight": 0.52,
+        "shares": 1700
+      },
+      {
+        "name": "THE SOUTHERN COMPANY",
+        "weight": 0.52,
+        "shares": 5032
+      },
+      {
+        "name": "Union Pacific Corp",
+        "weight": 0.52,
+        "shares": 1593
+      },
+      {
+        "name": "Simon Property Group Inc",
+        "weight": 0.51,
+        "shares": 2037
+      },
+      {
+        "name": "Public Storage",
+        "weight": 0.51,
+        "shares": 1399
+      },
+      {
+        "name": "American Electric Power Co Inc",
+        "weight": 0.51,
+        "shares": 3601
+      },
+      {
+        "name": "American Tower",
+        "weight": 0.51,
+        "shares": 2606
+      },
+      {
+        "name": "Linde PLC",
+        "weight": 0.5,
+        "shares": 872
+      },
+      {
+        "name": "Illinois Tool Works Inc",
+        "weight": 0.49,
+        "shares": 1600
+      },
+      {
+        "name": "Moody's Corp",
+        "weight": 0.49,
+        "shares": 947
+      },
+      {
+        "name": "EOG Resources",
+        "weight": 0.49,
+        "shares": 3042
+      },
+      {
+        "name": "Canadian Natural Resources Ltd",
+        "weight": 0.49,
+        "shares": 9673
+      },
+      {
+        "name": "Wheaton Precious Metals Corp",
+        "weight": 0.49,
+        "shares": 3296
+      },
+      {
+        "name": "Newmont Corporation",
+        "weight": 0.48,
+        "shares": 4003
+      },
+      {
+        "name": "TJX Cos Inc/The",
+        "weight": 0.47,
+        "shares": 3147
+      },
+      {
+        "name": "Agnico Eagle Mines Ltd",
+        "weight": 0.46,
+        "shares": 2369
+      },
+      {
+        "name": "Rio Tinto PLC",
+        "weight": 0.42,
+        "shares": 4870
+      },
+      {
+        "name": "HERMES INTERNATIONAL",
+        "weight": 0.41,
+        "shares": 273
+      },
+      {
+        "name": "BOOKING HOLDINGS INC",
+        "weight": 0.39,
+        "shares": 2469
+      },
+      {
+        "name": "Netflix",
+        "weight": 0.39,
+        "shares": 6113
+      },
+      {
+        "name": "Howmet Aerospace Inc",
+        "weight": 0.36,
+        "shares": 1459
+      },
+      {
+        "name": "Texas Pacific Land Corp",
+        "weight": 0.33,
+        "shares": 1124
+      }
     ]
   },
-  "lastUpdated": "2026-11-26",
-  "trailingYield": 5.54
+  "lastUpdated": "2026-12-03",
+  "trailingYield": 5.62
 }

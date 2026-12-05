@@ -7,20 +7,20 @@
   "managementFee": 1.15,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-04-25",
-  "fundSize": 10.4,
+  "fundSize": 10.04,
   "issuer": "街口投信",
-  "beneficiaryCount": 2151,
+  "beneficiaryCount": 2050,
   "description": null,
   "topHoldings": [
     {
       "name": "黃豆期貨",
-      "weight": 100.42,
-      "shares": 508,
+      "weight": 100.2,
+      "shares": 487,
       "foreignCode": "202701S",
-      "previousWeight": 100.03,
-      "weightChange": 0.39,
-      "previousShares": 497,
-      "sharesChange": 11
+      "previousWeight": 100.42,
+      "weightChange": -0.22,
+      "previousShares": 508,
+      "sharesChange": -21
     }
   ],
   "holdingsHistory": {
@@ -196,8 +196,15 @@
         "weight": 100.42,
         "shares": 508
       }
+    ],
+    "2026-12-03": [
+      {
+        "name": "黃豆期貨",
+        "weight": 100.2,
+        "shares": 487
+      }
     ]
   },
-  "lastUpdated": "2026-11-26",
+  "lastUpdated": "2026-12-03",
   "trailingYield": 0.0
 }
