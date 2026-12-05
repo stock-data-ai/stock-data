@@ -13,7 +13,8 @@
     "marketCap": 918532178.2,
     "pe": 7.54,
     "pb": 1.73,
-    "dividendYield": 6.79
+    "dividendYield": 6.79,
+    "dividendFrequency": "年"
   },
   "historical": {
     "annual": [
@@ -311,7 +312,19 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2025,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 3.0,
+        "stockDividend": 0.0,
+        "totalDividend": 3.0,
+        "payoutDate": "2026-03-27",
+        "periodRange": "2025-01-01~2025-12-31",
+        "status": "董事會決議"
+      }
+    ],
     "institutionalInvestors": null
   },
   "lastUpdated": "2026-12-05",
@@ -4043,5 +4056,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-05"
 }
