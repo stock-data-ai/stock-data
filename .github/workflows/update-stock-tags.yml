@@ -1,0 +1,164 @@
+name: Update Stock Tags｜更新選股標籤
+
+# finance_tools/scripts/generate_stock_tags.py → src/data/market/stock-tags.json（GitHub Pages 公開），
+# stock_map 前端（useStockTagsMap）直接讀 Pages 上這份。
+# 2026-12 起程式、排程、資料都在本 repo（以前程式在 stock_map：這裡要 clone 私有的 stock_map、
+# 在那邊跑、再把 public/stock-tags.json 推回去）。
+#
+# **不看時鐘，接在資料更新之後跑**（2026-10-28 起；原本 cron worker 台灣 15:30）。
+# 每天會變的標籤只有外資／投信買超，資料來自 daily-update（平日資料到齊才跑，約 18:30～21:00）；
+# 15:30 跑等於永遠拿昨天的三大法人。月營收、EPS、董監質押、美股財報各自的更新跑完也觸發一次。
+
+on:
+  workflow_run:
+    workflows:
+      - "Daily Update｜每日更新（市值＋三大法人）"
+      - "Weekly Financials Update (Sunday)｜財務報表更新（週日）"
+      - "Weekly Insider Holdings｜內部人持股（週六）"
+      - "Update US Financials｜美股財務更新"
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '更新模式'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - futures-only
+
+concurrency:
+  group: update-stock-tags
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    # 上游被取消（例如並行排隊被取代）就不跑；上游失敗仍跑——daily-update 常是「資料已寫入但整批判紅」
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # 最新一版（包含剛跑完的資料更新）。只取需要的資料夾：財報約 3,000 個 JSON。
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            .github/actions
+            finance_tools/scripts
+            src/data/layer3/company-financials
+            src/data/layer3/company-financials-us
+            src/data/market/stock-tags.json
+          sparse-checkout-cone-mode: false
+
+      - name: Fetch roster｜名單
+        uses: ./.github/actions/fetch-roster
+        with:
+          pat: ${{ secrets.STOCK_MAP_PAT }}
+
+      # 董監質押警示門檻只有 stock_map 那一份（網站多處共用），取來給腳本讀
+      - name: Fetch board-pledge threshold｜董監質押門檻
+        env:
+          PAT: ${{ secrets.STOCK_MAP_PAT }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: token $PAT" -H "Accept: application/vnd.github.v3.raw" \
+            "https://api.github.com/repos/CHIJUI0128/stock_map/contents/src/shared/constants/board-pledge.json?ref=publish_cloudflare" \
+            -o "$RUNNER_TEMP/board-pledge.json"
+          echo "BOARD_PLEDGE_FILE=$RUNNER_TEMP/board-pledge.json" >> "$GITHUB_ENV"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 腳本只用 Python 標準庫，無須安裝套件。讀本機財報約 10 秒。
+      - name: Update stock tags
+        run: |
+          set -o pipefail
+          if [ "${{ github.event.inputs.mode }}" = "futures-only" ]; then
+            python finance_tools/scripts/generate_stock_tags.py --futures-only 2>&1 | tee /tmp/tags.log
+          else
+            python finance_tools/scripts/generate_stock_tags.py 2>&1 | tee /tmp/tags.log
+          fi
+
+      - name: 執行摘要
+        if: always()
+        run: |
+          LOG=/tmp/tags.log
+          MODE="${{ github.event.inputs.mode || 'all' }}"
+          FUTURES=$(grep -oP 'Found \K\d+(?= stocks with futures)' "$LOG" 2>/dev/null | tail -1 || echo "—")
+          PROCESSED=$(grep -oP 'Done: \K\d+(?= processed)' "$LOG" 2>/dev/null | tail -1 || echo "—")
+          SKIPPED=$(grep -oP '\d+(?= skipped)' "$LOG" 2>/dev/null | tail -1 || echo "—")
+          CO_TAGS=$(grep -oP 'Companies with tags: \K\d+' "$LOG" 2>/dev/null | tail -1 || echo "—")
+          STATUS=$( [ "${{ job.status }}" = "success" ] && echo "✅ 成功" || echo "❌ 失敗" )
+          {
+            echo "## 個股標籤更新 — $(date -u +%Y-%m-%d)"
+            echo ""
+            echo "| 指標 | 值 |"
+            echo "|------|---|"
+            echo "| 更新模式 | $MODE |"
+            echo "| 期貨標的數 | $FUTURES |"
+            echo "| 處理公司數 | $PROCESSED |"
+            echo "| 跳過公司數 | $SKIPPED |"
+            echo "| 含標籤公司數 | $CO_TAGS |"
+            echo "| 狀態 | $STATUS |"
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/market/stock-tags.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "每日更新個股標籤 $(date +'%Y-%m-%d')"
+          # 淺層 clone 也能 pull --rebase；bot 同時在推別的檔案，重試三次
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            echo "Retry $i failed, sleeping..."
+            sleep $((i * 5))
+          done
+          echo "❌ 推送失敗"
+          exit 1
+
+  # 失敗立刻寄信（不再列入 23:00 健康檢查：這支不是定時班）
+  alert-failure:
+    needs: update
+    if: always() && needs.update.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: etf_Crawler
+
+      - name: Send alert email｜寄信
+        env:
+          AWS_SES_ACCESS_KEY_ID: ${{ secrets.AWS_SES_ACCESS_KEY_ID }}
+          AWS_SES_SECRET_ACCESS_KEY: ${{ secrets.AWS_SES_SECRET_ACCESS_KEY }}
+          AWS_SES_REGION: ${{ secrets.AWS_SES_REGION }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UPSTREAM: ${{ github.event.workflow_run.name || '手動執行' }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, 'etf_Crawler')
+          from notify_mail import send_mail
+          url, up = os.environ['RUN_URL'], os.environ['UPSTREAM']
+          body = (f'<p>個股標籤更新失敗（觸發來源：{up}），stock-tags.json 維持上一版。</p>'
+                  f'<p><a href="{url}">查看這次執行</a>，排除後手動重跑 update-stock-tags.yml。</p>')
+          if not send_mail('⚠️ 個股標籤更新失敗', body):
+              sys.exit(1)
+          PY

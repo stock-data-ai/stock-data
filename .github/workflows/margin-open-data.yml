@@ -1,0 +1,74 @@
+name: Margin Snapshot｜融資快照（開放資料）
+
+# finance_tools/domains/margin_open_data：證交所／櫃買個股融資＋上櫃月平均 → src/data/market/margin-open-data.json。
+# stock_map 的融資維持率（scripts/margin/update_daily.py，update-heatmap.yml 每一班）讀這份；正式推進在 06:10 早班，
+# 所以排在台北 05:45。13:45 是補班：早上證交所還沒換新（快照判定「還停在上一份」不寫）時，14:00 那班接得上。
+# 排程在 cron worker（cron/src/index.ts 的 CRON_MAP、cron/wrangler.toml），週二～週六（前一交易日的資料）。
+#
+# 端點只回最新一天：連續兩天都沒跑成，中間那天的融資進出補不回來（stock_map 會用今日餘額續推並警告）。
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: margin-open-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Update margin snapshot
+        run: |
+          set -o pipefail
+          uv run finance_tools/cli.py update-margin-snapshot 2>&1 | tee /tmp/margin.log
+
+      - name: 執行摘要
+        if: always()
+        run: |
+          {
+            echo "## 融資快照 — $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+            echo ''
+            echo '```'
+            cat /tmp/margin.log 2>/dev/null || echo '（無輸出）'
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/market/margin-open-data.json
+          if git diff --cached --quiet; then
+            echo "無變更（休市或還沒換新）"
+            exit 0
+          fi
+          git commit -m "data: 融資快照 $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+          # 有限重試＋失敗明確結束。這個檔只有這支在寫，不加 -X ours／theirs。
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::推送失敗三次，融資快照沒有發布"
+          exit 1

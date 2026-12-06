@@ -1,0 +1,90 @@
+name: Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）
+
+# finance_tools/market_events：抓取並累積五類台股市場事件到 src/data/market/events/。
+# 2026-12 從 stock_map 搬來；stock_map 的 update-insider-transfers.yml 在 09:15／19:15 讀這裡的結果
+# （補上停券回補天數）發布到網站 /live，所以**這支要在那之前跑完**。
+#
+# 排程在 cron worker（cron/src/index.ts 的 CRON_MAP、cron/wrangler.toml），台北 09:00／19:00。
+# 早班不跑停券與經營權（理由見 finance_tools/market_events/run.py）。
+#
+# **內部人申報與停券的端點只回最新一天，這支漏跑那天就補不回來**——失敗時當天內重跑：
+#   gh workflow run market-events.yml -R stock-data-ai/stock-data
+# 單項重跑：--only 不能從 dispatch 帶，請在本機跑 `uv run finance_tools/cli.py update-market-events --only <名稱>`。
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: market-events
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Verify parsers｜解析規則測試
+        run: uv run pytest finance_tools/tests/test_market_events.py -q
+
+      # 每份各自成敗：一份失敗只保留那份舊檔，其他照寫；有失敗這步就紅，但下面照樣 commit 成功的部分。
+      - name: Update market events
+        id: events
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          uv run finance_tools/cli.py update-market-events 2>&1 | tee /tmp/events.log
+
+      - name: 執行摘要
+        if: always()
+        run: |
+          {
+            echo "## 市場事件 — $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+            echo ''
+            echo '```'
+            cat /tmp/events.log 2>/dev/null || echo '（無輸出）'
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/market/events/
+          if git diff --cached --quiet; then
+            echo "無變更"
+            exit 0
+          fi
+          git commit -m "data: 市場事件 $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+          # 有限重試＋失敗明確結束。不加 -X ours／theirs：這些檔只有這支在寫，衝突代表有人同時動了它。
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::推送失敗三次，市場事件沒有發布（內部人申報與停券當天內要重跑，否則那天補不回來）"
+          exit 1
+
+      - name: Report failure
+        if: always() && steps.events.outcome == 'failure'
+        run: |
+          echo "::error::市場事件有項目失敗（見執行摘要最後一行）；失敗的那份保留上一版"
+          exit 1
