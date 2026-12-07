@@ -47,6 +47,11 @@ done
 # 訊息一律走 stderr：VS Code／Git Graph 的推送按鈕只顯示 stderr。
 exec 1>&2
 
+# 每月壓縮歷史後，手動開發的 main 會接不上：安全時自動備份＋更新成遠端最新版，並中止這次 push
+# （要推的東西已經不是你原本看到的那份，請確認後再推）；不安全時只提醒。說明見腳本檔頭。
+sh scripts/local/realign-after-squash.sh
+[ $? -eq 10 ] && { echo "   本機已更新成網路最新版，這次 push 先中止；確認後再推一次。"; exit 1; }
+
 # 從 stock_map 的終端機 push 時會帶著那邊的 VIRTUAL_ENV，uv 會警告並可能用錯環境。
 unset VIRTUAL_ENV
 
