@@ -14,10 +14,10 @@
     "marketCap": 1791123774.6000001,
     "pe": 0.0,
     "pb": 0.63,
-    "marginBalance": 1470,
-    "shortBalance": 0,
+    "marginBalance": 1640,
+    "shortBalance": 1,
     "dividendYield": 0.0,
-    "sblBalance": 1
+    "sblBalance": 5
   },
   "historical": {
     "annual": [
@@ -11830,6 +11830,14 @@
         "shortBuy": 0,
         "shortSell": 0,
         "shortBalance": 0
+      },
+      "2026-12-07": {
+        "marginBuy": 212,
+        "marginSell": 42,
+        "marginBalance": 1640,
+        "shortBuy": 0,
+        "shortSell": 1,
+        "shortBalance": 1
       }
     },
     "securitiesLending": {
@@ -13068,6 +13076,13 @@
       "2026-12-04": {
         "sblBalance": 1,
         "sblShortSales": 1,
+        "sblReturns": 0,
+        "sblAdjustments": 0,
+        "sblAvailable": 4
+      },
+      "2026-12-07": {
+        "sblBalance": 5,
+        "sblShortSales": 4,
         "sblReturns": 0,
         "sblAdjustments": 0,
         "sblAvailable": 4
