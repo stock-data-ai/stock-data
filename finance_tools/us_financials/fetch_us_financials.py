@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Fetch US stock financial data from Yahoo Finance (yfinance).
-Outputs to src/data/layer3/company-financials-us/{CODE}.json
+Fetch US / JP / KR stock financial data from Yahoo Finance (yfinance).
+Outputs to src/data/layer3/company-financials-{us,jp,kr}/{CODE}.json（代號用 stock_map 的寫法：NVDA、7203.JP、000660.KS）
 Same schema as company-financials/{code}.json. Monetary fields are raw USD.
 
 Non-USD companies (e.g. ASML/EUR): the reporting-currency figures are kept in each
@@ -12,7 +12,9 @@ Companies whose financialCurrency is TWD are skipped (already in company-financi
 
 Usage:
     uv run finance_tools/us_financials/fetch_us_financials.py ARM NVDA AAPL
-    uv run finance_tools/us_financials/fetch_us_financials.py --all-topics
+    uv run finance_tools/us_financials/fetch_us_financials.py --all-topics            # 美日韓全部
+    uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --market jp
+    uv run finance_tools/us_financials/fetch_us_financials.py 7203.JP 000660.KS
     uv run finance_tools/us_financials/fetch_us_financials.py --delay 2.0 ARM NVDA
 """
 
@@ -36,13 +38,48 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from finance_tools.core import merge_policy  # noqa: E402
 from finance_tools.core.file_manager import resolve_companies_all_path  # noqa: E402
-OUTPUT_DIR = PROJECT_ROOT / "src" / "data" / "layer3" / "company-financials-us"
+LAYER3 = PROJECT_ROOT / "src" / "data" / "layer3"
+OUTPUT_DIR = LAYER3 / "company-financials-us"
 
 #: 美股代號：大寫字母，允許一段連字號（BRK-B）。台股是 4 碼數字、日韓帶 .JP／.KS／.KQ。
 US_CODE_RE = re.compile(r"[A-Z]+(?:-[A-Z]+)?")
+#: 日股：4 碼，新式代號第 4 碼可以是字母（285A.JP）。韓股：6 碼，可含字母（0126Z0.KS）。
+JP_CODE_RE = re.compile(r"[0-9]{3}[0-9A-Z]\.JP")
+KR_CODE_RE = re.compile(r"[0-9A-Z]{6}\.K[SQ]")
 #: 美股名單下界（2026-09-11 實測 631）。低於此視為抓到殘缺名單——寧可整批失敗，
 #: 也不要拿半份名單去跑，更不能拿它去清檔。
 ROSTER_MIN_US = 400
+
+#: 各市場：代號格式、輸出目錄、名單下界（2026-12-08 實測 jp 244、kr 218，下界約六成）。
+#: 美股的輸出目錄由 `OUTPUT_DIR` 決定（測試會換掉它）。
+MARKETS = {
+    "us": {"re": US_CODE_RE, "dir": None, "min": ROSTER_MIN_US},
+    "jp": {"re": JP_CODE_RE, "dir": LAYER3 / "company-financials-jp", "min": 150},
+    "kr": {"re": KR_CODE_RE, "dir": LAYER3 / "company-financials-kr", "min": 130},
+}
+
+
+def output_dir(market: str) -> Path:
+    return MARKETS[market]["dir"] or OUTPUT_DIR
+
+
+def market_of(code: str):
+    """stock_map 代號 → 市場；不是美日韓（台股、指數）回 None。"""
+    for market, spec in MARKETS.items():
+        if spec["re"].fullmatch(code):
+            return market
+    return None
+
+
+def yahoo_tickers(code: str):
+    """stock_map 代號 → 要試的 Yahoo 代號（同 stock_map `yahooTickers`）。韓股 KS／KQ 標錯時換另一個試。"""
+    if code.endswith(".JP"):
+        return [f"{code[:-3]}.T"]
+    if code.endswith(".KS"):
+        return [code, f"{code[:-3]}.KQ"]
+    if code.endswith(".KQ"):
+        return [code, f"{code[:-3]}.KS"]
+    return [code]
 #: 清孤兒檔的上限，與台股 `prune_financials` 同一套：單次最多 max(20, 2%)，超過視為名單殘缺。
 PRUNE_MAX_RATIO = 0.02
 PRUNE_MIN_ABS = 20
@@ -132,6 +169,20 @@ def _to_usd(val, fx: float = 1.0):
 #: EPS 與各項 margin 不在這裡：EPS 一直是原幣（每股）、margin 是比率，都跟匯率無關。
 MONEY_FIELDS = ("revenue", "grossProfit", "operatingIncome", "netIncome")
 
+#: 2026-12-08 起多抓的金額欄位（同樣原幣在 `native`、美元每次重算）。來源沒給就**不寫這個鍵**，
+#: 不補 null，舊檔與沒資料的公司長相不變。
+#: **名稱、正負號、定義跟台股 `company-financials` 同名欄位一致**（stock_map `QuarterlyFinancialData`），
+#: 前端成長品質、財務健康等同一份元件四個市場共用，不另寫海外版：
+#:   capex 支出為負數、fcf＝ocf＋capex、incomeTax 費用為正數、inventory／accountsReceivable 是期末餘額。
+#: 台股沒有的三個（研發、期末現金、有息負債）用新名稱。
+EXTRA_MONEY_FIELDS = (
+    "preTaxIncome", "incomeTax", "researchAndDevelopment",  # 損益表
+    "ocf", "capex", "fcf",  # 現金流量表
+    "accountsReceivable", "inventory", "cashAndEquivalents", "totalDebt",  # 資產負債表（期末餘額）
+)
+#: 比率欄位（跟匯率無關，不在 native）：流動比率、負債比率（％，同台股）、存貨天數
+EXTRA_RATIO_FIELDS = ("currentRatio", "debtRatio", "inventoryDays")
+
 
 def _round(val):
     return None if val is None else round(val)
@@ -139,7 +190,9 @@ def _round(val):
 
 def _income_row(col):
     """一個期別的損益 → 紀錄（美元欄位先留空，由 `apply_fx` 填）。沒有營收就回 None。"""
-    revenue = _v(col, "Total Revenue")
+    # 2026-12-08 起 Yahoo 多數公司不再給 "Total Revenue"，只給 "Operating Revenue"；
+    # 沒有這個退路時整批公司都是 SKIP no financial data
+    revenue = _first_present(_v(col, "Total Revenue"), _v(col, "Operating Revenue"))
     if revenue is None:
         return None
     gross_profit = _v(col, "Gross Profit")
@@ -169,7 +222,73 @@ def apply_fx(rows, fx: float):
             continue
         for field in MONEY_FIELDS:
             row[field] = _to_usd(native.get(field), fx)
+        for field in EXTRA_MONEY_FIELDS:
+            if native.get(field) is not None:
+                row[field] = _to_usd(native[field], fx)
     return rows
+
+
+def _col_for(df, date):
+    """在另一張報表裡找同一個期末日的欄；沒有回 None。"""
+    if df is None or getattr(df, "empty", True):
+        return None
+    for col in df.columns:
+        if col.date() == date.date():
+            return df[col]
+    return None
+
+
+def _ratio(num, den):
+    return round(num / den * 100, 2) if num is not None and den else None
+
+
+def add_extras(row, date, income_col, cash_df, balance_df, period_days: float):
+    """把稅前淨利、所得稅、研發、現金流、資產負債表欄位補進一筆紀錄的 `native`，並算比率。"""
+    native = row["native"]
+    cf = _col_for(cash_df, date)
+    bs = _col_for(balance_df, date)
+    cv = (lambda k: _v(cf, k)) if cf is not None else (lambda k: None)
+    bv = (lambda k: _v(bs, k)) if bs is not None else (lambda k: None)
+    ocf = cv("Operating Cash Flow")
+    capex = cv("Capital Expenditure")
+    if capex is not None:
+        capex = -abs(capex)  # 支出為負數，同台股
+    found = {
+        "preTaxIncome": _v(income_col, "Pretax Income"),
+        "incomeTax": _v(income_col, "Tax Provision"),
+        "researchAndDevelopment": _v(income_col, "Research And Development"),
+        "ocf": ocf,
+        "capex": capex,
+        # 同台股定義 ocf＋capex；兩個有缺才退回 Yahoo 自己算的
+        "fcf": ocf + capex if ocf is not None and capex is not None else cv("Free Cash Flow"),
+        "accountsReceivable": _first_present(bv("Accounts Receivable"), bv("Receivables")),
+        "inventory": bv("Inventory"),
+        "cashAndEquivalents": _first_present(
+            bv("Cash And Cash Equivalents"), bv("Cash Cash Equivalents And Short Term Investments")),
+        "totalDebt": bv("Total Debt"),
+    }
+    for field, val in found.items():
+        if val is not None:
+            native[field] = _round(val)
+    ratios = {
+        "currentRatio": _ratio(bv("Current Assets"), bv("Current Liabilities")),  # 銀行沒有流動資產負債，不寫
+        "debtRatio": _ratio(bv("Total Liabilities Net Minority Interest"), bv("Total Assets")),
+    }
+    cost = _v(income_col, "Cost Of Revenue")
+    if native.get("inventory") and cost and cost > 0:
+        ratios["inventoryDays"] = round(native["inventory"] / cost * period_days, 1)
+    for field, val in ratios.items():
+        if val is not None:
+            row[field] = val
+    return row
+
+
+def _statement(ticker_obj, name):
+    """取報表；抓不到（例外）當作沒有，不讓附加欄位拖垮整家。"""
+    try:
+        return getattr(ticker_obj, name)
+    except Exception:
+        return None
 
 
 #: 期別標示的基準。`fiscal`＝公司自己的會計年度／季度（NVDA 2026/7 那季是 FY2027 Q2）。
@@ -219,11 +338,13 @@ def build_annual(ticker_obj, fye_month: int = 12):
     df = ticker_obj.income_stmt
     if df is None or df.empty:
         return []
+    cash_df, balance_df = _statement(ticker_obj, "cashflow"), _statement(ticker_obj, "balance_sheet")
 
     rows = []
     for col in df.columns:
         row = _income_row(df[col])
         if row is not None:
+            add_extras(row, col, df[col], cash_df, balance_df, 365)
             rows.append({"year": fiscal_period(col, fye_month)[0], "periodEnd": _period_end(col), **row})
 
     rows.sort(key=lambda x: x["year"], reverse=True)
@@ -250,11 +371,14 @@ def build_quarterly(ticker_obj, fye_month: int = 12):
     df = ticker_obj.quarterly_income_stmt
     if df is None or df.empty:
         return []
+    cash_df = _statement(ticker_obj, "quarterly_cashflow")
+    balance_df = _statement(ticker_obj, "quarterly_balance_sheet")
 
     rows = []
     for col in df.columns:
         row = _income_row(df[col])
         if row is not None:
+            add_extras(row, col, df[col], cash_df, balance_df, 91.25)
             fiscal_year, fiscal_quarter = fiscal_period(col, fye_month)
             rows.append({"year": fiscal_year, "quarter": fiscal_quarter, "periodEnd": _period_end(col), **row})
 
@@ -296,8 +420,10 @@ def build_output(code: str, ticker_obj):
     # 畫面標題寫「單季」，讀者會以為全部是同一季。
     period = quarterly[0] if quarterly else annual[0]
 
-    # marketCap from info is always in the trading currency (USD for US-listed)
-    market_cap = _to_usd(info.get("marketCap"))  # no fx — already USD
+    # marketCap 是交易幣別（美股 USD、日股 JPY、韓股 KRW），跟報表幣別不一定相同
+    trade_currency = info.get("currency") or "USD"
+    market_cap = _to_usd(info.get("marketCap"),
+                         fx if trade_currency == fin_currency else get_fx_rate(trade_currency))
 
     latest = {
         "year": period.get("year"),
@@ -333,7 +459,25 @@ def build_output(code: str, ticker_obj):
         # 這次換算用的匯率（1 單位 financialCurrency = ? USD）。合併時用它把舊年度一起重算。
         "fxRateToUSD": fx,
     }
+    next_earnings = next_earnings_date(ticker_obj)
+    if next_earnings:
+        result["nextEarningsDate"] = next_earnings
     return result, fx_note
+
+
+def next_earnings_date(ticker_obj):
+    """Yahoo 行事曆上的下次財報日（YYYY-MM-DD）；沒有或抓不到回 None。
+
+    Yahoo 給的多半是預估日（公司還沒宣布時用去年同期推），只能當「大約何時」看。
+    """
+    try:
+        cal = ticker_obj.calendar
+        dates = cal.get("Earnings Date") if isinstance(cal, dict) else None
+        if dates:
+            return min(dates).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    return None
 
 
 def merge_us_output(existing, fresh):
@@ -376,6 +520,12 @@ def merge_us_output(existing, fresh):
             old_hist.get("quarterly"), new_hist.get("quarterly"),
             key=lambda q: (q["year"], q["quarter"])),
     }
+    _carry_extras(old_hist.get("annual"), merged["historical"]["annual"], lambda a: a["year"])
+    _carry_extras(old_hist.get("quarterly"), merged["historical"]["quarterly"],
+                  lambda q: (q["year"], q["quarter"]))
+    if "nextEarningsDate" not in fresh:
+        # 這次沒抓到就拿掉舊的，不留可能已經過去的日期
+        merged.pop("nextEarningsDate", None)
     fx = fresh.get("fxRateToUSD")
     if fx:
         apply_fx(merged["historical"]["annual"], fx)
@@ -383,6 +533,24 @@ def merge_us_output(existing, fresh):
     fill_revenue_yoy(merged["historical"]["annual"])
     fill_quarterly_yoy(merged["historical"]["quarterly"])
     return merged
+
+
+def _carry_extras(old_rows, merged_rows, key):
+    """同一期這次沒抓到的附加欄位（現金流、資產負債表晚出或這次失敗），沿用舊紀錄的。"""
+    old_by_key = {key(r): r for r in old_rows or []}
+    for row in merged_rows or []:
+        old = old_by_key.get(key(row))
+        if not old or old is row:
+            continue
+        native, old_native = row.get("native"), old.get("native") or {}
+        if native is None:
+            continue
+        for field in EXTRA_MONEY_FIELDS:
+            if field not in native and old_native.get(field) is not None:
+                native[field] = old_native[field]
+        for field in EXTRA_RATIO_FIELDS:
+            if field not in row and field in old:
+                row[field] = old[field]
 
 
 def load_existing(path: Path):
@@ -399,6 +567,24 @@ def load_existing(path: Path):
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
         print(f" [既有檔損壞 {e}；改為整檔重建]", end="")
         return {}
+
+
+def load_roster(market: str):
+    """一個市場的名單：stock_map `companies-all.json` 裡該市場的代號（不含 ETF）。規則同 `load_us_roster`。"""
+    if market == "us":
+        return load_us_roster()
+    spec = MARKETS[market]
+    path = resolve_companies_all_path()
+    if path is None:
+        raise RuntimeError("找不到 companies-all.json。CI 應先執行 .github/actions/fetch-roster。")
+    with open(path, encoding="utf-8") as f:
+        roster = json.load(f)
+    codes = sorted(c for c, d in roster.items()
+                   if spec["re"].fullmatch(c) and not (d or {}).get("isETF"))
+    if len(codes) < spec["min"]:
+        raise RuntimeError(f"companies-all.json {market} 只有 {len(codes)} 檔（下界 {spec['min']}），"
+                           "疑似抓到殘缺檔，本次不處理任何公司。")
+    return codes
 
 
 def load_us_roster():
@@ -424,12 +610,14 @@ def load_us_roster():
     return codes
 
 
-def prune_orphans(roster_codes, dry_run: bool = False):
-    """刪掉不在名單上的美股財報檔（下市、移出所有題材、當初誤建的測試檔）。回傳被刪的代號。
+def prune_orphans(roster_codes, dry_run: bool = False, out_dir: Path = None):
+    """刪掉不在名單上的財報檔（下市、移出所有題材、當初誤建的測試檔）。回傳被刪的代號。
+    `out_dir` 是該市場的目錄，預設美股。
 
     與台股 `prune_financials` 同一個政策：不留墓碑、單次上限 max(20, 2%)，超過就整批不刪。
     """
-    on_disk = {p.name[:-5] for p in OUTPUT_DIR.glob("*.json")}
+    out_dir = out_dir or OUTPUT_DIR
+    on_disk = {p.name[:-5] for p in out_dir.glob("*.json")}
     orphans = sorted(on_disk - set(roster_codes))
     cap = max(PRUNE_MIN_ABS, int(len(on_disk) * PRUNE_MAX_RATIO))
     if len(orphans) > cap:
@@ -437,42 +625,37 @@ def prune_orphans(roster_codes, dry_run: bool = False):
         return []
     for code in orphans:
         if not dry_run:
-            (OUTPUT_DIR / f"{code}.json").unlink()
+            (out_dir / f"{code}.json").unlink()
         print(f"[prune] {'(dry-run) 會刪' if dry_run else '刪除'} {code}（不在 companies-all.json）")
     return orphans
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Fetch US stock financials → 億 USD JSON")
-    parser.add_argument("codes", nargs="*", help="US tickers (e.g. ARM NVDA AAPL)")
-    parser.add_argument("--all-topics", action="store_true",
-                        help="名單上所有美股（stock_map companies-all.json），並清掉不在名單上的舊檔")
-    parser.add_argument("--delay", type=float, default=1.5, help="Delay between requests (s)")
-    args = parser.parse_args()
+def fetch_one(code: str):
+    """抓一家；韓股 KS／KQ 標錯時換另一個試。回傳 (result, note)。"""
+    tickers = yahoo_tickers(code)
+    result, note = None, "no financial data"
+    for yt in tickers:
+        result, note = build_output(code, yf.Ticker(yt))
+        if result is not None or note != "no financial data":
+            break
+    return result, note
 
-    if args.all_topics:
-        codes = load_us_roster()
-        print(f"名單：companies-all.json 美股 {len(codes)} 檔")
-    elif args.codes:
-        codes = [c.upper() for c in args.codes]
-    else:
-        parser.print_help()
-        return
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+def run_market(market: str, codes, delay: float, all_topics: bool) -> int:
+    out_dir = output_dir(market)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     ok = skipped = errors = 0
     for i, code in enumerate(codes):
-        print(f"[{i+1}/{len(codes)}] {code} ...", end="", flush=True)
+        print(f"[{market} {i+1}/{len(codes)}] {code} ...", end="", flush=True)
         try:
-            t = yf.Ticker(code)
-            result, note = build_output(code, t)
+            result, note = fetch_one(code)
 
             if result is None:
                 print(f" SKIP {note}")
                 skipped += 1
             else:
-                out = OUTPUT_DIR / f"{code}.json"
+                out = out_dir / f"{code}.json"
                 write_json_atomic(out, merge_us_output(load_existing(out), result))
                 rev = result["latest"].get("revenue")
                 gm = result["latest"].get("grossMargin")
@@ -486,27 +669,67 @@ def main():
             errors += 1
 
         if i + 1 < len(codes):
-            time.sleep(args.delay)
+            time.sleep(delay)
 
-    print(f"\nDone: {ok} saved, {skipped} skipped, {errors} errors → {OUTPUT_DIR}")
+    print(f"\nDone [{market}]: {ok} saved, {skipped} skipped, {errors} errors → {out_dir}")
 
-    # 一檔都沒寫成卻回報成功，等於 CI 永遠綠燈、沒有人會知道美股資料停更了。
+    # 一檔都沒寫成卻回報成功，等於 CI 永遠綠燈、沒有人會知道資料停更了。
     # `skipped` 是正常的（TWD 報表由台股管線負責、或該檔真的沒有財報），
     # 所以判準是「有東西要處理，卻一個都沒成功」。
     if codes and ok == 0:
-        print(f"FAILED: {len(codes)} 檔都沒有寫入（skipped {skipped} / errors {errors}）")
+        print(f"FAILED [{market}]: {len(codes)} 檔都沒有寫入（skipped {skipped} / errors {errors}）")
         return 1
 
     # 名單模式才清孤兒：手動指定幾檔時，其餘的檔不在 codes 裡是正常的。
     # 放在「至少有寫成」之後——整批失敗時不動任何既有檔。
-    if args.all_topics:
-        prune_orphans(codes)
+    if all_topics:
+        prune_orphans(codes, out_dir=out_dir)
 
     if errors > len(codes) * MAX_ERROR_RATIO:
-        print(f"FAILED: {errors}/{len(codes)} 檔抓取失敗，超過 {MAX_ERROR_RATIO:.0%}"
+        print(f"FAILED [{market}]: {errors}/{len(codes)} 檔抓取失敗，超過 {MAX_ERROR_RATIO:.0%}"
               "（已成功的照常寫入，但這不是正常的零星失敗）")
         return 1
     return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Fetch US / JP / KR financials → JSON")
+    parser.add_argument("codes", nargs="*", help="stock_map 代號（NVDA、7203.JP、000660.KS）")
+    parser.add_argument("--all-topics", action="store_true",
+                        help="名單上所有公司（stock_map companies-all.json），並清掉不在名單上的舊檔")
+    parser.add_argument("--market", choices=sorted(MARKETS), action="append",
+                        help="只跑這些市場（可重複）；預設美日韓全部。只對 --all-topics 有效")
+    parser.add_argument("--delay", type=float, default=1.5, help="Delay between requests (s)")
+    args = parser.parse_args()
+
+    status = 0
+    if args.all_topics:
+        # 一個市場名單殘缺只停那個市場，其他市場照跑；最後回非零
+        by_market = {}
+        for m in args.market or list(MARKETS):
+            try:
+                by_market[m] = load_roster(m)
+                print(f"名單：companies-all.json {m} {len(by_market[m])} 檔")
+            except RuntimeError as e:
+                print(f"FAILED [{m}]: {e}")
+                status = 1
+    elif args.codes:
+        by_market = {}
+        for raw in args.codes:
+            code = raw.upper()
+            market = market_of(code)
+            if market is None:
+                print(f"略過 {code}：不是美日韓代號")
+                continue
+            by_market.setdefault(market, []).append(code)
+    else:
+        parser.print_help()
+        return
+
+    # 一個市場失敗不擋其他市場；最後有任何一個失敗就回非零
+    for market, codes in by_market.items():
+        status |= run_market(market, codes, args.delay, args.all_topics)
+    return status
 
 
 if __name__ == "__main__":
