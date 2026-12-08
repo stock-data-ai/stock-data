@@ -172,3 +172,35 @@ def test_merge_keeps_old_extras_when_this_run_missed_them():
     assert row["native"] == {"revenue": 11, "inventory": 5} and row["inventory"] == 5
     assert row["inventoryDays"] == 40.0
     assert "nextEarningsDate" not in q, "這次沒抓到財報日就不留舊日期"
+
+
+# ── 每週只抓到期的（2026-12-09）──────────────────────────────────────────
+
+
+def _write(tmp_path, code, data):
+    (tmp_path / f"{code}.json").write_text(json.dumps(data), encoding="utf-8")
+    return tmp_path / f"{code}.json"
+
+
+def test_is_due_rules(tmp_path):
+    from datetime import date
+    today = date(2026, 12, 9)
+    q = lambda end: {"historical": {"quarterly": [{"year": 2026, "quarter": 3, "periodEnd": end}]}}  # noqa: E731
+    assert us.is_due(tmp_path / "NEW.json", today) == (True, "新公司")
+    assert us.is_due(_write(tmp_path, "FRESH", q("2026-09-30")), today)[0] is False, "季末 70 天、財報日還沒到：不抓"
+    assert us.is_due(_write(tmp_path, "STALE", q("2026-06-30")), today)[0] is True, "季末 162 天還沒下一季：抓"
+    assert us.is_due(_write(tmp_path, "DATE", {**q("2026-09-30"), "nextEarningsDate": "2026-12-08"}), today)[0] is True
+    assert us.is_due(_write(tmp_path, "LATER", {**q("2026-09-30"), "nextEarningsDate": "2027-02-04"}), today)[0] is False
+    assert us.is_due(_write(tmp_path, "ANNUAL", {"historical": {"annual": [{"year": 2026, "periodEnd": "2026-03-31"}]}}), today)[0] is False
+    assert us.is_due(_write(tmp_path, "OLDANN", {"historical": {"annual": [{"year": 2025, "periodEnd": "2025-06-30"}]}}), today)[0] is True
+    (tmp_path / "BROKEN.json").write_text("{", encoding="utf-8")
+    assert us.is_due(tmp_path / "BROKEN.json", today) == (True, "檔案讀不回來")
+
+
+def test_due_only_still_prunes_against_the_full_roster(tmp_path, monkeypatch):
+    """只抓到期的那幾家時，清孤兒仍要用完整名單——否則沒到期的全被當孤兒刪掉。"""
+    monkeypatch.setattr(us, "OUTPUT_DIR", tmp_path)
+    for code in ("AAPL", "JPM", "GONE"):
+        (tmp_path / f"{code}.json").write_text("{}")
+    assert us.run_market("us", [], 0, True, roster=["AAPL", "JPM"]) == 0
+    assert sorted(p.stem for p in tmp_path.glob("*.json")) == ["AAPL", "JPM"]

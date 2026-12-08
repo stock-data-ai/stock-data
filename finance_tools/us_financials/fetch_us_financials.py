@@ -14,6 +14,7 @@ Usage:
     uv run finance_tools/us_financials/fetch_us_financials.py ARM NVDA AAPL
     uv run finance_tools/us_financials/fetch_us_financials.py --all-topics            # 美日韓全部
     uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --market jp
+    uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --due-only   # 只抓該更新的（每週）
     uv run finance_tools/us_financials/fetch_us_financials.py 7203.JP 000660.KS
     uv run finance_tools/us_financials/fetch_us_financials.py --delay 2.0 ARM NVDA
 """
@@ -641,7 +642,64 @@ def fetch_one(code: str):
     return result, note
 
 
-def run_market(market: str, codes, delay: float, all_topics: bool) -> int:
+#: 最新一季的季末超過這麼多天、還沒有下一季，就算「該抓了」。一季約 91 天，
+#: 沒有公司會在新一季結束 4 天內就公布，所以 95 天前不會白抓；之後到新一季進來前每週都抓。
+STALE_QUARTER_DAYS = 95
+#: 只有年報的公司（部分半年報、年報制的海外公司）：年度結束超過這麼多天才算該抓。
+STALE_ANNUAL_DAYS = 365 + 95
+
+
+def _days_since(date_str, today) -> int:
+    try:
+        return (today - datetime.strptime(date_str, "%Y-%m-%d").date()).days
+    except (TypeError, ValueError):
+        return 10**6  # 沒有日期或格式壞了：當成很久以前，抓
+
+
+def is_due(path: Path, today) -> tuple[bool, str]:
+    """這家這週該不該抓（`--due-only`）。回傳 (要不要, 原因)。
+
+    該抓：沒有檔、檔讀不回來、Yahoo 行事曆上的財報日已經到了、最新一季的季末已超過
+    `STALE_QUARTER_DAYS`（下一季該出了還沒進來）。其餘這週不抓，等每月全量重抓更新市值與本益比。
+    """
+    if not path.exists():
+        return True, "新公司"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return True, "檔案讀不回來"
+    next_date = data.get("nextEarningsDate")
+    if next_date and _days_since(next_date, today) >= 0:
+        return True, f"財報日 {next_date} 已到"
+    hist = data.get("historical") or {}
+    quarterly = hist.get("quarterly") or []
+    if quarterly:
+        latest_end = max((q.get("periodEnd") or "") for q in quarterly)
+        if _days_since(latest_end, today) > STALE_QUARTER_DAYS:
+            return True, f"最新一季 {latest_end} 之後還沒進來"
+        return False, ""
+    annual = hist.get("annual") or []
+    latest_end = max(((a.get("periodEnd") or "") for a in annual), default="")
+    if _days_since(latest_end, today) > STALE_ANNUAL_DAYS:
+        return True, f"最新年度 {latest_end or '—'} 之後還沒進來"
+    return False, ""
+
+
+def due_codes(codes, out_dir: Path, today):
+    """名單裡這週該抓的；印出各原因的家數。"""
+    picked, reasons = [], {}
+    for code in codes:
+        due, why = is_due(out_dir / f"{code}.json", today)
+        if due:
+            picked.append(code)
+            key = why.split(" ")[0] if why.startswith(("財報日", "最新")) else why
+            reasons[key] = reasons.get(key, 0) + 1
+    print(f"  到期 {len(picked)}/{len(codes)} 檔：" + ("、".join(f"{k} {v}" for k, v in reasons.items()) or "無"))
+    return picked
+
+
+def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) -> int:
+    """抓 `codes`；`roster` 是完整名單（清孤兒用，只抓到期的時候 codes 只是其中一部分）。"""
     out_dir = output_dir(market)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -683,7 +741,7 @@ def run_market(market: str, codes, delay: float, all_topics: bool) -> int:
     # 名單模式才清孤兒：手動指定幾檔時，其餘的檔不在 codes 裡是正常的。
     # 放在「至少有寫成」之後——整批失敗時不動任何既有檔。
     if all_topics:
-        prune_orphans(codes, out_dir=out_dir)
+        prune_orphans(roster if roster is not None else codes, out_dir=out_dir)
 
     if errors > len(codes) * MAX_ERROR_RATIO:
         print(f"FAILED [{market}]: {errors}/{len(codes)} 檔抓取失敗，超過 {MAX_ERROR_RATIO:.0%}"
@@ -699,17 +757,22 @@ def main():
                         help="名單上所有公司（stock_map companies-all.json），並清掉不在名單上的舊檔")
     parser.add_argument("--market", choices=sorted(MARKETS), action="append",
                         help="只跑這些市場（可重複）；預設美日韓全部。只對 --all-topics 有效")
+    parser.add_argument("--due-only", action="store_true",
+                        help="只抓該更新的（新公司、財報日已到、最新一季過期），見 is_due。只對 --all-topics 有效")
     parser.add_argument("--delay", type=float, default=1.5, help="Delay between requests (s)")
     args = parser.parse_args()
 
     status = 0
+    rosters = {}
     if args.all_topics:
         # 一個市場名單殘缺只停那個市場，其他市場照跑；最後回非零
         by_market = {}
         for m in args.market or list(MARKETS):
             try:
-                by_market[m] = load_roster(m)
-                print(f"名單：companies-all.json {m} {len(by_market[m])} 檔")
+                rosters[m] = load_roster(m)
+                print(f"名單：companies-all.json {m} {len(rosters[m])} 檔")
+                by_market[m] = (due_codes(rosters[m], output_dir(m), datetime.now(tz=timezone.utc).date())
+                                if args.due_only else rosters[m])
             except RuntimeError as e:
                 print(f"FAILED [{m}]: {e}")
                 status = 1
@@ -728,7 +791,7 @@ def main():
 
     # 一個市場失敗不擋其他市場；最後有任何一個失敗就回非零
     for market, codes in by_market.items():
-        status |= run_market(market, codes, args.delay, args.all_topics)
+        status |= run_market(market, codes, args.delay, args.all_topics, rosters.get(market))
     return status
 
 

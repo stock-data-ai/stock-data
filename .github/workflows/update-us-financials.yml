@@ -7,6 +7,12 @@ on:
         description: '指定代號（空白=美日韓全量，多個用空格分隔，e.g. ARM NVDA 7203.JP 000660.KS）'
         required: false
         default: ''
+      mode:
+        description: 'auto＝每月第一個週一全量、其他週只抓到期的；full＝全部；due＝只抓到期的'
+        required: false
+        default: 'auto'
+        type: choice
+        options: [auto, full, due]
 
 permissions:
   contents: write
@@ -44,8 +50,18 @@ jobs:
       - name: Fetch US / JP / KR financials
         run: |
           set -o pipefail
+          # 財報一季才變一次，各公司公布日分散在約 6 週：每週只抓「到期」的（新公司、財報日已到、
+          # 最新一季過期，見 is_due），每月第一個週一全部重抓一次，更新市值、本益比與 Yahoo 事後修正。
+          # cron 每週一觸發不帶 inputs，mode 空白＝auto。
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ] || [ "$MODE" = auto ]; then
+            if [ "$(date -u +%-d)" -le 7 ]; then MODE=full; else MODE=due; fi
+          fi
+          echo "mode=$MODE"
           if [ -n "${{ github.event.inputs.codes }}" ]; then
             uv run finance_tools/us_financials/fetch_us_financials.py ${{ github.event.inputs.codes }} 2>&1 | tee /tmp/run.log
+          elif [ "$MODE" = due ]; then
+            uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --due-only --delay 1.5 2>&1 | tee /tmp/run.log
           else
             uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --delay 1.5 2>&1 | tee /tmp/run.log
           fi
