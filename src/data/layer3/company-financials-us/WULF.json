@@ -9,10 +9,10 @@
     "grossMargin": 66.96,
     "operatingMargin": -98.65,
     "netMargin": 931.28,
-    "eps": 0.03,
+    "eps": null,
     "pe": null,
-    "pb": 6.35,
-    "marketCap": 5531783168
+    "pb": 6.08,
+    "marketCap": 5293560832
   },
   "historical": {
     "annual": [
@@ -23,7 +23,7 @@
         "grossProfit": 85792000,
         "operatingIncome": -170309000,
         "netIncome": -661416000,
-        "eps": -1.66,
+        "eps": null,
         "grossMargin": 50.93,
         "operatingMargin": -101.1,
         "netMargin": -392.64,
@@ -31,9 +31,27 @@
           "revenue": 168455000,
           "grossProfit": 85792000,
           "operatingIncome": -170309000,
-          "netIncome": -661416000
+          "netIncome": -661416000,
+          "preTaxIncome": -657210000,
+          "incomeTax": 76000,
+          "ocf": -123180000,
+          "capex": -1060189000,
+          "fcf": -1183369000,
+          "accountsReceivable": 1212000,
+          "cashAndEquivalents": 3266389000,
+          "totalDebt": 5195726000
         },
-        "revenueYoY": 20.3
+        "currentRatio": 200.38,
+        "debtRatio": 97.86,
+        "revenueYoY": 20.3,
+        "preTaxIncome": -657210000,
+        "incomeTax": 76000,
+        "ocf": -123180000,
+        "capex": -1060189000,
+        "fcf": -1183369000,
+        "accountsReceivable": 1212000,
+        "cashAndEquivalents": 3266389000,
+        "totalDebt": 5195726000
       },
       {
         "year": 2024,
@@ -42,7 +60,7 @@
         "grossProfit": 77443000,
         "operatingIncome": -60592000,
         "netIncome": -72418000,
-        "eps": -0.21,
+        "eps": null,
         "grossMargin": 55.3,
         "operatingMargin": -43.26,
         "netMargin": -51.71,
@@ -50,9 +68,27 @@
           "revenue": 140051000,
           "grossProfit": 77443000,
           "operatingIncome": -60592000,
-          "netIncome": -72418000
+          "netIncome": -72418000,
+          "preTaxIncome": -98383000,
+          "incomeTax": 0,
+          "ocf": -24422000,
+          "capex": -267940000,
+          "fcf": -292362000,
+          "accountsReceivable": 475000,
+          "cashAndEquivalents": 274065000,
+          "totalDebt": 491248000
         },
-        "revenueYoY": 102.3
+        "currentRatio": 542.83,
+        "debtRatio": 68.96,
+        "revenueYoY": 102.3,
+        "preTaxIncome": -98383000,
+        "incomeTax": 0,
+        "ocf": -24422000,
+        "capex": -267940000,
+        "fcf": -292362000,
+        "accountsReceivable": 475000,
+        "cashAndEquivalents": 274065000,
+        "totalDebt": 491248000
       },
       {
         "year": 2023,
@@ -61,7 +97,7 @@
         "grossProfit": 41914000,
         "operatingIncome": -28343000,
         "netIncome": -73421000,
-        "eps": -0.35,
+        "eps": null,
         "grossMargin": 60.54,
         "operatingMargin": -40.94,
         "netMargin": -106.06,
@@ -69,9 +105,27 @@
           "revenue": 69229000,
           "grossProfit": 41914000,
           "operatingIncome": -28343000,
-          "netIncome": -73421000
+          "netIncome": -73421000,
+          "preTaxIncome": -64002000,
+          "incomeTax": 0,
+          "ocf": 4263000,
+          "capex": -75168000,
+          "fcf": -70905000,
+          "accountsReceivable": 1001000,
+          "cashAndEquivalents": 54439000,
+          "totalDebt": 124468000
         },
-        "revenueYoY": 360.5
+        "currentRatio": 40.47,
+        "debtRatio": 41.16,
+        "revenueYoY": 360.5,
+        "preTaxIncome": -64002000,
+        "incomeTax": 0,
+        "ocf": 4263000,
+        "capex": -75168000,
+        "fcf": -70905000,
+        "accountsReceivable": 1001000,
+        "cashAndEquivalents": 54439000,
+        "totalDebt": 124468000
       },
       {
         "year": 2022,
@@ -80,7 +134,7 @@
         "grossProfit": 3950000,
         "operatingIncome": -42857000,
         "netIncome": -90791000,
-        "eps": -0.82,
+        "eps": null,
         "grossMargin": 26.28,
         "operatingMargin": -285.09,
         "netMargin": -603.94,
@@ -88,8 +142,26 @@
           "revenue": 15033000,
           "grossProfit": 3950000,
           "operatingIncome": -42857000,
-          "netIncome": -90791000
-        }
+          "netIncome": -90791000,
+          "preTaxIncome": -70478000,
+          "incomeTax": -256000,
+          "ocf": -34066000,
+          "capex": -72857000,
+          "fcf": -106923000,
+          "accountsReceivable": 0,
+          "cashAndEquivalents": 1279000,
+          "totalDebt": 129310000
+        },
+        "currentRatio": 11.22,
+        "debtRatio": 62.93,
+        "preTaxIncome": -70478000,
+        "incomeTax": -256000,
+        "ocf": -34066000,
+        "capex": -72857000,
+        "fcf": -106923000,
+        "accountsReceivable": 0,
+        "cashAndEquivalents": 1279000,
+        "totalDebt": 129310000
       }
     ],
     "quarterly": [
@@ -101,7 +173,7 @@
         "grossProfit": 51042000,
         "operatingIncome": -75198000,
         "netIncome": 709912000,
-        "eps": 0.03,
+        "eps": null,
         "grossMargin": 66.96,
         "operatingMargin": -98.65,
         "netMargin": 931.28,
@@ -109,9 +181,27 @@
           "revenue": 76230000,
           "grossProfit": 51042000,
           "operatingIncome": -75198000,
-          "netIncome": 709912000
+          "netIncome": 709912000,
+          "preTaxIncome": 615060000,
+          "incomeTax": 28000,
+          "ocf": -24648000,
+          "capex": -852274000,
+          "fcf": -876922000,
+          "accountsReceivable": 17000000,
+          "cashAndEquivalents": 1602127000,
+          "totalDebt": 5258395000
         },
-        "revenueYoY": 50.7
+        "currentRatio": 96.84,
+        "debtRatio": 89.32,
+        "revenueYoY": 50.7,
+        "preTaxIncome": 615060000,
+        "incomeTax": 28000,
+        "ocf": -24648000,
+        "capex": -852274000,
+        "fcf": -876922000,
+        "accountsReceivable": 17000000,
+        "cashAndEquivalents": 1602127000,
+        "totalDebt": 5258395000
       },
       {
         "year": 2026,
@@ -121,7 +211,7 @@
         "grossProfit": 32367000,
         "operatingIncome": -140051000,
         "netIncome": -939917000,
-        "eps": -1.94,
+        "eps": null,
         "grossMargin": 72.3,
         "operatingMargin": -312.84,
         "netMargin": -2099.58,
@@ -129,8 +219,26 @@
           "revenue": 44767000,
           "grossProfit": 32367000,
           "operatingIncome": -140051000,
-          "netIncome": -939917000
+          "netIncome": -939917000,
+          "preTaxIncome": -929736000,
+          "incomeTax": 28000,
+          "ocf": -136709000,
+          "capex": -855560000,
+          "fcf": -992269000,
+          "accountsReceivable": 13202000,
+          "cashAndEquivalents": 2619191000,
+          "totalDebt": 5236724000
         },
+        "currentRatio": 74.56,
+        "debtRatio": 98.17,
+        "preTaxIncome": -929736000,
+        "incomeTax": 28000,
+        "ocf": -136709000,
+        "capex": -855560000,
+        "fcf": -992269000,
+        "accountsReceivable": 13202000,
+        "cashAndEquivalents": 2619191000,
+        "totalDebt": 5236724000,
         "revenueYoY": -6.0
       },
       {
@@ -141,7 +249,7 @@
         "grossProfit": 31651000,
         "operatingIncome": -136445000,
         "netIncome": -427634000,
-        "eps": -1.01,
+        "eps": null,
         "grossMargin": 93.06,
         "operatingMargin": -401.17,
         "netMargin": -1257.3,
@@ -149,8 +257,26 @@
           "revenue": 34012000,
           "grossProfit": 31651000,
           "operatingIncome": -136445000,
-          "netIncome": -427634000
-        }
+          "netIncome": -427634000,
+          "preTaxIncome": -416127000,
+          "incomeTax": 28000,
+          "ocf": -17591000,
+          "capex": -522954000,
+          "fcf": -540545000,
+          "accountsReceivable": 5604000,
+          "cashAndEquivalents": 2629995000,
+          "totalDebt": 5314067000
+        },
+        "currentRatio": 120.23,
+        "debtRatio": 101.11,
+        "preTaxIncome": -416127000,
+        "incomeTax": 28000,
+        "ocf": -17591000,
+        "capex": -522954000,
+        "fcf": -540545000,
+        "accountsReceivable": 5604000,
+        "cashAndEquivalents": 2629995000,
+        "totalDebt": 5314067000
       },
       {
         "year": 2025,
@@ -168,8 +294,26 @@
           "revenue": 35836000,
           "grossProfit": 16943000,
           "operatingIncome": -86634000,
-          "netIncome": -126578000
-        }
+          "netIncome": -126578000,
+          "preTaxIncome": -122372000,
+          "incomeTax": 76000,
+          "ocf": -88171000,
+          "capex": -614990000,
+          "fcf": -703161000,
+          "accountsReceivable": 1212000,
+          "cashAndEquivalents": 3266389000,
+          "totalDebt": 5195726000
+        },
+        "currentRatio": 200.38,
+        "debtRatio": 97.86,
+        "preTaxIncome": -122372000,
+        "incomeTax": 76000,
+        "ocf": -88171000,
+        "capex": -614990000,
+        "fcf": -703161000,
+        "accountsReceivable": 1212000,
+        "cashAndEquivalents": 3266389000,
+        "totalDebt": 5195726000
       },
       {
         "year": 2025,
@@ -179,7 +323,7 @@
         "grossProfit": 33455000,
         "operatingIncome": -14226000,
         "netIncome": -455050000,
-        "eps": -1.13,
+        "eps": null,
         "grossMargin": 66.15,
         "operatingMargin": -28.13,
         "netMargin": -899.7,
@@ -187,8 +331,26 @@
           "revenue": 50578000,
           "grossProfit": 33455000,
           "operatingIncome": -14226000,
-          "netIncome": -455050000
-        }
+          "netIncome": -455050000,
+          "preTaxIncome": -455050000,
+          "incomeTax": 0,
+          "ocf": -36686000,
+          "capex": -231570000,
+          "fcf": -268256000,
+          "accountsReceivable": 3506000,
+          "cashAndEquivalents": 711315000,
+          "totalDebt": 1085265000
+        },
+        "currentRatio": 103.29,
+        "debtRatio": 89.92,
+        "preTaxIncome": -455050000,
+        "incomeTax": 0,
+        "ocf": -36686000,
+        "capex": -231570000,
+        "fcf": -268256000,
+        "accountsReceivable": 3506000,
+        "cashAndEquivalents": 711315000,
+        "totalDebt": 1085265000
       },
       {
         "year": 2025,
@@ -211,11 +373,12 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-09",
   "dataQuality": "medium",
   "dataSource": "yahoo-finance",
   "financialCurrency": "USD",
   "fxRateToUSD": 1.0,
   "periodBasis": "fiscal",
-  "fiscalYearEndMonth": 12
+  "fiscalYearEndMonth": 12,
+  "nextEarningsDate": "2027-02-25"
 }
