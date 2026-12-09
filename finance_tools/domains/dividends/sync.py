@@ -90,6 +90,14 @@ def to_records(rows: List[Dict]) -> List[Dict]:
                "totalDividend": round(cash + stock, 4),
                "exDividendDate": _day(r.get("CashExDividendTradingDate")) or _day(r.get("StockExDividendTradingDate")),
                "payoutDate": _day(r.get("CashDividendPaymentDate"))}
+        old = by_key.get((year, period))
+        # 同一期現金、股票分兩列（富邦金 113 年：7/1 除息 4.25 元、9/25 除權配股）：合併成一筆。
+        # 兩列都有現金是更正重報，取後面那列
+        if old and (old["cashDividend"] > 0) != (cash > 0):
+            cash_row = old if old["cashDividend"] > 0 else rec
+            rec = {**cash_row, "cashDividend": old["cashDividend"] + cash,
+                   "stockDividend": round(old["stockDividend"] + stock, 4),
+                   "totalDividend": round(old["cashDividend"] + cash + old["stockDividend"] + stock, 4)}
         by_key[(year, period)] = rec
     return sorted(by_key.values(), key=lambda d: (d["year"], d["sequence"]), reverse=True)
 
