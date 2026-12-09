@@ -155,10 +155,15 @@ def test_bank_without_current_items_has_no_current_ratio():
     assert "currentRatio" not in row and row["debtRatio"] == 90.0
 
 
-def test_operating_revenue_fallback():
-    """2026-12-08：Yahoo 不再給 Total Revenue，只給 Operating Revenue。"""
-    row = us._income_row(_col({"Operating Revenue": 1000.0, "Gross Profit": 400.0}))
-    assert row is not None and row["native"]["revenue"] == 1000
+def test_revenue_fallback_order():
+    """2026-12-08 起 Yahoo 不給 Total Revenue。毛利＋成本優先；Operating Revenue 只是部分營收，最後才用。"""
+    # HLT 2026Q3 實際：Operating Revenue 12.9 億、毛利 11.0、成本 22.2；SEC 總營收 33.2 億
+    hlt = us._income_row(_col({"Operating Revenue": 12.9e8, "Gross Profit": 11.0e8, "Cost Of Revenue": 22.2e8}))
+    assert hlt["native"]["revenue"] == 33.2e8 and hlt["grossMargin"] == round(11.0 / 33.2 * 100, 2)
+    total = us._income_row(_col({"Total Revenue": 50.0, "Operating Revenue": 10.0, "Gross Profit": 20.0, "Cost Of Revenue": 30.0}))
+    assert total["native"]["revenue"] == 50
+    bank = us._income_row(_col({"Operating Revenue": 1000.0}))
+    assert bank["native"]["revenue"] == 1000, "沒有毛利或成本（銀行）才用 Operating Revenue"
 
 
 def test_merge_keeps_old_extras_when_this_run_missed_them():

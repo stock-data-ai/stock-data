@@ -191,12 +191,18 @@ def _round(val):
 
 def _income_row(col):
     """一個期別的損益 → 紀錄（美元欄位先留空，由 `apply_fx` 填）。沒有營收就回 None。"""
-    # 2026-12-08 起 Yahoo 多數公司不再給 "Total Revenue"，只給 "Operating Revenue"；
-    # 沒有這個退路時整批公司都是 SKIP no financial data
-    revenue = _first_present(_v(col, "Total Revenue"), _v(col, "Operating Revenue"))
+    # 2026-12-08 起 Yahoo 多數公司不再給 "Total Revenue"。退路順序：
+    #   1. 毛利＋營業成本——跟 SEC 申報的總營收一致（HLT、SNAP、TEAM、SEDG 實測）
+    #   2. "Operating Revenue"——**只是部分營收**：HLT 只有管理費 12.9 億，總營收 33.2 億；
+    #      直接拿它當營收，毛利率會算成超過 80%。只在沒有毛利或成本時才用
+    gross_profit = _v(col, "Gross Profit")
+    cost = _v(col, "Cost Of Revenue")
+    revenue = _first_present(
+        _v(col, "Total Revenue"),
+        gross_profit + cost if gross_profit is not None and cost is not None else None,
+        _v(col, "Operating Revenue"))
     if revenue is None:
         return None
-    gross_profit = _v(col, "Gross Profit")
     op_income = _v(col, "Operating Income")
     net_income = _v(col, "Net Income")
     eps = _first_present(_v(col, "Diluted EPS"), _v(col, "Basic EPS"))
