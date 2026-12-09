@@ -182,3 +182,31 @@ def test_yahoo_merge_still_keeps_quarters_the_source_no_longer_returns():
              "historical": {"annual": [], "quarterly": [q(2026, 3, "2026-12-31"), q(2025, 4, "2026-03-31")]}}
     rows = us.merge_us_output(existing, fresh)["historical"]["quarterly"]
     assert (2026, 1) in [(r["year"], r["quarter"]) for r in rows]
+
+
+def test_q4_eps_is_full_year_minus_nine_months_from_the_same_filing():
+    """河流圖要連續四季 EPS：SEC 不單獨申報第 4 季 EPS，用全年－前三季累計補（同一份年報當基準）。"""
+    eps = [fact("2025-01-01", "2025-03-31", 1.0, filed=Q1F), fact("2025-04-01", "2025-06-30", 1.1, filed=Q2F),
+           fact("2025-07-01", "2025-09-30", 1.2, filed=Q3F), fact("2025-01-01", "2025-09-30", 3.3, filed=Q3F),
+           fact("2025-01-01", "2025-12-31", 4.6, form="10-K", filed=KF)]
+    annual, q = sec.periods_from_facts(facts(Revenues=("USD", FY), EarningsPerShareDiluted=("USD/shares", eps)),
+                                       date(2026, 3, 1))
+    assert round(q[0]["eps"], 2) == 1.3 and [r["eps"] for r in q[1:]] == [1.2, 1.1, 1.0]
+    assert annual[0]["eps"] == 4.6
+
+
+def test_downloads_go_through_the_http_getter(monkeypatch):
+    """2026-12-09：新加的 _get(series, key) 蓋掉了下載用的 _get(url)，695 家 SEC 全部失敗、排程卻是綠燈。"""
+    calls = []
+    monkeypatch.setattr(sec, "_http_get", lambda url: calls.append(url) or {"0": {"ticker": "NVDA", "cik_str": 1045810}})
+    monkeypatch.setattr(sec, "_cik_map", None)
+    assert sec.cik_of("NVDA") == 1045810
+    sec.fetch_facts(1045810)
+    assert calls[0] == sec.TICKERS_URL and calls[1].endswith("CIK0001045810.json")
+
+
+def test_run_fails_when_sec_fails_broadly(tmp_path, monkeypatch):
+    monkeypatch.setattr(us, "OUTPUT_DIR", tmp_path)
+    monkeypatch.setattr(us, "fetch_one", lambda code: ({"companyCode": code, "latest": {}, "historical": {"annual": [], "quarterly": []}},
+                                                         " [SEC 失敗 x]", True))
+    assert us.run_market("us", ["AAA", "BBB"], 0, False) == 1

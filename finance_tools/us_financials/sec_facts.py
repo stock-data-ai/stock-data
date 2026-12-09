@@ -53,7 +53,8 @@ FLOW_CONCEPTS = {
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
 }
-#: 每股盈餘：單位 USD/shares，只取直接申報的單季與年度（不能相減推 Q4，股數每季不同）
+#: 每股盈餘：單位 USD/shares。第 4 季跟營收一樣用「全年－前三季累計」推（同一份報告、同一科目），
+#: 這是業界通用算法；股數每季不同，單季可能跟公司自己公布的差幾分，但四季加總等於全年（河流圖用近四季）
 EPS_CONCEPTS = ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic"]
 INSTANT_CONCEPTS = {
     "inventory": ["InventoryNet"],
@@ -69,7 +70,7 @@ INSTANT_CONCEPTS = {
 _last_request = 0.0
 
 
-def _get(url: str):
+def _http_get(url: str):
     """帶 UA、gzip、節流；404 回 None，429／5xx 重試兩次。"""
     global _last_request
     for attempt in range(3):
@@ -101,13 +102,13 @@ def cik_of(code: str):
     """stock_map 美股代號 → CIK；SEC 沒有（OTC ADR、外國公司）回 None。BRK-B 在 SEC 是 BRK-B。"""
     global _cik_map
     if _cik_map is None:
-        data = _get(TICKERS_URL) or {}
+        data = _http_get(TICKERS_URL) or {}
         _cik_map = {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
     return _cik_map.get(code) or _cik_map.get(code.replace("-", "."))
 
 
 def fetch_facts(cik: int):
-    return _get(FACTS_URL.format(cik=cik))
+    return _http_get(FACTS_URL.format(cik=cik))
 
 
 def _d(s: str) -> date:
@@ -230,7 +231,7 @@ def periods_from_facts(facts: dict, today: date):
         return None
     flows = {k: (revenue if k == "revenue" else _series(gaap, names, "USD", instant=False))
              for k, names in FLOW_CONCEPTS.items()}
-    eps = _latest(_series(gaap, EPS_CONCEPTS, "USD/shares", instant=False))
+    eps = _series(gaap, EPS_CONCEPTS, "USD/shares", instant=False)
     instants = {k: {e: v for (_, e), v in _latest(_series(gaap, names, "USD", instant=True)).items()}
                 for k, names in INSTANT_CONCEPTS.items()}
     cutoff = date(today.year - KEEP_YEARS, today.month, 1)
@@ -248,8 +249,13 @@ def periods_from_facts(facts: dict, today: date):
                 v = versions[-1][1] if versions else None
             if v is not None:
                 row[k] = v
-        if (start, end) in eps:
-            row["eps"] = eps[(start, end)]
+        if quarter:
+            v = _quarter_value(eps, start, end, filed)
+        else:
+            versions = _get(eps, (start, end))
+            v = versions[-1][1] if versions else None
+        if v is not None:
+            row["eps"] = v
         for k, series in instants.items():
             if end in series:
                 row[k] = series[end]

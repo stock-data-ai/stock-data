@@ -769,11 +769,12 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
     out_dir = output_dir(market)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ok = skipped = errors = 0
+    ok = skipped = errors = sec_errors = 0
     for i, code in enumerate(codes):
         print(f"[{market} {i+1}/{len(codes)}] {code} ...", end="", flush=True)
         try:
             result, note, sec_failed = fetch_one(code)
+            sec_errors += sec_failed
 
             if result is None:
                 print(f" SKIP {note}")
@@ -814,6 +815,12 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
     # 放在「至少有寫成」之後——整批失敗時不動任何既有檔。
     if all_topics:
         prune_orphans(roster if roster is not None else codes, out_dir=out_dir)
+
+    # SEC 大批失敗要判紅：失敗時會退回「保留上次 SEC 資料」，不會報錯，不判紅就沒人知道
+    # （2026-12-09 函式改名衝突讓 695 家全部 SEC 失敗，排程照樣綠燈）
+    if sec_errors > len(codes) * MAX_ERROR_RATIO:
+        print(f"FAILED [{market}]: SEC 失敗 {sec_errors}/{len(codes)} 檔，超過 {MAX_ERROR_RATIO:.0%}")
+        return 1
 
     if errors > len(codes) * MAX_ERROR_RATIO:
         print(f"FAILED [{market}]: {errors}/{len(codes)} 檔抓取失敗，超過 {MAX_ERROR_RATIO:.0%}"
