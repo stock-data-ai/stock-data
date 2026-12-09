@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-掃全部財報檔，列出不可能與可疑的數字（規則在 finance_tools/core/financial_checks.py）。只讀不改。
+掃全部財報檔，列出待確認的數字（規則在 finance_tools/core/financial_checks.py）。只讀不改。
 
     uv run finance_tools/scripts/audit_financials.py                # 台美日韓
     uv run finance_tools/scripts/audit_financials.py --market us jp
@@ -33,18 +33,16 @@ SUMMARY_LIMIT = 40
 
 def scan(market: str, today):
     base = PROJECT_ROOT / "src" / "data" / "layer3" / DIRS[market]
-    impossible, suspicious = [], []
+    issues = []
     for f in sorted(base.glob("*.json")):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
-            suspicious.append({"code": f.stem, "period": "", "field": "file", "message": "檔案讀不回來"})
+            issues.append({"code": f.stem, "period": "", "field": "file", "message": "檔案讀不回來"})
             continue
         data.setdefault("companyCode", f.stem)
-        # sanitize 會改資料：在副本上跑，只拿「會清掉什麼」
-        impossible += financial_checks.sanitize(json.loads(json.dumps(data)))
-        suspicious += financial_checks.audit(data, today)
-    return impossible, suspicious
+        issues += financial_checks.audit(data, today)
+    return issues
 
 
 def main():
@@ -53,17 +51,16 @@ def main():
     args = parser.parse_args()
     today = datetime.now(tz=timezone.utc).date()
 
-    lines = ["## 財報數字檢查", "", "| 市場 | 不可能（美日韓寫檔前已清掉） | 可疑（待確認） | 可疑的種類 |", "|---|---|---|---|"]
+    lines = ["## 財報數字檢查（待確認，資料不改）", "", "| 市場 | 筆數 | 種類 |", "|---|---|---|"]
     details = []
     for market in args.market:
-        impossible, suspicious = scan(market, today)
-        kinds = Counter(i["message"].split("，")[0].split(" ")[0] for i in suspicious)
-        print(f"[{market}] 不可能 {len(impossible)}、可疑 {len(suspicious)}")
-        for i in impossible + suspicious:
+        issues = scan(market, today)
+        kinds = Counter(i["message"].split("（")[0].split(" ")[0] for i in issues)
+        print(f"[{market}] {len(issues)} 筆")
+        for i in issues:
             print(f"  {market} {i['code']} {i['period']} {i['field']}：{i['message']}")
-        lines.append(f"| {market} | {len(impossible)} | {len(suspicious)} | "
-                     + "、".join(f"{k} {v}" for k, v in kinds.most_common(4)) + " |")
-        for i in (impossible + suspicious)[:SUMMARY_LIMIT]:
+        lines.append(f"| {market} | {len(issues)} | " + "、".join(f"{k} {v}" for k, v in kinds.most_common(4)) + " |")
+        for i in issues[:SUMMARY_LIMIT]:
             details.append(f"| {market} | {i['code']} | {i['period']} | {i['message']} |")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

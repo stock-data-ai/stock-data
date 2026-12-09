@@ -89,38 +89,23 @@ def test_financials_use_revenue_net_of_interest_not_fee_income():
     assert quarterly[0]["revenue"] == 200.6
 
 
-def test_zero_revenue_facts_are_ignored():
-    """PLXS：單季與 9 個月累計都標 0，全年－0 會把整年 49.6 億算成第 4 季。0 當作沒有，那季留空。"""
-    rev = [fact("2025-09-28", "2026-07-04", 0, filed="2026-08-01"),
-           fact("2026-04-05", "2026-07-04", 0, filed="2026-08-01"),
-           fact("2025-09-28", "2026-10-03", 49.6, form="10-K", filed="2026-11-20")]
-    annual, quarterly = sec.periods_from_facts(facts(RevenueFromContractWithCustomerExcludingAssessedTax=("USD", rev)),
-                                               date(2026, 12, 9))
-    assert quarterly == [] and annual[0]["revenue"] == 49.6
+def test_reported_numbers_are_kept_as_filed():
+    """申報數字照登，不依大小增刪（2026-12-09）：PLXS 單季標成 0 也照收，由 financial_checks 列清單。"""
+    rev = [fact("2025-10-01", "2025-12-31", 0, filed="2026-02-01"),
+           fact("2026-01-01", "2026-03-31", 12.0, filed="2026-05-01")]
+    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev)), date(2026, 6, 1))
+    assert [r["revenue"] for r in q] == [12.0, 0]
 
 
-def test_implausible_quarter_is_dropped_but_real_swings_are_kept():
-    """PLXS 單季標成幾萬元（年度 49.6 億）：那幾季與推出來＝全年的第 4 季都不收。MU 翻倍、SEDG 崩跌照收。"""
-    rev = [fact("2025-10-01", "2025-12-31", 0.0001, filed="2026-02-01"),
-           fact("2025-10-01", "2026-06-30", 0.0003, filed="2026-08-01"),
-           fact("2026-04-01", "2026-06-30", 0.0001, filed="2026-08-01"),
-           fact("2025-10-01", "2026-09-30", 49.6, form="10-K", filed="2026-11-20")]
-    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev)), date(2026, 12, 9))
-    assert q == []
-    swing = [fact("2025-10-01", "2025-12-31", 5, filed="2026-02-01"), fact("2026-01-01", "2026-03-31", 5, filed="2026-05-01"),
-             fact("2026-04-01", "2026-06-30", 10, filed="2026-08-01"), fact("2025-10-01", "2026-06-30", 20, filed="2026-08-01"),
-             fact("2025-10-01", "2026-09-30", 40, form="10-K", filed="2026-11-20")]
-    _, q = sec.periods_from_facts(facts(Revenues=("USD", swing)), date(2026, 12, 9))
-    assert [r["revenue"] for r in q] == [20, 10, 5, 5], "第 4 季 20＝平均一季 10 的 2 倍，照收"
-
-
-def test_overlay_does_not_mix_yahoo_gross_profit_when_revenue_scope_differs():
-    """IBKR：SEC 營收 19.1 億、Yahoo 31.2 億（範圍不同），Yahoo 的毛利不能拿來配 SEC 營收。"""
-    sec_q = [{"start": "2026-07-01", "end": "2026-09-30", "revenue": 19.1e8}]
-    yahoo_q = [_yahoo_q(2026, 3, 31.2e8, grossProfit=28.2e8, totalDebt=5e8)]
-    _, quarterly, _, _ = us.overlay_sec(([], sec_q), [], yahoo_q, 12)
-    assert quarterly[0]["grossProfit"] is None and quarterly[0]["grossMargin"] is None
-    assert quarterly[0]["totalDebt"] == 5e8, "資產負債表欄位跟營收定義無關，照補"
+def test_derived_quarter_uses_one_filing_for_every_field():
+    """NTAP：營收和毛利各自挑版本時，第 4 季毛利 13.65 億＞營收 12.6 億。整季同一份年報當基準就對得起來。"""
+    rev = [fact("2025-01-01", "2025-09-30", 30, filed="2025-11-01"),
+           fact("2025-01-01", "2025-12-31", 40, form="10-K", filed="2026-02-20")]
+    gp = [fact("2025-01-01", "2025-09-30", 12, filed="2025-11-01"),
+          fact("2025-01-01", "2025-12-31", 16, form="10-K", filed="2026-02-20"),
+          fact("2025-01-01", "2025-09-30", 6, filed="2026-11-01")]  # 隔年季報重編了前三季毛利，年報沒重編
+    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev), GrossProfit=("USD", gp)), date(2026, 3, 1))
+    assert q[0]["revenue"] == 10 and q[0]["grossProfit"] == 4, "都用 2026-02-20 年報當時的數字：16－12"
 
 
 def test_restatement_takes_latest_filing_and_8k_is_ignored():

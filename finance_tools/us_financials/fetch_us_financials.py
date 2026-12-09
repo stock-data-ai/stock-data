@@ -33,7 +33,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 # sys.path[0] 是它自己的目錄，不是 repo root——不補這行就 import 不到 finance_tools。
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from finance_tools.core import financial_checks, merge_policy  # noqa: E402
+from finance_tools.core import merge_policy  # noqa: E402
 from finance_tools.core.file_manager import resolve_companies_all_path  # noqa: E402
 from finance_tools.us_financials import sec_facts  # noqa: E402
 LAYER3 = PROJECT_ROOT / "src" / "data" / "layer3"
@@ -387,9 +387,9 @@ def _sec_row(raw, fye_month: int, quarter: bool):
     return {**head, "periodEnd": raw["end"], **row}
 
 
-#: 跟營收定義綁在一起的欄位：兩邊營收對得上才拿 Yahoo 的來補。對不上時（IBKR、THC 營收範圍不同）
-#: 拿 Yahoo 的毛利配 SEC 的營收，毛利率會算成 147%、94%
-REVENUE_BOUND_FIELDS = {"grossProfit", "operatingIncome", "netIncome", "preTaxIncome", "incomeTax"}
+#: 損益表的欄位不拿 Yahoo 補：Yahoo 的毛利配 SEC 的營收，算出來的毛利率是兩個來源拼的
+#: （IBKR 147%、THC 94%）。SEC 沒申報就留空。資產負債表、現金流、研發、EPS 才補
+INCOME_FIELDS = {"grossProfit", "operatingIncome", "netIncome", "preTaxIncome", "incomeTax"}
 
 
 def _fill_from(rows, other, key):
@@ -399,19 +399,11 @@ def _fill_from(rows, other, key):
         o = by_key.get(key(row))
         if not o:
             continue
-        rev, o_rev = row.get("revenue"), o.get("revenue")
-        same_revenue = bool(rev and o_rev and abs(rev - o_rev) <= abs(o_rev) * SEC_REVENUE_TOLERANCE)
-        for field in (*MONEY_FIELDS, *EXTRA_MONEY_FIELDS, *EXTRA_RATIO_FIELDS, "eps"):
-            if field in REVENUE_BOUND_FIELDS and not same_revenue:
+        for field in (*EXTRA_MONEY_FIELDS, *EXTRA_RATIO_FIELDS, "eps"):
+            if field in INCOME_FIELDS:
                 continue
             if row.get(field) is None and o.get(field) is not None:
                 row[field] = o[field]
-        # 補進來的毛利、營業利益要重算比率（分母一律用 SEC 的營收）
-        rev = row.get("revenue")
-        for margin, field in (("grossMargin", "grossProfit"), ("operatingMargin", "operatingIncome"),
-                              ("netMargin", "netIncome")):
-            if row.get(margin) is None and row.get(field) and rev:
-                row[margin] = _r2(row[field] / rev * 100)
     return rows
 
 
@@ -794,9 +786,6 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
                     note += " [保留上次的 SEC 季報年報]"
                 else:
                     merged = merge_us_output(existing, result)
-                # 不可能的數字（毛利大於營收、負營收）寫檔前清掉，規則只在 financial_checks
-                for fix in financial_checks.sanitize(merged):
-                    note += f" [清掉 {fix['period']} {fix['field']}]"
                 write_json_atomic(out, merged)
                 rev = result["latest"].get("revenue")
                 gm = result["latest"].get("grossMargin")

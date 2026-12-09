@@ -66,7 +66,7 @@ jobs:
             uv run finance_tools/us_financials/fetch_us_financials.py --all-topics --delay 1.5 2>&1 | tee /tmp/run.log
           fi
 
-      # 台美日韓財報數字檢查：不可能的（美日韓寫檔前已清掉）與可疑的列進摘要，只讀、不擋發布
+      # 台美日韓財報數字檢查：待確認的數字列進摘要，只讀、不改資料、不擋發布
       - name: 財報數字檢查
         if: always()
         run: uv run finance_tools/scripts/audit_financials.py | tail -400

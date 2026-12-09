@@ -1,14 +1,13 @@
 """
 財報數字檢查——**唯一入口**。台股（company-financials）與美日韓（company-financials-{us,jp,kr}）同一套。
 
-兩層：
-- `sanitize`：**不可能**的數字寫檔前清空（毛利大於營收、營收是負數），畫面顯示「—」，不放錯的數字。
-  目前只有美日韓管線（單一寫入者）在寫檔前呼叫；台股多支程式共寫同一檔，先只列清單。
-- `audit`：**可疑**的數字不改，列清單給人看（單季跟全年差太多、四季加總對不上全年、資料停更）。
-  `finance_tools/scripts/audit_financials.py` 每週財報排程跑完掃全部檔案，寫進排程摘要。
+**只列清單，不改資料**（2026-12-09 使用者定的原則）：公司申報的數字照登；負營收（富邦金 2022Q4 淨收益、
+投資公司）、毛利大於營收（台股小公司加減已實現銷貨利益）都可能是真的，由人看清單決定。
+我們自己推算的數字（第 4 季、單季現金流）在推算的地方照規則算（sec_facts 同一申報週期），不在這裡事後修。
 
-為什麼集中：2026-12-09 一天內陸續在畫面上發現 PLXS 第 4 季＝全年、IBKR 毛利率 147%、NTAP 108%、
-SLDP 負營收——一家一家發現、一家一家補不完。規則寫在這裡，新的異常會自己出現在清單上。
+`finance_tools/scripts/audit_financials.py` 每週財報排程跑完掃全部檔案，寫進排程摘要。
+2026-12-09 一天內陸續在畫面上發現 PLXS 第 4 季＝全年、NTAP 毛利率 108%、SLDP 負營收——
+規則集中在這裡，新的異常會自己出現在清單上，不必等人在畫面上發現。
 """
 
 from datetime import date
@@ -26,31 +25,17 @@ def _rows(data, kind):
     return ((data or {}).get("historical") or {}).get(kind) or []
 
 
-def sanitize(data) -> list:
-    """清掉不可能的數字（就地修改），回傳清了哪些（同 audit 的格式）。"""
-    fixed = []
-    for kind in ("quarterly", "annual"):
-        kept = []
-        for r in _rows(data, kind):
-            rev, gp = r.get("revenue"), r.get("grossProfit")
-            if rev is not None and rev < 0:
-                fixed.append(_issue(data, r, "revenue", f"營收是負數（{rev:,.0f}），這一期不收"))
-                continue
-            if gp is not None and rev and rev > 0 and gp > rev:
-                fixed.append(_issue(data, r, "grossProfit", f"毛利 {gp:,.0f} 大於營收 {rev:,.0f}，清空"))
-                r["grossProfit"] = None
-                r["grossMargin"] = None
-            kept.append(r)
-        if (data.get("historical") or {}).get(kind) is not None:
-            data["historical"][kind] = kept
-    return fixed
-
-
 def audit(data, today: date) -> list:
     """列出可疑的地方，不改資料。"""
     issues = []
     annual = _rows(data, "annual")
     quarterly = _rows(data, "quarterly")
+    for r in quarterly + annual:
+        rev, gp = r.get("revenue"), r.get("grossProfit")
+        if rev is not None and rev < 0:
+            issues.append(_issue(data, r, "revenue", f"營收是負數（{rev:,.0f}）"))
+        if gp is not None and rev and rev > 0 and gp > rev:
+            issues.append(_issue(data, r, "grossProfit", f"毛利 {gp:,.0f} 大於營收 {rev:,.0f}"))
     by_year = {a.get("year"): a for a in annual}
     by_year_q = {}
     for q in quarterly:

@@ -33,9 +33,6 @@ KEEP_YEARS = 10
 #: 累計相減時，長期間（例：全年）要在短期間（例：前三季）之後幾天內申報，才算同一個申報週期。
 #: 年報通常在第三季季報後 3～5 個月申報；隔年以後的版本可能已重編，不能配
 SAME_CYCLE_DAYS = 200
-#: 單季營收要落在「該會計年度平均一季」的這個範圍內，否則是申報標錯（PLXS 單季標成幾萬元、第 4 季因此＝全年）。
-#: 真實的大起大落都在範圍內：MU 營收翻倍約 1.4 倍、SEDG 崩跌約 0.4 倍
-QUARTER_VS_YEAR_RANGE = (0.01, 3.0)
 
 #: 欄位 → 候選科目，**依優先順序**。同一期有多個科目時取排前面的。
 #: RevenueFromContractWithCustomer… 常常只是一部分：AMT 只有非租賃收入（總營收是 Revenues），
@@ -121,29 +118,18 @@ def _days(start: str, end: str) -> int:
     return (_d(end) - _d(start)).days
 
 
-def _versions(gaap: dict, names, unit: str, instant: bool):
-    """候選科目 → {(start, end): [(申報日, 值), …]}（舊→新）。
+def _concept_versions(gaap: dict, name: str, unit: str, instant: bool) -> dict:
+    """一個科目 → {(start, end): [(申報日, 值), …]}（舊→新）。
 
-    同一期只留排名最前面那個科目的各次申報；同一天申報多次取最後一筆。
-    保留各版本是為了相減時對齊口徑（見 `_quarter_value`）。
+    數字沒變的重報（隔年季報裡的去年同期比較數）不算新版本：口徑從第一次申報那天就是這樣。
     """
     found = {}
-    for rank, name in enumerate(names):
-        for r in (gaap.get(name) or {}).get("units", {}).get(unit, []):
-            if r.get("form") not in PERIODIC_FORMS:
-                continue
-            if instant != (r.get("start") is None):
-                continue
-            key = (r.get("start"), r["end"])
-            best_rank = found.get(key, (rank, None))[0]
-            if rank > best_rank:
-                continue
-            if rank < best_rank or key not in found:
-                found[key] = (rank, {})
-            found[key][1][r.get("filed", "")] = r["val"]
+    for r in (gaap.get(name) or {}).get("units", {}).get(unit, []):
+        if r.get("form") not in PERIODIC_FORMS or instant != (r.get("start") is None):
+            continue
+        found.setdefault((r.get("start"), r["end"]), {})[r.get("filed", "")] = r["val"]
     out = {}
-    for k, (_, v) in found.items():
-        # 數字沒變的重報（隔年季報裡的去年同期比較數）不算新版本：口徑從第一次申報那天就是這樣
+    for k, v in found.items():
         collapsed = []
         for filed, val in sorted(v.items()):
             if not collapsed or collapsed[-1][1] != val:
@@ -152,38 +138,80 @@ def _versions(gaap: dict, names, unit: str, instant: bool):
     return out
 
 
-def _latest(series: dict) -> dict:
-    """{期間: 最新申報的值}（含更正）。"""
-    return {k: v[-1][1] for k, v in series.items()}
+def _series(gaap: dict, names, unit: str, instant: bool) -> list:
+    """候選科目各自的版本表，依優先順序排。**各科目分開放**：相減的兩個數字必須同一個科目
+    （NTAP 全年在 Revenues、9 個月累計只在 RevenueFromContract…，跨科目相減第 4 季會算錯）。"""
+    return [v for v in (_concept_versions(gaap, n, unit, instant) for n in names) if v]
 
 
-def _quarter_value(series: dict, start: str, end: str):
-    """一季（start～end）的值：直接申報的 3 個月；沒有就用同一個起點的累計數相減
-    （公司不單獨申報第 4 季，現金流量表只給年初至今：第 4 季＝全年－前三季累計）。
+def _get(series: list, key):
+    """某一期的版本：排名最前面、有這一期的科目。"""
+    return next((c[key] for c in series if key in c), None)
 
-    相減的兩個數字要是**同一個申報週期**的：公司出售事業、分拆後會重編全年數字，
-    前三季累計卻常常沒有重編，拿最新的相減就錯（EXC 2020 第 4 季營收算成 -82.6 億；
-    JCI 2023 年報 2024 年重編成 223.3 億，前三季累計 198.9 億從沒重編，相減只剩 24.4 億）。
-    所以配對「前三季累計的某一版」與「它之後 `SAME_CYCLE_DAYS` 天內申報的全年」（＝同一輪的年報），
-    **從最新的版本找起**——重編過的前三季配重編過的全年（EXC 2021，跟重編後的第 1～3 季同口徑）；
-    前三季沒重編過（數字沒變的重報不算新版，見 `_versions`）就配當年的原始年報（JCI 2023）。
-    配不出來（JCI 2017 只剩重編後的全年）就回 None：寧可空著，不放錯的數字。
-    """
-    if (start, end) in series:
-        return series[(start, end)][-1][1]
-    for (s, e), long_versions in series.items():  # 找同一個年初、累計到 end 的期間
-        if e != end or s is None or _days(s, end) <= 100:
-            continue
-        for (s2, e2), short_versions in series.items():
-            if not (s2 == s and e2 is not None and 80 <= _days(e2, end) <= 100 and _days(s2, e2) >= 80):
+
+def _keys(series: list) -> set:
+    return {k for c in series for k in c}
+
+
+def _as_of(versions, filed: str):
+    """某一份報告申報當時的值：申報日 ≤ filed 的最新一版；沒有回 None。"""
+    val = None
+    for f, v in versions or []:
+        if f <= filed:
+            val = v
+    return val
+
+
+def _cumulative_pair(series: list, end: str):
+    """累計到 end 的期間與「少一季」的累計期間，**同一個科目**：(長的版本, 短的版本)；找不到回 None。"""
+    for concept in series:
+        for (s, e) in concept:
+            if e != end or s is None or _days(s, end) <= 100:
                 continue
-            for short_filed, short_val in reversed(short_versions):
-                long_val = next((v for f, v in long_versions
-                                 if f and short_filed and 0 <= _days(short_filed, f) <= SAME_CYCLE_DAYS), None)
-                if long_val is not None:
-                    return long_val - short_val
-            return None
+            for (s2, e2) in concept:
+                if s2 == s and e2 is not None and 80 <= _days(e2, end) <= 100 and _days(s2, e2) >= 80:
+                    return concept[(s, e)], concept[(s2, e2)]
     return None
+
+
+def _anchor_filing(revenue: list, start: str, end: str):
+    """這一季以哪一份報告為準（申報日）。整季所有欄位都用這份報告當時的數字，不各挑各的。
+
+    - 營收直接申報了這 3 個月：就是那份報告
+    - 第 4 季（公司不單獨申報）：全年－前三季累計，兩個數字要是**同一個申報週期**——
+      全年取某一版年報，前三季累計取它之前 `SAME_CYCLE_DAYS` 天內申報的那一版。從最新的年報找起：
+      重編過的配重編過的（EXC 2021），前三季從沒重編就配當年原始年報（JCI 2023：2024 年報重編成
+      223.3 億、前三季 198.9 億沒重編，配錯會算成 24.4 億）。配不出來（JCI 2017）回 None，那季留空。
+    """
+    direct = _get(revenue, (start, end))
+    if direct:
+        return direct[-1][0]
+    pair = _cumulative_pair(revenue, end)
+    if not pair:
+        return None
+    long_versions, short_versions = pair
+    for long_filed, _ in reversed(long_versions):
+        if any(f and 0 <= _days(f, long_filed) <= SAME_CYCLE_DAYS for f, _ in short_versions):
+            return long_filed
+    return None
+
+
+def _quarter_value(series: list, start: str, end: str, filed: str):
+    """一季的值，取 `filed` 那份報告當時的數字：直接申報的 3 個月；沒有就同一科目的累計相減
+    （第 4 季＝全年－前三季累計；現金流量表只給年初至今）。有一邊那時還沒申報就回 None。"""
+    direct = _get(series, (start, end))
+    if direct:
+        return _as_of(direct, filed)
+    pair = _cumulative_pair(series, end)
+    if not pair:
+        return None
+    long_val, short_val = _as_of(pair[0], filed), _as_of(pair[1], filed)
+    return long_val - short_val if long_val is not None and short_val is not None else None
+
+
+def _latest(series: list) -> dict:
+    """{期間: 最新申報的值}，同一期取排名最前面的科目。"""
+    return {k: _get(series, k)[-1][1] for k in _keys(series)}
 
 
 def periods_from_facts(facts: dict, today: date):
@@ -192,29 +220,32 @@ def periods_from_facts(facts: dict, today: date):
     不是 10-K／10-Q 申報者、或營收不是美元、或最近一年沒有定期報告 → 回 None（照舊用 Yahoo）。
     """
     gaap = (facts or {}).get("facts", {}).get("us-gaap") or {}
-    # 營收是 0 的申報當作沒有：PLXS 單季與 9 個月累計都標 0（標錯科目），全年－0 會把整年算成第 4 季。
-    # 真的沒營收的公司（生技）於是沒有 SEC 季報，照舊用 Yahoo
-    revenue = {k: v for k, v in _versions(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False).items()
-               if v[-1][1] != 0}
+    # 申報的數字照登，不依數字大小增刪（2026-12-09 使用者定的原則）；看起來怪的由 financial_checks 列清單
+    revenue = _series(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False)
     if not revenue:
         return None
-    latest_end = max(e for _, e in revenue)
+    revenue_keys = _keys(revenue)
+    latest_end = max(e for _, e in revenue_keys)
     if (today - _d(latest_end)).days > 400:
         return None
-    flows = {k: (revenue if k == "revenue" else _versions(gaap, names, "USD", instant=False))
+    flows = {k: (revenue if k == "revenue" else _series(gaap, names, "USD", instant=False))
              for k, names in FLOW_CONCEPTS.items()}
-    eps = _latest(_versions(gaap, EPS_CONCEPTS, "USD/shares", instant=False))
-    instants = {k: {e: v for (_, e), v in _latest(_versions(gaap, names, "USD", instant=True)).items()}
+    eps = _latest(_series(gaap, EPS_CONCEPTS, "USD/shares", instant=False))
+    instants = {k: {e: v for (_, e), v in _latest(_series(gaap, names, "USD", instant=True)).items()}
                 for k, names in INSTANT_CONCEPTS.items()}
     cutoff = date(today.year - KEEP_YEARS, today.month, 1)
 
     def build(start, end, quarter: bool):
         row = {"start": start, "end": end}
+        filed = _anchor_filing(revenue, start, end) if quarter else None
+        if quarter and filed is None:
+            return row  # 配不出同一個申報週期：整季留空
         for k, series in flows.items():
             if quarter:
-                v = _quarter_value(series, start, end)
+                v = _quarter_value(series, start, end, filed)
             else:
-                v = series[(start, end)][-1][1] if (start, end) in series else None
+                versions = _get(series, (start, end))
+                v = versions[-1][1] if versions else None
             if v is not None:
                 row[k] = v
         if (start, end) in eps:
@@ -227,7 +258,7 @@ def periods_from_facts(facts: dict, today: date):
     # 期別骨架用營收。年度＝約一年的期間。單季＝直接申報的 3 個月，或從累計期間推出的最後一季
     # （第 4 季沒有單獨申報：全年－9 個月累計；起點＝上一段累計的期末隔天）。同一個期末只留一筆。
     annual_keys, quarter_keys = {}, {}
-    for (s, e) in revenue:
+    for (s, e) in revenue_keys:
         if _d(e) < cutoff:
             continue
         n = _days(s, e)
@@ -235,25 +266,14 @@ def periods_from_facts(facts: dict, today: date):
             annual_keys[e] = s
         elif 80 <= n <= 100:
             quarter_keys[e] = s
-    for (s, e) in revenue:
+    for (s, e) in revenue_keys:
         if _d(e) < cutoff or e in quarter_keys or _days(s, e) <= 100:
             continue
-        for (s2, e2) in revenue:
+        for (s2, e2) in revenue_keys:
             if s2 == s and 80 <= _days(e2, e) <= 100:
                 quarter_keys[e] = (_d(e2).fromordinal(_d(e2).toordinal() + 1)).isoformat()
                 break
     annual = [build(s, e, quarter=False) for e, s in sorted(annual_keys.items(), reverse=True)]
-    # 推算出負營收＝口徑仍對不起來，那季不收（寧可空著，不放錯的數字）；營收 0 是真的（生技、空殼）照收
     quarterly = [row for e, s in sorted(quarter_keys.items(), reverse=True)
-                 if (row := build(s, e, quarter=True)).get("revenue") is not None and row["revenue"] >= 0
-                 and _plausible_quarter(row, annual)]
+                 if (row := build(s, e, quarter=True)).get("revenue") is not None]
     return annual, quarterly
-
-
-def _plausible_quarter(q: dict, annual: list) -> bool:
-    """單季營收跟所屬會計年度比，離譜（標錯單位、標錯科目）就不收；找不到年度的照收。"""
-    year = next((a for a in annual if a["start"] <= q["end"] <= a["end"] and a.get("revenue")), None)
-    if not year or year["revenue"] <= 0:
-        return True
-    lo, hi = QUARTER_VS_YEAR_RANGE
-    return lo <= q["revenue"] / (year["revenue"] / 4) <= hi

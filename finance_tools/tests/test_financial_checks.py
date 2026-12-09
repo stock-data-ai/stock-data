@@ -9,18 +9,15 @@ def q(year, quarter, revenue, **kw):
     return {"year": year, "quarter": quarter, "revenue": revenue, **kw}
 
 
-def test_sanitize_blanks_gross_profit_above_revenue_and_drops_negative_revenue():
-    """NTAP 第 4 季毛利率 108%、SLDP 負營收（2026-12-09）。"""
+def test_audit_lists_negative_revenue_and_gross_profit_above_revenue_without_changing_data():
+    """富邦金 2022Q4 淨收益 -311 億、投資公司營收負數、小公司毛利大於營收都可能是真的：只列清單，資料不動。"""
     data = {"companyCode": "X", "historical": {"annual": [], "quarterly": [
-        q(2026, 4, 12.6, grossProfit=13.65, grossMargin=108.33),
-        q(2026, 2, -1.0),
-        q(2026, 1, 10.0, grossProfit=4.0, grossMargin=40.0)]}}
-    fixed = fc.sanitize(data)
-    rows = data["historical"]["quarterly"]
-    assert [(r["year"], r["quarter"]) for r in rows] == [(2026, 4), (2026, 1)]
-    assert rows[0]["grossProfit"] is None and rows[0]["grossMargin"] is None
-    assert rows[1]["grossMargin"] == 40.0
-    assert {f["field"] for f in fixed} == {"grossProfit", "revenue"}
+        q(2026, 4, 12.6, grossProfit=13.65, grossMargin=108.33), q(2026, 2, -1.0)]}}
+    before = repr(data)
+    fields = {i["field"] for i in fc.audit(data, date(2026, 12, 9))}
+    assert fields == {"grossProfit", "revenue"}
+    assert repr(data) == before, "audit 不改資料"
+    assert not hasattr(fc, "sanitize"), "不自動清除申報數字"
 
 
 def test_audit_flags_quarter_equal_to_full_year_and_year_sum_mismatch():
