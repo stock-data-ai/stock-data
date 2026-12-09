@@ -126,7 +126,9 @@ GitHub Pages (public static JSON API)
   `update-market-events`，`market-events.yml` 台北 09:00／19:00。輸出 `src/data/market/events/` 本身就是累積狀態
   （內部人申報、停券的端點只回最新一天），**不可刪、不可整份覆寫**。stock_map 09:15／19:15 讀取後發布到 `/live`，
   所以欄位是 `/live` 已發布契約：只能新增，不改名、不刪、不改型別
-- **us_financials/** — 美日韓財報（Yahoo Finance），與台股走不同管線，輸出 `company-financials-{us,jp,kr}`。**名單讀 companies-all.json 的美日韓代號**
+- **us_financials/** — 美日韓財報，與台股走不同管線，輸出 `company-financials-{us,jp,kr}`。美股交 10-K／10-Q 的公司
+  季報、年報以 SEC XBRL 為主（`sec_facts.py`，約 10 年；User-Agent 信箱固定用使用者指定的那個），Yahoo 補 SEC 沒有的欄位、
+  市值、本益比、下次財報日；外國公司（20-F／40-F）、OTC ADR 與日韓只用 Yahoo。**名單讀 companies-all.json 的美日韓代號**
   （＝有題材分析的美股），不讀任何手寫清單：2026-09-11 以前讀 `us-tickers.json`（5/27 的 198 檔），
   之後新增分析的 432 家從來沒抓過財報。不在名單上的檔會被清掉（上限 max(20, 2%)）。
   非美元報表存兩份：`native` 原幣永遠不動、美元欄位每次從原幣重算。每週排程只抓到期的（`is_due`：新公司、

@@ -419,7 +419,8 @@ def test_us_main_exits_nonzero_when_nothing_was_written(tmp_path, monkeypatch, c
 
     monkeypatch.setattr(us, "OUTPUT_DIR", tmp_path)
     monkeypatch.setattr(us, "yf", type("FakeYF", (), {"Ticker": staticmethod(lambda code: object())}))
-    monkeypatch.setattr(us, "build_output", lambda code, ticker: (
+    monkeypatch.setattr(us, "sec_periods_for", lambda code: None)  # 測試不連 SEC
+    monkeypatch.setattr(us, "build_output", lambda code, ticker, sec_periods=None: (
         {"companyCode": code, "latest": {"revenue": 1e9, "grossMargin": 50.0},
          "historical": {"annual": [{"year": 2025}], "quarterly": []}}, ""))
     monkeypatch.setattr("sys.argv", ["fetch_us_financials.py", "NVDA"])

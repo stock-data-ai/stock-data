@@ -39,6 +39,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from finance_tools.core import merge_policy  # noqa: E402
 from finance_tools.core.file_manager import resolve_companies_all_path  # noqa: E402
+from finance_tools.us_financials import sec_facts  # noqa: E402
 LAYER3 = PROJECT_ROOT / "src" / "data" / "layer3"
 OUTPUT_DIR = LAYER3 / "company-financials-us"
 
@@ -206,6 +207,11 @@ def _income_row(col):
     op_income = _v(col, "Operating Income")
     net_income = _v(col, "Net Income")
     eps = _first_present(_v(col, "Diluted EPS"), _v(col, "Basic EPS"))
+    return _finish_row(revenue, gross_profit, op_income, net_income, eps)
+
+
+def _finish_row(revenue, gross_profit, op_income, net_income, eps):
+    """一期損益 → 紀錄（Yahoo、SEC 共用）。美元欄位先留空，由 `apply_fx` 填。"""
     native = {"revenue": revenue, "grossProfit": gross_profit,
               "operatingIncome": op_income, "netIncome": net_income}
     return {
@@ -405,7 +411,107 @@ def fill_quarterly_yoy(quarterly):
     return quarterly
 
 
-def build_output(code: str, ticker_obj):
+#: SEC 與 Yahoo 同一季營收差超過這個比例，視為科目選錯，這家整份改用 Yahoo
+SEC_REVENUE_TOLERANCE = 0.03
+
+
+def _sec_row(raw, fye_month: int, quarter: bool):
+    """sec_facts 的一期原始數字 → 跟 Yahoo 同格式的紀錄（欄位、正負號、比率同 `add_extras`）。"""
+    end = datetime.strptime(raw["end"], "%Y-%m-%d")
+    revenue = raw["revenue"]
+    cost = raw.get("costOfRevenue")
+    gross = raw.get("grossProfit", revenue - cost if cost is not None else None)
+    row = _finish_row(revenue, gross, raw.get("operatingIncome"), raw.get("netIncome"), raw.get("eps"))
+    native = row["native"]
+    capex = -abs(raw["capex"]) if raw.get("capex") is not None else None
+    found = {
+        "preTaxIncome": raw.get("preTaxIncome"), "incomeTax": raw.get("incomeTax"),
+        "researchAndDevelopment": raw.get("researchAndDevelopment"),
+        "ocf": raw.get("ocf"), "capex": capex,
+        "fcf": raw["ocf"] + capex if raw.get("ocf") is not None and capex is not None else None,
+        "accountsReceivable": raw.get("accountsReceivable"), "inventory": raw.get("inventory"),
+        "cashAndEquivalents": raw.get("cashAndEquivalents"),
+    }
+    for field, val in found.items():
+        if val is not None:
+            native[field] = _round(val)
+    ratios = {
+        "currentRatio": _ratio(raw.get("assetsCurrent"), raw.get("liabilitiesCurrent")),
+        "debtRatio": _ratio(raw.get("liabilities"), raw.get("assets")),
+    }
+    if native.get("inventory") and cost and cost > 0:
+        ratios["inventoryDays"] = round(native["inventory"] / cost * (91.25 if quarter else 365), 1)
+    for field, val in ratios.items():
+        if val is not None:
+            row[field] = val
+    year, q = fiscal_period(end, fye_month)
+    head = {"year": year, "quarter": q} if quarter else {"year": year}
+    return {**head, "periodEnd": raw["end"], **row}
+
+
+def _fill_from(rows, other, key):
+    """SEC 沒有的欄位（有息負債、部分公司的研發等）用 Yahoo 同一期的補上。"""
+    by_key = {key(r): r for r in other or []}
+    for row in rows:
+        o = by_key.get(key(row))
+        if not o:
+            continue
+        native, o_native = row["native"], o.get("native") or {}
+        for field in (*MONEY_FIELDS, *EXTRA_MONEY_FIELDS):
+            if native.get(field) is None and o_native.get(field) is not None:
+                native[field] = o_native[field]
+        for field in (*EXTRA_RATIO_FIELDS, "eps"):
+            if row.get(field) is None and o.get(field) is not None:
+                row[field] = o[field]
+        # 補進來的毛利、營業利益要重算比率（分母一律用 SEC 的營收）
+        rev = native.get("revenue")
+        for margin, field in (("grossMargin", "grossProfit"), ("operatingMargin", "operatingIncome"),
+                              ("netMargin", "netIncome")):
+            if row.get(margin) is None and native.get(field) and rev:
+                row[margin] = _r2(native[field] / rev * 100)
+    return rows
+
+
+def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
+    """SEC 的季報、年報當主體，Yahoo 補缺欄位。回傳 (annual, quarterly, 用了 SEC 沒有, note)；
+    SEC 不可用時原樣回傳 Yahoo。
+
+    與 Yahoo 最新一季營收差超過 `SEC_REVENUE_TOLERANCE` 時不用 SEC（科目選錯比資料舊更糟）。
+    """
+    if not sec_periods:
+        return annual, quarterly, False, ""
+    sec_annual = [_sec_row(r, fye_month, quarter=False) for r in sec_periods[0]]
+    sec_quarterly = [_sec_row(r, fye_month, quarter=True) for r in sec_periods[1]]
+    if not sec_quarterly:
+        return annual, quarterly, False, ""
+    qkey = lambda r: (r["year"], r["quarter"])  # noqa: E731
+    sec_by_key = {qkey(r): r for r in sec_quarterly}
+    for yq in quarterly:  # 新→舊，第一個兩邊都有的季拿來對
+        sq = sec_by_key.get(qkey(yq))
+        y_rev, s_rev = (yq.get("native") or {}).get("revenue"), sq and sq["native"].get("revenue")
+        if sq and y_rev and s_rev:
+            if abs(s_rev - y_rev) > abs(y_rev) * SEC_REVENUE_TOLERANCE:
+                return annual, quarterly, False, f" [SEC 營收 {s_rev/1e8:,.1f} 億與 Yahoo {y_rev/1e8:,.1f} 億對不上，用 Yahoo]"
+            break
+    # Yahoo 比 SEC 新的季（SEC 還沒進來）保留
+    sec_keys = set(sec_by_key)
+    newer = [r for r in quarterly if qkey(r) not in sec_keys and qkey(r) > max(sec_keys)]
+    quarterly = newer + _fill_from(sec_quarterly, quarterly, qkey)
+    annual = _fill_from(sec_annual, annual, lambda r: r["year"]) or annual
+    apply_fx(annual, 1.0)
+    apply_fx(quarterly, 1.0)
+    return fill_revenue_yoy(annual), fill_quarterly_yoy(quarterly), True, f" [SEC {len(sec_quarterly)} 季]"
+
+
+def sec_periods_for(code: str):
+    """美股代號 → sec_facts 的 (年度, 單季)；不是 SEC 定期申報者或抓不到回 None（照舊 Yahoo）。"""
+    cik = sec_facts.cik_of(code)
+    if not cik:
+        return None
+    return sec_facts.periods_from_facts(sec_facts.fetch_facts(cik), datetime.now(tz=timezone.utc).date())
+
+
+def build_output(code: str, ticker_obj, sec_periods=None):
     info = ticker_obj.info or {}
     fin_currency = info.get("financialCurrency") or "USD"
 
@@ -421,6 +527,12 @@ def build_output(code: str, ticker_obj):
 
     if not annual and not quarterly:
         return None, "no financial data"
+
+    # 美股 10-K／10-Q 申報者：季報、年報以 SEC 為主（長歷史、官方數字），只有報表幣別是美元時才疊
+    used_sec, sec_note = False, ""
+    if sec_periods and fin_currency == "USD":
+        annual, quarterly, used_sec, sec_note = overlay_sec(sec_periods, annual, quarterly, fye_month)
+    fx_note += sec_note
 
     # 「最新財務概況」的每個數字都取**同一個期別**：有季報就是最新一季，沒有才退回最新年度。
     # 2026-10-12 以前混用三種期別——單季營收、年度年增率、info 的近四季（TTM）毛利率——
@@ -456,7 +568,7 @@ def build_output(code: str, ticker_obj):
         },
         "lastUpdated": datetime.now(tz=timezone.utc).strftime("%Y-%m-%d"),
         "dataQuality": "medium",
-        "dataSource": "yahoo-finance",
+        "dataSource": "sec-edgar+yahoo-finance" if used_sec else "yahoo-finance",
         "periodBasis": PERIOD_BASIS,
         "fiscalYearEndMonth": fye_month,
         # 報表幣別要存下來。累積合併之後，若某公司改了報表幣別（例如 EUR→USD），
@@ -640,9 +752,16 @@ def prune_orphans(roster_codes, dry_run: bool = False, out_dir: Path = None):
 def fetch_one(code: str):
     """抓一家；韓股 KS／KQ 標錯時換另一個試。回傳 (result, note)。"""
     tickers = yahoo_tickers(code)
+    sec_periods, sec_err = None, ""
+    if market_of(code) == "us":
+        try:
+            sec_periods = sec_periods_for(code)
+        except Exception as e:  # SEC 失敗不擋 Yahoo
+            sec_err = f" [SEC 失敗 {str(e)[:60]}]"
     result, note = None, "no financial data"
     for yt in tickers:
-        result, note = build_output(code, yf.Ticker(yt))
+        result, note = build_output(code, yf.Ticker(yt), sec_periods)
+        note += sec_err
         if result is not None or note != "no financial data":
             break
     return result, note
