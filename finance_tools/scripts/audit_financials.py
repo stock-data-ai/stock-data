@@ -52,17 +52,19 @@ def main():
     today = datetime.now(tz=timezone.utc).date()
 
     lines = ["## 財報數字檢查（待確認，資料不改）", "", "| 市場 | 筆數 | 種類 |", "|---|---|---|"]
-    details = []
+    details, totals = [], []
     for market in args.market:
         issues = scan(market, today)
         kinds = Counter(i["message"].split("（")[0].split(" ")[0] for i in issues)
-        print(f"[{market}] {len(issues)} 筆")
+        totals.append(f"[{market}] {len(issues)} 筆")
         for i in issues:
             print(f"  {market} {i['code']} {i['period']} {i['field']}：{i['message']}")
         lines.append(f"| {market} | {len(issues)} | " + "、".join(f"{k} {v}" for k, v in kinds.most_common(4)) + " |")
         for i in issues[:SUMMARY_LIMIT]:
             details.append(f"| {market} | {i['code']} | {i['period']} | {i['message']} |")
 
+    # 總數最後印：排程 log 只留尾端（tail），放前面會被截掉
+    print("\n".join(totals))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as fh:
