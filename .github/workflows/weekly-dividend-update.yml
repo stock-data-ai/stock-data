@@ -2,6 +2,11 @@ name: Weekly Dividend Update (Saturday)｜股利資料（週六）
 
 on:
   workflow_dispatch:
+    inputs:
+      years:
+        description: '往回幾年（預設 2；第一次建檔填 10）'
+        required: false
+        default: '2'
 
 concurrency:
   group: data-pipeline
@@ -13,6 +18,8 @@ permissions:
 jobs:
   update-dividends:
     runs-on: ubuntu-latest
+    # 全部個股＋ETF：週六近 2 年約 2,600 次請求；第一次建檔 10 年更久
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +36,7 @@ jobs:
           FINMIND_API_TOKENS: ${{ secrets.FINMIND_API_TOKENS }}
         run: |
           set -o pipefail
-          uv run finance_tools/cli.py update-dividends --all 2>&1 | tee /tmp/run.log
+          uv run finance_tools/cli.py update-dividends --all --years "${{ github.event.inputs.years || '2' }}" 2>&1 | tee /tmp/run.log
 
       - name: 執行摘要
         if: always()

@@ -13,11 +13,6 @@ name: Market Events｜市場事件（內部人申報、停券、股東會、經�
 
 on:
   workflow_dispatch:
-    inputs:
-      dividends_all:
-        description: '台股股利全部重建、往回 10 年（第一次建檔用）；預設只補除權息行事曆前後 30 天'
-        type: boolean
-        default: false
 
 concurrency:
   group: market-events
@@ -61,10 +56,8 @@ jobs:
         continue-on-error: true
         env:
           FINMIND_API_TOKENS: ${{ secrets.FINMIND_API_TOKENS }}
-        run: |
-          ARGS=""
-          if [ "${{ github.event.inputs.dividends_all }}" = "true" ]; then ARGS="--all --years 10"; fi
-          uv run finance_tools/cli.py update-dividends $ARGS 2>&1 | tail -3 | tee -a /tmp/events.log
+        # 只補前後 30 天，幾十到幾百檔；全部重建走週六股利班（這支 15 分鐘逾時，內部人申報當天不能延誤）
+        run: uv run finance_tools/cli.py update-dividends 2>&1 | tail -3 | tee -a /tmp/events.log
 
       - name: 執行摘要
         if: always()
