@@ -28,6 +28,7 @@ from typing import Dict, List, Optional
 
 import requests
 
+from finance_tools.core.parallel import map_parallel
 from finance_tools.core.timezone import taipei_today
 from finance_tools.utils.finmind import DATA_URL, TIMEOUT_SEC, finmind_token
 
@@ -132,23 +133,37 @@ def merge_dividends(existing: List[Dict], fresh: List[Dict]) -> List[Dict]:
     return sorted(by_date.values(), key=lambda e: e["date"], reverse=True)
 
 
-def update_one(code: str, today: str) -> str:
-    """回傳 updated／unchanged／skipped（非標準格式、或沒配過息的新 ETF）／failed。"""
-    path = os.path.join(DIV_DIR, f"{code}.json")
-    doc = _load(path)
+def query_one(code: str, today: str):
+    """只查詢、不寫檔（給 map_parallel 並行）：回傳 (doc, existing, rows)；格式不對回 None。
+    查詢失敗丟 FetchError。"""
+    doc = _load(os.path.join(DIV_DIR, f"{code}.json"))
     if doc is not None and "dividends" not in doc:
         logger.warning("%s 配息檔不是標準格式（%s），不動它", code, ",".join(sorted(doc)))
-        return "skipped"
+        return None
     # 除息日在未來的是錯資料（舊玩股網檔 00921 有一筆 2031-03-10）：丟掉，也不能拿來算查詢起點——
     # 否則起點被推到 2030 年，真正的新配息全部漏抓（11/4 實測漏了 00921 的 6 月、9 月兩次）
     existing = [e for e in (doc or {}).get("dividends") or [] if (e.get("date") or "") <= today]
     last = max((e.get("date") or "" for e in existing), default="")
     start = (date.fromisoformat(last) - timedelta(days=OVERLAP_DAYS)).isoformat() if last else FIRST_START
+    return doc, existing, fetch_rows(code, start, today)
+
+
+def update_one(code: str, today: str) -> str:
+    """單檔查詢＋寫檔（本機單獨跑用）。回傳 updated／unchanged／skipped／failed。"""
     try:
-        rows = fetch_rows(code, start, today)
+        queried = query_one(code, today)
     except FetchError as err:
         logger.error("%s 配息查詢失敗：%s", code, err)
-        return "failed"  # 不動檔案：lastUpdated 維持舊日期，健康檢查看得到
+        return "failed"
+    return write_one(code, today, queried)
+
+
+def write_one(code: str, today: str, queried) -> str:
+    """查詢結果寫檔（主執行緒）。回傳 updated／unchanged／skipped（非標準格式、或沒配過息的新 ETF）。"""
+    if queried is None:
+        return "skipped"
+    doc, existing, rows = queried
+    path = os.path.join(DIV_DIR, f"{code}.json")
     fresh = [e for e in (to_entry(r) for r in rows) if e]
     if doc is None and not fresh:
         return "skipped"  # 新 ETF 還沒配過息：不建空檔
@@ -176,16 +191,20 @@ def run_update_etf_dividends(args: argparse.Namespace) -> None:
         logger.warning("沒有 FinMind token：只吃得到 register 等級的額度")
     os.makedirs(DIV_DIR, exist_ok=True)
     counts = {"updated": 0, "unchanged": 0, "skipped": 0, "failed": 0}
-    for i, code in enumerate(codes, 1):
-        try:
-            status = update_one(code, today)
-        except Exception as err:  # 單檔壞掉不擋整批
+    # 查詢一次 10 檔並行（core/parallel.py），寫檔在這裡依序寫
+    for i, (code, queried, err) in enumerate(map_parallel(lambda c: query_one(c, today), codes), 1):
+        if err is not None:  # 單檔壞掉不擋整批（含 FetchError：不動檔案，lastUpdated 維持舊日期，健康檢查看得到）
             logger.error("%s 配息更新失敗：%s", code, err)
+            counts["failed"] += 1
+            continue
+        try:
+            status = write_one(code, today, queried)
+        except Exception as e:
+            logger.error("%s 配息寫檔失敗：%s", code, e)
             status = "failed"
         counts[status] += 1
         if status == "updated":
             print(f"[{i}/{len(codes)}] {code} 有新配息", flush=True)
-        time.sleep(0.2)
     print(f"OK ETF dividend update: {counts['updated']} 更新, {counts['unchanged']} 無新配息, "
           f"{counts['skipped']} 略過, {counts['failed']} 失敗（共 {len(codes)} 檔）")
     if codes and counts["failed"] / len(codes) > MAX_FAIL_RATIO:

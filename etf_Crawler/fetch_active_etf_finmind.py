@@ -28,6 +28,7 @@ from pathlib import Path
 
 from etf_utils import write_github_output, write_holdings_update, classify_holding_code
 from finance_tools.core.timezone import taipei_today  # noqa: E402
+from finance_tools.core.parallel import map_parallel  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent
 ETF_DATA_DIR = REPO_ROOT / "src/data/etf"
@@ -105,9 +106,12 @@ def main():
         sys.exit(1)
 
     results, failed = {}, []
-    for i, code in enumerate(targets):
+    # 查詢一次 10 檔並行（core/parallel.py），寫檔在這裡依序寫
+    for i, (code, fetched, err) in enumerate(map_parallel(lambda c: fetch_holdings(c, tk), targets)):
         print(f"\n[{i + 1}/{len(targets)}] {code}")
-        holdings, tran_date = fetch_holdings(code, tk)
+        holdings, tran_date = fetched if err is None else (None, "")
+        if err is not None:
+            print(f"  [ERROR] {err}")
         if holdings and write_holdings_update(ETF_DATA_DIR / f"{code}.json", code, holdings, tran_date):
             results[code] = ("updated", tran_date)
         else:

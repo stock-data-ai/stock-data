@@ -22,14 +22,14 @@ import json
 import logging
 import os
 import re
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
 from finance_tools.core.file_manager import FileManager
+from finance_tools.core.parallel import map_parallel
 from finance_tools.core.roc_date import roc_year_to_ad
 from finance_tools.core.timezone import taipei_today
-from finance_tools.domains.dividends.etf_dividends import DIV_DIR, FetchError, fetch_rows
+from finance_tools.domains.dividends.etf_dividends import DIV_DIR, fetch_rows
 
 logger = logging.getLogger(__name__)
 
@@ -37,9 +37,6 @@ DATASET = "TaiwanStockDividend"
 WINDOW_DAYS = 30
 INDEX_YEARS = 2
 MAX_FAIL_RATIO = 0.2
-#: 同時查 FinMind 幾檔。時間幾乎都在等網路；SponsorPro 每小時 20,000 次，10 檔並行 2,600 檔約 2～3 分鐘。
-#: 只有查詢並行，寫檔仍在主執行緒依序寫（財報檔有多支程式在寫，不在這裡另開並行寫入）
-FETCH_WORKERS = 10
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 INDEX_OUT = os.path.join(REPO_ROOT, "src", "data", "dividends", "calendar.json")
 EXRIGHT_FILE = os.path.join(REPO_ROOT, "src", "data", "market", "events", "exright-calendar.json")
@@ -221,22 +218,15 @@ def run_update_dividends(args):
     etf_entries = _old_etf_entries()
     written = failed = 0
 
-    def fetch(code):
-        try:
-            return code, fetch_rows(code, start, end, dataset=DATASET), None
-        except FetchError as err:
-            return code, None, err
-
-    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
-        results = pool.map(fetch, codes)  # 照原順序回來，下面依序處理
-        for i, (code, rows, err) in enumerate(results, 1):
-            if err is not None:
-                failed += 1
-                logger.warning(f"  [{code}] FinMind 失敗：{err}")
-                continue
-            written += _apply(code, rows, file_mgr, etfs, etf_entries, today)
-            if i % 200 == 0:
-                logger.info(f"  {i}/{len(codes)}")
+    # 查詢一次 10 檔並行（core/parallel.py），寫檔在這裡依序寫
+    for i, (code, rows, err) in enumerate(map_parallel(lambda c: fetch_rows(c, start, end, dataset=DATASET), codes), 1):
+        if err is not None:
+            failed += 1
+            logger.warning(f"  [{code}] FinMind 失敗：{err}")
+            continue
+        written += _apply(code, rows, file_mgr, etfs, etf_entries, today)
+        if i % 200 == 0:
+            logger.info(f"  {i}/{len(codes)}")
 
     _finish(codes, written, failed, today, etf_entries)
 
