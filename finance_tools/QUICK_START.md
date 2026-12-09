@@ -15,7 +15,7 @@
 | `financials-update` | 更新損益表、月營收（**不是**全領域更新） | `uv run finance_tools/cli.py financials-update --code 2330` |
 | `update-revenue` | 僅更新月營收 | `uv run finance_tools/cli.py update-revenue --code 2330` |
 | `update-balance-sheet` | 從 FinMind 抓資產負債表＋現金流量表，計算 ROE/ROA/流動比率/負債比率/OCF/FCF | `uv run finance_tools/cli.py update-balance-sheet --code 2330` |
-| `update-dividends` | 從 MOPS 抓 2025+ 股利並併入 JSON | `uv run finance_tools/cli.py update-dividends` |
+| `update-dividends` | 台股股利唯一入口（FinMind）：財報檔股利＋持股頁索引；預設行事曆前後 30 天，`--all` 全部 | `uv run finance_tools/cli.py update-dividends` |
 | `fetch-shareholder-data` | 擷取 TDCC 股東分配資料 | `uv run finance_tools/cli.py fetch-shareholder-data` |
 | `update-insider-holdings` | 更新內部人持股餘額（董監、經理人、大股東） | `uv run finance_tools/cli.py update-insider-holdings --force` |
 | `update-margin` | 更新融資融券 | `uv run finance_tools/cli.py update-margin --date 2026-09-10` |
@@ -27,7 +27,7 @@
 | `archive-history` | 舊年度日期型歷史搬進 archive，主檔只留當年＋前一年（`--dry-run` 不寫檔） | `uv run finance_tools/cli.py archive-history --dry-run` |
 | `generate-chip-topic`／`generate-disposition-forecast` | 產出並推送至 stock_map；`--dry-run` 仍寫 `/tmp`，只跳過推送 | `uv run finance_tools/cli.py generate-chip-topic --dry-run` |
 
-一次性／回補用：`import-historical-dividends`、`backfill-dividends`、`backfill-foreign-shares`、`update-margin-history`（用途見 parser help）。
+一次性／回補用：`backfill-foreign-shares`、`update-margin-history`（用途見 parser help）。
 
 舊版文件中的 full-update、update-marketcap、update-institutional-investors、update-company-info
 （含美股／日股版本）、import-dividends、update-stock-prices **已不存在於 parser**，不要再使用。

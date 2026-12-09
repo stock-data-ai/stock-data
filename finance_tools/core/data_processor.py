@@ -369,61 +369,6 @@ class DataProcessor:
 
         return monthly_data
 
-    @classmethod
-    def process_dividends(cls, stock_id: str, dividend_df: pd.DataFrame) -> List[Dict]:
-        """
-        處理股利數據
-        FinMind API 的 year 欄位可能包含中文（如 "109年第3季"），需要匯總
-        """
-        if dividend_df.empty:
-            return []
-
-        import re
-        
-        # 使用字典按年份匯總股利
-        dividend_summary = {}
-
-        for _, row in dividend_df.iterrows():
-            try:
-                # 解析年份
-                year_raw = str(row.get("year", ""))
-                year_match = re.search(r'\d+', year_raw)
-                if not year_match:
-                    continue
-
-                year_num = int(year_match.group())
-                # FinMind 的 year 欄民國西元都有
-                year = to_ad_year(year_num)
-
-                cash = float(row.get("cash_dividend", 0) or 0)
-                stock = float(row.get("stock_dividend", 0) or 0)
-
-                if year not in dividend_summary:
-                    dividend_summary[year] = {
-                        "cashDividend": 0.0,
-                        "stockDividend": 0.0,
-                    }
-                
-                dividend_summary[year]["cashDividend"] += cash
-                dividend_summary[year]["stockDividend"] += stock
-
-            except (ValueError, TypeError):
-                continue
-        
-        # 轉換為最終的列表格式
-        dividends = []
-        for year, data in dividend_summary.items():
-            total_dividend = data["cashDividend"] + data["stockDividend"]
-            dividends.append({
-                "year": year,
-                "cashDividend": round(data["cashDividend"], 4),
-                "stockDividend": round(data["stockDividend"], 4),
-                "totalDividend": round(total_dividend, 4),
-            })
-
-        dividends.sort(key=lambda x: x["year"], reverse=True)
-        return dividends
-
     _MONTH_TO_QUARTER = {3: 1, 6: 2, 9: 3, 12: 4}
 
     @classmethod

@@ -11,8 +11,7 @@ Commands:
   revenue-monthly       - 月營收排程入口：1～13 號收集公布、15～20 號月中核對（依日期自動判斷）。
   update-revenue-announcements - 收集：比對觀測站彙總表，記下公布日並補進財報檔。
   verify-revenue-announcements - 核對：用證交所／櫃買開放資料核對月營收並寄信。
-  import-historical-dividends - 【一次性】從 CSV 匯入 2021–2024 歷史股利。
-  update-dividends      - 【定期】從 MOPS 更新 2025+ 股利。
+  update-dividends      - 台股股利（FinMind 單一來源）：公司財報檔的股利＋持股頁股利索引。
   update-etf-dividends  - 【定期】從 FinMind 更新 ETF 配息紀錄。
   update-balance-sheet  - 【定期】更新資產負債表 + 現金流量表（ROE/ROA/比率/OCF/FCF）。
   fetch-shareholder-data- 擷取 TDCC 股東分配資料。
@@ -58,9 +57,8 @@ logging.basicConfig(
 # Import the run functions from the newly created task modules
 from finance_tools.orchestration.financials_update import run_financials_update
 from finance_tools.orchestration.marketcap_inst_update import run_update_marketcap_inst
-from finance_tools.domains.dividends.tasks import run_import_historical_dividends, run_update_mops_dividends
-from finance_tools.domains.dividends.finmind_backfill import run_backfill_finmind_dividends
 from finance_tools.domains.dividends.etf_dividends import run_update_etf_dividends
+from finance_tools.domains.dividends import sync as dividend_sync
 from finance_tools.domains.revenue.tasks import run_update_revenue
 from finance_tools.domains.revenue_announcements.tasks import (
     run_revenue_monthly, run_update_revenue_announcements, run_verify_revenue_announcements,
@@ -116,13 +114,8 @@ def main():
     add_common_arguments(parser_full, include_force=True, include_rerun=True)
     parser_full.set_defaults(func=run_financials_update)
 
-    # --- 'import-historical-dividends' command (one-time) ---
-    parser_hist_div = subparsers.add_parser("import-historical-dividends", help="【一次性】從 CSV 匯入 2021–2025 年度合計股利（涵蓋所有 CSV 公司）。")
-    parser_hist_div.set_defaults(func=run_import_historical_dividends)
-
-    # --- 'update-dividends' command (ongoing via GitHub Actions) ---
-    parser_mops_div = subparsers.add_parser("update-dividends", help="【定期】從 MOPS 抓取 2025+ 股利並 merge 至 JSON。")
-    parser_mops_div.set_defaults(func=run_update_mops_dividends)
+    # --- 'update-dividends' command（台股股利唯一入口：市場事件早晚兩班、週六全部）---
+    dividend_sync.add_parser(subparsers)
 
     # --- 'update-etf-dividends' command (ongoing via GitHub Actions, 週六股利班) ---
     parser_etf_div = subparsers.add_parser("update-etf-dividends", help="【定期】從 FinMind 除權息結果更新 ETF 配息紀錄（src/data/etf/dividends/）。")
@@ -130,9 +123,7 @@ def main():
     parser_etf_div.add_argument("--limit", type=int, help="只處理前 N 檔（測試用）。")
     parser_etf_div.set_defaults(func=run_update_etf_dividends)
 
-    # --- 'backfill-dividends' command (one-time) ---
-    parser_backfill = subparsers.add_parser("backfill-dividends", help="【一次性】從 FinMind 補齊季配/半年配公司 2021-2025 每期明細，取代 CSV 年度合計。")
-    parser_backfill.set_defaults(func=run_backfill_finmind_dividends)
+
 
     # --- 'update-balance-sheet' command ---
     parser_bs = subparsers.add_parser("update-balance-sheet", help="【定期】從 FinMind 抓取資產負債表 + 現金流量表，計算 ROE/ROA/流動比率/負債比率/OCF/FCF。")

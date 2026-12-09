@@ -49,7 +49,7 @@ class FetchError(Exception):
     """FinMind 連線或伺服器錯誤（不是「這段期間沒有配息」）。"""
 
 
-def fetch_rows(code: str, start: str, end: str, retries: int = 3) -> List[Dict]:
+def fetch_rows(code: str, start: str, end: str, retries: int = 3, dataset: str = DATASET) -> List[Dict]:
     """
     查一檔 ETF 的除權息結果。**沒有資料回 []，查詢失敗丟 FetchError**——兩者要分開：
     共用的 fetch_finmind 兩種都回 None，拿來用的話失敗會被當成「沒有新配息」、lastUpdated 照樣更新，
@@ -59,7 +59,7 @@ def fetch_rows(code: str, start: str, end: str, retries: int = 3) -> List[Dict]:
     token = finmind_token()
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    params = {"dataset": DATASET, "data_id": code, "start_date": start, "end_date": end}
+    params = {"dataset": dataset, "data_id": code, "start_date": start, "end_date": end}
     last_err = "unknown"
     for attempt in range(retries):
         try:

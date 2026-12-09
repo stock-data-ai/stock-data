@@ -13,6 +13,11 @@ name: Market Events｜市場事件（內部人申報、停券、股東會、經�
 
 on:
   workflow_dispatch:
+    inputs:
+      dividends_all:
+        description: '台股股利全部重建、往回 10 年（第一次建檔用）；預設只補除權息行事曆前後 30 天'
+        type: boolean
+        default: false
 
 concurrency:
   group: market-events
@@ -51,6 +56,16 @@ jobs:
           set -o pipefail
           uv run finance_tools/cli.py update-market-events 2>&1 | tee /tmp/events.log
 
+      # 台股股利（FinMind 單一來源）：除權息行事曆剛更新完，補前後 30 天內有除息的代號；寫財報檔股利＋持股頁索引
+      - name: Update dividends
+        continue-on-error: true
+        env:
+          FINMIND_API_TOKENS: ${{ secrets.FINMIND_API_TOKENS }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dividends_all }}" = "true" ]; then ARGS="--all --years 10"; fi
+          uv run finance_tools/cli.py update-dividends $ARGS 2>&1 | tail -3 | tee -a /tmp/events.log
+
       - name: 執行摘要
         if: always()
         run: |
@@ -66,7 +81,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/market/events/
+          git add src/data/market/events/ src/data/layer3/company-financials/
+          # 股利那步失敗時索引資料夾可能還不存在：不能讓它擋住市場事件的 commit
+          if [ -d src/data/dividends ]; then git add src/data/dividends/; fi
           if git diff --cached --quiet; then
             echo "無變更"
             exit 0
