@@ -1025,7 +1025,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2017,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.5,
+        "stockDividend": 0.0,
+        "totalDividend": 0.5,
+        "exDividendDate": "2018-07-24",
+        "payoutDate": "2018-08-22"
+      }
+    ],
     "institutionalInvestors": {
       "2026-04-15": {
         "foreign_buy": 0.0,
@@ -8646,5 +8657,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

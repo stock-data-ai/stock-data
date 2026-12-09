@@ -1026,7 +1026,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2015,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.25,
+        "stockDividend": 0.5,
+        "totalDividend": 0.75,
+        "exDividendDate": "2016-07-12",
+        "payoutDate": "2016-08-01"
+      }
+    ],
     "institutionalInvestors": {
       "2026-04-20": {
         "foreign_buy": 5.0,
@@ -6526,5 +6537,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

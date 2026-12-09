@@ -10,7 +10,8 @@
     "operatingMargin": 2.45,
     "netMargin": 1.92,
     "eps": 1.45,
-    "marketCap": 1908000000.0
+    "marketCap": 1908000000.0,
+    "dividendFrequency": "年"
   },
   "historical": {
     "annual": [
@@ -256,7 +257,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2025,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.6,
+        "stockDividend": 0.0,
+        "totalDividend": 0.6,
+        "exDividendDate": "2026-06-25",
+        "payoutDate": "2026-07-23"
+      }
+    ],
     "institutionalInvestors": {
       "2026-02-24": {
         "foreign_buy": 0.5,
@@ -5737,5 +5749,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

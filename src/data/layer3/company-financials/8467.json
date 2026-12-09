@@ -1457,10 +1457,7 @@
         "sequence": 3,
         "cashDividend": 2.0,
         "stockDividend": 0.0,
-        "totalDividend": 2.0,
-        "payoutDate": "2026-11-04",
-        "periodRange": "2026-07-01~2026-09-30",
-        "status": "董事會決議"
+        "totalDividend": 2.0
       },
       {
         "year": 2026,
@@ -1469,9 +1466,8 @@
         "cashDividend": 2.0,
         "stockDividend": 0.0,
         "totalDividend": 2.0,
-        "payoutDate": "2026-05-06",
-        "periodRange": "2026-01-01~2026-03-31",
-        "status": "董事會決議"
+        "exDividendDate": "2026-11-04",
+        "payoutDate": "2026-11-27"
       },
       {
         "year": 2025,
@@ -1480,9 +1476,8 @@
         "cashDividend": 3.0,
         "stockDividend": 0.0,
         "totalDividend": 3.0,
-        "payoutDate": "2026-03-04",
-        "periodRange": "2025-10-01~2025-12-31",
-        "status": "董事會決議"
+        "exDividendDate": "2026-07-31",
+        "payoutDate": "2026-09-29"
       },
       {
         "year": 2025,
@@ -1533,6 +1528,46 @@
         "totalDividend": 0.5,
         "exDividendDate": "2021-07-15",
         "payoutDate": "2021-08-20"
+      },
+      {
+        "year": 2019,
+        "period": "第4季",
+        "sequence": 4,
+        "cashDividend": 2.0,
+        "stockDividend": 0.0,
+        "totalDividend": 2.0,
+        "exDividendDate": "2020-07-28",
+        "payoutDate": "2020-08-20"
+      },
+      {
+        "year": 2018,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 2.5,
+        "stockDividend": 0.0,
+        "totalDividend": 2.5,
+        "exDividendDate": "2019-07-03",
+        "payoutDate": "2019-07-31"
+      },
+      {
+        "year": 2017,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.5402,
+        "stockDividend": 0.0,
+        "totalDividend": 1.5402,
+        "exDividendDate": "2017-06-15",
+        "payoutDate": "2017-07-14"
+      },
+      {
+        "year": 2016,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 2.0661,
+        "stockDividend": 0.0,
+        "totalDividend": 2.0661,
+        "exDividendDate": "2016-06-08",
+        "payoutDate": "2016-07-12"
       }
     ],
     "institutionalInvestors": {
@@ -17895,7 +17930,7 @@
       "ratio_pct": 0.0
     }
   ],
-  "dividendsUpdated": "2026-12-05",
+  "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
     "month": "2026-10",
     "insiders": [

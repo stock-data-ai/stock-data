@@ -1450,7 +1450,38 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2017,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.605,
+        "stockDividend": 0.0,
+        "totalDividend": 1.605,
+        "exDividendDate": "2018-08-31",
+        "payoutDate": "2018-09-26"
+      },
+      {
+        "year": 2016,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 4.0,
+        "stockDividend": 0.0,
+        "totalDividend": 4.0,
+        "exDividendDate": "2017-08-30",
+        "payoutDate": "2017-09-26"
+      },
+      {
+        "year": 2015,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 2.9196,
+        "stockDividend": 0.4866,
+        "totalDividend": 3.4062,
+        "exDividendDate": "2016-08-17",
+        "payoutDate": "2016-09-10"
+      }
+    ],
     "institutionalInvestors": {
       "2025-09-11": {
         "dealer_self_buy": 0.0,
@@ -18091,5 +18122,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

@@ -8,7 +8,8 @@
     "grossMargin": 16.0,
     "operatingMargin": 7.48,
     "netMargin": 5.78,
-    "eps": 1.06
+    "eps": 1.06,
+    "dividendFrequency": "年"
   },
   "lastUpdated": "2026-12-08",
   "shareholderDataHistory": {
@@ -2179,7 +2180,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2025,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.5,
+        "stockDividend": 0.0,
+        "totalDividend": 1.5,
+        "exDividendDate": "2026-06-24",
+        "payoutDate": "2026-07-15"
+      }
+    ],
     "institutionalInvestors": {
       "2026-10-27": {
         "dealer_hedging_buy": 0.0,
@@ -2245,5 +2257,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

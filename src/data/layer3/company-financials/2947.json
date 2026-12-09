@@ -1207,20 +1207,18 @@
         "cashDividend": 1.0,
         "stockDividend": 0.0,
         "totalDividend": 1.0,
-        "payoutDate": "2026-09-17",
-        "periodRange": "2026-01-01~2026-06-30",
-        "status": "董事會決議"
+        "exDividendDate": "2026-10-07",
+        "payoutDate": "2026-11-04"
       },
       {
         "year": 2025,
         "period": "下半年",
         "sequence": 2,
         "cashDividend": 1.1,
-        "stockDividend": 1.0,
-        "totalDividend": 2.1,
-        "payoutDate": "2026-02-24",
-        "periodRange": "2025-07-01~2025-12-31",
-        "status": "現金股利經董事會決議、<br>增資配股經股東會確認"
+        "stockDividend": 0.0,
+        "totalDividend": 1.1,
+        "exDividendDate": "2026-03-26",
+        "payoutDate": "2026-04-24"
       },
       {
         "year": 2025,
@@ -1231,6 +1229,16 @@
         "totalDividend": 1.0,
         "exDividendDate": "2025-10-31",
         "payoutDate": "2025-11-28"
+      },
+      {
+        "year": 2025,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.0,
+        "stockDividend": 1.0,
+        "totalDividend": 1.0,
+        "exDividendDate": "2026-07-06",
+        "payoutDate": null
       },
       {
         "year": 2024,
@@ -1311,6 +1319,16 @@
         "totalDividend": 3.8,
         "exDividendDate": "2022-07-07",
         "payoutDate": "2022-07-29"
+      },
+      {
+        "year": 2020,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 3.6,
+        "stockDividend": 0.0,
+        "totalDividend": 3.6,
+        "exDividendDate": "2021-08-27",
+        "payoutDate": "2021-09-17"
       }
     ],
     "institutionalInvestors": {
@@ -9835,7 +9853,7 @@
       "ratio_pct": 0.0
     }
   ],
-  "dividendsUpdated": "2026-12-05",
+  "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
     "month": "2026-10",
     "insiders": [

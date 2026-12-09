@@ -8,7 +8,8 @@
     "grossMargin": 38.5,
     "operatingMargin": 19.38,
     "netMargin": 15.94,
-    "eps": 2.08
+    "eps": 2.08,
+    "dividendFrequency": "季"
   },
   "lastUpdated": "2026-12-08",
   "historical": {
@@ -1434,7 +1435,38 @@
         "yoy": null
       }
     ],
-    "dividends": null
+    "dividends": [
+      {
+        "year": 2026,
+        "period": "第2季",
+        "sequence": 2,
+        "cashDividend": 0.5,
+        "stockDividend": 0.0,
+        "totalDividend": 0.5,
+        "exDividendDate": "2026-12-17",
+        "payoutDate": "2027-01-11"
+      },
+      {
+        "year": 2026,
+        "period": "第1季",
+        "sequence": 1,
+        "cashDividend": 0.365,
+        "stockDividend": 0.0,
+        "totalDividend": 0.365,
+        "exDividendDate": "2026-10-16",
+        "payoutDate": "2026-11-06"
+      },
+      {
+        "year": 2025,
+        "period": "第4季",
+        "sequence": 4,
+        "cashDividend": 0.38,
+        "stockDividend": 0.0,
+        "totalDividend": 0.38,
+        "exDividendDate": "2026-06-18",
+        "payoutDate": "2026-07-10"
+      }
+    ]
   },
   "shareholderDataHistory": {
     "20260904": [
@@ -3390,5 +3422,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

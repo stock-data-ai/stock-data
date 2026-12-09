@@ -1013,7 +1013,28 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2024,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.2548,
+        "stockDividend": 0.0,
+        "totalDividend": 0.2548,
+        "exDividendDate": "2025-12-01",
+        "payoutDate": "2025-12-24"
+      },
+      {
+        "year": 2018,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.0,
+        "stockDividend": 2.45,
+        "totalDividend": 2.45,
+        "exDividendDate": "2019-10-08",
+        "payoutDate": null
+      }
+    ],
     "institutionalInvestors": {
       "2026-02-25": {
         "foreign_buy": 0.0,
@@ -7412,5 +7433,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

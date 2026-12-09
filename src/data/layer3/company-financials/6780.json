@@ -925,7 +925,68 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2025,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.3,
+        "stockDividend": 0.0,
+        "totalDividend": 1.3,
+        "exDividendDate": "2026-04-24",
+        "payoutDate": "2026-05-25"
+      },
+      {
+        "year": 2024,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.8,
+        "stockDividend": 0.0,
+        "totalDividend": 0.8,
+        "exDividendDate": "2025-04-25",
+        "payoutDate": "2025-05-28"
+      },
+      {
+        "year": 2022,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.2,
+        "stockDividend": 0.0,
+        "totalDividend": 1.2,
+        "exDividendDate": "2023-04-17",
+        "payoutDate": "2023-05-11"
+      },
+      {
+        "year": 2021,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 2.0,
+        "stockDividend": 0.0,
+        "totalDividend": 2.0,
+        "exDividendDate": "2022-07-13",
+        "payoutDate": "2022-08-03"
+      },
+      {
+        "year": 2020,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.8,
+        "stockDividend": 2.0,
+        "totalDividend": 2.8,
+        "exDividendDate": "2021-08-10",
+        "payoutDate": "2021-09-15"
+      },
+      {
+        "year": 2019,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.3,
+        "stockDividend": 1.5,
+        "totalDividend": 1.8,
+        "exDividendDate": "2020-08-25",
+        "payoutDate": "2020-09-28"
+      }
+    ],
     "institutionalInvestors": {
       "2026-03-17": {
         "foreign_buy": 0.0,
@@ -6416,5 +6477,6 @@
       "prev": "2026-09",
       "changes": []
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

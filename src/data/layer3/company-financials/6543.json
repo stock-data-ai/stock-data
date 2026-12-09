@@ -11,7 +11,7 @@
     "netMargin": 1.98,
     "eps": 0.16,
     "marketCap": 943425563.85,
-    "dividendFrequency": "年",
+    "dividendFrequency": "半年",
     "pe": 20.37234,
     "pb": 1.2995385,
     "dividendYield": 103.0
@@ -1029,6 +1029,16 @@
     ],
     "dividends": [
       {
+        "year": 2026,
+        "period": "上半年",
+        "sequence": 1,
+        "cashDividend": 0.15,
+        "stockDividend": 0.0,
+        "totalDividend": 0.15,
+        "exDividendDate": "2026-09-02",
+        "payoutDate": "2026-10-02"
+      },
+      {
         "year": 2025,
         "period": "下半年",
         "sequence": 2,
@@ -1043,8 +1053,8 @@
         "period": "年度",
         "sequence": 1,
         "cashDividend": 0.0,
-        "stockDividend": 0.3,
-        "totalDividend": 0.3,
+        "stockDividend": 0.2709,
+        "totalDividend": 0.2709,
         "exDividendDate": "2026-08-13",
         "payoutDate": null
       },
@@ -1094,9 +1104,39 @@
         "sequence": 1,
         "cashDividend": 0.3263,
         "stockDividend": 0.3263,
-        "totalDividend": 0.6525,
+        "totalDividend": 0.6526,
         "exDividendDate": "2022-08-24",
         "payoutDate": "2022-10-04"
+      },
+      {
+        "year": 2020,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.5,
+        "stockDividend": 0.0,
+        "totalDividend": 1.5,
+        "exDividendDate": "2021-06-30",
+        "payoutDate": "2021-08-02"
+      },
+      {
+        "year": 2019,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.7,
+        "stockDividend": 0.0,
+        "totalDividend": 0.7,
+        "exDividendDate": "2020-07-14",
+        "payoutDate": "2020-08-12"
+      },
+      {
+        "year": 2018,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.7,
+        "stockDividend": 0.0,
+        "totalDividend": 0.7,
+        "exDividendDate": "2019-06-04",
+        "payoutDate": "2019-06-27"
       }
     ],
     "institutionalInvestors": {
@@ -7496,7 +7536,7 @@
       "ratio_pct": 0.0
     }
   ],
-  "dividendsUpdated": "2026-06-20",
+  "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
     "month": "2026-10",
     "insiders": [

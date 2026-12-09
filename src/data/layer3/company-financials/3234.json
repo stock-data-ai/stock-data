@@ -10422,7 +10422,28 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2016,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.0005,
+        "stockDividend": 0.0,
+        "totalDividend": 1.0005,
+        "exDividendDate": "2017-07-19",
+        "payoutDate": "2017-07-31"
+      },
+      {
+        "year": 2015,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 5.0,
+        "stockDividend": 0.0,
+        "totalDividend": 5.0,
+        "exDividendDate": "2016-06-15",
+        "payoutDate": "2016-06-30"
+      }
+    ],
     "marginTrading": {
       "2026-03-17": {
         "marginBuy": 0,
@@ -19274,7 +19295,7 @@
   "companyCode": "3234",
   "companyName": "光環科技股份有限公司",
   "dataQuality": "high",
-  "dividendsUpdated": "2026-05-12",
+  "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
     "month": "2026-10",
     "insiders": [

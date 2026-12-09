@@ -932,7 +932,38 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2022,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.0,
+        "stockDividend": 0.0,
+        "totalDividend": 1.0,
+        "exDividendDate": "2023-07-14",
+        "payoutDate": "2023-08-10"
+      },
+      {
+        "year": 2021,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.5,
+        "stockDividend": 0.0,
+        "totalDividend": 0.5,
+        "exDividendDate": "2022-08-01",
+        "payoutDate": "2022-08-26"
+      },
+      {
+        "year": 2020,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.5,
+        "stockDividend": 1.0,
+        "totalDividend": 1.5,
+        "exDividendDate": "2021-08-10",
+        "payoutDate": "2021-09-10"
+      }
+    ],
     "institutionalInvestors": null
   },
   "lastUpdated": "2026-12-08",
@@ -5916,5 +5947,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

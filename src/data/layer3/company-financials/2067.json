@@ -7035,7 +7035,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2018,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 0.4,
+        "stockDividend": 0.0,
+        "totalDividend": 0.4,
+        "exDividendDate": "2019-07-24",
+        "payoutDate": "2019-08-23"
+      }
+    ],
     "marginTrading": {
       "2026-05-22": {
         "marginBuy": 0,
@@ -14715,5 +14726,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }

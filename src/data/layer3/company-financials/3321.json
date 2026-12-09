@@ -9509,7 +9509,18 @@
         "yoy": null
       }
     ],
-    "dividends": null,
+    "dividends": [
+      {
+        "year": 2015,
+        "period": "年度",
+        "sequence": 1,
+        "cashDividend": 1.7264,
+        "stockDividend": 0.0,
+        "totalDividend": 1.7264,
+        "exDividendDate": "2016-06-22",
+        "payoutDate": "2016-07-15"
+      }
+    ],
     "marginTrading": {
       "2026-05-22": {
         "marginBuy": 0,
@@ -17257,5 +17268,6 @@
         }
       ]
     }
-  }
+  },
+  "dividendsUpdated": "2026-12-09"
 }
