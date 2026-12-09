@@ -30,6 +30,9 @@ MIN_INTERVAL_S = 0.15
 PERIODIC_FORMS = {"10-K", "10-Q", "10-K/A", "10-Q/A", "10-KT", "10-KT/A"}
 #: 保留幾年（季報、年報都是）；更早的不寫，檔案大小與前端圖表都夠用
 KEEP_YEARS = 10
+#: 累計相減時，長期間（例：全年）要在短期間（例：前三季）之後幾天內申報，才算同一個申報週期。
+#: 年報通常在第三季季報後 3～5 個月申報；隔年以後的版本可能已重編，不能配
+SAME_CYCLE_DAYS = 200
 
 #: 欄位 → 候選科目，**依優先順序**。同一期有多個科目時取排前面的（AMT 的
 #: RevenueFromContractWithCustomer… 只是非租賃收入，總營收是 Revenues）。
@@ -115,9 +118,13 @@ def _days(start: str, end: str) -> int:
     return (_d(end) - _d(start)).days
 
 
-def _pick(gaap: dict, names, unit: str, instant: bool):
-    """候選科目 → {(start, end): val}。同一期取排名前面的科目，同科目取最晚申報（含更正）。"""
-    best = {}
+def _versions(gaap: dict, names, unit: str, instant: bool):
+    """候選科目 → {(start, end): [(申報日, 值), …]}（舊→新）。
+
+    同一期只留排名最前面那個科目的各次申報；同一天申報多次取最後一筆。
+    保留各版本是為了相減時對齊口徑（見 `_quarter_value`）。
+    """
+    found = {}
     for rank, name in enumerate(names):
         for r in (gaap.get(name) or {}).get("units", {}).get(unit, []):
             if r.get("form") not in PERIODIC_FORMS:
@@ -125,23 +132,54 @@ def _pick(gaap: dict, names, unit: str, instant: bool):
             if instant != (r.get("start") is None):
                 continue
             key = (r.get("start"), r["end"])
-            score = (-rank, r.get("filed", ""))
-            if key not in best or score > best[key][0]:
-                best[key] = (score, r["val"])
-    return {k: v for k, (_, v) in best.items()}
+            best_rank = found.get(key, (rank, None))[0]
+            if rank > best_rank:
+                continue
+            if rank < best_rank or key not in found:
+                found[key] = (rank, {})
+            found[key][1][r.get("filed", "")] = r["val"]
+    out = {}
+    for k, (_, v) in found.items():
+        # 數字沒變的重報（隔年季報裡的去年同期比較數）不算新版本：口徑從第一次申報那天就是這樣
+        collapsed = []
+        for filed, val in sorted(v.items()):
+            if not collapsed or collapsed[-1][1] != val:
+                collapsed.append((filed, val))
+        out[k] = collapsed
+    return out
+
+
+def _latest(series: dict) -> dict:
+    """{期間: 最新申報的值}（含更正）。"""
+    return {k: v[-1][1] for k, v in series.items()}
 
 
 def _quarter_value(series: dict, start: str, end: str):
     """一季（start～end）的值：直接申報的 3 個月；沒有就用同一個起點的累計數相減
-    （現金流量表只給年初至今；第 4 季＝全年－前三季累計）。"""
+    （公司不單獨申報第 4 季，現金流量表只給年初至今：第 4 季＝全年－前三季累計）。
+
+    相減的兩個數字要是**同一個申報週期**的：公司出售事業、分拆後會重編全年數字，
+    前三季累計卻常常沒有重編，拿最新的相減就錯（EXC 2020 第 4 季營收算成 -82.6 億；
+    JCI 2023 年報 2024 年重編成 223.3 億，前三季累計 198.9 億從沒重編，相減只剩 24.4 億）。
+    所以配對「前三季累計的某一版」與「它之後 `SAME_CYCLE_DAYS` 天內申報的全年」（＝同一輪的年報），
+    **從最新的版本找起**——重編過的前三季配重編過的全年（EXC 2021，跟重編後的第 1～3 季同口徑）；
+    前三季沒重編過（數字沒變的重報不算新版，見 `_versions`）就配當年的原始年報（JCI 2023）。
+    配不出來（JCI 2017 只剩重編後的全年）就回 None：寧可空著，不放錯的數字。
+    """
     if (start, end) in series:
-        return series[(start, end)]
-    for (s, e), v in series.items():  # 找同一個年初、累計到 end 的期間
+        return series[(start, end)][-1][1]
+    for (s, e), long_versions in series.items():  # 找同一個年初、累計到 end 的期間
         if e != end or s is None or _days(s, end) <= 100:
             continue
-        for (s2, e2), v2 in series.items():
-            if s2 == s and e2 is not None and 80 <= _days(e2, end) <= 100 and _days(s2, e2) >= 80:
-                return v - v2
+        for (s2, e2), short_versions in series.items():
+            if not (s2 == s and e2 is not None and 80 <= _days(e2, end) <= 100 and _days(s2, e2) >= 80):
+                continue
+            for short_filed, short_val in reversed(short_versions):
+                long_val = next((v for f, v in long_versions
+                                 if f and short_filed and 0 <= _days(short_filed, f) <= SAME_CYCLE_DAYS), None)
+                if long_val is not None:
+                    return long_val - short_val
+            return None
     return None
 
 
@@ -151,23 +189,26 @@ def periods_from_facts(facts: dict, today: date):
     不是 10-K／10-Q 申報者、或營收不是美元、或最近一年沒有定期報告 → 回 None（照舊用 Yahoo）。
     """
     gaap = (facts or {}).get("facts", {}).get("us-gaap") or {}
-    revenue = _pick(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False)
+    revenue = _versions(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False)
     if not revenue:
         return None
     latest_end = max(e for _, e in revenue)
     if (today - _d(latest_end)).days > 400:
         return None
-    flows = {k: (revenue if k == "revenue" else _pick(gaap, names, "USD", instant=False))
+    flows = {k: (revenue if k == "revenue" else _versions(gaap, names, "USD", instant=False))
              for k, names in FLOW_CONCEPTS.items()}
-    eps = _pick(gaap, EPS_CONCEPTS, "USD/shares", instant=False)
-    instants = {k: {e: v for (_, e), v in _pick(gaap, names, "USD", instant=True).items()}
+    eps = _latest(_versions(gaap, EPS_CONCEPTS, "USD/shares", instant=False))
+    instants = {k: {e: v for (_, e), v in _latest(_versions(gaap, names, "USD", instant=True)).items()}
                 for k, names in INSTANT_CONCEPTS.items()}
     cutoff = date(today.year - KEEP_YEARS, today.month, 1)
 
     def build(start, end, quarter: bool):
         row = {"start": start, "end": end}
         for k, series in flows.items():
-            v = _quarter_value(series, start, end) if quarter else series.get((start, end))
+            if quarter:
+                v = _quarter_value(series, start, end)
+            else:
+                v = series[(start, end)][-1][1] if (start, end) in series else None
             if v is not None:
                 row[k] = v
         if (start, end) in eps:
@@ -196,6 +237,7 @@ def periods_from_facts(facts: dict, today: date):
                 quarter_keys[e] = (_d(e2).fromordinal(_d(e2).toordinal() + 1)).isoformat()
                 break
     annual = [build(s, e, quarter=False) for e, s in sorted(annual_keys.items(), reverse=True)]
+    # 推算出負營收＝口徑仍對不起來，那季不收（寧可空著，不放錯的數字）；營收 0 是真的（生技、空殼）照收
     quarterly = [row for e, s in sorted(quarter_keys.items(), reverse=True)
-                 if "revenue" in (row := build(s, e, quarter=True))]
+                 if (row := build(s, e, quarter=True)).get("revenue") is not None and row["revenue"] >= 0]
     return annual, quarterly

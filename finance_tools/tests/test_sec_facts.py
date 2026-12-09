@@ -17,14 +17,15 @@ def facts(**concepts):
     return {"facts": {"us-gaap": {name: {"units": {unit: rows}} for name, (unit, rows) in concepts.items()}}}
 
 
+Q1F, Q2F, Q3F, KF = "2025-05-01", "2025-08-01", "2025-11-01", "2026-02-20"  # 各份報告的申報日
 FY = [  # 會計年度 2025：直接申報 Q1～Q3 單季、9 個月累計、全年（第 4 季沒有單獨申報）
-    fact("2025-01-01", "2025-03-31", 100), fact("2025-04-01", "2025-06-30", 110),
-    fact("2025-07-01", "2025-09-30", 120), fact("2025-01-01", "2025-09-30", 330),
-    fact("2025-01-01", "2025-12-31", 460, form="10-K", filed="2026-02-20"),
+    fact("2025-01-01", "2025-03-31", 100, filed=Q1F), fact("2025-04-01", "2025-06-30", 110, filed=Q2F),
+    fact("2025-07-01", "2025-09-30", 120, filed=Q3F), fact("2025-01-01", "2025-09-30", 330, filed=Q3F),
+    fact("2025-01-01", "2025-12-31", 460, form="10-K", filed=KF),
 ]
 OCF = [  # 現金流量表只給年初至今
-    fact("2025-01-01", "2025-03-31", 10), fact("2025-01-01", "2025-06-30", 25),
-    fact("2025-01-01", "2025-09-30", 45), fact("2025-01-01", "2025-12-31", 70, form="10-K"),
+    fact("2025-01-01", "2025-03-31", 10, filed=Q1F), fact("2025-01-01", "2025-06-30", 25, filed=Q2F),
+    fact("2025-01-01", "2025-09-30", 45, filed=Q3F), fact("2025-01-01", "2025-12-31", 70, form="10-K", filed=KF),
 ]
 
 
@@ -39,6 +40,36 @@ def test_quarters_q4_and_cash_flow_are_derived():
     assert quarterly[2]["ocf"] == 15, "第 2 季現金流＝6 個月 25－3 個月 10"
     assert q4["inventory"] == 50
     assert annual[0]["revenue"] == 460 and annual[0]["end"] == "2025-12-31"
+
+
+def test_q4_pairs_annual_with_the_same_filing_cycle():
+    """JCI 2023：年報 2024 年重編（出售事業）成 223.3，前三季累計 198.9 從沒重編（隔年同數字重報不算新版）。
+    要配當年的原始年報 267.9，第 4 季＝69.0；拿最新的相減會變 24.4。"""
+    rev = [fact("2022-10-01", "2023-06-30", 198.9, filed="2023-08-02"),
+           fact("2022-10-01", "2023-06-30", 198.9, filed="2024-07-31"),
+           fact("2022-10-01", "2023-09-30", 267.9, form="10-K", filed="2023-12-14"),
+           fact("2022-10-01", "2023-09-30", 223.3, form="10-K", filed="2024-11-19")]
+    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev)), date(2024, 6, 1))
+    assert round(q[0]["revenue"], 1) == 69.0
+
+
+def test_q4_uses_restated_pair_when_nine_months_was_restated_too():
+    """EXC 2021：分拆後前三季累計與全年都重編。配重編的那一對，才跟重編後的第 1～3 季同口徑。"""
+    rev = [fact("2021-01-01", "2021-09-30", 270, filed="2021-11-01"),
+           fact("2021-01-01", "2021-12-31", 360, form="10-K", filed="2022-02-25"),
+           fact("2021-01-01", "2021-09-30", 135, filed="2022-11-02"),
+           fact("2021-01-01", "2021-12-31", 179, form="10-K", filed="2023-02-14")]
+    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev)), date(2022, 6, 1))
+    assert q[0]["revenue"] == 44
+
+
+def test_q4_left_blank_when_no_same_cycle_annual():
+    """JCI 2017：只剩隔兩年重編的全年，沒有同一輪的可配——那季留空，不放錯的數字。"""
+    rev = [fact("2016-10-01", "2017-06-30", 220.4, filed="2017-08-03"),
+           fact("2016-10-01", "2017-09-30", 228.3, form="10-K", filed="2019-11-21"),
+           fact("2017-04-01", "2017-06-30", 76.8, filed="2017-08-03")]
+    _, q = sec.periods_from_facts(facts(Revenues=("USD", rev)), date(2018, 6, 1))
+    assert [r["end"] for r in q] == ["2017-06-30"], "第 4 季（2017-09-30）不收"
 
 
 def test_concept_priority_beats_later_filing():
@@ -82,8 +113,24 @@ def test_overlay_uses_sec_fills_from_yahoo_and_keeps_newer_yahoo_quarter():
     assert q2["native"]["totalDebt"] == 999, "SEC 沒有的欄位用 Yahoo 同一季補"
 
 
-def test_overlay_falls_back_to_yahoo_when_revenue_disagrees():
-    sec_q = [{"start": "2026-04-01", "end": "2026-06-30", "revenue": 20.0}]
-    yahoo_q = [_yahoo_q(2026, 2, 279.0)]
+def test_overlay_keeps_sec_when_yahoo_disagrees_and_logs_it():
+    """SEC 是官方申報，跟 Yahoo 對不上時照用 SEC，只在 log 記 SEC_DIFF 供抽查（HLT：Yahoo 錯）。"""
+    sec_q = [{"start": "2026-07-01", "end": "2026-09-30", "revenue": 33.2e8}]
+    yahoo_q = [_yahoo_q(2026, 3, 12.9e8)]
     _, quarterly, used, note = us.overlay_sec(([], sec_q), [], yahoo_q, 12)
-    assert not used and quarterly is yahoo_q and "對不上" in note
+    assert used and quarterly[0]["native"]["revenue"] == 33.2e8
+    assert "SEC_DIFF" in note and "以 SEC 為準" in note
+
+
+def test_sec_failure_keeps_previous_sec_history():
+    existing = {"dataSource": "sec-edgar+yahoo-finance", "lastUpdated": "2026-12-01",
+                "latest": {"revenue": 100, "pe": 10, "marketCap": 1},
+                "historical": {"quarterly": [{"year": 2026, "quarter": 3, "revenue": 100}]},
+                "nextEarningsDate": "2026-11-01"}
+    fresh = {"lastUpdated": "2026-12-08", "latest": {"revenue": 90, "pe": 12, "pb": 3, "marketCap": 2},
+             "historical": {"quarterly": [{"year": 2026, "quarter": 3, "revenue": 90}]},
+             "nextEarningsDate": "2027-02-01"}
+    out = us.keep_sec_history(existing, fresh)
+    assert out["historical"] == existing["historical"], "季報年報不動"
+    assert out["latest"]["revenue"] == 100 and out["latest"]["pe"] == 12 and out["latest"]["marketCap"] == 2
+    assert out["nextEarningsDate"] == "2027-02-01" and out["lastUpdated"] == "2026-12-08"

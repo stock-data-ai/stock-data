@@ -411,7 +411,8 @@ def fill_quarterly_yoy(quarterly):
     return quarterly
 
 
-#: SEC 與 Yahoo 同一季營收差超過這個比例，視為科目選錯，這家整份改用 Yahoo
+#: SEC 與 Yahoo 同一季營收差超過這個比例就在 log 記一筆（`SEC_DIFF`），供人工抽查。
+#: **只記不換**：SEC 是官方申報，Yahoo 錯的機會更大（HLT 只給管理費當營收）
 SEC_REVENUE_TOLERANCE = 0.03
 
 
@@ -474,9 +475,7 @@ def _fill_from(rows, other, key):
 
 def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
     """SEC 的季報、年報當主體，Yahoo 補缺欄位。回傳 (annual, quarterly, 用了 SEC 沒有, note)；
-    SEC 不可用時原樣回傳 Yahoo。
-
-    與 Yahoo 最新一季營收差超過 `SEC_REVENUE_TOLERANCE` 時不用 SEC（科目選錯比資料舊更糟）。
+    沒有 SEC 資料時原樣回傳 Yahoo。與 Yahoo 最新同一季營收差太多只記在 note，照用 SEC。
     """
     if not sec_periods:
         return annual, quarterly, False, ""
@@ -486,12 +485,14 @@ def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
         return annual, quarterly, False, ""
     qkey = lambda r: (r["year"], r["quarter"])  # noqa: E731
     sec_by_key = {qkey(r): r for r in sec_quarterly}
+    diff_note = ""
     for yq in quarterly:  # 新→舊，第一個兩邊都有的季拿來對
         sq = sec_by_key.get(qkey(yq))
         y_rev, s_rev = (yq.get("native") or {}).get("revenue"), sq and sq["native"].get("revenue")
         if sq and y_rev and s_rev:
             if abs(s_rev - y_rev) > abs(y_rev) * SEC_REVENUE_TOLERANCE:
-                return annual, quarterly, False, f" [SEC 營收 {s_rev/1e8:,.1f} 億與 Yahoo {y_rev/1e8:,.1f} 億對不上，用 Yahoo]"
+                diff_note = (f" [SEC_DIFF FY{yq['year']}Q{yq['quarter']} 營收 SEC {s_rev/1e8:,.1f} 億、"
+                             f"Yahoo {y_rev/1e8:,.1f} 億，以 SEC 為準]")
             break
     # Yahoo 比 SEC 新的季（SEC 還沒進來）保留
     sec_keys = set(sec_by_key)
@@ -500,7 +501,8 @@ def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
     annual = _fill_from(sec_annual, annual, lambda r: r["year"]) or annual
     apply_fx(annual, 1.0)
     apply_fx(quarterly, 1.0)
-    return fill_revenue_yoy(annual), fill_quarterly_yoy(quarterly), True, f" [SEC {len(sec_quarterly)} 季]"
+    return (fill_revenue_yoy(annual), fill_quarterly_yoy(quarterly), True,
+            f" [SEC {len(sec_quarterly)} 季]{diff_note}")
 
 
 def sec_periods_for(code: str):
@@ -750,21 +752,40 @@ def prune_orphans(roster_codes, dry_run: bool = False, out_dir: Path = None):
 
 
 def fetch_one(code: str):
-    """抓一家；韓股 KS／KQ 標錯時換另一個試。回傳 (result, note)。"""
+    """抓一家；韓股 KS／KQ 標錯時換另一個試。回傳 (result, note, SEC 這次失敗沒有)。"""
     tickers = yahoo_tickers(code)
-    sec_periods, sec_err = None, ""
+    sec_periods, sec_failed = None, False
     if market_of(code) == "us":
         try:
             sec_periods = sec_periods_for(code)
-        except Exception as e:  # SEC 失敗不擋 Yahoo
+        except Exception as e:  # SEC 失敗不擋 Yahoo；由 run_market 決定要不要保留上次的 SEC 歷史
+            sec_failed = True
             sec_err = f" [SEC 失敗 {str(e)[:60]}]"
     result, note = None, "no financial data"
     for yt in tickers:
         result, note = build_output(code, yf.Ticker(yt), sec_periods)
-        note += sec_err
         if result is not None or note != "no financial data":
             break
-    return result, note
+    if sec_failed:
+        note += sec_err
+    return result, note, sec_failed
+
+
+def keep_sec_history(existing, fresh):
+    """SEC 這次連不上、既有檔是 SEC 來源：季報年報**原樣保留**，只更新 Yahoo 負責的估值與財報日。
+
+    不這樣做的話，最近幾季會被 Yahoo 的數字蓋掉，同一份檔混兩種來源，下週 SEC 好了又換回來。
+    """
+    merged = dict(existing)
+    fresh_latest = fresh.get("latest") or {}
+    merged["latest"] = {**(existing.get("latest") or {}),
+                        **{k: fresh_latest.get(k) for k in ("pe", "pb", "marketCap")}}
+    if fresh.get("nextEarningsDate"):
+        merged["nextEarningsDate"] = fresh["nextEarningsDate"]
+    else:
+        merged.pop("nextEarningsDate", None)
+    merged["lastUpdated"] = fresh.get("lastUpdated", existing.get("lastUpdated"))
+    return merged
 
 
 #: 最新一季的季末超過這麼多天、還沒有下一季，就算「該抓了」。一季約 91 天，
@@ -832,14 +853,19 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
     for i, code in enumerate(codes):
         print(f"[{market} {i+1}/{len(codes)}] {code} ...", end="", flush=True)
         try:
-            result, note = fetch_one(code)
+            result, note, sec_failed = fetch_one(code)
 
             if result is None:
                 print(f" SKIP {note}")
                 skipped += 1
             else:
                 out = out_dir / f"{code}.json"
-                write_json_atomic(out, merge_us_output(load_existing(out), result))
+                existing = load_existing(out)
+                if sec_failed and str(existing.get("dataSource", "")).startswith("sec"):
+                    write_json_atomic(out, keep_sec_history(existing, result))
+                    note += " [保留上次的 SEC 季報年報]"
+                else:
+                    write_json_atomic(out, merge_us_output(existing, result))
                 rev = result["latest"].get("revenue")
                 gm = result["latest"].get("grossMargin")
                 n = len(result["historical"]["annual"])
