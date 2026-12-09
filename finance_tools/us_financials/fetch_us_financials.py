@@ -33,7 +33,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 # sys.path[0] 是它自己的目錄，不是 repo root——不補這行就 import 不到 finance_tools。
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from finance_tools.core import merge_policy  # noqa: E402
+from finance_tools.core import financial_checks, merge_policy  # noqa: E402
 from finance_tools.core.file_manager import resolve_companies_all_path  # noqa: E402
 from finance_tools.us_financials import sec_facts  # noqa: E402
 LAYER3 = PROJECT_ROOT / "src" / "data" / "layer3"
@@ -559,6 +559,10 @@ def merge_us_output(existing, fresh):
 
     old_hist = existing.get("historical") or {}
     new_hist = fresh.get("historical") or {}
+    if str(fresh.get("dataSource", "")).startswith("sec"):
+        # SEC 為主：SEC 涵蓋的期間以這次為準，這次沒收的季（口徑對不起來、單季離譜）不留舊值——
+        # 舊值可能是更早、規則還沒修好時抓的（SLDP 負營收）。比 SEC 範圍更早的舊期間照留
+        old_hist = {k: _before_window(old_hist.get(k), new_hist.get(k)) for k in ("annual", "quarterly")}
     merged["historical"] = {
         "annual": merge_policy.merge_by_key(
             old_hist.get("annual"), new_hist.get("annual"), key=lambda a: a["year"]),
@@ -575,6 +579,15 @@ def merge_us_output(existing, fresh):
     fill_revenue_yoy(merged["historical"]["annual"])
     fill_quarterly_yoy(merged["historical"]["quarterly"])
     return merged
+
+
+def _before_window(old_rows, new_rows):
+    """舊紀錄只留期末日早於這次最早一期的。"""
+    starts = [r.get("periodEnd") for r in new_rows or [] if r.get("periodEnd")]
+    if not starts:
+        return old_rows
+    first = min(starts)
+    return [r for r in old_rows or [] if (r.get("periodEnd") or "") < first]
 
 
 def _carry_extras(old_rows, merged_rows, key):
@@ -777,10 +790,14 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
                 out = out_dir / f"{code}.json"
                 existing = load_existing(out)
                 if sec_failed and str(existing.get("dataSource", "")).startswith("sec"):
-                    write_json_atomic(out, keep_sec_history(existing, result))
+                    merged = keep_sec_history(existing, result)
                     note += " [保留上次的 SEC 季報年報]"
                 else:
-                    write_json_atomic(out, merge_us_output(existing, result))
+                    merged = merge_us_output(existing, result)
+                # 不可能的數字（毛利大於營收、負營收）寫檔前清掉，規則只在 financial_checks
+                for fix in financial_checks.sanitize(merged):
+                    note += f" [清掉 {fix['period']} {fix['field']}]"
+                write_json_atomic(out, merged)
                 rev = result["latest"].get("revenue")
                 gm = result["latest"].get("grossMargin")
                 n = len(result["historical"]["annual"])

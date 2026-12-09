@@ -175,3 +175,25 @@ def test_sec_failure_keeps_previous_sec_history():
     assert out["historical"] == existing["historical"], "季報年報不動"
     assert out["latest"]["revenue"] == 100 and out["latest"]["pe"] == 12 and out["latest"]["marketCap"] == 2
     assert out["nextEarningsDate"] == "2027-02-01" and out["lastUpdated"] == "2026-12-08"
+
+
+def test_sec_merge_drops_stale_quarters_inside_the_sec_window():
+    """SLDP：舊檔有上午舊規則抓的負營收季，這次 SEC 沒收那一季——不能留舊值；SEC 範圍以前的舊季照留。"""
+    q = lambda y, n, end, rev: {"year": y, "quarter": n, "periodEnd": end, "revenue": rev}  # noqa: E731
+    existing = {"financialCurrency": "USD", "dataSource": "sec-edgar+yahoo-finance", "historical": {"annual": [], "quarterly": [
+        q(2026, 3, "2026-09-30", 1.2), q(2026, 2, "2026-06-30", -1.0), q(2015, 4, "2015-12-31", 9.0)]}}
+    fresh = {"financialCurrency": "USD", "dataSource": "sec-edgar+yahoo-finance", "historical": {"annual": [], "quarterly": [
+        q(2026, 3, "2026-09-30", 1.2), q(2026, 1, "2026-03-31", 3.0), q(2016, 1, "2016-03-31", 8.0)]}}
+    rows = us.merge_us_output(existing, fresh)["historical"]["quarterly"]
+    assert [(r["year"], r["quarter"]) for r in rows] == [(2026, 3), (2026, 1), (2016, 1), (2015, 4)]
+
+
+def test_yahoo_merge_still_keeps_quarters_the_source_no_longer_returns():
+    """Yahoo 來源（日韓、外國公司）照舊：這次沒回的季不清掉。"""
+    q = lambda y, n, end: {"year": y, "quarter": n, "periodEnd": end, "revenue": 1.0}  # noqa: E731
+    existing = {"financialCurrency": "JPY", "dataSource": "yahoo-finance",
+                "historical": {"annual": [], "quarterly": [q(2026, 1, "2026-06-30")]}}
+    fresh = {"financialCurrency": "JPY", "dataSource": "yahoo-finance",
+             "historical": {"annual": [], "quarterly": [q(2026, 3, "2026-12-31"), q(2025, 4, "2026-03-31")]}}
+    rows = us.merge_us_output(existing, fresh)["historical"]["quarterly"]
+    assert (2026, 1) in [(r["year"], r["quarter"]) for r in rows]
