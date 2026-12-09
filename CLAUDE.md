@@ -131,7 +131,7 @@ GitHub Pages (public static JSON API)
   市值、本益比、下次財報日；外國公司（20-F／40-F）、OTC ADR 與日韓只用 Yahoo。**名單讀 companies-all.json 的美日韓代號**
   （＝有題材分析的美股），不讀任何手寫清單：2026-09-11 以前讀 `us-tickers.json`（5/27 的 198 檔），
   之後新增分析的 432 家從來沒抓過財報。不在名單上的檔會被清掉（上限 max(20, 2%)）。
-  非美元報表存兩份：`native` 原幣永遠不動、美元欄位每次從原幣重算。每週排程只抓到期的（`is_due`：新公司、
+  金額一律存報表原幣（`financialCurrency`），不換匯；市值是交易幣別（`tradeCurrency`）。每週排程只抓到期的（`is_due`：新公司、
   財報日已到、最新一季季末超過 95 天），每月第一個週一全量
 - **utils/** — `company_list_loader.py` (resolve --code/--topic to list), `rerun_manager.py` (track failures), `quality_report.py`, `finmind.py`（FinMind 共用取數）
 

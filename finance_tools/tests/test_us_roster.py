@@ -135,14 +135,12 @@ def test_extras_match_tw_field_names_and_signs():
                                "Total Liabilities Net Minority Interest": 400.0, "Total Assets": 1000.0}})
     row = us._income_row(income)
     us.add_extras(row, date, income, cash, bal, 91.25)
-    us.apply_fx([row], 0.5)
-    n = row["native"]
-    assert n["capex"] == -120 and row["capex"] == -60, "資本支出為負數，同台股"
-    assert n["fcf"] == 30, "fcf＝ocf＋capex（同台股定義），不用 Yahoo 的 99"
-    assert n["ocf"] == 150 and n["preTaxIncome"] == 110 and n["incomeTax"] == 30
-    assert n["accountsReceivable"] == 70 and n["researchAndDevelopment"] == 50 and row["cashAndEquivalents"] == 45
+    assert row["capex"] == -120, "資本支出為負數，同台股"
+    assert row["fcf"] == 30, "fcf＝ocf＋capex（同台股定義），不用 Yahoo 的 99"
+    assert row["ocf"] == 150 and row["preTaxIncome"] == 110 and row["incomeTax"] == 30
+    assert row["accountsReceivable"] == 70 and row["researchAndDevelopment"] == 50 and row["cashAndEquivalents"] == 90
     assert row["currentRatio"] == 250.0 and row["debtRatio"] == 40.0, "比率是％，同台股"
-    assert "totalDebt" not in row and "totalDebt" not in n, "沒給的欄位不寫鍵"
+    assert "totalDebt" not in row, "沒給的欄位不寫鍵"
     assert row["inventoryDays"] == round(300 / 600 * 91.25, 1)
 
 
@@ -159,22 +157,22 @@ def test_revenue_fallback_order():
     """2026-12-08 起 Yahoo 不給 Total Revenue。毛利＋成本優先；Operating Revenue 只是部分營收，最後才用。"""
     # HLT 2026Q3 實際：Operating Revenue 12.9 億、毛利 11.0、成本 22.2；SEC 總營收 33.2 億
     hlt = us._income_row(_col({"Operating Revenue": 12.9e8, "Gross Profit": 11.0e8, "Cost Of Revenue": 22.2e8}))
-    assert hlt["native"]["revenue"] == 33.2e8 and hlt["grossMargin"] == round(11.0 / 33.2 * 100, 2)
+    assert hlt["revenue"] == 33.2e8 and hlt["grossMargin"] == round(11.0 / 33.2 * 100, 2)
     total = us._income_row(_col({"Total Revenue": 50.0, "Operating Revenue": 10.0, "Gross Profit": 20.0, "Cost Of Revenue": 30.0}))
-    assert total["native"]["revenue"] == 50
+    assert total["revenue"] == 50
     bank = us._income_row(_col({"Operating Revenue": 1000.0}))
-    assert bank["native"]["revenue"] == 1000, "沒有毛利或成本（銀行）才用 Operating Revenue"
+    assert bank["revenue"] == 1000, "沒有毛利或成本（銀行）才用 Operating Revenue"
 
 
 def test_merge_keeps_old_extras_when_this_run_missed_them():
-    old = {"periodBasis": us.PERIOD_BASIS, "financialCurrency": "USD", "nextEarningsDate": "2026-01-01",
+    old = {"financialCurrency": "USD", "nextEarningsDate": "2026-01-01",
            "historical": {"annual": [], "quarterly": [
-               {"year": 2026, "quarter": 3, "native": {"revenue": 10, "inventory": 5}, "inventoryDays": 40.0}]}}
-    fresh = {"periodBasis": us.PERIOD_BASIS, "financialCurrency": "USD", "fxRateToUSD": 1.0,
-             "historical": {"annual": [], "quarterly": [{"year": 2026, "quarter": 3, "native": {"revenue": 11}}]}}
+               {"year": 2026, "quarter": 3, "revenue": 10, "inventory": 5, "inventoryDays": 40.0}]}}
+    fresh = {"financialCurrency": "USD",
+             "historical": {"annual": [], "quarterly": [{"year": 2026, "quarter": 3, "revenue": 11}]}}
     q = us.merge_us_output(old, fresh)
     row = q["historical"]["quarterly"][0]
-    assert row["native"] == {"revenue": 11, "inventory": 5} and row["inventory"] == 5
+    assert row["revenue"] == 11 and row["inventory"] == 5
     assert row["inventoryDays"] == 40.0
     assert "nextEarningsDate" not in q, "這次沒抓到財報日就不留舊日期"
 

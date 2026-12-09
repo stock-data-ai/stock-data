@@ -33,14 +33,17 @@ KEEP_YEARS = 10
 #: 累計相減時，長期間（例：全年）要在短期間（例：前三季）之後幾天內申報，才算同一個申報週期。
 #: 年報通常在第三季季報後 3～5 個月申報；隔年以後的版本可能已重編，不能配
 SAME_CYCLE_DAYS = 200
+#: 單季營收要落在「該會計年度平均一季」的這個範圍內，否則是申報標錯（PLXS 單季標成幾萬元、第 4 季因此＝全年）。
+#: 真實的大起大落都在範圍內：MU 營收翻倍約 1.4 倍、SEDG 崩跌約 0.4 倍
+QUARTER_VS_YEAR_RANGE = (0.01, 3.0)
 
-#: 欄位 → 候選科目，**依優先順序**。同一期有多個科目時取排前面的（AMT 的
-#: RevenueFromContractWithCustomer… 只是非租賃收入，總營收是 Revenues）。
+#: 欄位 → 候選科目，**依優先順序**。同一期有多個科目時取排前面的。
+#: RevenueFromContractWithCustomer… 常常只是一部分：AMT 只有非租賃收入（總營收是 Revenues），
+#: 金融業只有手續費（AXP 112 億，扣利息費用後的總營收 RevenuesNetOfInterestExpense 是 200 億）。
 FLOW_CONCEPTS = {
-    "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
-                "RevenuesNetOfInterestExpense"],
-    "costOfRevenue": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"],
+    "revenue": ["Revenues", "RevenuesNetOfInterestExpense", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"],
+    #: 只認公司自己申報的毛利，不用「營收－成本科目」自己算：服務業的成本科目常只是一部分（THC 會算出 94%）
     "grossProfit": ["GrossProfit"],
     "operatingIncome": ["OperatingIncomeLoss"],
     "netIncome": ["NetIncomeLoss", "ProfitLoss"],
@@ -189,7 +192,10 @@ def periods_from_facts(facts: dict, today: date):
     不是 10-K／10-Q 申報者、或營收不是美元、或最近一年沒有定期報告 → 回 None（照舊用 Yahoo）。
     """
     gaap = (facts or {}).get("facts", {}).get("us-gaap") or {}
-    revenue = _versions(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False)
+    # 營收是 0 的申報當作沒有：PLXS 單季與 9 個月累計都標 0（標錯科目），全年－0 會把整年算成第 4 季。
+    # 真的沒營收的公司（生技）於是沒有 SEC 季報，照舊用 Yahoo
+    revenue = {k: v for k, v in _versions(gaap, FLOW_CONCEPTS["revenue"], "USD", instant=False).items()
+               if v[-1][1] != 0}
     if not revenue:
         return None
     latest_end = max(e for _, e in revenue)
@@ -239,5 +245,15 @@ def periods_from_facts(facts: dict, today: date):
     annual = [build(s, e, quarter=False) for e, s in sorted(annual_keys.items(), reverse=True)]
     # 推算出負營收＝口徑仍對不起來，那季不收（寧可空著，不放錯的數字）；營收 0 是真的（生技、空殼）照收
     quarterly = [row for e, s in sorted(quarter_keys.items(), reverse=True)
-                 if (row := build(s, e, quarter=True)).get("revenue") is not None and row["revenue"] >= 0]
+                 if (row := build(s, e, quarter=True)).get("revenue") is not None and row["revenue"] >= 0
+                 and _plausible_quarter(row, annual)]
     return annual, quarterly
+
+
+def _plausible_quarter(q: dict, annual: list) -> bool:
+    """單季營收跟所屬會計年度比，離譜（標錯單位、標錯科目）就不收；找不到年度的照收。"""
+    year = next((a for a in annual if a["start"] <= q["end"] <= a["end"] and a.get("revenue")), None)
+    if not year or year["revenue"] <= 0:
+        return True
+    lo, hi = QUARTER_VS_YEAR_RANGE
+    return lo <= q["revenue"] / (year["revenue"] / 4) <= hi

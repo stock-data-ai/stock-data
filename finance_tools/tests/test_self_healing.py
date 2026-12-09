@@ -263,25 +263,12 @@ def test_us_fiscal_year_end_month_handles_53_week_years():
 
 
 def test_us_quarterly_yoy_compares_same_fiscal_quarter():
-    rows = [{"year": 2027, "quarter": 2, "native": {"revenue": 150}},
-            {"year": 2027, "quarter": 1, "native": {"revenue": 140}},
-            {"year": 2026, "quarter": 2, "native": {"revenue": 100}}]
+    rows = [{"year": 2027, "quarter": 2, "revenue": 150},
+            {"year": 2027, "quarter": 1, "revenue": 140},
+            {"year": 2026, "quarter": 2, "revenue": 100}]
     _us().fill_quarterly_yoy(rows)
     assert rows[0]["revenueYoY"] == 50.0
     assert "revenueYoY" not in rows[1], "缺去年同季就不算，不填 0"
-
-
-def test_us_merge_rebuilds_history_from_calendar_labelled_file():
-    """舊檔是西元季（沒有 periodBasis）：不能跟會計季度併在一起，否則同一季會出現兩筆。"""
-    existing = {"historical": {"annual": [{"year": 2025, "revenue": 1}],
-                               "quarterly": [{"year": 2026, "quarter": 3, "revenue": 9}]}}
-    fresh = {"periodBasis": "fiscal", "historical": {
-        "annual": [{"year": 2026, "revenue": 2}],
-        "quarterly": [{"year": 2027, "quarter": 2, "revenue": 9}]}}
-    merged = _us().merge_us_output(existing, fresh)
-    assert [(q["year"], q["quarter"]) for q in merged["historical"]["quarterly"]] == [(2027, 2)]
-    assert [a["year"] for a in merged["historical"]["annual"]] == [2026]
-    assert merged["periodBasis"] == "fiscal"
 
 
 def test_us_merge_on_a_brand_new_ticker_is_just_the_fresh_data():
@@ -322,52 +309,10 @@ def test_us_merge_proceeds_when_currency_is_unchanged():
     assert [a["year"] for a in merged["historical"]["annual"]] == [2025, 2020]
 
 
-def test_us_merge_still_works_on_files_written_before_currency_was_recorded():
-    """舊檔沒有 financialCurrency 欄位——不能因此就拒絕合併。"""
-    existing = {"historical": {"annual": [{"year": 2020, "revenue": 100}], "quarterly": []}}
-    fresh = {"financialCurrency": "USD",
-             "historical": {"annual": [{"year": 2025, "revenue": 200}], "quarterly": []}}
-    merged = _us().merge_us_output(existing, fresh)
-    assert [a["year"] for a in merged["historical"]["annual"]] == [2025, 2020]
+# ── 金額一律存報表原幣，不換匯（2026-12-09）─────────────────────────────
 
-
-# ── D9：美股匯率——原幣留著，美元每次從原幣重算 ─────────────────────────
-
-def _eur_year(year, native_revenue, fx):
-    us = _us()
-    return us.apply_fx([{"year": year, "revenue": None, "grossProfit": None,
-                         "operatingIncome": None, "netIncome": None,
-                         "native": {"revenue": native_revenue, "grossProfit": None,
-                                    "operatingIncome": None, "netIncome": None}}], fx)[0]
-
-
-def test_old_years_are_recomputed_with_the_current_rate():
-    """營收每年都是 100 億歐元：掉出 yfinance 視窗的 2021 年不得停在舊匯率。
-
-    回歸測試：累積合併之後，2021 年停在 1.05、其餘年度用 1.17，
-    圖上 2021→2022 就出現 11% 的「成長」——全部是匯率造成的。
-    """
-    E = 10_000_000_000  # 100 億
-    existing = {"financialCurrency": "EUR", "fxRateToUSD": 1.05,
-                "historical": {"annual": [_eur_year(2021, E, 1.05)], "quarterly": []}}
-    fresh = {"financialCurrency": "EUR", "fxRateToUSD": 1.17,
-             "historical": {"annual": [_eur_year(y, E, 1.17) for y in (2025, 2024, 2023, 2022)],
-                            "quarterly": []}}
-
-    merged = _us().merge_us_output(existing, fresh)
-    usd = {a["year"]: a["revenue"] for a in merged["historical"]["annual"]}
-
-    assert len(set(usd.values())) == 1, f"所有年度要用同一個匯率，實際 {usd}"
-    assert usd[2021] == round(E * 1.17)
-    assert merged["historical"]["annual"][-1]["native"]["revenue"] == E, "原幣永遠不動"
-
-
-def test_records_written_before_native_existed_are_left_as_is():
-    """舊紀錄沒有原幣可以重算——原樣保留，不得清成 None。"""
-    legacy = {"year": 2020, "revenue": 123}
-    fresh = {"fxRateToUSD": 1.17, "historical": {"annual": [_eur_year(2025, 100, 1.17)], "quarterly": []}}
-    merged = _us().merge_us_output({"historical": {"annual": [dict(legacy)], "quarterly": []}}, fresh)
-    assert merged["historical"]["annual"][-1] == legacy
+def _year(year, revenue):
+    return {"year": year, "revenue": revenue}
 
 
 class _FakeTicker:
@@ -385,49 +330,33 @@ class _FakeTicker:
         self.info = {"financialCurrency": currency, "longName": "Test Co", **(info_extra or {})}
 
 
-def test_build_output_keeps_native_and_converts_to_usd(monkeypatch):
-    us = _us()
-    monkeypatch.setattr(us, "_fx_cache", {"JPY": 0.0067})
-    result, _ = us.build_output("SONY", _FakeTicker("JPY"))
-    a25 = result["historical"]["annual"][0]
-    assert a25["native"]["revenue"] == 200 and a25["revenue"] == round(200 * 0.0067)
-    assert a25["revenueYoY"] == 100.0, "年增率用原幣算，與匯率無關"
-    assert a25["eps"] == 2.0, "EPS 維持原幣"
-    assert result["fxRateToUSD"] == 0.0067 and result["financialCurrency"] == "JPY"
-    assert result["latest"]["revenue"] == round(200 * 0.0067)
-
-
-def test_missing_fx_rate_skips_the_company_instead_of_using_1(monkeypatch):
-    """匯率取不到不得當成 1——日圓會被當成美元，錯 150 倍，而且畫面上看不出來。"""
-    us = _us()
-    monkeypatch.setattr(us, "_fx_cache", {})
-
-    class _NoRate:
-        info = {}
-    monkeypatch.setattr(us.yf, "Ticker", lambda symbol: _NoRate())
-
-    with pytest.raises(RuntimeError, match="匯率取不到"):
-        us.build_output("SONY", _FakeTicker("JPY"))
-
-
-def test_usd_reporter_never_asks_for_a_rate(monkeypatch):
+def test_build_output_stores_reporting_currency_without_fx(monkeypatch):
+    """日圓報表就存日圓：不查匯率、沒有 native／fxRateToUSD；市值存交易幣別。"""
     us = _us()
     monkeypatch.setattr(us.yf, "Ticker", lambda symbol: (_ for _ in ()).throw(AssertionError("不該查匯率")))
-    result, _ = us.build_output("NVDA", _FakeTicker("USD"))
-    assert result["historical"]["annual"][0]["revenue"] == 200
+    result, _ = us.build_output("7203.JP", _FakeTicker("JPY", {"currency": "JPY", "marketCap": 5e13}))
+    a25 = result["historical"]["annual"][0]
+    assert a25["revenue"] == 200 and a25["eps"] == 2.0 and a25["revenueYoY"] == 100.0
+    assert "native" not in a25 and "fxRateToUSD" not in result and "dataQuality" not in result
+    assert result["financialCurrency"] == "JPY" and result["tradeCurrency"] == "JPY"
+    assert result["latest"]["revenue"] == 200 and result["latest"]["marketCap"] == 5e13
+
+
+def test_trade_currency_can_differ_from_reporting_currency():
+    """ASML：報表歐元、在美國掛牌——市值是美元，金額是歐元，各自標。"""
+    result, _ = _us().build_output("ASML", _FakeTicker("EUR", {"currency": "USD", "marketCap": 3e11}))
+    assert result["financialCurrency"] == "EUR" and result["tradeCurrency"] == "USD"
 
 
 def test_oldest_fresh_year_gets_its_yoy_once_the_previous_year_is_on_file():
     """yfinance 給 2022–2025；2021 已經累積在檔裡 → 2022 的年增率補得出來。"""
-    existing = {"fxRateToUSD": 1.0,
-                "historical": {"annual": [_eur_year(2021, 100, 1.0)], "quarterly": []}}
-    fresh = {"fxRateToUSD": 1.0, "historical": {"annual": [
-        _eur_year(2023, 150, 1.0), _eur_year(2022, 120, 1.0)], "quarterly": []}}
+    existing = {"historical": {"annual": [_year(2021, 100)], "quarterly": []}}
+    fresh = {"historical": {"annual": [_year(2023, 150), _year(2022, 120)], "quarterly": []}}
     merged = _us().merge_us_output(existing, fresh)
     yoy = {a["year"]: a.get("revenueYoY") for a in merged["historical"]["annual"]}
     assert yoy == {2023: 25.0, 2022: 20.0, 2021: None}
 
 
 def test_yoy_is_not_computed_across_a_missing_year():
-    rows = [_eur_year(2025, 200, 1.0), _eur_year(2023, 100, 1.0)]
+    rows = [_year(2025, 200), _year(2023, 100)]
     assert [r.get("revenueYoY") for r in _us().fill_revenue_yoy(rows)] == [None, None]

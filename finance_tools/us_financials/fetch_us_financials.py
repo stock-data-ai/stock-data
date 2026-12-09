@@ -2,13 +2,9 @@
 """
 Fetch US / JP / KR stock financial data from Yahoo Finance (yfinance).
 Outputs to src/data/layer3/company-financials-{us,jp,kr}/{CODE}.json（代號用 stock_map 的寫法：NVDA、7203.JP、000660.KS）
-Same schema as company-financials/{code}.json. Monetary fields are raw USD.
-
-Non-USD companies (e.g. ASML/EUR): the reporting-currency figures are kept in each
-record's `native`, and the USD fields are recomputed from them on every run with
-that run's rate (`fxRateToUSD`) — all years at once, so old years never keep a stale rate.
-If the rate can't be fetched, that company is skipped and its file left untouched.
-Companies whose financialCurrency is TWD are skipped (already in company-financials/).
+欄位名稱與台股 company-financials 相同。**金額一律是報表原幣**（`financialCurrency`：美國公司 USD、
+日股 JPY、韓股 KRW、ASML EUR），不換匯；市值是交易幣別（`tradeCurrency`）。前端照這兩個欄位標幣別。
+報表幣別是 TWD 的公司跳過（台股管線負責）。
 
 Usage:
     uv run finance_tools/us_financials/fetch_us_financials.py ARM NVDA AAPL
@@ -91,10 +87,6 @@ MAX_ERROR_RATIO = 0.10
 # Companies that report in TWD are already covered by the Taiwan stock pipeline
 SKIP_FINANCIAL_CURRENCIES = {"TWD"}
 
-# Exchange rate cache: { "EUR": 1.08, ... }
-_fx_cache: dict = {}
-
-
 def write_json_atomic(path: Path, data) -> None:
     """先寫暫存檔再 os.replace，與台股 `FileManager.save_financial_data` 同一個保證：
     寫到一半失敗時，原本那份已發布的 JSON 不會被截成半個檔。
@@ -110,24 +102,6 @@ def write_json_atomic(path: Path, data) -> None:
         if os.path.exists(temp_path):
             os.unlink(temp_path)
         raise
-
-
-def get_fx_rate(from_currency: str) -> float:
-    """1 單位 from_currency 等於多少 USD。取不到就 **raise**，不可以當成 1。
-
-    舊版取不到時回 1.0：日圓就被當成美元存進去（Sony 營收會變成 13 兆美元），
-    而且畫面上看不出來。現在所有年度每次都用這個匯率重算，當成 1 的傷害會擴及整份檔，
-    所以寧可這一家這次不更新（舊檔原封不動，下一次再試）。
-    """
-    if from_currency == "USD":
-        return 1.0
-    if from_currency in _fx_cache:
-        return _fx_cache[from_currency]
-    rate = yf.Ticker(f"{from_currency}USD=X").info.get("regularMarketPrice")
-    if not rate or rate <= 0:
-        raise RuntimeError(f"{from_currency}→USD 匯率取不到")
-    _fx_cache[from_currency] = float(rate)
-    return float(rate)
 
 
 def _v(col, row: str):
@@ -154,25 +128,10 @@ def _first_present(*values):
     return None
 
 
-def _to_usd(val, fx: float = 1.0):
-    """Raw value × fx_rate → raw USD (same unit as TW financials use for NTD)."""
-    if val is None:
-        return None
-    return round(val * fx)
-
-
-#: 金額欄位。**原幣**存在每筆紀錄的 `native` 裡、永遠不動；同名的美元欄位每次執行都用
-#: 當次匯率從原幣重算（`apply_fx`），**所有年度一起算**。
-#:
-#: 為什麼不直接只存原幣：App 顯示金額時只有「億／兆」，沒有幣別；已上架的舊版 App 又改不到，
-#: 日圓直接存進去會被讀成美元（Sony 營收 13 兆日圓 → 畫面上的「13 兆」）。
-#: 為什麼不只存美元：累積合併後，掉出 yfinance 4 年視窗的舊年度會停在當時的匯率，
-#: 跟新年度的匯率不同，長期圖表就會出現「匯率造成的假成長」。兩份都存，兩個問題都沒有。
-#: EPS 與各項 margin 不在這裡：EPS 一直是原幣（每股）、margin 是比率，都跟匯率無關。
+#: 損益金額欄位（原幣），每筆都有這幾個鍵（沒有值是 null）。
 MONEY_FIELDS = ("revenue", "grossProfit", "operatingIncome", "netIncome")
 
-#: 2026-12-08 起多抓的金額欄位（同樣原幣在 `native`、美元每次重算）。來源沒給就**不寫這個鍵**，
-#: 不補 null，舊檔與沒資料的公司長相不變。
+#: 附加金額欄位（原幣）。來源沒給就**不寫這個鍵**，不補 null。
 #: **名稱、正負號、定義跟台股 `company-financials` 同名欄位一致**（stock_map `QuarterlyFinancialData`），
 #: 前端成長品質、財務健康等同一份元件四個市場共用，不另寫海外版：
 #:   capex 支出為負數、fcf＝ocf＋capex、incomeTax 費用為正數、inventory／accountsReceivable 是期末餘額。
@@ -182,7 +141,7 @@ EXTRA_MONEY_FIELDS = (
     "ocf", "capex", "fcf",  # 現金流量表
     "accountsReceivable", "inventory", "cashAndEquivalents", "totalDebt",  # 資產負債表（期末餘額）
 )
-#: 比率欄位（跟匯率無關，不在 native）：流動比率、負債比率（％，同台股）、存貨天數
+#: 比率欄位：流動比率、負債比率（％，同台股）、存貨天數
 EXTRA_RATIO_FIELDS = ("currentRatio", "debtRatio", "inventoryDays")
 
 
@@ -191,7 +150,7 @@ def _round(val):
 
 
 def _income_row(col):
-    """一個期別的損益 → 紀錄（美元欄位先留空，由 `apply_fx` 填）。沒有營收就回 None。"""
+    """一個期別的損益 → 紀錄（原幣）。沒有營收就回 None。"""
     # 2026-12-08 起 Yahoo 多數公司不再給 "Total Revenue"。退路順序：
     #   1. 毛利＋營業成本——跟 SEC 申報的總營收一致（HLT、SNAP、TEAM、SEDG 實測）
     #   2. "Operating Revenue"——**只是部分營收**：HLT 只有管理費 12.9 億，總營收 33.2 億；
@@ -211,34 +170,15 @@ def _income_row(col):
 
 
 def _finish_row(revenue, gross_profit, op_income, net_income, eps):
-    """一期損益 → 紀錄（Yahoo、SEC 共用）。美元欄位先留空，由 `apply_fx` 填。"""
-    native = {"revenue": revenue, "grossProfit": gross_profit,
-              "operatingIncome": op_income, "netIncome": net_income}
+    """一期損益 → 紀錄（Yahoo、SEC 共用），金額是報表原幣。"""
     return {
-        **{f: None for f in MONEY_FIELDS},   # 先佔位，維持既有檔案的欄位順序
-        "eps": _r2(eps),                     # 原幣（每股），幣別見檔案頂層 financialCurrency
+        "revenue": _round(revenue), "grossProfit": _round(gross_profit),
+        "operatingIncome": _round(op_income), "netIncome": _round(net_income),
+        "eps": _r2(eps),
         "grossMargin": _r2(gross_profit / revenue * 100) if gross_profit and revenue else None,
         "operatingMargin": _r2(op_income / revenue * 100) if op_income and revenue else None,
         "netMargin": _r2(net_income / revenue * 100) if net_income and revenue else None,
-        "native": {f: _round(v) for f, v in native.items()},
     }
-
-
-def apply_fx(rows, fx: float):
-    """用同一個匯率把每筆的原幣金額換成美元，寫進同名欄位。回傳 rows 本身。
-
-    沒有 `native` 的紀錄（2026-09-11 以前寫入的）無從重算，原樣保留。
-    """
-    for row in rows or []:
-        native = row.get("native")
-        if not native:
-            continue
-        for field in MONEY_FIELDS:
-            row[field] = _to_usd(native.get(field), fx)
-        for field in EXTRA_MONEY_FIELDS:
-            if native.get(field) is not None:
-                row[field] = _to_usd(native[field], fx)
-    return rows
 
 
 def _col_for(df, date):
@@ -256,8 +196,7 @@ def _ratio(num, den):
 
 
 def add_extras(row, date, income_col, cash_df, balance_df, period_days: float):
-    """把稅前淨利、所得稅、研發、現金流、資產負債表欄位補進一筆紀錄的 `native`，並算比率。"""
-    native = row["native"]
+    """把稅前淨利、所得稅、研發、現金流、資產負債表欄位補進一筆紀錄，並算比率。"""
     cf = _col_for(cash_df, date)
     bs = _col_for(balance_df, date)
     cv = (lambda k: _v(cf, k)) if cf is not None else (lambda k: None)
@@ -282,14 +221,14 @@ def add_extras(row, date, income_col, cash_df, balance_df, period_days: float):
     }
     for field, val in found.items():
         if val is not None:
-            native[field] = _round(val)
+            row[field] = _round(val)
     ratios = {
         "currentRatio": _ratio(bv("Current Assets"), bv("Current Liabilities")),  # 銀行沒有流動資產負債，不寫
         "debtRatio": _ratio(bv("Total Liabilities Net Minority Interest"), bv("Total Assets")),
     }
     cost = _v(income_col, "Cost Of Revenue")
-    if native.get("inventory") and cost and cost > 0:
-        ratios["inventoryDays"] = round(native["inventory"] / cost * period_days, 1)
+    if row.get("inventory") and cost and cost > 0:
+        ratios["inventoryDays"] = round(row["inventory"] / cost * period_days, 1)
     for field, val in ratios.items():
         if val is not None:
             row[field] = val
@@ -365,16 +304,15 @@ def build_annual(ticker_obj, fye_month: int = 12):
 
 
 def fill_revenue_yoy(annual):
-    """年營收年增率：用**原幣**、只跟**前一個年度**比（中間缺年就不算）。
+    """年營收年增率：只跟**前一個年度**比（中間缺年就不算）。
 
-    合併後也要再跑一次：yfinance 只給 4 年，最舊那年在抓取當下沒有前一年可比；
-    累積下來之後前一年就在檔裡了，這時才補得出來。沒有原幣的舊紀錄維持原值。
+    合併後也要再跑一次：最舊那年在抓取當下沒有前一年可比，累積下來之後才補得出來。
     """
     by_year = {a["year"]: a for a in annual or []}
     for row in annual or []:
         prev = by_year.get(row["year"] - 1)
-        cur_rev = (row.get("native") or {}).get("revenue")
-        prev_rev = ((prev or {}).get("native") or {}).get("revenue")
+        cur_rev = row.get("revenue")
+        prev_rev = (prev or {}).get("revenue")
         if cur_rev and prev_rev:
             row["revenueYoY"] = round((cur_rev / prev_rev - 1) * 100, 1)
     return annual
@@ -400,12 +338,12 @@ def build_quarterly(ticker_obj, fye_month: int = 12):
 
 
 def fill_quarterly_yoy(quarterly):
-    """單季營收年增率：跟**去年同一個會計季度**比、用原幣（匯率變動不算成長）。"""
+    """單季營收年增率：跟**去年同一個會計季度**比。"""
     by_key = {(q["year"], q["quarter"]): q for q in quarterly or []}
     for row in quarterly or []:
         prev = by_key.get((row["year"] - 1, row["quarter"]))
-        cur_rev = (row.get("native") or {}).get("revenue")
-        prev_rev = ((prev or {}).get("native") or {}).get("revenue")
+        cur_rev = row.get("revenue")
+        prev_rev = (prev or {}).get("revenue")
         if cur_rev and prev_rev:
             row["revenueYoY"] = round((cur_rev / prev_rev - 1) * 100, 1)
     return quarterly
@@ -420,10 +358,9 @@ def _sec_row(raw, fye_month: int, quarter: bool):
     """sec_facts 的一期原始數字 → 跟 Yahoo 同格式的紀錄（欄位、正負號、比率同 `add_extras`）。"""
     end = datetime.strptime(raw["end"], "%Y-%m-%d")
     revenue = raw["revenue"]
-    cost = raw.get("costOfRevenue")
-    gross = raw.get("grossProfit", revenue - cost if cost is not None else None)
+    gross = raw.get("grossProfit")  # 沒申報毛利就留空，由 Yahoo 同一期補（_fill_from）
+    cost = revenue - gross if gross is not None else None
     row = _finish_row(revenue, gross, raw.get("operatingIncome"), raw.get("netIncome"), raw.get("eps"))
-    native = row["native"]
     capex = -abs(raw["capex"]) if raw.get("capex") is not None else None
     found = {
         "preTaxIncome": raw.get("preTaxIncome"), "incomeTax": raw.get("incomeTax"),
@@ -435,19 +372,24 @@ def _sec_row(raw, fye_month: int, quarter: bool):
     }
     for field, val in found.items():
         if val is not None:
-            native[field] = _round(val)
+            row[field] = _round(val)
     ratios = {
         "currentRatio": _ratio(raw.get("assetsCurrent"), raw.get("liabilitiesCurrent")),
         "debtRatio": _ratio(raw.get("liabilities"), raw.get("assets")),
     }
-    if native.get("inventory") and cost and cost > 0:
-        ratios["inventoryDays"] = round(native["inventory"] / cost * (91.25 if quarter else 365), 1)
+    if row.get("inventory") and cost and cost > 0:
+        ratios["inventoryDays"] = round(row["inventory"] / cost * (91.25 if quarter else 365), 1)
     for field, val in ratios.items():
         if val is not None:
             row[field] = val
     year, q = fiscal_period(end, fye_month)
     head = {"year": year, "quarter": q} if quarter else {"year": year}
     return {**head, "periodEnd": raw["end"], **row}
+
+
+#: 跟營收定義綁在一起的欄位：兩邊營收對得上才拿 Yahoo 的來補。對不上時（IBKR、THC 營收範圍不同）
+#: 拿 Yahoo 的毛利配 SEC 的營收，毛利率會算成 147%、94%
+REVENUE_BOUND_FIELDS = {"grossProfit", "operatingIncome", "netIncome", "preTaxIncome", "incomeTax"}
 
 
 def _fill_from(rows, other, key):
@@ -457,19 +399,19 @@ def _fill_from(rows, other, key):
         o = by_key.get(key(row))
         if not o:
             continue
-        native, o_native = row["native"], o.get("native") or {}
-        for field in (*MONEY_FIELDS, *EXTRA_MONEY_FIELDS):
-            if native.get(field) is None and o_native.get(field) is not None:
-                native[field] = o_native[field]
-        for field in (*EXTRA_RATIO_FIELDS, "eps"):
+        rev, o_rev = row.get("revenue"), o.get("revenue")
+        same_revenue = bool(rev and o_rev and abs(rev - o_rev) <= abs(o_rev) * SEC_REVENUE_TOLERANCE)
+        for field in (*MONEY_FIELDS, *EXTRA_MONEY_FIELDS, *EXTRA_RATIO_FIELDS, "eps"):
+            if field in REVENUE_BOUND_FIELDS and not same_revenue:
+                continue
             if row.get(field) is None and o.get(field) is not None:
                 row[field] = o[field]
         # 補進來的毛利、營業利益要重算比率（分母一律用 SEC 的營收）
-        rev = native.get("revenue")
+        rev = row.get("revenue")
         for margin, field in (("grossMargin", "grossProfit"), ("operatingMargin", "operatingIncome"),
                               ("netMargin", "netIncome")):
-            if row.get(margin) is None and native.get(field) and rev:
-                row[margin] = _r2(native[field] / rev * 100)
+            if row.get(margin) is None and row.get(field) and rev:
+                row[margin] = _r2(row[field] / rev * 100)
     return rows
 
 
@@ -488,7 +430,7 @@ def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
     diff_note = ""
     for yq in quarterly:  # 新→舊，第一個兩邊都有的季拿來對
         sq = sec_by_key.get(qkey(yq))
-        y_rev, s_rev = (yq.get("native") or {}).get("revenue"), sq and sq["native"].get("revenue")
+        y_rev, s_rev = yq.get("revenue"), sq and sq.get("revenue")
         if sq and y_rev and s_rev:
             if abs(s_rev - y_rev) > abs(y_rev) * SEC_REVENUE_TOLERANCE:
                 diff_note = (f" [SEC_DIFF FY{yq['year']}Q{yq['quarter']} 營收 SEC {s_rev/1e8:,.1f} 億、"
@@ -499,8 +441,6 @@ def overlay_sec(sec_periods, annual, quarterly, fye_month: int):
     newer = [r for r in quarterly if qkey(r) not in sec_keys and qkey(r) > max(sec_keys)]
     quarterly = newer + _fill_from(sec_quarterly, quarterly, qkey)
     annual = _fill_from(sec_annual, annual, lambda r: r["year"]) or annual
-    apply_fx(annual, 1.0)
-    apply_fx(quarterly, 1.0)
     return (fill_revenue_yoy(annual), fill_quarterly_yoy(quarterly), True,
             f" [SEC {len(sec_quarterly)} 季]{diff_note}")
 
@@ -520,31 +460,30 @@ def build_output(code: str, ticker_obj, sec_periods=None):
     if fin_currency in SKIP_FINANCIAL_CURRENCIES:
         return None, f"skip ({fin_currency} covered by TW pipeline)"
 
-    fx = get_fx_rate(fin_currency)
-    fx_note = f" [fx {fin_currency}→USD={fx:.4f}]" if fin_currency != "USD" else ""
+    note = f" [{fin_currency}]" if fin_currency != "USD" else ""
 
     fye_month = fiscal_year_end_month(info, ticker_obj.income_stmt)
-    annual = apply_fx(build_annual(ticker_obj, fye_month), fx)
-    quarterly = apply_fx(build_quarterly(ticker_obj, fye_month), fx)
+    annual = build_annual(ticker_obj, fye_month)
+    quarterly = build_quarterly(ticker_obj, fye_month)
 
     if not annual and not quarterly:
         return None, "no financial data"
 
-    # 美股 10-K／10-Q 申報者：季報、年報以 SEC 為主（長歷史、官方數字），只有報表幣別是美元時才疊
+    # 美股 10-K／10-Q 申報者：季報、年報以 SEC 為主（長歷史、官方數字）；sec_facts 只取美元科目，
+    # 所以只有報表幣別是美元時才疊
     used_sec, sec_note = False, ""
     if sec_periods and fin_currency == "USD":
         annual, quarterly, used_sec, sec_note = overlay_sec(sec_periods, annual, quarterly, fye_month)
-    fx_note += sec_note
+    note += sec_note
 
     # 「最新財務概況」的每個數字都取**同一個期別**：有季報就是最新一季，沒有才退回最新年度。
     # 2026-10-12 以前混用三種期別——單季營收、年度年增率、info 的近四季（TTM）毛利率——
     # 畫面標題寫「單季」，讀者會以為全部是同一季。
     period = quarterly[0] if quarterly else annual[0]
 
-    # marketCap 是交易幣別（美股 USD、日股 JPY、韓股 KRW），跟報表幣別不一定相同
+    # 市值是交易幣別（`tradeCurrency`），跟報表幣別不一定相同（ASML 報表 EUR、在美國掛牌 USD）
     trade_currency = info.get("currency") or "USD"
-    market_cap = _to_usd(info.get("marketCap"),
-                         fx if trade_currency == fin_currency else get_fx_rate(trade_currency))
+    market_cap = _round(info.get("marketCap"))
 
     latest = {
         "year": period.get("year"),
@@ -569,21 +508,17 @@ def build_output(code: str, ticker_obj, sec_periods=None):
             "quarterly": quarterly,
         },
         "lastUpdated": datetime.now(tz=timezone.utc).strftime("%Y-%m-%d"),
-        "dataQuality": "medium",
         "dataSource": "sec-edgar+yahoo-finance" if used_sec else "yahoo-finance",
         "periodBasis": PERIOD_BASIS,
         "fiscalYearEndMonth": fye_month,
-        # 報表幣別要存下來。累積合併之後，若某公司改了報表幣別（例如 EUR→USD），
-        # 舊年度是用舊匯率換算的，跟新年度併在一起就是兩種幣別混在同一個檔裡，
-        # 而且看不出來。存了才擋得掉——見 `merge_us_output`。
+        # 金額的幣別。公司改了報表幣別時整份重建，不讓兩種幣別混在同一個檔（見 `merge_us_output`）
         "financialCurrency": fin_currency,
-        # 這次換算用的匯率（1 單位 financialCurrency = ? USD）。合併時用它把舊年度一起重算。
-        "fxRateToUSD": fx,
+        "tradeCurrency": trade_currency,
     }
     next_earnings = next_earnings_date(ticker_obj)
     if next_earnings:
         result["nextEarningsDate"] = next_earnings
-    return result, fx_note
+    return result, note
 
 
 def next_earnings_date(ticker_obj):
@@ -608,9 +543,6 @@ def merge_us_output(existing, fresh):
     4 年年報、5 個季度），而且來源只回半套（有 annual、沒 quarterly）時，
     既有的 quarterly 會被清空。改成與台股同一套 `merge_by_key`：
     同期間取新、視窗外的舊期間保留、這次沒抓到就原樣留著。
-
-    合併完再用這次的匯率把**所有年度**從原幣重算成美元（`apply_fx`），
-    所以留下來的舊年度不會停在當年抓取時的匯率。
     """
     if not existing:
         return fresh
@@ -618,8 +550,7 @@ def merge_us_output(existing, fresh):
     old_currency = existing.get("financialCurrency")
     new_currency = fresh.get("financialCurrency")
     if old_currency and new_currency and old_currency != new_currency:
-        # 幣別換了就不能併——舊年度的原幣是另一種貨幣，用新幣別的匯率重算會錯。
-        # 整份重建（就是 2026-09-10 以前的行為），讓所有年度回到同一個幣別。
+        # 幣別換了就不能併——舊年度是另一種貨幣。整份重建，讓所有年度同一個幣別。
         print(f" [報表幣別 {old_currency}→{new_currency}，整份重建]", end="")
         return fresh
 
@@ -627,12 +558,6 @@ def merge_us_output(existing, fresh):
     merged.update({k: v for k, v in fresh.items() if k != "historical"})
 
     old_hist = existing.get("historical") or {}
-    if existing.get("periodBasis") != fresh.get("periodBasis"):
-        # 舊檔的季度是西元季（NVDA FY27 Q2 存成 2026 Q3），跟新標示合併會變成同一季兩筆。
-        # 舊紀錄沒存期末日，無從換算，季度整段丟掉以這次抓到的為準（yfinance 本來就給 5 季，
-        # 舊檔多半也只有 5～6 季）。年報的年度兩種標示只在 52／53 週制的邊界才不同，一併重建。
-        print(" [期別改為會計年度，季度與年度重建]", end="")
-        old_hist = {}
     new_hist = fresh.get("historical") or {}
     merged["historical"] = {
         "annual": merge_policy.merge_by_key(
@@ -647,10 +572,6 @@ def merge_us_output(existing, fresh):
     if "nextEarningsDate" not in fresh:
         # 這次沒抓到就拿掉舊的，不留可能已經過去的日期
         merged.pop("nextEarningsDate", None)
-    fx = fresh.get("fxRateToUSD")
-    if fx:
-        apply_fx(merged["historical"]["annual"], fx)
-        apply_fx(merged["historical"]["quarterly"], fx)
     fill_revenue_yoy(merged["historical"]["annual"])
     fill_quarterly_yoy(merged["historical"]["quarterly"])
     return merged
@@ -663,13 +584,7 @@ def _carry_extras(old_rows, merged_rows, key):
         old = old_by_key.get(key(row))
         if not old or old is row:
             continue
-        native, old_native = row.get("native"), old.get("native") or {}
-        if native is None:
-            continue
-        for field in EXTRA_MONEY_FIELDS:
-            if field not in native and old_native.get(field) is not None:
-                native[field] = old_native[field]
-        for field in EXTRA_RATIO_FIELDS:
+        for field in (*EXTRA_MONEY_FIELDS, *EXTRA_RATIO_FIELDS):
             if field not in row and field in old:
                 row[field] = old[field]
 
@@ -870,7 +785,7 @@ def run_market(market: str, codes, delay: float, all_topics: bool, roster=None) 
                 gm = result["latest"].get("grossMargin")
                 n = len(result["historical"]["annual"])
                 rev_b = round(rev / 1e9, 2) if rev else None
-                print(f" OK  rev={rev_b}B USD  gm={gm}%  {n}yr{note}")
+                print(f" OK  rev={rev_b}B  gm={gm}%  {n}yr{note}")
                 ok += 1
 
         except Exception as e:
