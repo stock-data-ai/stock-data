@@ -5,8 +5,9 @@
   company-financials/{code}.json  historical.dividends[]、latest.dividendFrequency（個股；公司頁股利表、AI 助理）
   dividends/calendar.json         持股頁用的精簡索引：個股從上面那份財報檔取近兩年，ETF 直接用 FinMind（ETF 沒有財報檔）
 
-一筆股利：{year, period, sequence, cashDividend, stockDividend, totalDividend, exDividendDate, payoutDate}
-  year 是股利所屬的會計年度（「115年第2季」→ 2026），payoutDate 是現金股利發放日（入帳日）。
+一筆股利：{year, period, sequence, cashDividend, stockDividend, totalDividend, exDividendDate, payoutDate, exRightDate}
+  year 是股利所屬的會計年度（「115年第2季」→ 2026），exDividendDate 是現金除息日，payoutDate 是現金股利發放日（入帳日），
+  exRightDate 是股票股利除權日（有配股才有；常跟除息日不同，富邦金 113 年 7/1 除息、9/25 除權）。
   公司公告除息日之後 FinMind 才有那一筆；董事會決議、還沒定除息日的那段沒有（使用者決定不另接觀測站）。
 
 2026-12-09 以前有 MOPS 開放資料、CSV 歷史檔、一次性 FinMind 補檔、財報排程內的死碼四套寫入，
@@ -21,6 +22,7 @@ import json
 import logging
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
@@ -35,6 +37,9 @@ DATASET = "TaiwanStockDividend"
 WINDOW_DAYS = 30
 INDEX_YEARS = 2
 MAX_FAIL_RATIO = 0.2
+#: 同時查 FinMind 幾檔。時間幾乎都在等網路；SponsorPro 每小時 20,000 次，10 檔並行 2,600 檔約 2～3 分鐘。
+#: 只有查詢並行，寫檔仍在主執行緒依序寫（財報檔有多支程式在寫，不在這裡另開並行寫入）
+FETCH_WORKERS = 10
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 INDEX_OUT = os.path.join(REPO_ROOT, "src", "data", "dividends", "calendar.json")
 EXRIGHT_FILE = os.path.join(REPO_ROOT, "src", "data", "market", "events", "exright-calendar.json")
@@ -88,16 +93,20 @@ def to_records(rows: List[Dict]) -> List[Dict]:
         year, period, seq = parsed
         rec = {"year": year, "period": period, "sequence": seq, "cashDividend": cash, "stockDividend": stock,
                "totalDividend": round(cash + stock, 4),
-               "exDividendDate": _day(r.get("CashExDividendTradingDate")) or _day(r.get("StockExDividendTradingDate")),
-               "payoutDate": _day(r.get("CashDividendPaymentDate"))}
+               "exDividendDate": _day(r.get("CashExDividendTradingDate")) if cash > 0 else None,
+               "payoutDate": _day(r.get("CashDividendPaymentDate")) if cash > 0 else None}
+        if stock > 0:
+            rec["exRightDate"] = _day(r.get("StockExDividendTradingDate"))
         old = by_key.get((year, period))
         # 同一期現金、股票分兩列（富邦金 113 年：7/1 除息 4.25 元、9/25 除權配股）：合併成一筆。
         # 兩列都有現金是更正重報，取後面那列
         if old and (old["cashDividend"] > 0) != (cash > 0):
-            cash_row = old if old["cashDividend"] > 0 else rec
+            cash_row, stock_row = (old, rec) if old["cashDividend"] > 0 else (rec, old)
             rec = {**cash_row, "cashDividend": old["cashDividend"] + cash,
                    "stockDividend": round(old["stockDividend"] + stock, 4),
                    "totalDividend": round(old["cashDividend"] + cash + old["stockDividend"] + stock, 4)}
+            if stock_row.get("exRightDate"):
+                rec["exRightDate"] = stock_row["exRightDate"]
         by_key[(year, period)] = rec
     return sorted(by_key.values(), key=lambda d: (d["year"], d["sequence"]), reverse=True)
 
@@ -136,7 +145,8 @@ def etf_items(rows: List[Dict]) -> List[Dict]:
 
 def stock_items(records: List[Dict], since_year: int) -> List[Dict]:
     return [_compact({"label": f"{d['year']}{_LABEL.get(d.get('period'), '')}", "cash": d.get("cashDividend"),
-                      "stock": d.get("stockDividend") or None, "ex": d.get("exDividendDate"), "pay": d.get("payoutDate")})
+                      "stock": d.get("stockDividend") or None, "ex": d.get("exDividendDate"), "pay": d.get("payoutDate"),
+                      "exr": d.get("exRightDate")})
             for d in records if d.get("year", 0) >= since_year and ((d.get("cashDividend") or 0) > 0 or (d.get("stockDividend") or 0) > 0)]
 
 
@@ -210,30 +220,46 @@ def run_update_dividends(args):
     etfs = _etf_codes()
     etf_entries = _old_etf_entries()
     written = failed = 0
-    for i, code in enumerate(codes, 1):
-        try:
-            rows = fetch_rows(code, start, end, dataset=DATASET)
-        except FetchError as err:
-            failed += 1
-            logger.warning(f"  [{code}] FinMind 失敗：{err}")
-            continue
-        if code in etfs:
-            items = etf_items(rows)
-            if items:
-                etf_entries[code] = {"freq": etf_frequency(items, today), "items": items}
-            continue
-        records = to_records(rows)
-        data = file_mgr.load_financial_data(code) if records else None
-        if data:
-            hist = data.setdefault("historical", {})
-            hist["dividends"] = merge_records(hist.get("dividends"), records)
-            data.setdefault("latest", {})["dividendFrequency"] = frequency_from_records(hist["dividends"])
-            data["dividendsUpdated"] = today.isoformat()
-            if file_mgr.save_financial_data(code, data):
-                written += 1
-        if i % 200 == 0:
-            logger.info(f"  {i}/{len(codes)}")
 
+    def fetch(code):
+        try:
+            return code, fetch_rows(code, start, end, dataset=DATASET), None
+        except FetchError as err:
+            return code, None, err
+
+    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
+        results = pool.map(fetch, codes)  # 照原順序回來，下面依序處理
+        for i, (code, rows, err) in enumerate(results, 1):
+            if err is not None:
+                failed += 1
+                logger.warning(f"  [{code}] FinMind 失敗：{err}")
+                continue
+            written += _apply(code, rows, file_mgr, etfs, etf_entries, today)
+            if i % 200 == 0:
+                logger.info(f"  {i}/{len(codes)}")
+
+    _finish(codes, written, failed, today, etf_entries)
+
+
+def _apply(code, rows, file_mgr, etfs, etf_entries, today) -> int:
+    """一檔的 FinMind 列寫進財報檔（個股）或 ETF 索引項目。回傳寫了幾個檔。"""
+    if code in etfs:
+        items = etf_items(rows)
+        if items:
+            etf_entries[code] = {"freq": etf_frequency(items, today), "items": items}
+        return 0
+    records = to_records(rows)
+    data = file_mgr.load_financial_data(code) if records else None
+    if not data:
+        return 0
+    hist = data.setdefault("historical", {})
+    hist["dividends"] = merge_records(hist.get("dividends"), records)
+    data.setdefault("latest", {})["dividendFrequency"] = frequency_from_records(hist["dividends"])
+    data["dividendsUpdated"] = today.isoformat()
+    return 1 if file_mgr.save_financial_data(code, data) else 0
+
+
+def _finish(codes, written, failed, today, etf_entries):
     index = build_index(today, etf_entries)
     os.makedirs(os.path.dirname(INDEX_OUT), exist_ok=True)
     with open(INDEX_OUT, "w", encoding="utf-8") as f:

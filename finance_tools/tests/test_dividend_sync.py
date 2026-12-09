@@ -29,6 +29,7 @@ def test_records_from_finmind():
     assert recs[0] == {"year": 2026, "period": "第2季", "sequence": 2, "cashDividend": 7.0, "stockDividend": 0.0,
                        "totalDividend": 7.0, "exDividendDate": "2026-12-10", "payoutDate": "2027-01-07"}
     assert recs[2]["totalDividend"] == 5.7 and recs[3]["exDividendDate"] is None
+    assert "exRightDate" in recs[2] and "exRightDate" not in recs[0], "有配股才有除權日"
 
 
 def test_merge_finmind_wins_and_legacy_fields_go():
@@ -59,7 +60,8 @@ def test_etf_items_and_frequency():
 def test_stock_items_last_two_years():
     items = sync.stock_items(sync.to_records(ROWS), 2025)
     assert [i["label"] for i in items] == ["2026Q2", "2026Q1", "2025", "2025H1"]
-    assert items[2] == {"label": "2025", "cash": 5.2, "stock": 0.5, "ex": "2026-07-09", "pay": "2026-08-07"}
+    assert items[2] == {"label": "2025", "cash": 5.2, "stock": 0.5, "ex": "2026-07-09", "pay": "2026-08-07"}, \
+        "這列 FinMind 沒給除權日，不寫 exr"
 
 
 def test_cash_and_stock_rows_of_the_same_period_are_merged():
@@ -69,6 +71,7 @@ def test_cash_and_stock_rows_of_the_same_period_are_merged():
             {"year": "113年", "StockStatutorySurplus": 0.25, "StockExDividendTradingDate": "2025-09-25"}]
     [rec] = sync.to_records(rows)
     assert rec["cashDividend"] == 4.25 and rec["stockDividend"] == 0.25 and rec["totalDividend"] == 4.5
-    assert rec["exDividendDate"] == "2025-07-01" and rec["payoutDate"] == "2025-07-31", "日期用現金那列"
+    assert rec["exDividendDate"] == "2025-07-01" and rec["payoutDate"] == "2025-07-31", "除息、發放日用現金那列"
+    assert rec["exRightDate"] == "2025-09-25", "除權日用股票那列"
     fix = [{"year": "114年", "CashEarningsDistribution": 4.0}, {"year": "114年", "CashEarningsDistribution": 4.25}]
     assert sync.to_records(fix)[0]["cashDividend"] == 4.25, "兩列都有現金是更正，取後面那列"
