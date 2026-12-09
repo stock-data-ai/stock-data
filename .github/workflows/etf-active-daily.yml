@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --all-extras --dev
 
-      # index.json 必須在爬蟲之前取得：fetch_active_etf_cmoney.py 的主動型清單
+      # index.json 必須在爬蟲之前取得：run_active_etf.py 的主動型清單
       # 是開跑時從這份檔案動態讀的，排在爬蟲之後等於新上市 ETF 要隔一天才被認得。
       - name: Fetch stock_map ETF index.json (for categoryId/issuer)
         id: fetch_index
@@ -57,10 +57,10 @@ jobs:
           node-version: '20'
 
       # ── 分層抓取 ─────────────────────────────────────────────────────────
-      # 每一層只處理還沒拿到應有日期的 ETF，已完成的跳過：官網 → CMoney → FinMind。
-      # 一天三班本身就是重試；最後一班（台北 20 點後）仍有缺才寄信、才讓這一步失敗。
+      # 只處理還沒拿到應有日期的 ETF，已完成的跳過：每班試官網，最後一班（台北 20 點後）才用 FinMind 補。
+      # 一天三班本身就是重試；最後一班仍有缺才寄信、才讓這一步失敗。
       # 細節見 etf_Crawler/run_active_etf.py 開頭註解與 stock_map docs/features/market/ETF功能邏輯.md。
-      - name: 分層抓取（官網 → CMoney → FinMind）
+      - name: 分層抓取（官網 → 最後一班 FinMind）
         id: crawl
         continue-on-error: true
         env:

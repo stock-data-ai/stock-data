@@ -2,15 +2,20 @@
 """
 主動型 ETF 持股：分層補齊的統籌程式（etf-active-daily.yml 唯一的抓取步驟）
 
-每一層只處理「還沒拿到應有日期」的 ETF，已完成的直接跳過：
+只有兩個來源，只處理「還沒拿到應有日期」的 ETF，已完成的直接跳過：
 
-  1. 官網爬蟲（各投信一支，見 OFFICIAL）
-  2. CMoney（網頁訪客 token；兆豐官網在 GitHub Actions 會 403，平常靠這層補）
-  3. FinMind TaiwanStockActiveETFHolding（ETF_FINMIND_FALLBACK=true 才啟用，
-     2026-10-01 確認 Sponsor 條款允許對外呈現後開啟）
+  1. 官網爬蟲（各投信一支，見 OFFICIAL）：每一班都試。
+  2. FinMind TaiwanStockActiveETFHolding：只在最後一班（台北 20 點以後）補官網仍沒給的
+     （兆豐官網在 GitHub Actions 會 403，平常靠這層）。ETF_FINMIND_FALLBACK=true 才啟用，
+     2026-10-01 確認 Sponsor 條款允許對外呈現後開啟。
+     前兩班不用：官網還沒出今天的時候，FinMind 多半也只有昨天，拿回來沒用。
+
+2026-12-09 拿掉 CMoney、FinMind 改到最後一班：不同來源格式不同（期貨、現金、0.00% 列），
+以前備援會拿「昨天」回來蓋掉官網已存好的昨天，換來源那天就出現假異動。寫入端另外保證
+「只收新的日期、只留股票」（etf_utils.write_holdings_update）。
 
 一天三班（16:00／17:55／21:00）本身就是重試：前一班沒補到的，下一班從頭再走一次。
-最後一班（台北 20 點以後）走完仍有缺，寄錯誤信。
+最後一班走完仍有缺，寄錯誤信。
 
 「應有日期」：
   - 一般：最近一個台股交易日（台北 15 點前執行則取前一交易日）
@@ -38,7 +43,7 @@ ETF_DIR = REPO_ROOT / "src/data/etf"
 CRAWLER_DIR = Path(__file__).parent
 
 # 投信 → (爬蟲腳本, 涵蓋代號)。新增主動型 ETF 時：有官網爬蟲就加進對應那一列，
-# 沒有也會被 CMoney 層接住（清單讀 index.json）。
+# 沒有也會在最後一班由 FinMind 補上（清單讀 index.json）。
 OFFICIAL = [
     ("統一",   "fetch_active_etf_unipres.py",         ["00403A", "00981A", "00988A"]),
     ("群益",   "fetch_active_etf_capital.py",         ["00415A", "00982A", "00992A", "00997A"]),
@@ -81,7 +86,7 @@ def expected_date(code: str, last_td: str) -> str:
 
 
 def active_codes() -> list:
-    """主動型清單以 index.json 為準（與 CMoney 層一致：代號結尾 A）。"""
+    """主動型清單以 index.json 為準（代號結尾 A）。"""
     for p in (REPO_ROOT.parent / "stock_map/src/data/etf/index.json", ETF_DIR / "index.json"):
         if p.exists():
             return sorted(e["code"] for e in json.load(open(p, encoding="utf-8")) if e["code"].endswith("A"))
@@ -110,6 +115,11 @@ def run(script: str, codes: list) -> int:
     except subprocess.TimeoutExpired:
         print(f"  [ERROR] {script} 超過 {STEP_TIMEOUT // 60} 分鐘，中止")
         return 124
+
+
+def is_final_shift() -> bool:
+    """今天最後一班（台北 20 點以後；ETF_ALERT_FORCE=true 可手動當成最後一班）：才用 FinMind、才寄信。"""
+    return taipei_now().hour >= 20 or os.environ.get("ETF_ALERT_FORCE") == "true"
 
 
 def write_output(key: str, value: str) -> None:
@@ -167,18 +177,9 @@ def main():
             if rc != 0:
                 official_failed.append(issuer)
 
-        # ── 第 2 層：CMoney ──
+        # ── 第 2 層：FinMind，只在最後一班（repo Variable 開關，可在故障時關閉）──
         need = pending(codes, last_td)
-        if need:
-            before = {c: current_date(c) for c in need}
-            run("fetch_active_etf_cmoney.py", need)
-            for c in need:
-                if current_date(c) != before[c]:
-                    source[c] = "CMoney"
-
-        # ── 第 3 層：FinMind（repo Variable 開關，可在故障時關閉）──
-        need = pending(codes, last_td)
-        if need and os.environ.get("ETF_FINMIND_FALLBACK", "").lower() == "true":
+        if need and is_final_shift() and os.environ.get("ETF_FINMIND_FALLBACK", "").lower() == "true":
             before = {c: current_date(c) for c in need}
             run("fetch_active_etf_finmind.py", need)
             for c in need:
@@ -195,7 +196,7 @@ def main():
     write_output("official_failed", " ".join(official_failed))
 
     # 最後一班（台北 20 點後）仍有缺 → 寄信。前兩班有缺是正常的（還有下一班會補）。
-    if still and not status_only and (taipei_now().hour >= 20 or os.environ.get("ETF_ALERT_FORCE") == "true"):
+    if still and not status_only and is_final_shift():
         from notify_mail import send_mail
         rows = "".join(
             f"<tr><td style='padding:4px 10px;border:1px solid #e2e8f0'>{c}</td>"
@@ -207,7 +208,7 @@ def main():
             run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
                        f"{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
         html = (
-            f"<p>今天最後一班跑完（官網 → CMoney{' → FinMind' if os.environ.get('ETF_FINMIND_FALLBACK') == 'true' else ''}），"
+            f"<p>今天最後一班跑完（官網{' → FinMind' if os.environ.get('ETF_FINMIND_FALLBACK') == 'true' else ''}），"
             f"以下主動型 ETF 仍未拿到應有日期的持股：</p>"
             f"<table style='border-collapse:collapse;font-size:13px'><tr>"
             f"<th style='padding:4px 10px;border:1px solid #e2e8f0'>ETF</th>"
@@ -220,8 +221,7 @@ def main():
 
     # 只有最後一班仍有缺才算失敗：16:00 有缺是常態（官網還沒發布），下一班會補。
     # 官網壞了但後面的層補上，資料沒問題，也不讓燈變紅（Job Summary 仍會列出）。
-    final = taipei_now().hour >= 20 or os.environ.get("ETF_ALERT_FORCE") == "true"
-    sys.exit(1 if still and final and not status_only else 0)
+    sys.exit(1 if still and is_final_shift() and not status_only else 0)
 
 
 if __name__ == "__main__":

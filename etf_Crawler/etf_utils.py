@@ -5,7 +5,8 @@ etf_utils.py — 主動式 ETF 爬蟲共用工具
   create_session()           建立帶重試機制的 Session
   clean_snapshot()           提取持股乾淨欄位
   write_holdings_update()    統一寫入 topHoldings / holdingsHistory
-  record_unchanged_snapshot() 無更新時仍記錄當日快照
+  record_unchanged_snapshot() 無更新時仍記錄當日快照（只給被動式；主動式不抄）
+  active_stocks_only()       主動式只留股票：去掉期貨、現金、保證金與權重 0 的列
   write_github_output()      輸出逐筆 ETF 狀態到 GITHUB_OUTPUT
   pcf_to_holdings_date()     申購買回清單日期 → 持股所屬交易日
   prev_trading_day()         前一交易日（實作在 finance_tools/core/trading_day.py）
@@ -132,6 +133,41 @@ def cmoney_guest_token(session: requests.Session, headers: dict) -> str:
     return _cmoney_guest_token
 
 
+# ─── 主動式只留股票 ────────────────────────────────────────────────────────────
+#
+# 各來源給的不一樣：投信官網大多只給股票；FinMind／CMoney 另外給期貨、現金、保證金，
+# 以及權重 0.00% 的零星持股。換來源的那一天，比對就會冒出假的「移出／新增」
+# （2026-12-09：00981A「移出 台指期貨＋9 檔 0.00%」、00406A「移出 CASH」）。
+# 所以主動式不論來源，寫入前一律整理成「只留股票、權重大於 0」。
+# 規則與 stock_map src/features/etf/utils/formatters.ts 的 isNonStockHolding 一致。
+_FUTURES_CODE_RE = re.compile(r"^20\d{4}[A-Z][A-Z0-9]*$")      # 202612TX、202701B
+_CASH_CODE_RE = re.compile(r"^[A-Z]{1,3}_[A-Z]{3}$")             # C_NTD、M_HKD、DA_NTD
+_CASH_NAME_RE = re.compile(r"^(?:[A-Z]{3} )?(?:CASH|MARGIN)$")    # CASH、USD CASH、MARGIN
+_FUTURES_NAME_RE = re.compile(r"期貨|FUTURES", re.IGNORECASE)
+
+
+def is_active_etf(etf_code: str) -> bool:
+    """主動式 ETF：代號以 A 結尾（00981A）。被動式的爬蟲本來就排除 *A。"""
+    return etf_code.endswith("A")
+
+
+def is_non_stock(h: dict) -> bool:
+    """期貨、現金、保證金類部位（不是股票）。有台股代號或海外代號的才看代號，沒有的看名稱。"""
+    fc = str(h.get("foreignCode") or "").strip().upper()
+    if _FUTURES_CODE_RE.match(fc) or _CASH_CODE_RE.match(fc):
+        return True
+    if h.get("code") or fc:
+        return False
+    name = str(h.get("name") or "").strip()
+    return bool(_FUTURES_NAME_RE.search(name) or _CASH_NAME_RE.match(name.upper())
+                or name.upper().startswith("AFTER DEDUCTING"))
+
+
+def active_stocks_only(holdings: List[dict]) -> List[dict]:
+    """主動式寫入前的整理：只留股票、權重大於 0。"""
+    return [h for h in holdings if not is_non_stock(h) and (h.get("weight") or 0) > 0]
+
+
 def clean_snapshot(h: dict, *, has_foreign_code: bool = False) -> dict:
     """
     從持股 dict 提取乾淨欄位（不含 previousWeight 等比較性欄位）。
@@ -214,6 +250,21 @@ def write_holdings_update(
 
         if "holdingsHistory" not in data:
             data["holdingsHistory"] = {}
+
+        active = is_active_etf(etf_code)
+        if active:
+            holdings = active_stocks_only(holdings)
+            if not holdings:
+                print(f"  [SKIP] {etf_code} {tran_date} 整理後沒有股票持股，不寫入")
+                return False
+            # 主動式只收新的日期：已經有的那天不覆寫、也不抄成今天。
+            # 以前官網 16:00 還沒出新資料時，後面的來源會拿「昨天」回來，把官網已存好的昨天蓋掉
+            # （2026-12-09 00981A），換來源的那天就冒出假異動。
+            if not history_only and data.get("lastUpdated") and tran_date <= data["lastUpdated"]:
+                if tran_date in data["holdingsHistory"]:
+                    print(f"  [SKIP] {etf_code} 已有 {tran_date}，不覆寫")
+                    return "unchanged"
+                history_only = True
 
         def _snap(h: dict) -> dict:
             return clean_snapshot(h, has_foreign_code=has_foreign_code)
