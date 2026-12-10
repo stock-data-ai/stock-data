@@ -11,7 +11,7 @@
 資料來源（2026-11 現況）：
   每日行情、本益比／淨值比、處置名單主來源 → FinMind（上市＋上櫃同一支）
   處置名單當日補充、上櫃注意股、notice/notetrans 快照、產業別、股數、融資融券 → 證交所／櫃買 OpenAPI
-  上市注意股（含款號）→ 證交所網站端點 rwd/announcement/notice（OpenAPI 版回空，見 _official_rows_twse 上方 WARNING）
+  上市注意股（含款號）→ 政府資料開放平臺「集中市場當日公布注意股票」（資料集 34000，OpenAPI 版回空，見 _official_rows_twse 上方 WARNING）
 「還差幾次」的累積以官方注意名單為準；自算只補官方沒有的日子，並用來算明日觸發價。
 
 用法：
@@ -26,7 +26,7 @@
 注意：注意名單的「日期」欄 = **資料日（觸發日）本身，不是隔日公告日**——實測 763/763 筆
 其「收盤價」欄等於該日收盤、0 筆等於前一交易日 → reconcile 直接同日對帳，勿再 off-by-one。
 """
-import json, os, sys, re, time, datetime, statistics, itertools
+import csv, io, json, os, sys, re, time, datetime, statistics, itertools
 import requests
 
 from finance_tools.core.trading_day import is_tw_trading_day
@@ -155,6 +155,21 @@ def fj(url):
     r = _SESSION.get(_bust(url), timeout=25)
     r.raise_for_status()
     return r.json()
+
+@retry(stop=stop_after_attempt(5),
+       wait=wait_exponential(multiplier=1, min=2, max=20),
+       retry=retry_if_exception_type((requests.ConnectionError, requests.Timeout, ValueError)),
+       reraise=True)
+def fcsv(url, header):
+    """證交所開放資料 CSV（`?response=open_data`）→ 資料列（不含表頭）。
+
+    第一列不是預期表頭就當上游出錯（證交所偶爾回錯誤頁），交給重試，不可當成「今天沒有資料」。"""
+    r = _SESSION.get(_bust(url), timeout=25)
+    r.raise_for_status()
+    rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
+    if not rows or rows[0][:len(header)] != header:
+        raise ValueError(f"{url} 表頭不符：{rows[0][:len(header)] if rows else '空回應'}")
+    return [row for row in rows[1:] if row and row[0].strip()]
 
 MIN_DAILY_ROWS = 300     # 上市約 1100 檔、上櫃約 870 檔；低於此值必為殘缺回應
 
@@ -1024,10 +1039,11 @@ def _roc_ymd(s):
 #
 # > [!WARNING]
 # > **上市不能用 `openapi.twse.com.tw/v1/announcement/notice`——它回空的。**
-# > 2026-08-29 實測：網頁端點的 08-28 名單有 48 筆（含上市 2254、2351、2426、3189…），
-# > OpenAPI 同時間只回 23 筆且全是上櫃，上市那支回一列欄位全空的佔位資料。
-# > 曾因此誤判「當天證交所沒有公布注意股」。上市維持用網頁端點，直到能確認 OpenAPI
-# > 那支在交易日當晚會有內容為止（需要在平日晚間同時比對兩邊才驗得出來）。
+# > 2026-08-29 起每晚實測只回一列欄位全空的佔位資料（2026-12-10 22:24 仍然如此），
+# > 曾因此誤判「當天證交所沒有公布注意股」。
+# > 上市改走政府資料開放平臺的同名資料集（34000「集中市場當日公布注意股票」，
+# > `www.twse.com.tw/announcement/notice?response=open_data`），可帶 startDate/endDate。
+# > 2026-12-10 對帳：當日 13 筆、12/01～12/09 共 159 筆與原網頁端點逐日一致。
 def _official_rows_openapi():
     """當日注意名單（**僅上櫃**，開放資料）。回 [] 表示當天櫃買沒有公布。"""
     out = []
@@ -1052,14 +1068,14 @@ def _official_rows_openapi():
         print(f"[backfill] ⚠️ OpenAPI 回 {len(out)} 筆但無一解出款號，請檢查欄位是否變更")
     return out
 
+# 開放資料 CSV 的欄位順序（與原網頁端點 JSON 的 data 欄位相同）
+_NOTICE_HEADER = ["編號", "證券代號", "證券名稱", "累計次數", "注意交易資訊", "日期", "收盤價"]
+
 def _official_rows_twse(start, end):
-    """上市注意名單（網頁端點，**僅供手動補洞**）。可帶 startDate/endDate 回溯數年。"""
-    x = fj("https://www.twse.com.tw/rwd/zh/announcement/notice"
-           f"?startDate={start}&endDate={end}&response=json")
-    if str(x.get("stat")) != "OK":
-        raise RuntimeError(f"TWSE notice stat={x.get('stat')}")
+    """上市注意名單（政府資料開放平臺 34000，開放授權）。可帶 startDate/endDate 回溯。"""
     out = []
-    for r in x.get("data") or []:
+    for r in fcsv("https://www.twse.com.tw/announcement/notice"
+                  f"?response=open_data&startDate={start}&endDate={end}", _NOTICE_HEADER):
         ann = _roc_ymd(r[5])
         if ann:
             out.append({"date": ann, "code": r[1], "name": r[2], "market": "TWSE",
@@ -1087,10 +1103,10 @@ def backfill_notice(start=None, end=None):
     """
     更新官方注意名單（含款號）→ notices/official_*.json。
 
-    **不帶日期（每日排程走這條）**：上櫃走 OpenAPI 當日快照，上市仍走網頁端點近 60 天
-    （上市的 OpenAPI 版回空，見上方 WARNING）。
+    **不帶日期（每日排程走這條）**：上櫃走 OpenAPI 當日快照，上市走開放資料近 60 天
+    （上市的 OpenAPI 版回空，改用政府資料開放平臺版，見上方 WARNING）。
 
-    **帶日期（手動補洞走這條）**：只補上市（網頁端點可回溯）。上櫃**不補**：2026-11-04 起
+    **帶日期（手動補洞走這條）**：只補上市（開放資料可帶日期回溯）。上櫃**不補**：2026-11-04 起
     不再碰櫃買網站內部 JSON（`bulletin/attention`，非開放資料），OpenAPI 又沒有歷史，
     排程兩班都漏掉的那天上櫃名單就是缺的。
         python3 -m finance_tools.disposition.p1_reconcile backfill-notice 20260801 20260828
@@ -1116,7 +1132,7 @@ def backfill_notice(start=None, end=None):
     if auto and not any(r["market"] == "TPEx" and r["date"] == end for r in rows):
         # 櫃買 OpenAPI 還停在前一天：今天上櫃只能用自算，22:30 備援班會因此重跑（見 workflow gate）
         print(f"[backfill] ⚠️ 上櫃注意名單還沒有 {end} 的資料，今天上櫃改用自算")
-    src = "上市網頁＋上櫃 OpenAPI" if auto else "上市網頁端點補洞"
+    src = "上市開放資料＋上櫃 OpenAPI" if auto else "上市開放資料補洞"
     print(f"[backfill] {start}~{end}（{src}）: {len(rows)} 筆 / {len(by)} 個公告日")
 
 def official_index():
