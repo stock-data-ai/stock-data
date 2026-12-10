@@ -42,8 +42,12 @@ jobs:
           if python3 finance_tools/core/trading_day.py is-closed "$TODAY"; then
             skip "今天 $TODAY 台股休市"
           fi
-          # 備援班（台灣 21 點後）：今天已有成功的一班就跳過
-          if [ "$HOUR" -ge 21 ]; then
+          # 備援班（台灣 21 點後）：今天已有成功的一班、而且那班抓到了今天的上櫃注意名單才跳過。
+          # 櫃買 OpenAPI 偶爾 19:05 還停在前一天（2026-11-12、13、16、18 四天），那班就只能用自算補上櫃，
+          # 漏掉的連續款1 會把快處置的股票算成安全（11/18 慶騰 4534 隔天就處置）。
+          if [ "$HOUR" -ge 21 ] && ! python3 -c "import json,sys; rows=json.load(open('finance_tools/disposition/notices/official_${TODAY//-/}.json'))['rows']; sys.exit(0 if any(r.get('market')=='TPEx' for r in rows) else 1)" 2>/dev/null; then
+            echo "今天的上櫃注意名單還沒抓到，備援班照跑"
+          elif [ "$HOUR" -ge 21 ]; then
             N=$(gh run list -R "$GITHUB_REPOSITORY" -w generate-disposition-forecast.yml --status success -L 20 \
                   --json createdAt,databaseId \
                   --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID}) | select((.createdAt | fromdateiso8601 + 28800 | strftime(\"%Y-%m-%d\")) == \"$TODAY\")] | length" || echo 0)

@@ -63,7 +63,7 @@ CFG = {
              "k2": {30: (100.0, 85.0), 60: (130.0, 110.0), 90: (160.0, 135.0)},
              "k2_low": None,                       # 上市無低價股特別門檻
              "pe_hi": 60.0,                        # 款1 類股比較豁免：PE≥60（官方原文「達六十倍」）
-             "k4_turn": 10.0},
+             "k4_turn": 10.0, "k4_spread": 5.0},
     # 上櫃低標 2026-08-13 校準：39 個交易日、4603 筆候選離線掃門檻，27→25 使
     # F1 88.4→89.6（TP 267→275、FN 42→34）。高標 30、價差 50、差幅 20 皆已是最佳解。
     # 25 與上市低標一致（上市那個已由法條原文證實），比原本憑空推的 27 有依據。
@@ -77,7 +77,9 @@ CFG = {
              "k2": {30: (100.0, 80.0), 60: (130.0, 80.0), 90: (160.0, 80.0)},
              "k2_low": {30: 120.0, 60: 180.0, 90: 240.0},   # 收盤<5元 上櫃特別門檻
              "pe_hi": 65.0,                        # **上櫃是 65 倍不是 60**（櫃買原文「達六十五倍」）
-             "k4_turn": 5.0},
+             # 上櫃款4 沒有「高於全市場 5pp」：櫃買公告自述週轉率 437 筆最低 5.01%（全市場約 0.8%，差 4.2pp）。
+             # 沿用 5pp 時有效門檻變成約 6%，5～6% 的全漏（2026-12-10 對帳 9/16～11/3：FN 14→1、FP 0→0）。
+             "k4_turn": 5.0, "k4_spread": 0.0},
 }
 
 # ── 2026-08-10 新制（證交所/櫃買 2026-08 修正，自 2026/08/10 施行）───────────
@@ -105,8 +107,7 @@ MIN_PEERS = 5                # 款1 類股比較豁免：同類<5檔
 # 款3（量能）
 K3_VOLX, K3_XSPREAD = 5.0, 4.0            # 當日量/近60均量 ≥5；放大倍數 − 全市場 ≥4
 K3_EX_TURN, K3_EX_VOL = 0.1, 500_000      # 除外：週轉<0.1% 或 量<500張(=50萬股)
-# 款4（週轉率）
-K4_TURN_SPREAD = 5.0                       # 週轉率 − 全市場平均 ≥5pp
+# 款4（週轉率）：門檻與「高於全市場平均幾個百分點」都依市場不同，見 CFG 的 k4_turn／k4_spread
 # 款6（PE/PB）
 K6_PE, K6_PB, K6_MULT = 60.0, 6.0, 2.0
 K6_TURN, K6_VOL, K6_SECPB_MULT = 5.0, 3_000_000, 4.0   # 量≥3000張=300萬股
@@ -814,13 +815,14 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
 
         # ── 款4（週轉率）── 前置：款1 25%版
         if k1_25 and m["turnover"] is not None and Atn[0] is not None:
-            tn, mkt_tn, th = m["turnover"], Atn[0], cfg["k4_turn"]
-            if tn >= th and (tn - mkt_tn) >= K4_TURN_SPREAD:
+            tn, mkt_tn, th, spread_th = m["turnover"], Atn[0], cfg["k4_turn"], cfg["k4_spread"]
+            if tn >= th and (tn - mkt_tn) >= spread_th:
                 add(c, {"clause": 4, "standard": "週轉率",
                         "metrics": {"turnover": round(tn, 2), "market_turnover": round(mkt_tn, 2),
                                     "spread": round(tn - mkt_tn, 2)},
-                        "thresholds": {"turnover": th, "spread": K4_TURN_SPREAD},
-                        "reason": f"當日週轉率{tn:.1f}%(≥{th}%) 且 高於全市場{tn-mkt_tn:.1f}pp(≥5pp)"})
+                        "thresholds": {"turnover": th, "spread": spread_th},
+                        "reason": f"當日週轉率{tn:.1f}%(≥{th}%)"
+                                  + (f" 且 高於全市場{tn-mkt_tn:.1f}pp(≥{spread_th:g}pp)" if spread_th else "")})
 
         # ── 款6（PE/PB + 量能）── 部分：只算「同產業PB×4」附加條件
         pe_bad = (m["pe"] is not None and m["pe"] < 0) or \
@@ -1111,6 +1113,9 @@ def backfill_notice(start=None, end=None):
         except Exception as e:
             print(f"[backfill] {label}抓取失敗: {e}")
     by = _save_official(rows)
+    if auto and not any(r["market"] == "TPEx" and r["date"] == end for r in rows):
+        # 櫃買 OpenAPI 還停在前一天：今天上櫃只能用自算，22:30 備援班會因此重跑（見 workflow gate）
+        print(f"[backfill] ⚠️ 上櫃注意名單還沒有 {end} 的資料，今天上櫃改用自算")
     src = "上市網頁＋上櫃 OpenAPI" if auto else "上市網頁端點補洞"
     print(f"[backfill] {start}~{end}（{src}）: {len(rows)} 筆 / {len(by)} 個公告日")
 
