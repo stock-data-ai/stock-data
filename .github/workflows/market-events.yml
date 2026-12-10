@@ -1,6 +1,7 @@
 name: Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）
 
-# finance_tools/market_events：抓取並累積五類台股市場事件到 src/data/market/events/。
+# finance_tools/market_events：抓取並累積五類台股市場事件到 src/data/market/events/；
+# 另跑股利（財報檔）與可轉債現況（src/data/market/convertible-bonds.json，FinMind）。
 # 2026-12 從 stock_map 搬來；stock_map 的 update-insider-transfers.yml 在 09:15／19:15 讀這裡的結果
 # （補上停券回補天數）發布到網站 /live，所以**這支要在那之前跑完**。
 #
@@ -59,6 +60,15 @@ jobs:
         # 只補前後 30 天，幾十到幾百檔；全部重建走週六股利班（這支 15 分鐘逾時，內部人申報當天不能延誤）
         run: uv run finance_tools/cli.py update-dividends 2>&1 | tail -3 | tee -a /tmp/events.log
 
+      # 可轉債現況（FinMind 總覽）：給 stock_map 公司頁「可轉債」卡。19:00 當天資料不一定出來，隔天早班補上
+      - name: Update convertible bonds
+        continue-on-error: true
+        env:
+          FINMIND_API_TOKENS: ${{ secrets.FINMIND_API_TOKENS }}
+        run: |
+          set -o pipefail
+          uv run finance_tools/cli.py update-convertible-bonds 2>&1 | tail -3 | tee -a /tmp/events.log
+
       - name: 執行摘要
         if: always()
         run: |
@@ -75,6 +85,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/data/market/events/ src/data/layer3/company-financials/
+          if [ -f src/data/market/convertible-bonds.json ]; then git add src/data/market/convertible-bonds.json; fi
           # 股利那步失敗時索引資料夾可能還不存在：不能讓它擋住市場事件的 commit
           if [ -d src/data/dividends ]; then git add src/data/dividends/; fi
           if git diff --cached --quiet; then

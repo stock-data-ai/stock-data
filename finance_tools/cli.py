@@ -81,6 +81,7 @@ from finance_tools.scripts.generate_chip_topic import run as run_generate_chip_t
 from finance_tools.scripts.generate_disposition_forecast import run as run_generate_disposition_forecast
 from finance_tools.market_events.run import run as run_market_events
 from finance_tools.domains.margin_open_data.tasks import run_update_margin_snapshot
+from finance_tools.domains.convertible_bonds.tasks import run_update_convertible_bonds
 from finance_tools.domains.company_roster.tasks import run_update_company_roster
 
 def add_common_arguments(parser, include_force=False, include_rerun=False):
@@ -263,6 +264,14 @@ def main():
     )
     parser_msnap.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔。")
     parser_msnap.set_defaults(func=lambda args: sys.exit(run_update_margin_snapshot(args)))
+
+    # --- 'update-convertible-bonds' command ---
+    parser_cb = subparsers.add_parser(
+        "update-convertible-bonds",
+        help="可轉債現況：FinMind 可轉債總覽（轉換價、餘額、賣回與贖回日）→ convertible-bonds.json，給 stock_map 公司頁。",
+    )
+    parser_cb.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔。")
+    parser_cb.set_defaults(func=lambda args: sys.exit(run_update_convertible_bonds(args)))
 
     # --- 'update-company-roster' command ---
     parser_roster = subparsers.add_parser(
