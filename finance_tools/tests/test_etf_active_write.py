@@ -56,3 +56,33 @@ def test_passive_keeps_futures(tmp_path):
     p = _etf(tmp_path, "0050", "2026-12-08", {"2026-12-08": [STOCK]})
     assert write_holdings_update(p, "0050", [STOCK, fut], "2026-12-09") is True
     assert len(json.loads(p.read_text())["holdingsHistory"]["2026-12-09"]) == 2
+
+
+def test_finmind_backfills_missed_day_before_newest(tmp_path, monkeypatch):
+    # 00996A（2026-12-10 事件）：前一晚 FinMind 還沒出、官網 403，隔晚要先補漏掉的那天再寫最新一天
+    import fetch_active_etf_finmind as fm
+    p = _etf(tmp_path, "00996A", "2026-12-08", {"2026-12-08": [STOCK]})
+    days = [("2026-12-08", [{**STOCK, "weight": 1.0}]),
+            ("2026-12-09", [{**STOCK, "weight": 9.7}]),
+            ("2026-12-10", [{**STOCK, "weight": 9.9}])]
+    monkeypatch.setattr(fm, "ETF_DATA_DIR", tmp_path)
+    monkeypatch.setattr(fm, "_token", lambda: "x")
+    monkeypatch.setattr(fm, "fetch_holdings", lambda code, tk: days)
+    monkeypatch.setattr(sys, "argv", ["x", "00996A"])
+    try:
+        fm.main()
+    except SystemExit as e:
+        assert e.code == 0
+    data = json.loads(p.read_text())
+    assert data["lastUpdated"] == "2026-12-10"
+    assert data["holdingsHistory"]["2026-12-08"] == [STOCK]          # 已有的不覆寫
+    assert data["holdingsHistory"]["2026-12-09"][0]["weight"] == 9.7
+    assert data["topHoldings"][0]["previousWeight"] == 9.7           # 跟補上的那天比，不是更早的
+
+
+def test_runner_flags_missing_previous_trading_day(tmp_path, monkeypatch):
+    import run_active_etf as r
+    monkeypatch.setattr(r, "ETF_DIR", tmp_path)
+    _etf(tmp_path, "00996A", "2026-12-11", {"2026-12-09": [STOCK], "2026-12-11": [STOCK]})
+    _etf(tmp_path, "00981A", "2026-12-11", {"2026-12-10": [STOCK], "2026-12-11": [STOCK]})
+    assert r.missing_prev_day(["00996A", "00981A"], "2026-12-11") == ["00996A"]

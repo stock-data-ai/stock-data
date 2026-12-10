@@ -6,7 +6,8 @@
 
   1. 官網爬蟲（各投信一支，見 OFFICIAL）：每一班都試。
   2. FinMind TaiwanStockActiveETFHolding：只在最後一班（台北 20 點以後）補官網仍沒給的
-     （兆豐官網在 GitHub Actions 會 403，平常靠這層）。ETF_FINMIND_FALLBACK=true 才啟用，
+     （兆豐官網在 GitHub Actions 會 403，平常靠這層），也補歷史裡缺的前一個交易日
+     （前一晚 FinMind 還沒出的那天，例：2026-12-10 00996A）。ETF_FINMIND_FALLBACK=true 才啟用，
      2026-10-01 確認 Sponsor 條款允許對外呈現後開啟。
      前兩班不用：官網還沒出今天的時候，FinMind 多半也只有昨天，拿回來沒用。
 
@@ -107,6 +108,22 @@ def pending(codes: list, last_td: str) -> list:
     return [c for c in codes if (current_date(c) or "") < expected_date(c, last_td)]
 
 
+def missing_prev_day(codes: list, last_td: str) -> list:
+    """應有日期的前一個交易日不在 holdingsHistory 裡的（前一晚 FinMind 還沒出、官網又抓不到）。"""
+    out = []
+    for c in codes:
+        p = ETF_DIR / f"{c}.json"
+        if not p.exists():
+            continue
+        try:
+            history = json.load(open(p, encoding="utf-8")).get("holdingsHistory") or {}
+        except Exception:                                      # noqa: BLE001
+            continue
+        if history and prev_trading_day(expected_date(c, last_td)) not in history:
+            out.append(c)
+    return out
+
+
 def run(script: str, codes: list) -> int:
     cmd = [sys.executable, str(CRAWLER_DIR / script), *codes]
     print(f"\n$ {script} {' '.join(codes)}", flush=True)
@@ -163,7 +180,7 @@ def main():
     todo = pending(codes, last_td)
     print(f"最近交易日 {last_td}；{len(codes)} 檔中待補 {len(todo)} 檔：{' '.join(todo) or '（無）'}")
 
-    if not status_only and todo:
+    if not status_only:
         # ── 第 1 層：官網 ──
         for issuer, script, covered in OFFICIAL:
             need = [c for c in covered if c in pending(codes, last_td)]
@@ -178,7 +195,13 @@ def main():
                 official_failed.append(issuer)
 
         # ── 第 2 層：FinMind，只在最後一班（repo Variable 開關，可在故障時關閉）──
+        #     也補「前一個交易日」：前一晚沒補到的那天，今天 FinMind 一定已經有了。
+        #     fetch_active_etf_finmind.py 會把缺的日子由舊到新都寫進去，已有的不覆寫。
         need = pending(codes, last_td)
+        backfill = [c for c in missing_prev_day(codes, last_td) if c not in need]
+        if backfill:
+            print(f"前一交易日缺歷史：{' '.join(backfill)}")
+        need += backfill
         if need and is_final_shift() and os.environ.get("ETF_FINMIND_FALLBACK", "").lower() == "true":
             before = {c: current_date(c) for c in need}
             run("fetch_active_etf_finmind.py", need)

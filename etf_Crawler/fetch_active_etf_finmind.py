@@ -41,8 +41,11 @@ def _token() -> str:
     return raw.split(",")[0].strip()
 
 
-def fetch_holdings(etf_code: str, tk: str) -> tuple:
-    """回傳 (holdings, tran_date)：近 LOOKBACK_DAYS 天內最新的一天。"""
+def fetch_holdings(etf_code: str, tk: str) -> list:
+    """回傳近 LOOKBACK_DAYS 天內每一天的 [(tran_date, holdings), ...]，日期由舊到新。
+
+    不只拿最新一天：前一晚 FinMind 還沒出、官網又抓不到（兆豐在 Actions 403）的那天，
+    隔天最後一班要能一起補回來，否則歷史會少一天、隔天的加減碼也會跟錯的那天比。"""
     start = (taipei_today() - timedelta(days=LOOKBACK_DAYS)).isoformat()
     params = {"dataset": "TaiwanStockActiveETFHolding", "data_id": etf_code, "start_date": start}
     req = urllib.request.Request(f"{API}?{urllib.parse.urlencode(params)}",
@@ -55,23 +58,26 @@ def fetch_holdings(etf_code: str, tk: str) -> tuple:
             # FinMind 錯誤也是 HTTP 200，看 body.status（額度用盡、等級不足都走這條）
             if body.get("status") != 200:
                 print(f"API 錯誤 status={body.get('status')} {body.get('msg')}")
-                return [], None
+                return []
             rows = body.get("data") or []
             break
         except Exception as e:                                 # noqa: BLE001
             print(f"失敗: {e}（第 {attempt + 1}/3 次）", end=" ... ")
             time.sleep(2 + attempt * 3)
     else:
-        return [], None
+        return []
 
     if not rows:
         print("無資料")
-        return [], None
-    tran_date = max(r["date"] for r in rows)
+        return []
+    dates = sorted({r["date"] for r in rows})
+    print(f"日期 {', '.join(dates)}")
+    return [(d, _holdings_of([r for r in rows if r["date"] == d])) for d in dates]
+
+
+def _holdings_of(rows: list) -> list:
     holdings = []
     for r in rows:
-        if r["date"] != tran_date:
-            continue
         kind = r.get("asset_type")
         weight = round(float(r.get("weight") or 0), 2)
         if kind == "cash":
@@ -91,8 +97,7 @@ def fetch_holdings(etf_code: str, tk: str) -> tuple:
             entry["code"] = tw_code
         holdings.append(entry)
     holdings.sort(key=lambda x: -x["weight"])
-    print(f"{len(holdings)} 筆，日期 {tran_date}")
-    return holdings, tran_date
+    return holdings
 
 
 def main():
@@ -109,11 +114,16 @@ def main():
     # 查詢一次 10 檔並行（core/parallel.py），寫檔在這裡依序寫
     for i, (code, fetched, err) in enumerate(map_parallel(lambda c: fetch_holdings(c, tk), targets)):
         print(f"\n[{i + 1}/{len(targets)}] {code}")
-        holdings, tran_date = fetched if err is None else (None, "")
+        days = fetched if err is None else []
         if err is not None:
             print(f"  [ERROR] {err}")
-        if holdings and write_holdings_update(ETF_DATA_DIR / f"{code}.json", code, holdings, tran_date):
-            results[code] = ("updated", tran_date)
+        # 由舊到新逐天寫：已有的日子寫入端會跳過（只收新的日期），缺的日子補進來，
+        # 最新一天最後寫，畫面與加減碼基準才會是它
+        ok = None
+        for tran_date, holdings in days:
+            ok = bool(holdings) and write_holdings_update(ETF_DATA_DIR / f"{code}.json", code, holdings, tran_date)
+        if ok:
+            results[code] = ("updated", days[-1][0])
         else:
             failed.append(code)
             results[code] = ("failed", "")
