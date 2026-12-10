@@ -62,6 +62,7 @@ jobs:
 
       # 可轉債現況（FinMind 總覽）：給 stock_map 公司頁「可轉債」卡。19:00 當天資料不一定出來，隔天早班補上
       - name: Update convertible bonds
+        id: cb
         continue-on-error: true
         env:
           FINMIND_API_TOKENS: ${{ secrets.FINMIND_API_TOKENS }}
@@ -108,4 +109,11 @@ jobs:
         if: always() && steps.events.outcome == 'failure'
         run: |
           echo "::error::市場事件有項目失敗（見執行摘要最後一行）；失敗的那份保留上一版"
+          exit 1
+
+      # 可轉債失敗或停更（資料日早於上一個交易日）：讓這班變紅，health-check 才會寄信
+      - name: Report convertible bond failure
+        if: always() && steps.cb.outcome == 'failure'
+        run: |
+          echo "::error::可轉債現況更新失敗或停更（見執行摘要）；網站沿用上一份"
           exit 1
