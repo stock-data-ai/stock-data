@@ -17,54 +17,31 @@ run_active_etf.py 只在 ETF_FINMIND_FALLBACK=true（repo Variable，2026-10-01 
   uv run etf_Crawler/fetch_active_etf_finmind.py 00981A 00996A
 """
 
-import json
-import os
 import sys
-import time
-import urllib.parse
-import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
 from etf_utils import write_github_output, write_holdings_update, classify_holding_code
 from finance_tools.core.timezone import taipei_today  # noqa: E402
+from finance_tools.utils.finmind import finmind_get, finmind_token  # noqa: E402
 from finance_tools.core.parallel import map_parallel  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent
 ETF_DATA_DIR = REPO_ROOT / "src/data/etf"
-API = "https://api.finmindtrade.com/api/v4/data"
 LOOKBACK_DAYS = 10
 
 
-def _token() -> str:
-    raw = os.environ.get("FINMIND_API_TOKENS") or os.environ.get("FINMIND_API_TOKEN") or ""
-    return raw.split(",")[0].strip()
-
-
-def fetch_holdings(etf_code: str, tk: str) -> list:
+def fetch_holdings(etf_code: str) -> list:
     """回傳近 LOOKBACK_DAYS 天內每一天的 [(tran_date, holdings), ...]，日期由舊到新。
 
     不只拿最新一天：前一晚 FinMind 還沒出、官網又抓不到（兆豐在 Actions 403）的那天，
     隔天最後一班要能一起補回來，否則歷史會少一天、隔天的加減碼也會跟錯的那天比。"""
     start = (taipei_today() - timedelta(days=LOOKBACK_DAYS)).isoformat()
-    params = {"dataset": "TaiwanStockActiveETFHolding", "data_id": etf_code, "start_date": start}
-    req = urllib.request.Request(f"{API}?{urllib.parse.urlencode(params)}",
-                                 headers={"Authorization": f"Bearer {tk}"})
     print(f"  抓取 FinMind ({etf_code})", end=" ... ", flush=True)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                body = json.load(r)
-            # FinMind 錯誤也是 HTTP 200，看 body.status（額度用盡、等級不足都走這條）
-            if body.get("status") != 200:
-                print(f"API 錯誤 status={body.get('status')} {body.get('msg')}")
-                return []
-            rows = body.get("data") or []
-            break
-        except Exception as e:                                 # noqa: BLE001
-            print(f"失敗: {e}（第 {attempt + 1}/3 次）", end=" ... ")
-            time.sleep(2 + attempt * 3)
-    else:
+    # 共用 FinMind 入口（finance_tools/utils/finmind.py）：失敗回 None（原因記在 log），空的回 []
+    rows = finmind_get({"dataset": "TaiwanStockActiveETFHolding", "data_id": etf_code, "start_date": start}, timeout=60)
+    if rows is None:
+        print("取得失敗")
         return []
 
     if not rows:
@@ -105,14 +82,14 @@ def main():
     if not targets:
         print("用法：fetch_active_etf_finmind.py <代號> ...")
         sys.exit(2)
-    tk = _token()
+    tk = finmind_token()
     if not tk:
         print("[ERROR] 缺少 FINMIND_API_TOKENS / FINMIND_API_TOKEN")
         sys.exit(1)
 
     results, failed = {}, []
     # 查詢一次 10 檔並行（core/parallel.py），寫檔在這裡依序寫
-    for i, (code, fetched, err) in enumerate(map_parallel(lambda c: fetch_holdings(c, tk), targets)):
+    for i, (code, fetched, err) in enumerate(map_parallel(fetch_holdings, targets)):
         print(f"\n[{i + 1}/{len(targets)}] {code}")
         days = fetched if err is None else []
         if err is not None:

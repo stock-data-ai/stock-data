@@ -66,8 +66,8 @@ def test_finmind_backfills_missed_day_before_newest(tmp_path, monkeypatch):
             ("2026-12-09", [{**STOCK, "weight": 9.7}]),
             ("2026-12-10", [{**STOCK, "weight": 9.9}])]
     monkeypatch.setattr(fm, "ETF_DATA_DIR", tmp_path)
-    monkeypatch.setattr(fm, "_token", lambda: "x")
-    monkeypatch.setattr(fm, "fetch_holdings", lambda code, tk: days)
+    monkeypatch.setattr(fm, "finmind_token", lambda: "x")
+    monkeypatch.setattr(fm, "fetch_holdings", lambda code: days)
     monkeypatch.setattr(sys, "argv", ["x", "00996A"])
     try:
         fm.main()

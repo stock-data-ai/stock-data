@@ -22,15 +22,13 @@ import json
 import logging
 import os
 import sys
-import time
 from datetime import date, timedelta
 from typing import Dict, List, Optional
 
-import requests
 
 from finance_tools.core.parallel import map_parallel
 from finance_tools.core.timezone import taipei_today
-from finance_tools.utils.finmind import DATA_URL, TIMEOUT_SEC, finmind_token
+from finance_tools.utils.finmind import finmind_get, finmind_token
 
 logger = logging.getLogger(__name__)
 
@@ -53,32 +51,16 @@ class FetchError(Exception):
 def fetch_rows(code: str, start: str, end: str, retries: int = 3, dataset: str = DATASET) -> List[Dict]:
     """
     查一檔 ETF 的除權息結果。**沒有資料回 []，查詢失敗丟 FetchError**——兩者要分開：
-    共用的 fetch_finmind 兩種都回 None，拿來用的話失敗會被當成「沒有新配息」、lastUpdated 照樣更新，
+    `fetch_finmind` 兩種都回 None，拿來用的話失敗會被當成「沒有新配息」、lastUpdated 照樣更新，
     健康檢查就看不出停更；而且它對「沒資料」也重試 3 次各等 10 秒，三百多檔要跑兩小時。
+    所以用低階的 `finmind_get`（空的回 []、失敗回 None，原因記在 log）。
     """
-    headers = {"Accept": "application/json"}
-    token = finmind_token()
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    params = {"dataset": dataset, "data_id": code, "start_date": start, "end_date": end}
-    last_err = "unknown"
-    for attempt in range(retries):
-        try:
-            resp = requests.get(DATA_URL, params=params, headers=headers, timeout=TIMEOUT_SEC)
-            if resp.status_code == 200:
-                body = resp.json() or {}
-                if body.get("status", 200) == 200:
-                    return body.get("data") or []
-                last_err = f"status {body.get('status')}: {str(body.get('msg'))[:120]}"
-            else:
-                last_err = f"HTTP {resp.status_code}: {resp.text[:120]}"
-                if resp.status_code == 400:
-                    break  # 等級不足或參數錯，重試沒用
-        except requests.RequestException as err:
-            last_err = str(err)[:160]
-        if attempt < retries - 1:
-            time.sleep(5 * (attempt + 1))
-    raise FetchError(last_err)
+    rows = finmind_get(
+        {"dataset": dataset, "data_id": code, "start_date": start, "end_date": end}, retries=retries,
+    )
+    if rows is None:
+        raise FetchError(f"FinMind {dataset} {code} 取得失敗（原因見上方 log）")
+    return rows
 
 
 def _etf_codes() -> List[str]:
