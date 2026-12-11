@@ -193,7 +193,12 @@ jobs:
           # 放在判定區之外：離線測試只注入 tw_closed。
           sys.path.insert(0, 'finance_tools/core')
           import trading_day
-          tw_closed = not trading_day.is_tw_trading_day(tw_date)
+          # 日曆壞掉不能讓整支在寄信前當掉（只有異常才寄信，當掉就是一片安靜）：退回全部照常檢查
+          try:
+              tw_closed = not trading_day.is_tw_trading_day(tw_date)
+          except Exception as e:
+              print(f'::warning::讀不到台股休市日曆，休市日篩選略過：{e}')
+              tw_closed = False
 
           # ── Build result rows ────────────────────────────────────────────────
           def job_start_utc(job):

@@ -158,7 +158,8 @@ def fj(url):
 
 @retry(stop=stop_after_attempt(5),
        wait=wait_exponential(multiplier=1, min=2, max=20),
-       retry=retry_if_exception_type((requests.ConnectionError, requests.Timeout, ValueError)),
+       # 跟 fj 一樣重試所有連線與 HTTP 錯誤（含 5xx／403 的 HTTPError、傳到一半斷掉）
+       retry=retry_if_exception_type((requests.RequestException, ValueError)),
        reraise=True)
 def fcsv(url, header):
     """證交所開放資料 CSV（`?response=open_data`）→ 資料列（不含表頭）。
@@ -1095,7 +1096,7 @@ def _save_official(rows):
             markets = {r["market"] for r in rs}
             keep = [r for r in json.load(open(fp)).get("rows", []) if r.get("market") not in markets]
         json.dump({"date": ann, "captured_at": _now(),
-                   "source": "twse-rwd/tpex-openapi（原文含款號）", "rows": keep + rs},
+                   "source": "twse-opendata/tpex-openapi（原文含款號）", "rows": keep + rs},
                   open(fp, "w"), ensure_ascii=False, indent=2)
     return by
 

@@ -146,7 +146,9 @@ const TW_CALENDAR_URL = 'https://stock-data-ai.github.io/stock-data/src/data/mar
  * stock_map 的 tw-trading-calendar.mjs（寬鬆版）：週末休市；日曆涵蓋該年時 closedDates（含颱風等 unscheduled）休市。
  * 日曆讀不到只看星期，寧可多派一班也不漏派。
  */
-export async function isTwClosedToday(now = new Date(), calendar?: { years: number[]; closedDates: string[] } | null): Promise<boolean> {
+type TwCalendar = { years?: number[]; closedDates?: string[]; unscheduled?: Record<string, string> };
+
+export async function isTwClosedToday(now = new Date(), calendar?: TwCalendar | null): Promise<boolean> {
   const tw = new Date(now.getTime() + TAIWAN_OFFSET_MS);
   const weekday = tw.getUTCDay();
   if (weekday === 0 || weekday === 6) return true;
@@ -155,11 +157,14 @@ export async function isTwClosedToday(now = new Date(), calendar?: { years: numb
   let cal = calendar;
   if (cal === undefined) {
     try {
-      const res = await fetch(TW_CALENDAR_URL);
-      cal = res.ok ? await res.json() as { years: number[]; closedDates: string[] } : null;
+      const res = await fetch(TW_CALENDAR_URL, { signal: AbortSignal.timeout(10_000) });
+      cal = res.ok ? await res.json() as TwCalendar : null;
     } catch { cal = null; }
   }
-  return !!cal && cal.years.includes(year) && cal.closedDates.includes(day);
+  // 格式不對（缺欄位）當成讀不到；颱風停市手動補在 unscheduled，daily-update 重建 closedDates 前也要認得
+  if (!cal || !Array.isArray(cal.years) || !cal.years.includes(year)) return false;
+  return (Array.isArray(cal.closedDates) && cal.closedDates.includes(day))
+    || Object.prototype.hasOwnProperty.call(cal.unscheduled ?? {}, day);
 }
 
 /** FinMind 有沒有「今天」這一天的資料（只查 2330）。任何錯誤都當作還沒有。 */

@@ -68,13 +68,15 @@ def finmind_get(
     for attempt in range(retries):
         try:
             resp = requests.get(f"{BASE_URL}/{endpoint}", params=params, headers=_headers(), timeout=timeout)
+            if resp.status_code == 400:
+                # 等級不足或參數錯，重試沒用；body 不一定是 JSON，先判斷再解析
+                logger.warning("FinMind %s HTTP 400: %s", name, resp.text[:200])
+                return None
             body = resp.json() if resp.content else {}
             if resp.ok and body.get("status") == 200:
                 return body.get("data") or []
             logger.warning("FinMind %s HTTP %s status=%s msg=%s (attempt %d/%d)",
                            name, resp.status_code, body.get("status"), body.get("msg"), attempt + 1, retries)
-            if resp.status_code == 400:
-                return None  # 等級不足或參數錯，重試沒用
         except Exception as e:  # noqa: BLE001
             logger.warning("FinMind %s %s: %s (attempt %d/%d)", name, type(e).__name__, e, attempt + 1, retries)
         if attempt < retries - 1:
