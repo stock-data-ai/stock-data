@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: 'scheduled＝cron worker 每日 23:00（全部正常不寄信）；手動觸發一律寄'
+        description: 'scheduled＝cron worker 每日 23:00；manual＝手動（目前兩種都照寄，只作紀錄。worker 會帶這個 input，不可刪）'
         default: 'manual'
 
 permissions:
@@ -549,10 +549,8 @@ jobs:
               if not send_mail(subject, html_body) and has_creds:
                   mail_failed = True
 
-          # 每日排程：全部正常就不寄（2026-12-11 使用者決定，只有異常才寄）；手動觸發照寄。
-          # 下方的休市日曆、ETF 停更、配息停更另有自己的異常信，不受影響。
-          if not all_good or os.environ.get('TRIGGER_SOURCE') != 'scheduled':
-              send_ses_email(subj, html)
+          # 每天都寄（含全部正常）：沒收到信本身就是「檢查機制壞了」的訊號（2026-12-11 使用者決定）。
+          send_ses_email(subj, html)
 
           # ── 台股休市日曆涵蓋範圍（另寄一封）────────────────────────────────
           # 日曆沒涵蓋的年份，國定假日會被當成交易日：融資、情緒、借券、籌碼題材在休市日一起誤報
