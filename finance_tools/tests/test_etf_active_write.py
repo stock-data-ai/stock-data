@@ -83,6 +83,16 @@ def test_finmind_backfills_missed_day_before_newest(tmp_path, monkeypatch):
 def test_runner_flags_missing_previous_trading_day(tmp_path, monkeypatch):
     import run_active_etf as r
     monkeypatch.setattr(r, "ETF_DIR", tmp_path)
-    _etf(tmp_path, "00996A", "2026-12-11", {"2026-12-09": [STOCK], "2026-12-11": [STOCK]})
+    _etf(tmp_path, "00982A", "2026-12-11", {"2026-12-09": [STOCK], "2026-12-11": [STOCK]})
     _etf(tmp_path, "00981A", "2026-12-11", {"2026-12-10": [STOCK], "2026-12-11": [STOCK]})
-    assert r.missing_prev_day(["00996A", "00981A"], "2026-12-11") == ["00996A"]
+    assert r.missing_prev_day(["00982A", "00981A"], "2026-12-11") == ["00982A"]
+
+
+def test_finmind_lagged_expects_previous_trading_day(tmp_path, monkeypatch):
+    # 00996A 只靠 FinMind，21:00 時只到前一天：應有日期晚一天，拿到前一天就不算缺
+    import run_active_etf as r
+    monkeypatch.setattr(r, "ETF_DIR", tmp_path)
+    _etf(tmp_path, "00996A", "2026-12-10", {"2026-12-09": [STOCK], "2026-12-10": [STOCK]})
+    _etf(tmp_path, "00981A", "2026-12-10", {"2026-12-09": [STOCK], "2026-12-10": [STOCK]})
+    assert r.expected_date("00996A", "2026-12-11") == "2026-12-10"
+    assert r.pending(["00996A", "00981A"], "2026-12-11") == ["00981A"]

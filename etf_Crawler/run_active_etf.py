@@ -21,6 +21,7 @@
 「應有日期」：
   - 一般：最近一個台股交易日（台北 15 點前執行則取前一交易日）
   - LAGGED 內的海外型：官網固定晚一天發布，應有日期＝再前一個交易日
+  - FINMIND_LAGGED（00996A 兆豐）：官網擋 GitHub、只能靠 FinMind，21:00 時 FinMind 只到前一天，同上晚一天
 
 用法：
   uv run python etf_Crawler/run_active_etf.py                 # 全部分層跑一輪
@@ -70,6 +71,10 @@ OFFICIAL = [
 # 00409A 主動復華全球50：投資海外，11/4 21:00 CMoney、FinMind 都只到 11/3
 LAGGED = {"00983A", "00988A", "00989A", "00998A", "00402A", "00412A", "00409A"}
 
+# 只能靠 FinMind 的：官網擋 GitHub runner（兆豐 403），而 21:00 最後一班時 FinMind 多半只到前一天，
+# 照一般應有日期算每晚都會報失敗。使用者 2026-12-11 決定接受晚一天，應有日期同 LAGGED。
+FINMIND_LAGGED = {"00996A"}
+
 STEP_TIMEOUT = 15 * 60
 
 
@@ -83,7 +88,7 @@ def latest_trading_day() -> str:
 
 
 def expected_date(code: str, last_td: str) -> str:
-    return prev_trading_day(last_td) if code in LAGGED else last_td
+    return prev_trading_day(last_td) if code in LAGGED or code in FINMIND_LAGGED else last_td
 
 
 def active_codes() -> list:

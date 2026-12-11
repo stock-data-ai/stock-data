@@ -19,6 +19,7 @@ from typing import Dict, List, Optional
 
 from finance_tools.utils import http_fetch
 from finance_tools.core.roc_date import ad_year_to_roc, roc_month_to_iso, roc_to_iso
+from finance_tools.utils.retry import retry
 from finance_tools.utils.twse_url import bust
 
 logger = logging.getLogger(__name__)
@@ -107,12 +108,18 @@ def parse_mops_table(page: str, year: int, month: int) -> Dict:
     return {"generatedAt": generated, "rows": rows}
 
 
-def _get_text(url: str) -> str:
+def _get_text_once(url: str) -> str:
     req = urllib.request.Request(bust(url), headers=_HEADERS)
     with urllib.request.urlopen(req, timeout=30) as resp:
         if resp.status != 200:
             raise SourceError(f"{url} HTTP {resp.status}")
         return resp.read().decode("cp950", "replace")
+
+
+def _get_text(url: str) -> str:
+    # 觀測站偶爾回沒有 Location 的 307（2026-12-11 19:30 班），隔一下再抓就正常；
+    # 每次重試換一個 cache buster。
+    return retry(lambda: _get_text_once(url), f"觀測站 {url.rsplit('/', 1)[-1]}")
 
 
 def fetch_mops(year: int, month: int) -> Dict[str, Dict]:
