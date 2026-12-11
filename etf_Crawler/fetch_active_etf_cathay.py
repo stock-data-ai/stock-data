@@ -223,6 +223,32 @@ def _passive_get(endpoint: str, **params):
     return data.get("result") if data.get("success") else None
 
 
+_assets_blocked = False
+
+
+def _passive_date(fund_code: str) -> Optional[str]:
+    """最新淨值日（持股日，YYYY/MM/DD）。
+
+    先問 GetETFAssets.preDate；國泰防火牆會單獨擋這支（2026-12-11 本機整晚 403，其他 API 照常），
+    擋了就改用主動式也在用的 GetIndexStockWeights 的 result.date（同一天；債券型 stockWeights 是空的但日期有值）。
+    """
+    global _assets_blocked
+    if not _assets_blocked:
+        try:
+            d = (_passive_get("GetETFAssets", fundCode=fund_code) or {}).get("preDate")
+            if d:
+                return d
+        except requests.HTTPError as e:
+            # 同一輪不再碰它：被擋的請求越多，封鎖越久
+            _assets_blocked = True
+            print(f"  [WARN] GetETFAssets 失敗（{e.response.status_code if e.response is not None else '?'}），"
+                  f"這一輪改用 GetIndexStockWeights 的日期")
+    resp = session.get(API_BASE, params={"fundCode": fund_code}, headers=BASE_HEADERS, timeout=45)
+    resp.raise_for_status()
+    time.sleep(PASSIVE_GAP)
+    return (resp.json().get("result") or {}).get("date") or None
+
+
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
 
@@ -236,7 +262,7 @@ def fetch_passive(etf_code: str) -> tuple:
     現金、保證金（GetETFDetailBalList）與貨幣基金（GetETFDetailFundList）不抓。
     """
     fund_code = {**PASSIVE_ETFS, **PASSIVE_ETFS_PENDING}[etf_code]
-    raw_date = (_passive_get("GetETFAssets", fundCode=fund_code) or {}).get("preDate")
+    raw_date = _passive_date(fund_code)
     if not raw_date:
         print(f"  [WARN] {etf_code} 官網沒有淨值日")
         return [], None
