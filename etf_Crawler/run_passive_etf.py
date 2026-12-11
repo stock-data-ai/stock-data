@@ -25,6 +25,7 @@
   uv run python etf_Crawler/run_passive_etf.py 0050 00878          # 只處理指定代號
   uv run python etf_Crawler/run_passive_etf.py --status            # 只印狀態，不抓
   uv run python etf_Crawler/run_passive_etf.py --dry-run DIR       # 抓但不寫，結果存到 DIR/{code}.json
+  uv run python etf_Crawler/run_passive_etf.py --dry-run DIR --include-pending 00636  # 試抓 PASSIVE_ETFS_PENDING 的
   uv run python etf_Crawler/run_passive_etf.py --strict            # 跑完仍缺就回傳 1（週日本機那班）
   uv run python etf_Crawler/run_passive_etf.py --force 0050        # 已到應有日期也重抓
 """
@@ -96,12 +97,18 @@ def is_pending(code: str, owner: dict, last_td: str) -> bool:
     return (current_date(code) or "") < expected_date(code, owner, last_td)
 
 
-def load_sources() -> dict:
-    """{代號: (投信, 模組)}。同一代號被兩支爬蟲認領代表對照表寫錯，直接報錯。"""
+def load_sources(include_pending: bool = False) -> dict:
+    """{代號: (投信, 模組)}。同一代號被兩支爬蟲認領代表對照表寫錯，直接報錯。
+
+    include_pending：連模組的 PASSIVE_ETFS_PENDING（程式寫好、還沒實測進排程的）也算，只給 --dry-run 用。
+    """
     owner = {}
     for issuer, mod_name in SOURCES:
         mod = importlib.import_module(mod_name)
-        for code in getattr(mod, "PASSIVE_ETFS", {}):
+        codes = list(getattr(mod, "PASSIVE_ETFS", {}))
+        if include_pending:
+            codes += list(getattr(mod, "PASSIVE_ETFS_PENDING", {}))
+        for code in codes:
             if code in owner:
                 raise SystemExit(f"[ERROR] {code} 同時列在 {owner[code][0]} 與 {issuer} 的 PASSIVE_ETFS")
             owner[code] = (issuer, mod)
@@ -144,7 +151,10 @@ def main():
         args = args[:i] + args[i + 2:]
     targets = [a for a in args if not a.startswith("--")]
 
-    owner = load_sources()
+    include_pending = "--include-pending" in args
+    if include_pending and not dry_dir:
+        raise SystemExit("[ERROR] --include-pending 只能搭配 --dry-run（待實測的不可直接寫入）")
+    owner = load_sources(include_pending)
     # 要抓哪些由各爬蟲的 PASSIVE_ETFS 決定；index.json 只用來列「有、但沒爬蟲支援」的
     # （本機排程的 clone 沒有 index.json——它不進 git，workflow 每次從 stock_map 下載）
     unsupported = [c for c in passive_index_codes() if c not in owner and c not in EXCLUDED]

@@ -1,0 +1,47 @@
+name: Passive ETF dry run｜被動式 ETF 試抓（不寫入）
+
+# 手動用：在 GitHub 的網路上試抓指定被動式 ETF，結果存成 artifact，不寫任何資料、不 commit。
+# 用途：本機被投信官網暫時封鎖時（2026-12-11 國泰），或新加的 PASSIVE_ETFS_PENDING 要先驗證再進排程。
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: 'ETF 代號（空白分隔）'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Set up Node.js (for 元大投信 NUXT parser)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Dry run
+        run: uv run python etf_Crawler/run_passive_etf.py --dry-run /tmp/passive-dryrun --include-pending ${{ inputs.codes }}
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: passive-dryrun
+          path: /tmp/passive-dryrun/
+          if-no-files-found: warn
