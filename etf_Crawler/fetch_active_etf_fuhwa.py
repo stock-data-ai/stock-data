@@ -119,24 +119,19 @@ def _parse_excel(content: bytes) -> List[dict]:
     for _, row in df_stocks.iterrows():
         code_raw = str(row.get('證券代號', '')).strip()
         name = str(row.get('證券名稱', '')).strip()
-        weight_raw = str(row.get('權重(%)', '')).replace('%', '').strip()
-        shares_raw = str(row.get('股數', '')).replace(',', '').strip()
+        weight = parse_number(row.get('權重(%)'))
+        shares = parse_number(row.get('股數'))
 
         if not name or name in ('nan', '期貨名稱'):
             break
 
-        try:
-            weight = round(float(weight_raw), 2)
-        except (ValueError, TypeError):
+        if weight is None:
             continue
-
+        weight = round(weight, 2)
         if weight <= 0:
             continue
 
-        try:
-            shares = int(float(shares_raw))
-        except (ValueError, TypeError):
-            shares = None
+        shares = int(shares) if shares is not None else None  # 空格（NaN）由 parse_number 回 None
 
         entry: dict = {"name": name, "weight": weight, "shares": shares}
         tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])

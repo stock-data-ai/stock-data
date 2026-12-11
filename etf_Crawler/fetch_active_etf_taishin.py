@@ -80,46 +80,51 @@ def fetch_holdings(etf_code: str) -> tuple:
     return holdings, data_date
 
 
-def _parse_active(html: str) -> list:
-    """主動式：「代號／名稱／股數／持股權重」表 → holdings。"""
-    idx = html.find('<th>代號</th>')
-    section = html[idx:idx + 30000]
+_TABLE_RE = re.compile(r"<table[^>]*>(.*?)</table>", re.S)
+_TH_RE = re.compile(r"<th(?:\s[^>]*)?>(.*?)</th>", re.S)
+_TR_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 
-    rows = re.findall(
-        r'<tr>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*</tr>',
-        section,
-    )
 
+def _parse_tables(html: str, *, with_bonds: bool) -> list:
+    """股票表（代號／名稱／股數／持股權重）與債券表（代號／名稱／面額／市值／權重）→ holdings，整張表都讀。
+
+    依表頭認表，不靠固定字數截斷（持股多的大表以前會被截掉後段）。with_bonds=False 只讀股票表（主動式）。
+    """
     holdings = []
-    for code_raw, name, shares_raw, weight_raw in rows:
-        code_raw = code_raw.strip()
-        name = name.strip()
-        shares_raw = shares_raw.strip()
-        weight_raw = weight_raw.strip()
-
-        try:
-            weight = round(float(weight_raw.rstrip("%").replace(",", "")), 2)
-        except (ValueError, TypeError):
+    for tbl in _TABLE_RE.findall(html):
+        ths = [re.sub(r"\s+", "", html_lib.unescape(x)) for x in _TH_RE.findall(tbl)]
+        if ths[:3] == ["代號", "名稱", "股數"]:
+            is_bond = False
+        elif with_bonds and ths[:3] == ["代號", "名稱", "面額"]:
+            is_bond = True
+        else:
             continue
-        if weight <= 0:
-            continue
-
-        try:
-            shares = int(shares_raw.replace(",", ""))
-        except (ValueError, TypeError):
-            shares = None
-
-        entry: dict = {"name": name, "weight": weight, "shares": shares}
-
-        # 「2330 TT」才是台股；「6857 JP」以前只看前半段數字，會被當成台股
-        tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
-        if tw_code:
-            entry["code"] = tw_code
-        elif foreign_code:
-            entry["foreignCode"] = foreign_code
-
-        holdings.append(entry)
+        for tr in _TR_RE.findall(tbl):
+            tds = [html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in _TD_RE.findall(tr)]
+            if len(tds) < 4 or tds[0].endswith("合計"):
+                continue
+            weight, qty = parse_number(tds[-1]), parse_number(tds[2])
+            if weight is None or round(weight, 2) <= 0:
+                continue
+            entry = {"name": clean_holding_name(tds[1]), "weight": round(weight, 2),
+                     "shares": int(round(qty)) if qty is not None else None}
+            if is_bond:
+                if tds[0]:
+                    entry["foreignCode"] = tds[0]
+            else:
+                tw_code, foreign_code = classify_holding_code(tds[0], entry["name"])
+                if tw_code:
+                    entry["code"] = tw_code
+                elif foreign_code:
+                    entry["foreignCode"] = foreign_code
+            holdings.append(entry)
     return holdings
+
+
+def _parse_active(html: str) -> list:
+    """主動式：股票表 → holdings。"""
+    return _parse_tables(html, with_bonds=False)
 
 
 def _fetch(etf_code: str, parse=_parse_active) -> tuple:
@@ -193,10 +198,6 @@ _FUTURES_ROOTS = {
 _MONTH_LETTERS = "FGHJKMNQUVXZ"
 _FUTURES_TABLE_RE = re.compile(r"<th>期貨名稱</th>.*?</thead>(.*?)</table>", re.S)
 _TD4_RE = re.compile(r"<tr>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*</tr>")
-_TABLE_RE = re.compile(r"<table[^>]*>(.*?)</table>", re.S)
-_TH_RE = re.compile(r"<th(?:\s[^>]*)?>(.*?)</th>", re.S)
-_TR_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
-_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 
 
 def _parse_futures(etf_code: str, html: str) -> list:
@@ -216,36 +217,8 @@ def _parse_futures(etf_code: str, html: str) -> list:
 
 
 def _parse_passive(html: str) -> list:
-    """股票表（代號／名稱／股數／持股權重）與債券表（代號／名稱／面額／市值／權重）→ holdings，整張表都讀。"""
-    holdings = []
-    for tbl in _TABLE_RE.findall(html):
-        ths = [re.sub(r"\s+", "", html_lib.unescape(x)) for x in _TH_RE.findall(tbl)]
-        if ths[:3] == ["代號", "名稱", "股數"]:
-            is_bond = False
-        elif ths[:3] == ["代號", "名稱", "面額"]:
-            is_bond = True
-        else:
-            continue
-        for tr in _TR_RE.findall(tbl):
-            tds = [html_lib.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in _TD_RE.findall(tr)]
-            if len(tds) < 4 or tds[0].endswith("合計"):
-                continue
-            weight, qty = parse_number(tds[-1]), parse_number(tds[2])
-            if weight is None or round(weight, 2) <= 0:
-                continue
-            entry = {"name": clean_holding_name(tds[1]), "weight": round(weight, 2),
-                     "shares": int(round(qty)) if qty is not None else None}
-            if is_bond:
-                if tds[0]:
-                    entry["foreignCode"] = tds[0]
-            else:
-                tw_code, foreign_code = classify_holding_code(tds[0], entry["name"])
-                if tw_code:
-                    entry["code"] = tw_code
-                elif foreign_code:
-                    entry["foreignCode"] = foreign_code
-            holdings.append(entry)
-    return holdings
+    """被動式：股票表與債券表 → holdings。"""
+    return _parse_tables(html, with_bonds=True)
 
 
 def fetch_passive(etf_code: str) -> tuple:

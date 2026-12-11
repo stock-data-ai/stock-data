@@ -145,20 +145,15 @@ def fetch_holdings(etf_code: str, fid: str, token: str) -> tuple:
                 for item in section.get("Data", []):
                     code_raw = str(item.get("code_", "")).strip()
                     name = str(item.get("name_", "")).strip()
-                    weight_str = str(item.get("weights_", "")).replace(",", "").strip()
-                    qty_str = str(item.get("qty_", "")).replace(",", "").strip()
-
-                    try:
-                        weight = round(float(weight_str), 2)
-                    except (ValueError, TypeError):
+                    weight = parse_number(item.get("weights_"))
+                    if weight is None:
                         continue
+                    weight = round(weight, 2)
                     if weight <= 0:
                         continue
 
-                    try:
-                        shares = int(float(qty_str)) if qty_str and qty_str != "0.00" else None
-                    except (ValueError, TypeError):
-                        shares = None
+                    qty = parse_number(item.get("qty_"))
+                    shares = int(qty) if qty else None   # 0 股（官網寫 0.00）當沒有股數
 
                     entry: dict = {"name": name, "weight": weight, "shares": shares}
 

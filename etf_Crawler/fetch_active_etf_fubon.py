@@ -106,15 +106,14 @@ def _parse_stocks(soup) -> list:
         if "股票代碼" not in headers:
             continue
         for row in rows[1:]:
-            cells = [td.get_text().strip().replace(",", "") for td in row.find_all("td")]
+            cells = [td.get_text().strip() for td in row.find_all("td")]
             if len(cells) < 5:
                 continue
-            code, name, shares_raw, _, weight_raw = cells[0], cells[1], cells[2], cells[3], cells[4]
-            try:
-                weight = round(float(weight_raw), 2)
-                shares = int(float(shares_raw))
-            except (ValueError, TypeError):
+            code, name = cells[0], cells[1]
+            weight, shares = parse_number(cells[4]), parse_number(cells[2])
+            if weight is None or shares is None:
                 continue
+            weight, shares = round(weight, 2), int(shares)
             if weight <= 0:
                 continue
             holdings.append({"name": name, "weight": weight, "shares": shares, "code": code})

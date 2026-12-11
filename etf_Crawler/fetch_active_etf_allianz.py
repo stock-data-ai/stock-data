@@ -28,7 +28,7 @@ fetch_active_etf_allianz.py
 
 import sys
 import time
-from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import classify_holding_code, create_session, parse_number, write_github_output, write_holdings_update
 from pathlib import Path
 from typing import Optional
 
@@ -132,20 +132,16 @@ def fetch_holdings(etf_code: str, fund_id: str,
                     continue
                 code_raw = str(row[1]).strip()
                 name = str(row[2]).strip()
-                shares_raw = str(row[3]).replace(",", "").strip()
-                weight_raw = str(row[4]).replace("%", "").strip()
-
-                try:
-                    weight = round(float(weight_raw), 2)
-                except (ValueError, TypeError):
+                weight = parse_number(row[4])
+                if weight is None:
                     continue
+                weight = round(weight, 2)
                 if weight <= 0:
                     continue
 
-                try:
-                    shares = int(float(shares_raw)) if shares_raw and shares_raw != "-" else None
-                except (ValueError, TypeError):
-                    shares = None
+                shares = parse_number(row[3])          # 「-」、空白 → None
+                if shares is not None:
+                    shares = int(shares)
 
                 entry: dict = {"name": name, "weight": weight, "shares": shares}
                 tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])

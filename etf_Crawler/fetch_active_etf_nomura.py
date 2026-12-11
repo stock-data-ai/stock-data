@@ -158,10 +158,9 @@ def fetch_holdings(etf_code: str, search_date: Optional[str] = None) -> tuple:
                 if weight <= 0:
                     continue
 
-                try:
-                    shares = int(str(shares_raw).replace(",", ""))
-                except (ValueError, TypeError):
-                    shares = None
+                shares = parse_number(shares_raw)
+                if shares is not None:
+                    shares = int(shares)
 
                 entry: dict = {"name": name, "weight": weight, "shares": shares}
                 tw_code, _ = classify_holding_code(code_raw, entry["name"])  # 只收台股

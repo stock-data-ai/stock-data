@@ -78,10 +78,9 @@ def _fetch_shares(fund_code: str, raw_date: str) -> dict:
         out = {}
         for r in data.get("result") or []:
             code = str(r.get("stockCode", "")).strip()
-            try:
-                out[code] = int(str(r.get("volumn", "")).replace(",", ""))
-            except ValueError:
-                continue
+            shares = parse_number(r.get("volumn"))
+            if shares is not None:
+                out[code] = int(shares)
         if not out:
             print(f"  [WARN] 股數 API 無資料（{data.get('returnMessage')}），本次只有權重")
         return out

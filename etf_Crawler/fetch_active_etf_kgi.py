@@ -51,11 +51,6 @@ KGI_ACTIVE_ETFS = {
     "00407A": "J024",  # 主動凱基台灣
 }
 
-ROW_RE = re.compile(
-    r'<tr name="content"[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>'
-    r'\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>',
-    re.S,
-)
 NAV_DATE_RE = re.compile(r"\((\d{4}/\d{2}/\d{2})\)每受益權單位淨資產價值")
 PUB_DATE_RE = re.compile(r'id="DataDate"[^>]*value="(\d{4}/\d{2}/\d{2})"')
 
@@ -64,6 +59,33 @@ session = create_session()
 
 def _strip_tags(s: str) -> str:
     return html_lib.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def _holdings_date(page: str) -> Optional[str]:
+    """已 html.unescape 的頁面 → 持股日：淨值日，抓不到才退回 pcf_to_holdings_date(DataDate)。
+
+    回應的中文是 &#x…; 實體，沒 unescape 前「每受益權單位淨資產價值」永遠比對不到。
+    """
+    m = NAV_DATE_RE.search(page)
+    if m:
+        return m.group(1).replace("/", "-")
+    p = PUB_DATE_RE.search(page)
+    return pcf_to_holdings_date(p.group(1).replace("/", "-")) if p else None
+
+
+_SECTION_RE = re.compile(r'<h4 class="redemption-rest__sub-title">(.*?)</h4>', re.S)
+_TR_RE = re.compile(r'<tr name="content"[^>]*>(.*?)</tr>', re.S)
+_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+
+
+def _sections(page: str) -> list:
+    """依 <h4> 標題分段 → [(標題, 該段 HTML)]（股票／期貨／債劵）。"""
+    parts = _SECTION_RE.split(page)
+    return [(title.strip(), body) for title, body in zip(parts[1::2], parts[2::2])]
+
+
+def _cells(tr: str) -> list:
+    return [" ".join(_strip_tags(td).split()) for td in _TD_RE.findall(tr)]
 
 
 def fetch_holdings(etf_code: str) -> tuple:
@@ -76,28 +98,22 @@ def fetch_holdings(etf_code: str) -> tuple:
         try:
             resp = session.post(API_URL, data={"fundID": fund_id}, headers=HEADERS, timeout=45)
             resp.raise_for_status()
-            page = resp.text
-
-            m = NAV_DATE_RE.search(page)
-            if m:
-                tran_date = m.group(1).replace("/", "-")
-            else:
-                p = PUB_DATE_RE.search(page)
-                tran_date = pcf_to_holdings_date(p.group(1).replace("/", "-")) if p else None
+            page = html_lib.unescape(resp.text)
+            tran_date = _holdings_date(page)
 
             holdings = []
-            for code, name, shares_s, weight_s in ROW_RE.findall(page):
-                code = _strip_tags(code)
-                name = _strip_tags(name).rstrip("*").replace(" ", "")
-                try:
-                    shares = int(float(_strip_tags(shares_s).replace(",", "")))
-                    weight = round(float(_strip_tags(weight_s).replace("%", "")), 2)
-                except ValueError:
+            rows = [_cells(tr) for title, body in _sections(page) if title == "股票" for tr in _TR_RE.findall(body)]
+            for cols in rows:   # 只讀「股票」段：代號、名稱、股數、權重%
+                if len(cols) < 4:
                     continue
+                shares, weight = parse_number(cols[2]), parse_number(cols[3])
+                if shares is None or weight is None:
+                    continue
+                shares, weight = int(shares), round(weight, 2)
                 if weight <= 0 and shares <= 0:
                     continue
-                entry = {"name": name, "weight": weight, "shares": shares if shares > 0 else None}
-                tw_code, _ = classify_holding_code(code, entry["name"])  # 只收台股
+                entry = {"name": clean_holding_name(cols[1]), "weight": weight, "shares": shares if shares > 0 else None}
+                tw_code, _ = classify_holding_code(cols[0], entry["name"])  # 只收台股
                 if tw_code:
                     entry["code"] = tw_code
                 holdings.append(entry)
@@ -136,9 +152,6 @@ PASSIVE_ETFS = {
 # 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
 # 淨值日本身就是 CMoney 舊資料的標法，不換算。
 PASSIVE_LAGGED = {"00926", "00945B", "00950B", "00981T"}
-_SECTION_RE = re.compile(r'<h4 class="redemption-rest__sub-title">(.*?)</h4>', re.S)
-_TR_RE = re.compile(r'<tr name="content"[^>]*>(.*?)</tr>', re.S)
-_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 _LI_RE = re.compile(r'<li name="content"[^>]*>(.*?)</li>', re.S)
 _SPAN_RE = re.compile(r"<span[^>]*>(.*?)</span>", re.S)
 _BOND_TITLES = ("債券", "債劵")   # 官網寫「債劵」
@@ -157,18 +170,10 @@ def fetch_passive(etf_code: str) -> tuple:
     resp = session.post(API_URL, data={"fundID": PASSIVE_ETFS[etf_code]}, headers=HEADERS, timeout=45)
     resp.raise_for_status()
     page = html_lib.unescape(resp.text)
-
-    m = NAV_DATE_RE.search(page)
-    if m:
-        holdings_date = m.group(1).replace("/", "-")
-    else:
-        p = PUB_DATE_RE.search(page)
-        holdings_date = pcf_to_holdings_date(p.group(1).replace("/", "-")) if p else None
+    holdings_date = _holdings_date(page)
 
     holdings = []
-    parts = _SECTION_RE.split(page)
-    for title, body in zip(parts[1::2], parts[2::2]):
-        title = title.strip()
+    for title, body in _sections(page):
         if title in _BOND_TITLES:
             for li in _LI_RE.findall(body):
                 cols = [" ".join(_strip_tags(sp).split()) for sp in _SPAN_RE.findall(li)]
@@ -184,7 +189,7 @@ def fetch_passive(etf_code: str) -> tuple:
                 holdings.append(entry)
             continue
         for tr in _TR_RE.findall(body):
-            cols = [" ".join(_strip_tags(td).split()) for td in _TD_RE.findall(tr)]
+            cols = _cells(tr)
             if title == "股票" and len(cols) >= 4:
                 code, name, shares, weight = cols[0], clean_holding_name(cols[1]), parse_number(cols[2]), parse_number(cols[3])
                 if weight is None or round(weight, 2) <= 0:

@@ -77,13 +77,10 @@ def _stock_rows(page: str) -> list:
         tds = [_strip_tags(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
         if len(tds) < 4:
             continue
-        code, name = tds[0], tds[1].replace(" ", "")
-        try:
-            shares = int(float(tds[2].replace(",", "")))
-            weight = round(float(tds[-1].replace("%", "")), 2)
-        except ValueError:
+        shares, weight = parse_number(tds[2]), parse_number(tds[-1])
+        if shares is None or weight is None:
             continue
-        rows.append((code, name, shares, weight))
+        rows.append((tds[0], clean_holding_name(tds[1]), int(shares), round(weight, 2)))
     return rows
 
 

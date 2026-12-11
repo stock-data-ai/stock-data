@@ -78,14 +78,11 @@ def _parse_stock_rows(rows) -> list:
 
         code_raw = cols[0].get_text(strip=True)
         name = cols[1].get_text(strip=True)
-        shares_raw = cols[2].get_text(strip=True).replace(",", "")
-        weight_raw = cols[3].get_text(strip=True).replace("%", "").strip()
-
-        try:
-            weight = round(float(weight_raw), 2)
-            shares = int(float(shares_raw))
-        except (ValueError, TypeError):
+        weight = parse_number(cols[3].get_text(strip=True))
+        shares = parse_number(cols[2].get_text(strip=True))
+        if weight is None or shares is None:
             continue
+        weight, shares = round(weight, 2), int(shares)
 
         if weight <= 0:
             continue

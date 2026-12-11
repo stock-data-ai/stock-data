@@ -14,6 +14,7 @@ etf_utils.py — 主動式 ETF 爬蟲共用工具
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -166,12 +167,14 @@ def is_non_stock(h: dict) -> bool:
 # ─── 官網持股欄位整理（各投信爬蟲共用，不要在爬蟲裡另寫）────────────────────────
 
 def parse_number(value) -> Optional[float]:
-    """官網數字欄位 → float：'1,234'、'31.44%'、'NT$ 1,000' 都吃；空值或看不懂回 None（缺值不是 0）。"""
+    """官網數字欄位 → float：'1,234'、'31.44%'、'NT$ 1,000' 都吃；空值、看不懂、NaN／inf 回 None（缺值不是 0）。"""
     s = str(value if value is not None else "").replace(",", "").replace("%", "").replace("NT$", "").strip()
     try:
-        return float(s) if s else None
+        v = float(s) if s else None
     except ValueError:
         return None
+    # Excel 空格讀進來是 NaN（復華）：一樣是缺值，不能讓 int(round(nan)) 炸掉整檔
+    return v if v is not None and math.isfinite(v) else None
 
 
 def clean_holding_name(name) -> str:

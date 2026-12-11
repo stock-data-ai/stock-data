@@ -27,6 +27,9 @@ _spec.loader.exec_module(u)
     (None, None),
     ("-", None),
     ("N/A", None),
+    (float("nan"), None),        # Excel 空格（復華）
+    ("nan", None),
+    ("inf", None),
 ])
 def test_parse_number(raw, expected):
     assert u.parse_number(raw) == expected

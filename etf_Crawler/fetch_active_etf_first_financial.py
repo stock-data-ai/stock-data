@@ -132,15 +132,11 @@ def fetch_holdings(etf_code: str) -> tuple:
                     tran_date = item.get("sdate")
 
                 code = item.get("A", "").strip()
-                name = item.get("B", "").strip().replace(" ", "")
-                weight_str = item.get("C", "0")
-                shares_str = item.get("D", "0").replace(",", "")
-
-                try:
-                    weight = round(float(weight_str), 2)
-                    shares = int(float(shares_str))
-                except (ValueError, TypeError):
+                name = clean_holding_name(item.get("B"))
+                weight, shares = parse_number(item.get("C", "0")), parse_number(item.get("D", "0"))
+                if weight is None or shares is None:
                     continue
+                weight, shares = round(weight, 2), int(shares)
 
                 if weight <= 0 and shares <= 0:
                     continue
