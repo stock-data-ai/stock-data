@@ -72,7 +72,7 @@ REQUEST_GAP = 1.5
 
 
 def passive_index_codes() -> list:
-    """index.json 裡的被動式（代號不以 A 結尾）。"""
+    """index.json 裡的被動式（代號不以 A 結尾）；讀不到回空清單。"""
     for p in (REPO_ROOT.parent / "stock_map/src/data/etf/index.json", ETF_DIR / "index.json"):
         if p.exists():
             return sorted(e["code"] for e in json.load(open(p, encoding="utf-8"))
@@ -129,9 +129,10 @@ def main():
     targets = [a for a in args if not a.startswith("--")]
 
     owner = load_sources()
-    index_codes = passive_index_codes()
-    unsupported = [c for c in index_codes if c not in owner and c not in EXCLUDED]
-    codes = [c for c in (targets or index_codes) if c in owner]
+    # 要抓哪些由各爬蟲的 PASSIVE_ETFS 決定；index.json 只用來列「有、但沒爬蟲支援」的
+    # （本機排程的 clone 沒有 index.json——它不進 git，workflow 每次從 stock_map 下載）
+    unsupported = [c for c in passive_index_codes() if c not in owner and c not in EXCLUDED]
+    codes = [c for c in (targets or sorted(owner)) if c in owner]
     unknown = [c for c in targets if c not in owner]
     if unknown:
         print(f"[WARN] 沒有爬蟲支援，略過：{' '.join(unknown)}")
