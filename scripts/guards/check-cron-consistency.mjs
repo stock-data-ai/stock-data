@@ -55,8 +55,11 @@ const registered = [...cronsBlock.matchAll(/^\s*"([^"]+)"/gm)].map((m) => m[1]);
 
 // ── index.ts：dispatch 表 + 特例常數 ──────────────────────────────────
 const idx = read(INDEX);
-const dispatch = new Map(
-  [...idx.matchAll(/'([\d,*/ -]+)':\s*\{\s*workflow:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]),
+const dispatchRe = /'([\d,*/ -]+)':\s*\{\s*workflow:\s*'([^']+)'([^\n]*)/g;
+const dispatch = new Map([...idx.matchAll(dispatchRe)].map((m) => [m[1], m[2]]));
+// 台股休市日不派的班次（twTradingDayOnly）
+const tradingDayOnlyCrons = new Set(
+  [...idx.matchAll(dispatchRe)].filter((m) => /twTradingDayOnly:\s*true/.test(m[3])).map((m) => m[1]),
 );
 // 不走 dispatch 表、由 scheduled() 直接比對的特例（health-check 等）
 const standalone = [...idx.matchAll(/^const [A-Z_]+_CRON\s*=\s*'([^']+)'/gm)].map((m) => m[1]);
@@ -103,6 +106,7 @@ const checks = [...ymlSrc.matchAll(
   hour: +m[3],
   minute: +m[4],
   lenient: /'lenient':\s*True/.test(m[5]),
+  tradingDayOnly: /'tw_trading_day_only':\s*True/.test(m[5]),
   days: (m[5].match(/'days':\s*\[([\d,\s]*)\]/)?.[1] ?? '')
     .split(',').map((s) => s.trim()).filter(Boolean).map(Number),
 }));
@@ -169,9 +173,16 @@ for (const [cron, file] of dispatch) {
     fail(`${file} 實際排在台灣 ${tw.at}，但 CHECK_JOBS 標的是 ${slots.join('／')}——信上的時間會誤導人`);
     continue;
   }
+  const slot = mine.find((c) => `${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}` === tw.at);
+  // 休市日不派卻照檢查＝每逢假日誤報漏跑；反過來＝休市日照派照跑，但檢查漏了那天
+  if (slot.tradingDayOnly !== tradingDayOnlyCrons.has(cron)) {
+    fail(
+      `${file} 台灣 ${tw.at} 的台股交易日限定不一致：${INDEX} twTradingDayOnly=${tradingDayOnlyCrons.has(cron)}、`
+        + `${YML} tw_trading_day_only=${slot.tradingDayOnly}`,
+    );
+  }
   const expectDays = twDaysOf(cron, tw.rollover);
   if (!expectDays) continue;
-  const slot = mine.find((c) => `${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}` === tw.at);
   const gotDays = [...slot.days].sort((a, b) => a - b);
   if (gotDays.join() !== expectDays.join()) {
     fail(

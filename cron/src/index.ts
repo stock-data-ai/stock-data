@@ -22,12 +22,18 @@ interface CronJob {
   skipIfWeekSucceeded?: boolean;
   /** 只在台灣日期的這幾號 dispatch（月營收這類月頻工作），其他天不開 Actions。 */
   monthDays?: number[];
+  /**
+   * **台股休市日（週末、國定假日、颱風假）不派**——上游沒有新資料，跑了只是空轉。判斷只走 `isTwClosedToday`
+   * （日曆 src/data/market/tw-trading-calendar.json，由 finance_tools/core/trading_day.py 維護）。
+   * health-check.yml 同一班要標 `tw_trading_day_only`，否則休市日會被判成漏跑（check-cron-consistency 擋）。
+   */
+  twTradingDayOnly?: boolean;
 }
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 const CRON_MAP: Record<string, CronJob> = {
-  '0 0 * * 7':            { workflow: 'etf-holdings-update.yml' },                                  // 台灣 08:00 週六
+  '0 0 * * 7':            { workflow: 'etf-holdings-update.yml' },                                  // 台灣 08:00 週六（ETF 週更：骨架、配息、基本資料；2026-12-11 起不抓 CMoney 持股）
   // 股權分散／大戶加碼排行 2026-11-22 移到本機 launchd（stock_map scripts/cron/local/jobs.sh 的 tdcc）：
   // TDCC 擋 GitHub runner（Errno 101 Network is unreachable），11/14、11/21 兩週全滅。
   // weekly-shareholder-update.yml 只留手動觸發。
@@ -39,24 +45,25 @@ const CRON_MAP: Record<string, CronJob> = {
   '0 3 * * 7':            { workflow: 'weekly-dividend-update.yml' },                               // 台灣 11:00 週六
   '0 3 * * 1':            { workflow: 'weekly-balance-sheet-update.yml' },                          // 台灣 11:00 週日
   // update-stock-tags 2026-10-28 起不排時間：接在 daily-update 等資料更新之後（workflow_run），見它的 yml。
-  '0 8 * * *':            { workflow: 'etf-active-daily.yml' },                                     // 台灣 16:00 每天（第一次）
-  '55 7 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml' },                                    // 台灣 15:55 週一到週五（第一次）
-  '55 8 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml' },                                    // 台灣 16:55 週一到週五（第二次）
-  '55 9 * * *':           { workflow: 'etf-active-daily.yml' },                                     // 台灣 17:55 每天（第二次）
+  // 主動 ETF 持股只在交易日公布；漏掉的那天由下一個交易日最後一班 FinMind 往回補（LOOKBACK_DAYS）。
+  '0 8 * * *':            { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 16:00 交易日（第一次）
+  '55 7 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 15:55 交易日（第一次）
+  '55 8 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 16:55 交易日（第二次）
+  '55 9 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 17:55 交易日（第二次）
   // 平日的每日更新（三大法人）與融資融券改由下方 WAIT_FOR_DATA_CRON 在資料到齊時才 dispatch；
   // 籌碼題材接在每日更新成功之後（generate-chip-topic.yml 的 workflow_run）。
   // 週六只撿 FinMind 外資持股的補正（週五資料晚一天定案），沒有「今天」可等，維持固定一班。
   '30 11 * * 7':          { workflow: 'daily-update.yml', inputs: { force: 'true' } },             // 台灣 19:30 週六
   '0 12 * * *':           { workflow: 'scraper-mops.yml' },                                         // 台灣 20:00 每天（20:30 通知前刷新）
-  '55 12 * * 2,3,4,5,6':  { workflow: 'market-sentiment.yml' },                                    // 台灣 20:55 週一到週五（第三次）
-  '55 13 * * 2,3,4,5,6':  { workflow: 'market-sentiment.yml' },                                    // 台灣 21:55 週一到週五（第四次，融資融券公布後）
-  '05 11 * * 2,3,4,5,6':  { workflow: 'generate-disposition-forecast.yml' },                       // 台灣 19:05 週一到週五（提早出爐；價量已結算。此時融資融券款7尚未公布，由下方備援補齊）
-  '30 14 * * 2,3,4,5,6':  { workflow: 'generate-disposition-forecast.yml' },                       // 台灣 22:30 週一到週五（備援：workflow 開頭會檢查，當天 19:05 已成功就直接結束。排在 23:00 健康檢查之前）
+  '55 12 * * 2,3,4,5,6':  { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 20:55 交易日（第三次）
+  '55 13 * * 2,3,4,5,6':  { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 21:55 交易日（第四次，融資融券公布後）
+  '05 11 * * 2,3,4,5,6':  { workflow: 'generate-disposition-forecast.yml', twTradingDayOnly: true }, // 台灣 19:05 交易日（提早出爐；價量已結算。此時融資融券款7尚未公布，由下方備援補齊）
+  '30 14 * * 2,3,4,5,6':  { workflow: 'generate-disposition-forecast.yml', twTradingDayOnly: true }, // 台灣 22:30 交易日（備援：workflow 開頭會檢查，當天 19:05 已成功就直接結束。排在 23:00 健康檢查之前）
   // 第三輪＝實際推播的那輪（前兩輪 CMoney 資料還沒到齊，端點會 skip）。刻意排在 21:00 而非 20:30：
   // stock_map 的題材訂閱通知也在 20:30，兩則推播撞在同一分鐘；且晚 30 分鐘資料更齊、
   // 推播前等 GitHub Pages 部署的重試次數更少（2026-08-25 實測 20:30 那輪等了 8 分鐘）。
   // 改這裡要同步改 health-check.yml 的『21:00 Active ETF』那筆，否則健康檢查每天報缺班。
-  '0 13 * * *':           { workflow: 'etf-active-daily.yml' },                                     // 台灣 21:00 每天（第三次）
+  '0 13 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 21:00 交易日（第三次）
   // 月營收（行事曆＋公司頁），做哪件事由 workflow 依日期判斷：
   // 1～13 號收集公布（申報截止 10 號，抓到 13 號接住假日順延與更正）；15～20 號月中核對（開放資料約 17 號發布）。
   // 觀測站彙總表約 09:00、19:00 重新產生（2026-11-11 實測 08:56、19:00），兩班各接一份：
@@ -73,7 +80,7 @@ const CRON_MAP: Record<string, CronJob> = {
   '45 21 * * 2,3,4,5,6':  { workflow: 'margin-open-data.yml' },                                    // 台灣 05:45 週二到週六
   '45 5 * * 3,4,5,6,7':   { workflow: 'margin-open-data.yml' },                                    // 台灣 13:45 週二到週六（補班）
   // 名冊快照（上市櫃公司基本資料 CSV），給 stock_map 名冊（週日 08:30 重建，平日可手動）與英文名對照表。
-  '30 23 * * *':          { workflow: 'company-roster.yml' },                                       // 台灣 07:30 每天
+  '30 23 * * *':          { workflow: 'company-roster.yml', twTradingDayOnly: true },               // 台灣 07:30 交易日
 };
 
 // ── Health check ─────────────────────────────────────────────────────────────
@@ -85,7 +92,7 @@ const CRON_MAP: Record<string, CronJob> = {
 // 23:30，因此長期不在檢查清單內（2026-08-17 那班失敗了整天沒人發現），現已提前到 22:30。
 
 const HEALTH_CHECK_CRON = '0 15 * * *';   // 台灣 23:00
-const HEALTH_CHECK_JOB: CronJob = { workflow: 'health-check.yml' };
+const HEALTH_CHECK_JOB: CronJob = { workflow: 'health-check.yml', inputs: { source: 'scheduled' } };
 
 // ── 平日晚上：資料到齊才開 Actions ────────────────────────────────────────────
 // 以前每日更新排 19:30＋21:05、籌碼題材 19:45、融資 21:30，全是猜上游幾點公布
@@ -130,6 +137,29 @@ function taiwanClock(now: Date) {
 /** 台灣日期是幾號。UTC 23:30 的班在台灣已是隔天，不能用 UTC 日期判斷。 */
 export function taiwanMonthDay(now: Date): number {
   return new Date(now.getTime() + TAIWAN_OFFSET_MS).getUTCDate();
+}
+
+const TW_CALENDAR_URL = 'https://stock-data-ai.github.io/stock-data/src/data/market/tw-trading-calendar.json';
+
+/**
+ * 今天（台北）台股休市嗎——`twTradingDayOnly` 的唯一判斷。規則同 finance_tools/core/trading_day.py 與
+ * stock_map 的 tw-trading-calendar.mjs（寬鬆版）：週末休市；日曆涵蓋該年時 closedDates（含颱風等 unscheduled）休市。
+ * 日曆讀不到只看星期，寧可多派一班也不漏派。
+ */
+export async function isTwClosedToday(now = new Date(), calendar?: { years: number[]; closedDates: string[] } | null): Promise<boolean> {
+  const tw = new Date(now.getTime() + TAIWAN_OFFSET_MS);
+  const weekday = tw.getUTCDay();
+  if (weekday === 0 || weekday === 6) return true;
+  const year = tw.getUTCFullYear();
+  const day = `${year}-${String(tw.getUTCMonth() + 1).padStart(2, '0')}-${String(tw.getUTCDate()).padStart(2, '0')}`;
+  let cal = calendar;
+  if (cal === undefined) {
+    try {
+      const res = await fetch(TW_CALENDAR_URL);
+      cal = res.ok ? await res.json() as { years: number[]; closedDates: string[] } : null;
+    } catch { cal = null; }
+  }
+  return !!cal && cal.years.includes(year) && cal.closedDates.includes(day);
 }
 
 /** FinMind 有沒有「今天」這一天的資料（只查 2330）。任何錯誤都當作還沒有。 */
@@ -346,6 +376,10 @@ export default {
       throw new Error(`Unknown cron: ${event.cron}`);
     }
     if (job.monthDays && !job.monthDays.includes(taiwanMonthDay(new Date()))) return;
+    if (job.twTradingDayOnly && await isTwClosedToday()) {
+      console.log(`skip ${job.workflow}: 台股休市日`);
+      return;
+    }
     try {
       if (job.skipIfWeekSucceeded && await weekAlreadyCovered(job.workflow, env.GH_TOKEN)) {
         console.log(`skip ${job.workflow}: 本週已成功或仍在執行`);
@@ -365,7 +399,8 @@ export default {
     const auth = request.headers.get('Authorization');
     if (auth !== `Bearer ${env.GH_TOKEN}`) return new Response('Unauthorized', { status: 401 });
 
-    await dispatchWithRetry(HEALTH_CHECK_JOB, env.GH_TOKEN);
+    // 手動觸發照寄（全部正常也寄），每日排程那份才是「只有異常才寄」
+    await dispatchWithRetry({ ...HEALTH_CHECK_JOB, inputs: { source: 'manual' } }, env.GH_TOKEN);
     return new Response('Health check workflow dispatched.', { status: 200 });
   },
 };

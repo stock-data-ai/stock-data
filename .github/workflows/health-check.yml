@@ -2,6 +2,10 @@ name: Manual Health Check
 
 on:
   workflow_dispatch:
+    inputs:
+      source:
+        description: 'scheduled＝cron worker 每日 23:00（全部正常不寄信）；手動觸發一律寄'
+        default: 'manual'
 
 permissions:
   actions: read
@@ -24,6 +28,7 @@ jobs:
           AWS_SES_SECRET_ACCESS_KEY: ${{ secrets.AWS_SES_SECRET_ACCESS_KEY }}
           AWS_SES_REGION: ${{ secrets.AWS_SES_REGION }}
           REPO: ${{ github.repository }}
+          TRIGGER_SOURCE: ${{ inputs.source || 'manual' }}
         run: |
           python3 << 'PYEOF'
           import os, json, re, urllib.parse, urllib.request, sys
@@ -39,37 +44,37 @@ jobs:
           CHECK_JOBS = [
               # lenient：這班刻意排在資料公布之前搶頭香，抓不到是常態不是故障。
               # 只有「後面的班也全滅」才算異常。
-              {'label': '15:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 15, 'minute': 55, 'days': [1,2,3,4,5], 'lenient': True},
+              {'label': '15:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 15, 'minute': 55, 'days': [1,2,3,4,5], 'lenient': True, 'tw_trading_day_only': True},
               # 熱力圖（原 15:00）已於 2026-09-03 隨 workflow 一起搬回 stock_map（commit 5804508637
               # 刪了本 repo 的 update-heatmap.yml 與那條 cron），但這份清單當時沒跟著刪，於是
               # 2026-09-04~09-09 連續六天報「15:00 Update Heatmap Data 未執行」——19 項全綠、
               # 只有這一筆假紅，每天寄一封「異常」信。現由 scripts/guards/check-cron-consistency.mjs
               # 擋住同類漂移：清單裡的 workflow_name 必須真的存在於 .github/workflows/。
               # 熱力圖現在由 stock_map 自己的 health-check.yml 監控三班，這裡不再列。
-              {'label': '16:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 16, 'minute': 0},
-              {'label': '16:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 16, 'minute': 55, 'days': [1,2,3,4,5]},
-              {'label': '17:55 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 17, 'minute': 55},
+              {'label': '16:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 16, 'minute': 0, 'tw_trading_day_only': True},
+              {'label': '16:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 16, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
+              {'label': '17:55 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 17, 'minute': 55, 'tw_trading_day_only': True},
               # 注意本清單的 days 是 Python %w（0=Sun），與 Cloudflare cron 的 1=Sun 差一位。
               {'label': '20:00 MOPS Scraper｜重大訊息（每天一班）',    'workflow_name': 'MOPS Scraper｜公開資訊觀測站爬蟲',                             'hour': 20, 'minute': 0},
-              {'label': '19:05 Generate Disposition Forecast',       'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 19, 'minute': 5,  'days': [1,2,3,4,5]},
+              {'label': '19:05 Generate Disposition Forecast',       'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 19, 'minute': 5,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               # 內部人申報、停券的端點只回最新一天，這兩班漏了那天就補不回來
               {'label': '09:00 Market Events（早班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 9,  'minute': 0},
               {'label': '19:00 Market Events（晚班）',               'workflow_name': 'Market Events｜市場事件（內部人申報、停券、股東會、經營權、除權息）', 'hour': 19, 'minute': 0},
               {'label': '05:45 Margin Snapshot｜融資快照',            'workflow_name': 'Margin Snapshot｜融資快照（開放資料）', 'hour': 5,  'minute': 45, 'days': [2,3,4,5,6]},
               {'label': '13:45 Margin Snapshot｜融資快照（補班）',    'workflow_name': 'Margin Snapshot｜融資快照（開放資料）', 'hour': 13, 'minute': 45, 'days': [2,3,4,5,6]},
-              {'label': '07:30 Company Roster｜名冊快照',             'workflow_name': 'Company Roster｜名冊快照（上市櫃公司基本資料）', 'hour': 7, 'minute': 30},
+              {'label': '07:30 Company Roster｜名冊快照',             'workflow_name': 'Company Roster｜名冊快照（上市櫃公司基本資料）', 'hour': 7, 'minute': 30, 'tw_trading_day_only': True},
               # 平日每日更新、融資融券：worker 每 10 分鐘問 FinMind，資料到齊才 dispatch（最晚 21:00／22:30
               # 照派一班），所以視窗從開始等的時間算起。籌碼題材接在每日更新成功之後（workflow_run）。
               {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},
               {'label': '17:00– Generate Chip Topic（接在每日更新之後）', 'workflow_name': 'Generate Chip Topic｜生成籌碼題材',                         'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},
               {'label': '週六 19:30 Daily Update（外資持股補正）',    'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 19, 'minute': 30, 'days': [6]},
-              {'label': '21:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 21, 'minute': 0},
-              {'label': '20:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 20, 'minute': 55, 'days': [1,2,3,4,5]},
+              {'label': '21:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 21, 'minute': 0, 'tw_trading_day_only': True},
+              {'label': '20:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 20, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '20:30–22:30 Margin & Lending Update（資料到齊才跑）', 'workflow_name': 'Margin Trading Update｜融資融券與借券更新',              'hour': 20, 'minute': 30, 'days': [1,2,3,4,5]},
-              {'label': '21:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 21, 'minute': 55, 'days': [1,2,3,4,5]},
+              {'label': '21:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               # 備援班補的是「款7（融資融券）」，實測跑 7~10 分鐘。原排 23:30、比 23:00 健康檢查晚，
               # 所以長期不在清單裡（2026-08-17 那班失敗過一整天沒人發現）；已提前到 22:30 並納入檢查。
-              {'label': '22:30 Generate Disposition Forecast（備援）', 'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 22, 'minute': 30, 'days': [1,2,3,4,5]},
+              {'label': '22:30 Generate Disposition Forecast（備援）', 'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 22, 'minute': 30, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '週六 08:00 ETF Holdings Update (Weekly)',   'workflow_name': 'ETF Holdings Update (Weekly)｜ETF持股（週更）',                'hour': 8,  'minute': 0,  'days': [6]},
               # backup：cron worker 在本週已成功時刻意不 dispatch，所以「沒跑」不等於故障。
               # 只有本週（台灣週六 00:00 起）同 workflow 確實已有成功 run 時才判為 skipped；
@@ -183,6 +188,13 @@ jobs:
               close_table()
               return '\n'.join(out)
 
+          # 台股休市日（週末、國定假日、颱風假）cron worker 不派 tw_trading_day_only 的班次，下面也不檢查。
+          # 這裡沒裝套件：直接載入 trading_day.py（只用標準函式庫），不經 finance_tools 套件的 __init__。
+          # 放在判定區之外：離線測試只注入 tw_closed。
+          sys.path.insert(0, 'finance_tools/core')
+          import trading_day
+          tw_closed = not trading_day.is_tw_trading_day(tw_date)
+
           # ── Build result rows ────────────────────────────────────────────────
           def job_start_utc(job):
               return datetime(taiwan_now.year, taiwan_now.month, taiwan_now.day,
@@ -190,7 +202,8 @@ jobs:
 
           required = [job for job in CHECK_JOBS
                       if ('days' not in job or tw_day in job['days'])
-                      and ('mdays' not in job or taiwan_now.day in job['mdays'])]
+                      and ('mdays' not in job or taiwan_now.day in job['mdays'])
+                      and not (tw_closed and job.get('tw_trading_day_only'))]
 
           def job_window(job):
               start = job_start_utc(job)
@@ -531,7 +544,10 @@ jobs:
               if not send_mail(subject, html_body) and has_creds:
                   mail_failed = True
 
-          send_ses_email(subj, html)
+          # 每日排程：全部正常就不寄（2026-12-11 使用者決定，只有異常才寄）；手動觸發照寄。
+          # 下方的休市日曆、ETF 停更、配息停更另有自己的異常信，不受影響。
+          if not all_good or os.environ.get('TRIGGER_SOURCE') != 'scheduled':
+              send_ses_email(subj, html)
 
           # ── 台股休市日曆涵蓋範圍（另寄一封）────────────────────────────────
           # 日曆沒涵蓋的年份，國定假日會被當成交易日：融資、情緒、借券、籌碼題材在休市日一起誤報

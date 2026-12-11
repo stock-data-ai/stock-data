@@ -50,14 +50,7 @@ jobs:
       - name: Create skeletons for new ETFs
         run: uv run python etf_Crawler/update_etf_basics.py --skeletons-only
 
-      - name: Run ETF holdings crawler (CMoney)
-        run: |
-          set -o pipefail
-          if [ -n "${{ inputs.codes }}" ]; then
-            uv run python etf_Crawler/fetch_etf_holdings_cmoney.py ${{ inputs.codes }} 2>&1 | tee /tmp/run.log
-          else
-            uv run python etf_Crawler/fetch_etf_holdings_cmoney.py 2>&1 | tee /tmp/run.log
-          fi
+      # 被動式 ETF 持股（CMoney 網頁）2026-12-11 起不抓：授權未確認。fetch_etf_holdings_cmoney.py 保留但不在任何排程。
 
       # 配息紀錄（FinMind 除權息結果）：2026-11-04 前由已刪除的手動腳本爬玩股網，5/7 後停更半年沒人發現
       - name: Update ETF dividends (FinMind)
@@ -83,27 +76,9 @@ jobs:
       - name: 執行摘要
         if: always()
         run: |
-          LOG=/tmp/run.log
-          TOTAL=$(grep -oP '準備更新 \K\d+(?= 支)' "$LOG" 2>/dev/null | tail -1 || echo "—")
-          SUCCESS=$(grep -oP '成功: \K\d+' "$LOG" 2>/dev/null | tail -1 || echo "—")
-          FAILED=$(grep "失敗:" "$LOG" 2>/dev/null | sed 's/.*失敗: //' | tail -1 || echo "")
           STATUS=$( [ "${{ job.status }}" = "success" ] && echo "✅ 成功" || echo "❌ 失敗" )
           {
-            echo "## ETF 持股週更 — $(date -u +%Y-%m-%d)"
-            echo ""
-            if grep -q "STALE:" "$LOG"; then
-              echo "> [!CAUTION]"
-              echo "> **CMoney 資料源疑似停更。** $(grep 'STALE:' "$LOG" | tail -1 | sed 's/.*STALE: //')"
-              echo ""
-            fi
-            echo "| 指標 | 值 |"
-            echo "|------|---|"
-            echo "| 總 ETF 數 | $TOTAL |"
-            echo "| 成功更新 | $SUCCESS |"
-            if [ -n "$FAILED" ]; then
-              echo "| ❌ 失敗 | $FAILED |"
-            fi
-            echo "| 狀態 | $STATUS |"
+            echo "## ETF 週更 — $(date -u +%Y-%m-%d)（$STATUS）"
             echo ""
             echo "配息：$(grep -oP 'OK ETF dividend update: \K.*' /tmp/etf-div.log 2>/dev/null | tail -1 || echo '—')"
             echo ""

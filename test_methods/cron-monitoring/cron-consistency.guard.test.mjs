@@ -200,8 +200,8 @@ test('the prose that warns against a second checklist does not itself trip the g
 test('reverse: lenient on a shift with nothing later to cover it is caught', () => {
     const dir = fixture('lenient');
     edit(dir, '.github/workflows/health-check.yml', (s) =>
-        s.replace("'hour': 21, 'minute': 55, 'days': [1,2,3,4,5]}",
-            "'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'lenient': True}"));
+        s.replace("'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True}",
+            "'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True, 'lenient': True}"));
     const r = runGuard(dir);
     assert.equal(r.status, 1, r.out);
     assert.match(r.out, /永遠不會生效/);
@@ -226,4 +226,15 @@ test('the guard and its package.json stay dependency-free', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf-8'));
     assert.equal(pkg.dependencies, undefined, 'this repo runs on uv; no npm dependencies');
     assert.equal(pkg.devDependencies, undefined, 'node --test is built in — nothing to install');
+});
+
+// ── 台股休市日不派（twTradingDayOnly）兩邊要一致 ────────────────────────────
+test('twTradingDayOnly: dispatch 標了、健康檢查沒標 → 擋（否則每逢假日誤報漏跑）', () => {
+    const dir = fixture('trading-day-only');
+    edit(dir, '.github/workflows/health-check.yml', (s) =>
+        s.replace("'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True}",
+            "'hour': 21, 'minute': 55, 'days': [1,2,3,4,5]}"));
+    const r = runGuard(dir);
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /台股交易日限定不一致/);
 });

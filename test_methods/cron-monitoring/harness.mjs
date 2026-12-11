@@ -334,6 +334,7 @@ export function runVerdictRegion(runs, jobs, mutate = null) {
         'now = datetime(2026, 9, 9, 15, 0, tzinfo=timezone.utc)',   // TW 23:00
         'taiwan_now = now + timedelta(hours=8)',
         'tw_day = int(taiwan_now.strftime("%w"))',
+        'tw_closed = False',   // 固定在交易日；休市日篩選由 cron-consistency guard 與 stock_map 的測試涵蓋
         `CHECK_JOBS = json.loads(r"""${JSON.stringify(jobs)}""")`,
         `workflow_runs = json.loads(r"""${JSON.stringify(runs)}""")`,
     ].join('\n');
