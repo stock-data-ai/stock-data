@@ -15,7 +15,10 @@ fetch_active_etf_ctbc.py
   先呼叫 home/AuthToken 取得 session token，
   再呼叫 etf/ETFHoldingWeight 取得持股清單。
 
-支援 ETF：
+被動式另有入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫）：同一支
+ETFHoldingWeight，取 STOCK 與 FUTURE 段（股票＋期貨），token 一次執行只取一次。
+
+支援 ETF（主動式；被動式見 PASSIVE_ETFS）：
   00406A  中國信託台灣收益成長主動式ETF基金
   00983A  中國信託ARK創新主動式ETF基金
   00995A  中國信託台灣卓越成長主動式ETF基金
@@ -29,6 +32,7 @@ import json
 import sys
 import time
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import futures_holding, parse_number
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from pathlib import Path
 from typing import Optional
@@ -181,6 +185,83 @@ def fetch_holdings(etf_code: str, fid: str, token: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 FID
+PASSIVE_ETFS = {
+    "00891": "E0017",  # 中信關鍵半導體
+    "00894": "E0018",  # 中信小資高價30
+    "00896": "E0019",  # 中信綠能及電動車
+    "00912": "E0021",  # 中信臺灣智慧50
+    "00934": "E0024",  # 中信成長高股息
+}
+# 中信曾因請求太多暫時封鎖：token 一次執行只取一次，每次請求後至少等這麼久（秒）
+PASSIVE_GAP = 2.5
+_passive_token: Optional[str] = None
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    同一支 ETFHoldingWeight（一次請求、不重試）。Data.FundAssets[0].NAV_DT＝持股日；
+    FundAssetsDetail 依 Code 分段，只取 STOCK（code_／name_／qty_ 股數／weights_）與
+    FUTURE（code_ 商品代碼、ym_ 契約年月、qty_ 口數、weights_ 曝險%）；CASH、MARGIN 等不抓。
+    """
+    global _passive_token
+    if _passive_token is None:
+        _passive_token = _get_auth_token() or ""
+        time.sleep(PASSIVE_GAP)
+    if not _passive_token:
+        print("  [ERROR] 無法取得中信 token")
+        return [], None
+
+    resp = session.post(
+        f"{API_BASE}/etf/ETFHoldingWeight",
+        params={"token": _passive_token},
+        json={"token": _passive_token, "FID": PASSIVE_ETFS[etf_code], "StartDate": taipei_today().isoformat()},
+        headers=HEADERS,
+        timeout=45,
+    )
+    resp.raise_for_status()
+    time.sleep(PASSIVE_GAP)
+    result = resp.json()
+    if result.get("ResultCode") != 0:
+        print(f"  [WARN] {etf_code} API 錯誤: {result.get('ResultMsg')}")
+        return [], None
+    api_data = result.get("Data") or {}
+
+    fund_assets = api_data.get("FundAssets") or []
+    raw_dt = str(fund_assets[0].get("NAV_DT") or "") if fund_assets else ""
+    holdings_date = raw_dt.split("T")[0].replace("/", "-") or None
+
+    holdings = []
+    for section in api_data.get("FundAssetsDetail") or []:
+        kind = section.get("Code")
+        for item in section.get("Data") or []:
+            name = str(item.get("name_", "")).strip()
+            weight = parse_number(item.get("weights_")) or 0
+            qty = parse_number(item.get("qty_"))
+            if kind == "STOCK":
+                if round(weight, 2) <= 0:
+                    continue
+                entry: dict = {"name": name, "weight": round(weight, 2)}
+                if qty:
+                    entry["shares"] = int(qty)
+                tw_code, foreign_code = classify_holding_code(str(item.get("code_", "")).strip(), name)
+                if tw_code:
+                    entry["code"] = tw_code
+                elif foreign_code:
+                    entry["foreignCode"] = foreign_code
+                holdings.append(entry)
+            elif kind == "FUTURE":
+                h = futures_holding(etf_code, name, weight, qty,
+                                    f"{str(item.get('ym_') or '').strip()}{str(item.get('code_') or '').strip()}")
+                if h:
+                    holdings.append(h)
+
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, holdings_date
+
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:
     return write_holdings_update(

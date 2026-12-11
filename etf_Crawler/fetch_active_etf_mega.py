@@ -12,7 +12,10 @@ fetch_active_etf_mega.py
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
 
 支援 ETF：
-  00996A  主動兆豐台灣豐收 (ID: 23)
+  主動式 00996A  主動兆豐台灣豐收 (ID: 23)
+  被動式 見 PASSIVE_ETFS；入口 fetch_passive()（run_passive_etf.py 呼叫，股票＋期貨）
+
+兆豐官網擋 GitHub Actions（403），本機抓得到。
 """
 
 import json
@@ -21,6 +24,7 @@ import sys
 import time
 from datetime import date, datetime
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import futures_holding, parse_number
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 
@@ -52,6 +56,55 @@ MEGA_ACTIVE_ETFS = {
 
 session = create_session()
 
+_DATE_RE = re.compile(r"(\d{4})/(\d{2})/(\d{2})")
+
+
+def _parse_date(soup) -> Optional[str]:
+    """持股日：「持股比重 資料來源：兆豐投信，2026/12/10」；找不到才取頁面第一個日期。"""
+    for tag in (soup.find(string=re.compile("資料來源")), soup.find(string=_DATE_RE)):
+        match = _DATE_RE.search(tag) if tag else None
+        if match:
+            return f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
+    return None
+
+
+def _parse_stock_rows(rows) -> list:
+    """#fund_content_list_1 的 div.fund-info 列（代號、名稱、股數、權重）→ holdings。"""
+    holdings = []
+    for row in rows:
+        cols = row.find_all("div", class_="fund-content")
+        if len(cols) < 4:
+            continue
+
+        code_raw = cols[0].get_text(strip=True)
+        name = cols[1].get_text(strip=True)
+        shares_raw = cols[2].get_text(strip=True).replace(",", "")
+        weight_raw = cols[3].get_text(strip=True).replace("%", "").strip()
+
+        try:
+            weight = round(float(weight_raw), 2)
+            shares = int(float(shares_raw))
+        except (ValueError, TypeError):
+            continue
+
+        if weight <= 0:
+            continue
+
+        entry = {
+            "name": name,
+            "weight": weight,
+            "shares": shares if shares > 0 else None,
+        }
+
+        tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+
+        holdings.append(entry)
+    return holdings
+
 
 def fetch_holdings(etf_code: str) -> tuple:
     """
@@ -75,21 +128,7 @@ def fetch_holdings(etf_code: str) -> tuple:
 
             soup = BeautifulSoup(resp.text, "html.parser")
 
-            tran_date = None
-            date_pattern = re.compile(r"(\d{4})/(\d{2})/(\d{2})")
-
-            source_tag = soup.find(string=re.compile("資料來源"))
-            if source_tag:
-                match = date_pattern.search(source_tag)
-                if match:
-                    tran_date = f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
-
-            if not tran_date:
-                date_text = soup.find(string=date_pattern)
-                if date_text:
-                    match = date_pattern.search(date_text)
-                    if match:
-                        tran_date = f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
+            tran_date = _parse_date(soup)
 
             holdings_container = soup.find(id="fund_content_list_1")
             if not holdings_container:
@@ -107,41 +146,7 @@ def fetch_holdings(etf_code: str) -> tuple:
                     continue
                 return [], None
 
-            holdings = []
-            for row in rows:
-                cols = row.find_all("div", class_="fund-content")
-                if len(cols) < 4:
-                    continue
-
-                code_raw = cols[0].get_text(strip=True)
-                name = cols[1].get_text(strip=True)
-                shares_raw = cols[2].get_text(strip=True).replace(",", "")
-                weight_raw = cols[3].get_text(strip=True).replace("%", "").strip()
-
-                try:
-                    weight = round(float(weight_raw), 2)
-                    shares = int(float(shares_raw))
-                except (ValueError, TypeError):
-                    continue
-
-                if weight <= 0:
-                    continue
-
-                entry = {
-                    "name": name,
-                    "weight": weight,
-                    "shares": shares if shares > 0 else None,
-                }
-
-                tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
-                if tw_code:
-                    entry["code"] = tw_code
-                elif foreign_code:
-                    entry["foreignCode"] = foreign_code
-
-                holdings.append(entry)
-
-            return holdings, tran_date
+            return _parse_stock_rows(rows), tran_date
 
         except Exception as e:
             print(f"  [ERROR] 抓取失敗: {e}（第 {attempt}/{max_attempts} 次）")
@@ -149,6 +154,50 @@ def fetch_holdings(etf_code: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 id（etf_product.aspx?id=）
+PASSIVE_ETFS = {
+    "00690": "5",   # 兆豐藍籌30
+    "00911": "16",  # 兆豐洲際半導體（持有美股，foreignCode 如 AMD_US）
+    "00913": "17",  # 兆豐台灣晶圓製造
+    "00921": "18",  # 兆豐龍頭等權重
+    "00932": "19",  # 兆豐永續高息等權
+    "00943": "20",  # 兆豐電子高息等權
+}
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    同一頁（一次請求、不重試）：股票同主動式（#fund_content_list_1），期貨在「基金配置 → 期貨」
+    分頁的 #fund_content_list_2（期貨代號、名稱、契約年月 YYYY/MM、口數、權重；
+    #fund_content_list_2_mobile 是手機版重複的一份，不取）。
+    兆豐官網擋 GitHub Actions（403），只有本機抓得到。
+    """
+    resp = session.get(BASE_URL.format(fund_id=PASSIVE_ETFS[etf_code]), headers=HEADERS, timeout=45)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+    container = soup.find(id="fund_content_list_1")
+    if not container:
+        print(f"  [WARN] {etf_code} 找不到持股容器 (fund_content_list_1)")
+        return [], None
+    holdings = _parse_stock_rows(container.find_all("div", class_="fund-info"))
+
+    futures = soup.find(id="fund_content_list_2")
+    for row in futures.find_all("div", class_="fund-info") if futures else []:
+        cols = [c.get_text(strip=True) for c in row.find_all("div", class_="fund-content")]
+        if len(cols) < 5:
+            continue
+        symbol, name, ym, lots_raw, weight_raw = cols[:5]
+        h = futures_holding(etf_code, name, parse_number(weight_raw), parse_number(lots_raw),
+                            f"{ym.replace('/', '')}{symbol}")
+        if h:
+            holdings.append(h)
+
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, _parse_date(soup)
+
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:
     return write_holdings_update(

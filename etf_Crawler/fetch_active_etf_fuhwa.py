@@ -22,6 +22,11 @@ fetch_active_etf_fuhwa.py
   00998A (fundId=ETF24) 復華全球金融股息主動式ETF基金
   00409A (fundId=ETF26) 復華全球未來50主動式ETF基金
 
+被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
+  00731 (ETF08) 復華富時台灣高股息低波動、00929 (ETF21) 復華台灣科技優息
+  同一份 Excel：表頭前有「日期: YYYY/MM/DD」（持股日），股票表後接期貨表
+  （表頭「期貨代號」，代號 WTX202612 → foreignCode 202612WTX）。
+
 用法：
     uv run etf_Crawler/fetch_active_etf_fuhwa.py                       # 更新全部（最新）
     uv run etf_Crawler/fetch_active_etf_fuhwa.py 00991A                # 更新指定（最新）
@@ -32,10 +37,12 @@ fetch_active_etf_fuhwa.py
 
 import io
 import json
+import re
 import sys
 import time
 from datetime import timedelta
 from etf_utils import classify_holding_code, create_session, prev_trading_day, write_github_output, write_holdings_update
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -55,6 +62,12 @@ FUHWA_ACTIVE_ETFS = {
     "00991A": "ETF23",  # 復華台灣未來50主動式ETF基金
     "00998A": "ETF24",  # 復華全球金融股息主動式ETF基金
     "00409A": "ETF26",  # 復華全球未來50主動式ETF基金
+}
+
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+PASSIVE_ETFS = {
+    "00731": "ETF08",  # 復華富時台灣高股息低波動
+    "00929": "ETF21",  # 復華台灣科技優息
 }
 
 BASE_URL = "https://www.fhtrust.com.tw/ETF/etf_detail/{fund_id}"
@@ -171,6 +184,87 @@ def fetch_holdings(etf_code: str, fund_id: str, search_date: Optional[str] = Non
             if attempt < max_attempts:
                 time.sleep(attempt * 10)
 
+    return [], None
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+
+REQUEST_GAP_SEC = 1.5
+_EXCEL_DATE_RE = re.compile(r"日期[:：]\s*(\d{4})/(\d{1,2})/(\d{1,2})")
+_FUHWA_FUTURES_RE = re.compile(r"^([A-Z]+)(\d{6})$")   # WTX202612
+
+
+def _parse_excel_passive(etf_code: str, content: bytes) -> Tuple[List[dict], Optional[str]]:
+    """被動式：股票表＋期貨表都收，日期取 Excel 表頭前的「日期:」。"""
+    df = pd.read_excel(io.BytesIO(content), header=None, dtype=str)
+    holdings: List[dict] = []
+    holdings_date, header = None, None
+    for _, row in df.iterrows():
+        cells = [str(v).strip() for v in row]
+        filled = [c for c in cells if c and c != "nan"]
+        if not filled:
+            header = None
+            continue
+        m = _EXCEL_DATE_RE.match(filled[0])
+        if m:
+            holdings_date = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
+            continue
+        if filled[0] in ("證券代號", "期貨代號"):
+            header = cells
+            continue
+        if not header:
+            continue
+        rec = dict(zip(header, cells))
+        weight = parse_number(rec.get("權重(%)"))
+        if weight is None or round(abs(weight), 2) <= 0:
+            continue
+        if header[0] == "期貨代號":
+            fm = _FUHWA_FUTURES_RE.match(rec.get("期貨代號", ""))
+            h = futures_holding(etf_code, rec.get("期貨名稱"), weight, parse_number(rec.get("口數")),
+                                f"{fm[2]}{fm[1]}" if fm else rec.get("期貨代號", ""))
+            if h:
+                holdings.append(h)
+            continue
+        shares = parse_number(rec.get("股數"))
+        entry: dict = {"name": clean_holding_name(rec.get("證券名稱")), "weight": round(weight, 2),
+                       "shares": int(shares) if shares is not None else None}
+        tw_code, foreign_code = classify_holding_code(rec.get("證券代號"), entry["name"])
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+        holdings.append(entry)
+    return holdings, holdings_date
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    從台北今天往回找最多 LOOKBACK_TRADING_DAYS 個交易日，取第一份有資料的 Excel。
+    """
+    fund_id = PASSIVE_ETFS.get(etf_code)
+    if not fund_id:
+        print(f"  [ERROR] 不支援的被動式 ETF：{etf_code}")
+        return [], None
+    d = taipei_today().isoformat()
+    for i in range(LOOKBACK_TRADING_DAYS + 1):
+        if i:
+            time.sleep(REQUEST_GAP_SEC)
+        url = EXCEL_URL.format(fund_id=fund_id, date_compact=d.replace("-", ""))
+        try:
+            resp = session.get(url, headers=HEADERS, timeout=45)
+            resp.raise_for_status()
+        except Exception as e:
+            print(f"  [ERROR] {etf_code} 下載失敗：{e}")
+            return [], None
+        if len(resp.content) >= 100:
+            holdings, holdings_date = _parse_excel_passive(etf_code, resp.content)
+            if not holdings:
+                print(f"  [ERROR] {etf_code} {d} Excel 解析不到持股")
+                return [], None
+            return holdings, holdings_date or d
+        d = prev_trading_day(d)
+    print(f"  [WARN] {etf_code} 近 {LOOKBACK_TRADING_DAYS} 個交易日都沒有 Excel")
     return [], None
 
 

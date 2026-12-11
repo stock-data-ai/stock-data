@@ -9,11 +9,14 @@ fetch_active_etf_cathay.py
 
 從國泰投信官網 API 爬取主動型 ETF 每日持股明細，
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
+另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票＋期貨）。
 
 支援 ETF：
-  00400A (fundCode=EA) 國泰台股動能高息主動式ETF基金
+  主動式 00400A (fundCode=EA) 國泰台股動能高息主動式ETF基金
+  被動式 見 PASSIVE_ETFS
 
-API：GET https://cwapi.cathaysite.com.tw/api/ETF/GetIndexStockWeights?fundCode={fundCode}
+API：GET https://cwapi.cathaysite.com.tw/api/ETF/GetIndexStockWeights?fundCode={fundCode}（主動式）
+     被動式走 GetETFAssets／GetETFDetailStockList／GetETFDetailFutureList，見 fetch_passive
 
 用法：
     uv run etf_Crawler/fetch_active_etf_cathay.py                   # 更新全部
@@ -25,6 +28,7 @@ import sys
 import time
 from datetime import date
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from pathlib import Path
 from typing import Optional
 
@@ -58,10 +62,6 @@ CATHAY_ACTIVE_ETFS = {
 
 session = create_session()
 
-
-def _clean_name(name: str) -> str:
-    """去除股票名稱中的多餘空白。"""
-    return " ".join(name.split())
 
 def _fetch_shares(fund_code: str, raw_date: str) -> dict:
     """{代號: 股數}。抓不到回空 dict——只少了股數，權重照寫，不讓整檔失敗。
@@ -129,7 +129,7 @@ def fetch_holdings(etf_code: str, fund_code: str) -> tuple:
             holdings = []
             for s in stocks:
                 code_raw = str(s.get("stockCode", "")).strip()
-                name = _clean_name(str(s.get("stockName", "")))
+                name = clean_holding_name(str(s.get("stockName", "")))
                 weight_raw = s.get("weights")
 
                 if weight_raw is None:
@@ -158,6 +158,68 @@ def fetch_holdings(etf_code: str, fund_code: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundCode
+PASSIVE_ETFS = {
+    "00701": "AD",  # 國泰股利精選30
+    "00878": "CN",  # 國泰永續高股息
+    "00881": "CR",  # 國泰台灣5G+
+    "00922": "DO",  # 國泰台灣領袖50
+}
+DETAIL_API = "https://cwapi.cathaysite.com.tw/api/ETF/"
+PASSIVE_GAP = 1.6  # 同站兩次請求間隔（秒）
+
+
+def _passive_get(endpoint: str, **params):
+    """官網 cwapi 的 result；失敗（success=false，如「查無資料」）回 None。"""
+    resp = session.get(DETAIL_API + endpoint, params=params, headers=BASE_HEADERS, timeout=45)
+    resp.raise_for_status()
+    time.sleep(PASSIVE_GAP)
+    data = resp.json()
+    return data.get("result") if data.get("success") else None
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    主動式用的 GetIndexStockWeights 只有股票權重、沒有期貨與股數，被動式改用
+    官網「持股權重概覽」的明細：GetETFAssets.preDate＝最新淨值日（持股日），再帶這天
+    （YYYY/MM/DD，必帶，不帶回「查無資料」）查股票 GetETFDetailStockList 與期貨
+    GetETFDetailFutureList。現金、保證金（GetETFDetailBalList）不抓。
+    """
+    fund_code = PASSIVE_ETFS[etf_code]
+    raw_date = (_passive_get("GetETFAssets", fundCode=fund_code) or {}).get("preDate")
+    if not raw_date:
+        print(f"  [WARN] {etf_code} 官網沒有淨值日")
+        return [], None
+
+    holdings = []
+    for s in _passive_get("GetETFDetailStockList", fundCode=fund_code, searchDate=raw_date) or []:
+        weight = round(parse_number(s.get("weights")) or 0, 2)
+        if weight <= 0:
+            continue
+        name = clean_holding_name(str(s.get("stockName", "")))
+        entry: dict = {"name": name, "weight": weight}
+        shares = parse_number(s.get("volumn"))
+        if shares is not None:
+            entry["shares"] = int(shares)
+        tw_code, foreign_code = classify_holding_code(str(s.get("stockCode", "")).strip(), name)
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+        holdings.append(entry)
+
+    for f in _passive_get("GetETFDetailFutureList", fundCode=fund_code, searchDate=raw_date) or []:
+        h = futures_holding(etf_code, f.get("ftName"), parse_number(f.get("ntMkval")), parse_number(f.get("volumn")),
+                            f"{str(f.get('ftDate') or '').replace('/', '')}{str(f.get('ftNo', '')).strip()}")
+        if h:
+            holdings.append(h)
+
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, raw_date.replace("/", "-")
 
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:

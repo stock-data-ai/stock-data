@@ -16,6 +16,11 @@ fetch_active_etf_unipres.py
   00988A (fundCode=61YTW) 主動統一全球創新
   00403A (fundCode=63YTW) 主動統一升級50
 
+被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
+  00939 (fundCode=46YTW) 統一台灣高息動能
+  同一頁 DataAsset：AssetCode ST＝股票、GD＝期貨（DetailCode 商品代碼、MTH「2026/12」、
+  Position B／S、Share 口數）；CASH、GDM、RP、APAR 等非持股不收。
+
 用法：
     uv run etf_Crawler/fetch_active_etf_unipres.py          # 更新全部
     uv run etf_Crawler/fetch_active_etf_unipres.py 00981A   # 更新指定
@@ -27,6 +32,7 @@ import html as html_module
 import time
 from datetime import date
 from etf_utils import classify_holding_code, create_session, write_github_output, write_holdings_update
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from pathlib import Path
 from typing import Optional
 
@@ -58,6 +64,68 @@ UNIPRES_ACTIVE_ETFS = {
     "00988A": "61YTW",
     "00403A": "63YTW",
 }
+
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+PASSIVE_ETFS = {
+    "00939": "46YTW",  # 統一台灣高息動能
+}
+
+_passive_session: Optional[requests.Session] = None
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。"""
+    global _passive_session
+    fund_code = PASSIVE_ETFS.get(etf_code)
+    if not fund_code:
+        print(f"  [ERROR] 不支援的被動式 ETF：{etf_code}")
+        return [], None
+    if _passive_session is None:
+        _passive_session = create_session()
+    url = f"{BASE_URL}?fundCode={fund_code}&tabName=asset"
+    try:
+        resp = _passive_session.get(url, headers=HEADERS, timeout=45, verify=False)
+        resp.raise_for_status()
+        elem = BeautifulSoup(resp.text, "html.parser").find(id="DataAsset")
+        if not elem:
+            print(f"  [ERROR] {etf_code} 找不到 DataAsset（HTTP {resp.status_code}）")
+            return [], None
+        assets: list = json.loads(html_module.unescape(elem.get("data-content", "")))
+    except Exception as e:
+        print(f"  [ERROR] {etf_code} 抓取失敗：{e}")
+        return [], None
+
+    blocks = {a.get("AssetCode"): a.get("Details") or [] for a in assets}
+    holdings: list = []
+    holdings_date = None
+    for d in blocks.get("ST", []):
+        holdings_date = holdings_date or str(d.get("TranDate", ""))[:10] or None
+        weight, shares = parse_number(d.get("NavRate")), parse_number(d.get("Share"))
+        if weight is None or round(weight, 2) <= 0:
+            continue
+        entry: dict = {"name": clean_holding_name(d.get("DetailName")), "weight": round(weight, 2),
+                       "shares": int(shares) if shares is not None else None}
+        tw_code, foreign_code = classify_holding_code(d.get("DetailCode"), entry["name"])
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+        holdings.append(entry)
+
+    for d in blocks.get("GD", []):
+        holdings_date = holdings_date or str(d.get("TranDate", ""))[:10] or None
+        product = str(d.get("DetailCode", "")).strip().upper()
+        ym = str(d.get("MTH", "")).replace("/", "").strip()
+        lots = parse_number(d.get("Share"))
+        if lots is not None and d.get("Position") == "S":   # 官網用 Position=S 標空單，口數本身不帶負號
+            lots = -abs(lots)
+        h = futures_holding(etf_code, d.get("DetailName"), parse_number(d.get("NavRate")), lots, f"{ym}{product}")
+        if h:
+            holdings.append(h)
+    if not holdings:
+        return [], None
+    return holdings, holdings_date
+
 
 def fetch_holdings(session: requests.Session, etf_code: str, fund_code: str) -> tuple:
     """

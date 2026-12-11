@@ -3,7 +3,9 @@
 凱基投信主動型 ETF 持股爬蟲
 
 支援 ETF：
-  00407A  主動凱基台灣 (fundID: J024)
+  主動式 00407A  主動凱基台灣 (fundID: J024)
+  被動式 見 PASSIVE_ETFS；入口 fetch_passive()（run_passive_etf.py 呼叫，股票＋期貨，
+         先 html.unescape 再取淨值日、名稱只合併多餘空白；主動式路徑另行處理）
 
 資料來源：POST https://www.kgifund.com.tw/Fund/RedemptionVC
   Body（form）：fundID=J024[&queryDate=YYYY/MM/DD]；不帶 queryDate 取最新一份。
@@ -29,6 +31,7 @@ from pathlib import Path
 from typing import Optional
 
 from etf_utils import create_session, pcf_to_holdings_date, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import clean_holding_name, futures_holding, parse_number
 
 REPO_ROOT = Path(__file__).parent.parent
 ETF_DATA_DIR = REPO_ROOT / "src/data/etf"
@@ -115,6 +118,67 @@ def fetch_holdings(etf_code: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundID
+PASSIVE_ETFS = {
+    "00915": "J015",   # 凱基優選高股息30
+    "00938": "J017",   # 凱基優選30
+    "00952": "J020",   # 凱基台灣AI50
+    "009816": "J023",  # 凱基台灣TOP50
+}
+_SECTION_RE = re.compile(r'<h4 class="redemption-rest__sub-title">(.*?)</h4>', re.S)
+_TR_RE = re.compile(r'<tr name="content"[^>]*>(.*?)</tr>', re.S)
+_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    同一支 RedemptionVC（一次請求、不重試）。回應整份是 HTML 實體編碼（&#x80A1;…），
+    先 html.unescape 再解析：持股日取「(YYYY/MM/DD)每受益權單位淨資產價值」，抓不到才退回
+    pcf_to_holdings_date(DataDate)。表格依 <h4> 分段：「股票」（代號、名稱、股數、權重%）、
+    「期貨」（代號、名稱、口數、權重%、契約年月 YYYY/MM）。名稱只合併多餘空白（英文名保留字間空白）。
+    """
+    resp = session.post(API_URL, data={"fundID": PASSIVE_ETFS[etf_code]}, headers=HEADERS, timeout=45)
+    resp.raise_for_status()
+    page = html_lib.unescape(resp.text)
+
+    m = NAV_DATE_RE.search(page)
+    if m:
+        holdings_date = m.group(1).replace("/", "-")
+    else:
+        p = PUB_DATE_RE.search(page)
+        holdings_date = pcf_to_holdings_date(p.group(1).replace("/", "-")) if p else None
+
+    holdings = []
+    parts = _SECTION_RE.split(page)
+    for title, body in zip(parts[1::2], parts[2::2]):
+        title = title.strip()
+        for tr in _TR_RE.findall(body):
+            cols = [" ".join(_strip_tags(td).split()) for td in _TD_RE.findall(tr)]
+            if title == "股票" and len(cols) >= 4:
+                code, name, shares, weight = cols[0], clean_holding_name(cols[1]), parse_number(cols[2]), parse_number(cols[3])
+                if weight is None or round(weight, 2) <= 0:
+                    continue
+                entry: dict = {"name": name, "weight": round(weight, 2)}
+                if shares is not None:
+                    entry["shares"] = int(shares)
+                tw_code, foreign_code = classify_holding_code(code, name)
+                if tw_code:
+                    entry["code"] = tw_code
+                elif foreign_code:
+                    entry["foreignCode"] = foreign_code
+                holdings.append(entry)
+            elif title == "期貨" and len(cols) >= 5:
+                h = futures_holding(etf_code, cols[1], parse_number(cols[3]), parse_number(cols[2]),
+                                    f"{cols[4].replace('/', '')}{cols[0]}")
+                if h:
+                    holdings.append(h)
+
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, (holdings_date if holdings else None)
 
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:

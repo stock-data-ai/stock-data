@@ -9,8 +9,9 @@ fetch_active_etf_capital.py
 
 從群益投信官網 API 爬取主動型 ETF 每日持股明細，
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
+另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票＋期貨）。
 
-支援 ETF：
+支援 ETF（主動式；被動式見 PASSIVE_ETFS）：
   00982A (fundId=399) 群益台灣精選強棒主動式ETF基金
   00992A (fundId=500) 群益台灣科技創新主動式ETF基金
   00997A (fundId=502) 群益美國增長主動式ETF基金
@@ -26,10 +27,12 @@ API：POST https://www.capitalfund.com.tw/CFWeb/api/etf/buyback
 """
 
 import json
+import re
 import sys
 import time
 from datetime import date
 from etf_utils import create_session, pcf_to_holdings_date, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import futures_holding, parse_number
 from pathlib import Path
 from typing import Optional
 
@@ -150,6 +153,68 @@ def fetch_holdings(etf_code: str, fund_id: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundId
+PASSIVE_ETFS = {
+    "00919": "195",  # 群益台灣精選高息
+    "00923": "365",  # 群益台ESG低碳50
+    "00927": "366",  # 群益半導體收益
+    "00946": "388",  # 群益科技高息成長
+}
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
+
+    同一支 buyback（一次請求、不重試：群益曾因請求太多擋 403）。data 內：
+      pcf.date2＝持股日（date1 是申購買回清單日；沒有 date2 才用 pcf_to_holdings_date(date1)）
+      stocks：stocNo／stocName／weight／share
+      futures：txDesc「台指期202612」、weightRound（曝險%）、lotRound（口數）、txDate「202612」、txEname「TX202612」
+      assets（保證金、現金）、rps（附買回）不抓。
+    """
+    fund_id = PASSIVE_ETFS[etf_code]
+    headers = {**BASE_HEADERS,
+               "Referer": f"https://www.capitalfund.com.tw/etf/product/detail/{fund_id}/portfolio"}
+    resp = session.post(API_URL, headers=headers, json={"fundId": fund_id, "date": None}, timeout=45)
+    resp.raise_for_status()
+    body = resp.json()
+    if body.get("code") != 200:
+        print(f"  [WARN] {etf_code} API 回應 code={body.get('code')}")
+        return [], None
+    data = body.get("data") or {}
+    pcf = data.get("pcf") or {}
+    holdings_date = (str(pcf.get("date2") or "")[:10] or None) or \
+        pcf_to_holdings_date(_parse_date(str(pcf.get("date1") or "").replace("-", "/")))
+
+    holdings = []
+    for s in data.get("stocks") or []:
+        weight = round(parse_number(s.get("weight")) or 0, 2)
+        if weight <= 0:
+            continue
+        name = str(s.get("stocName", "")).strip()
+        entry: dict = {"name": name, "weight": weight}
+        shares = parse_number(s.get("share"))
+        if shares is not None:
+            entry["shares"] = int(shares)
+        tw_code, foreign_code = classify_holding_code(str(s.get("stocNo", "")).strip(), name)
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+        holdings.append(entry)
+
+    for f in data.get("futures") or []:
+        symbol = re.sub(r"\d+$", "", str(f.get("txEname") or "").strip())  # TX202612 → TX
+        h = futures_holding(etf_code, re.sub(r"\d{6}$", "", str(f.get("txDesc") or "")),
+                            parse_number(f.get("weightRound", f.get("weight"))),
+                            parse_number(f.get("lotRound", f.get("lot"))), f"{f.get('txDate') or ''}{symbol}")
+        if h:
+            holdings.append(h)
+
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, holdings_date
 
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:

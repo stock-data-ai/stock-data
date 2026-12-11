@@ -163,6 +163,45 @@ def is_non_stock(h: dict) -> bool:
                 or name.upper().startswith("AFTER DEDUCTING"))
 
 
+# ─── 官網持股欄位整理（各投信爬蟲共用，不要在爬蟲裡另寫）────────────────────────
+
+def parse_number(value) -> Optional[float]:
+    """官網數字欄位 → float：'1,234'、'31.44%'、'NT$ 1,000' 都吃；空值或看不懂回 None（缺值不是 0）。"""
+    s = str(value if value is not None else "").replace(",", "").replace("%", "").replace("NT$", "").strip()
+    try:
+        return float(s) if s else None
+    except ValueError:
+        return None
+
+
+def clean_holding_name(name) -> str:
+    """持股名稱：合併多餘空白、去掉尾端註記星號（國巨*、愛普*）。
+
+    不要整個刪空白——外國股名會黏在一起（Avio SpA → AvioSpA）。
+    """
+    return " ".join(str(name or "").split()).rstrip("*").strip()
+
+
+def futures_holding(etf_code: str, name, weight: Optional[float], contracts: Optional[float],
+                    futures_code: str) -> Optional[dict]:
+    """組一筆期貨持股：權重取正、空單口數為負（權重或口數任一帶負號即空單）。
+
+    futures_code＝契約年月 6 碼＋商品代碼（202612TX）。權重四捨五入後為 0、缺值、代碼看不懂的回 None；
+    代碼看不懂會印警告，好讓官網改格式時有人發現。
+    """
+    if weight is None or contracts is None:
+        return None
+    w = round(abs(weight), 2)
+    if w <= 0:
+        return None
+    if not _FUTURES_CODE_RE.match(futures_code or ""):
+        print(f"  [WARN] {etf_code} 期貨代碼看不懂，略過：{name} {futures_code!r}")
+        return None
+    n = int(round(abs(contracts)))
+    return {"name": clean_holding_name(name), "weight": w,
+            "shares": -n if contracts < 0 or weight < 0 else n, "foreignCode": futures_code}
+
+
 def active_stocks_only(holdings: List[dict]) -> List[dict]:
     """主動式寫入前的整理：只留股票、權重大於 0。"""
     return [h for h in holdings if not is_non_stock(h) and (h.get("weight") or 0) > 0]

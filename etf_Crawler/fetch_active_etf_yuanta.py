@@ -10,6 +10,7 @@ fetch_active_etf_yuanta.py
 
 從元大投信官網 (yuantaetfs.com) 爬取主動型 ETF 每日持股明細，
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
+另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票＋期貨）。
 
 原理：
   頁面使用 Nuxt SSR，持股資料已嵌入 HTML 的 window.__NUXT__ 中，
@@ -17,7 +18,13 @@ fetch_active_etf_yuanta.py
   無需模擬「展開」按鈕操作。
 
 支援 ETF：
-  00990A  元大全球AI新經濟主動式ETF基金
+  主動式 00990A  元大全球AI新經濟主動式ETF基金
+  被動式 見 PASSIVE_ETFS
+
+被動式持股日用 PCF.trandate：台股型 predate 與 trandate 相同（2026-12-10 對過 9 檔，
+有些 predate 是 null）；海外型 predate 會晚一天。主動式沿用 predate 優先，不動。
+期貨在同一份 weightData.FundWeights.FutureWeights：{code, ym, name, weights, qty}，
+qty 已帶正負號（反向為負）。現金、保證金在 weightData.Cash，不抓。
 
 用法：
     uv run etf_Crawler/fetch_active_etf_yuanta.py          # 更新全部
@@ -30,7 +37,7 @@ import sys
 import tempfile
 import time
 from datetime import date
-from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import create_session, futures_holding, parse_number, write_github_output, write_holdings_update, classify_holding_code
 from pathlib import Path
 from typing import Optional
 
@@ -93,9 +100,17 @@ if (!wd) {
 }
 
 const trandate = (wd.PCF && wd.PCF.predate) || (wd.PCF && wd.PCF.trandate) || '';
-const sw = (wd.FundWeights && wd.FundWeights.StockWeights) || [];
+const fw = wd.FundWeights || {};
+const sw = fw.StockWeights || [];
 
-process.stdout.write(JSON.stringify({ trandate, stocks: sw }));
+// pcfTrandate／etfs／futures 只給被動式（fetch_passive）用
+process.stdout.write(JSON.stringify({
+  trandate,
+  stocks: sw,
+  pcfTrandate: (wd.PCF && wd.PCF.trandate) || '',
+  etfs: fw.ETFWeights || [],
+  futures: fw.FutureWeights || [],
+}));
 """
 
 session = create_session()
@@ -156,12 +171,42 @@ def _parse_trandate(trandate: str) -> Optional[str]:
     return None
 
 
-def fetch_holdings(etf_code: str, node_bin: str) -> tuple:
-    """
-    回傳 (holdings, tran_date_str)
-    holdings: [{"name": ..., "weight": ..., "code": ..., "shares": ...}, ...]
-    tran_date_str: "2026-04-08" 或 None
-    """
+def _stock_entries(stocks: list) -> list:
+    """weightData 的 StockWeights（或 ETFWeights）列 → holdings；權重四捨五入後 ≤ 0 的不放。"""
+    holdings = []
+    for s in stocks:
+        code_raw = str(s.get("code", "")).strip()
+        name = str(s.get("name", "")).strip()
+        weight = s.get("weights")
+        qty = s.get("qty")
+
+        if weight is None:
+            continue
+        try:
+            weight = round(float(weight), 2)
+        except (ValueError, TypeError):
+            continue
+        if weight <= 0:
+            continue
+
+        entry: dict = {
+            "name": name,
+            "weight": weight,
+            "shares": int(qty) if qty is not None else None,
+        }
+
+        tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+
+        holdings.append(entry)
+    return holdings
+
+
+def _fetch_parsed(etf_code: str, node_bin: str) -> Optional[dict]:
+    """抓 ratio 頁並解析 window.__NUXT__；有股票持股才回傳（失敗重試 3 次），否則 None。"""
     url = BASE_URL.format(code=etf_code)
     print(f"  抓取 {url}")
 
@@ -184,63 +229,83 @@ def fetch_holdings(etf_code: str, node_bin: str) -> tuple:
                 if attempt < max_attempts:
                     time.sleep(attempt * 10)
                     continue
-                return [], None
+                return None
 
             parsed = _parse_nuxt_via_node(nuxt_js, node_bin)
             if not parsed:
                 if attempt < max_attempts:
                     time.sleep(attempt * 10)
                     continue
-                return [], None
+                return None
 
-            tran_date = _parse_trandate(parsed.get("trandate", ""))
-            stocks = parsed.get("stocks", [])
-
-            if not stocks:
+            if not parsed.get("stocks", []):
                 print(f"  [WARN] 無持股資料（第 {attempt}/{max_attempts} 次）")
                 if attempt < max_attempts:
                     time.sleep(attempt * 10)
                     continue
-                return [], None
+                return None
 
-            holdings = []
-            for s in stocks:
-                code_raw = str(s.get("code", "")).strip()
-                name = str(s.get("name", "")).strip()
-                weight = s.get("weights")
-                qty = s.get("qty")
-
-                if weight is None:
-                    continue
-                try:
-                    weight = round(float(weight), 2)
-                except (ValueError, TypeError):
-                    continue
-                if weight <= 0:
-                    continue
-
-                entry: dict = {
-                    "name": name,
-                    "weight": weight,
-                    "shares": int(qty) if qty is not None else None,
-                }
-
-                tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
-                if tw_code:
-                    entry["code"] = tw_code
-                elif foreign_code:
-                    entry["foreignCode"] = foreign_code
-
-                holdings.append(entry)
-
-            return holdings, tran_date
+            return parsed
 
         except Exception as e:
             print(f"  [ERROR] 抓取失敗: {e}（第 {attempt}/{max_attempts} 次）")
             if attempt < max_attempts:
                 time.sleep(attempt * 10)
 
-    return [], None
+    return None
+
+
+def fetch_holdings(etf_code: str, node_bin: str) -> tuple:
+    """
+    回傳 (holdings, tran_date_str)
+    holdings: [{"name": ..., "weight": ..., "code": ..., "shares": ...}, ...]
+    tran_date_str: "2026-04-08" 或 None
+    """
+    parsed = _fetch_parsed(etf_code, node_bin)
+    if not parsed:
+        return [], None
+    return _stock_entries(parsed.get("stocks", [])), _parse_trandate(parsed.get("trandate", ""))
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號（網址直接帶代號）
+PASSIVE_ETFS = {
+    "0050": "0050",      # 元大台灣50
+    "0051": "0051",      # 元大中型100
+    "0053": "0053",      # 元大電子
+    "0055": "0055",      # 元大MSCI金融
+    "0056": "0056",      # 元大高股息
+    "006203": "006203",  # 元大MSCI台灣
+    "00713": "00713",    # 元大台灣高息低波
+    "00850": "00850",    # 元大臺灣ESG永續
+    "00940": "00940",    # 元大台灣價值高息
+}
+
+
+def _futures_entries(etf_code: str, futures: list) -> list:
+    """FutureWeights → holdings：foreignCode＝契約年月＋商品代碼（202612TX），組法見 futures_holding。"""
+    holdings = []
+    for f in futures:
+        h = futures_holding(etf_code, f.get("name"), parse_number(f.get("weights")), parse_number(f.get("qty")),
+                            f"{str(f.get('ym') or '').strip()}{str(f.get('code') or '').strip()}")
+        if h:
+            holdings.append(h)
+    return holdings
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。"""
+    node_bin = _find_node()
+    if not node_bin:
+        print("  [ERROR] 找不到 node，請先安裝 Node.js")
+        return [], None
+    parsed = _fetch_parsed(PASSIVE_ETFS[etf_code], node_bin)
+    if not parsed:
+        return [], None
+    holdings = _stock_entries(parsed.get("stocks", []) + parsed.get("etfs", []))
+    holdings += _futures_entries(etf_code, parsed.get("futures", []))
+    holdings.sort(key=lambda h: h["weight"], reverse=True)
+    return holdings, _parse_trandate(parsed.get("pcfTrandate") or parsed.get("trandate", ""))
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:
     return write_holdings_update(

@@ -18,6 +18,11 @@ fetch_active_etf_nomura.py
 API：POST https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundAssets
      Body: {"FundID": "<code>", "SearchDate": null | "YYYY-MM-DD"}
 
+被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
+  00935 野村臺灣新科技50、00944 野村趨勢動能高息（FundID 就是代號）
+  Table 的「股票」表＋「期貨」表。期貨表只有商品代碼（TX）沒有契約月份，
+  月份以持股日推算近月合約（_front_month，見該函式說明）。
+
 用法：
     uv run etf_Crawler/fetch_active_etf_nomura.py                        # 更新全部（最新）
     uv run etf_Crawler/fetch_active_etf_nomura.py 00980A                 # 更新指定（最新）
@@ -29,8 +34,10 @@ API：POST https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundAssets
 import json
 import sys
 import time
-from datetime import timedelta
+from datetime import date, timedelta
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import clean_holding_name, futures_holding, parse_number
+from finance_tools.core.trading_day import is_tw_trading_day  # noqa: E402
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from pathlib import Path
 from typing import Optional
@@ -61,6 +68,12 @@ NOMURA_ACTIVE_ETFS = [
     "00985A",  # 野村台灣50主動式ETF基金
     "00999A",  # 野村臺灣高息主動式ETF基金
 ]
+
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號（野村的 API 直接用代號）
+PASSIVE_ETFS = {
+    "00935": "00935",  # 野村臺灣新科技50
+    "00944": "00944",  # 野村趨勢動能高息
+}
 
 STATUS_NO_DATA = 5  # API 回傳「此搜尋條件尚無相關資料」
 
@@ -154,6 +167,78 @@ def fetch_holdings(etf_code: str, search_date: Optional[str] = None) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+
+# ─── 被動式 ────────────────────────────────────────────────────────────────────
+
+def _front_month(holdings_date: str) -> str:
+    """持股日所持有的台指期近月合約年月（YYYYMM）。
+
+    野村期貨表沒有契約月份。台指期最後交易日是每月第三個星期三（遇休市順延到下一個交易日），
+    當天收盤後到期合約已結算，所以持股日在最後交易日當天或之後就是下個月的合約。
+    假設基金持有近月合約；若提前轉倉到次月，這裡會晚一個月。
+    """
+    d = date.fromisoformat(holdings_date)
+    first = d.replace(day=1)
+    last_trading = first + timedelta(days=(2 - first.weekday()) % 7 + 14)   # 第三個星期三
+    while not is_tw_trading_day(last_trading):
+        last_trading += timedelta(days=1)
+    if d >= last_trading:
+        first = (first + timedelta(days=32)).replace(day=1)
+    return f"{first.year}{first.month:02d}"
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。"""
+    fund_id = PASSIVE_ETFS.get(etf_code)
+    if not fund_id:
+        print(f"  [ERROR] 不支援的被動式 ETF：{etf_code}")
+        return [], None
+    try:
+        resp = session.post(API_URL, headers=HEADERS, json={"FundID": fund_id, "SearchDate": None}, timeout=45)
+        resp.raise_for_status()
+        data = resp.json()
+    except Exception as e:
+        print(f"  [ERROR] {etf_code} 抓取失敗：{e}")
+        return [], None
+    if data.get("StatusCode") == STATUS_NO_DATA:
+        print(f"  [WARN] {etf_code} 官網無資料")
+        return [], None
+
+    fund_data = (data.get("Entries") or {}).get("Data") or {}
+    holdings_date = _parse_date((fund_data.get("FundAsset") or {}).get("NavDate", ""))
+    tables = {t.get("TableTitle"): t.get("Rows") or [] for t in fund_data.get("Table") or []}
+    if not holdings_date or not tables.get("股票"):
+        print(f"  [ERROR] {etf_code} 沒有日期或股票表")
+        return [], None
+
+    holdings: list = []
+    for row in tables["股票"]:          # 股票代號、股票名稱、股數、權重(%)
+        if len(row) < 4:
+            continue
+        weight, shares = parse_number(row[3]), parse_number(row[2])
+        if weight is None or round(weight, 2) <= 0:
+            continue
+        entry: dict = {"name": clean_holding_name(row[1]), "weight": round(weight, 2),
+                       "shares": int(shares) if shares is not None else None}
+        tw_code, foreign_code = classify_holding_code(row[0], entry["name"])
+        if tw_code:
+            entry["code"] = tw_code
+        elif foreign_code:
+            entry["foreignCode"] = foreign_code
+        holdings.append(entry)
+
+    for row in tables.get("期貨", []):  # 期貨代碼、期貨名稱、口數、權重(%)
+        if len(row) < 4:
+            continue
+        product = str(row[0]).strip().upper()
+        if not product:
+            continue
+        h = futures_holding(etf_code, row[1], parse_number(row[3]), parse_number(row[2]),
+                            f"{_front_month(holdings_date)}{product}")
+        if h:
+            holdings.append(h)
+    return holdings, holdings_date
 
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str],

@@ -13,6 +13,11 @@ fetch_active_etf_first_financial.py
 支援 ETF：
   00994A  主動第一金台股優 (Internal ID: 182)
   00408A  主動第一金優股息 (Internal ID: 183)
+
+被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
+  00728  第一金工業30 (Internal ID: D90)
+  Get_hd 的 group 1＝股票（A 代號、B 名稱、C 權重、D 股數）、group 2＝期貨（A 名稱、B 權重、C 口數、
+  D 契約年月）、group 4＝現金／保證金（不收）。期貨列沒有商品代碼，用名稱對照 FUTURES_PRODUCT。
 """
 
 import json
@@ -20,6 +25,7 @@ import sys
 import time
 from datetime import date, datetime
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 
@@ -48,6 +54,17 @@ HEADERS = {
 FIRST_FINANCIAL_ACTIVE_ETFS = {
     "00994A": "182",  # 主動第一金台股優
     "00408A": "183",  # 主動第一金優股息（官網 cNo=183；2026-10-01 對過 CMoney 9/29 持股股數一致）
+}
+
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+PASSIVE_ETFS = {
+    "00728": "D90",  # 第一金工業30
+}
+
+# 期貨名稱 → 期交所商品代碼（官網期貨列不給代碼）。遇到沒列的名稱會告警並略過該列，看到再補。
+FUTURES_PRODUCT = {
+    "台股期貨": "TX",
+    "台指期貨": "TX",
 }
 
 session = create_session()
@@ -140,6 +157,51 @@ def fetch_holdings(etf_code: str) -> tuple:
                 time.sleep(attempt * 10)
 
     return [], None
+
+
+def fetch_passive(etf_code: str) -> tuple:
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。"""
+    fund_id = PASSIVE_ETFS.get(etf_code)
+    if not fund_id:
+        print(f"  [ERROR] 不支援的被動式 ETF：{etf_code}")
+        return [], None
+    try:
+        resp = session.post(API_URL, json={"pStrFundID": fund_id, "pStrDate": ""}, headers=HEADERS, timeout=45)
+        resp.raise_for_status()
+        rows = json.loads(resp.json().get("d") or "[]")
+    except Exception as e:
+        print(f"  [ERROR] {etf_code} 抓取失敗：{e}")
+        return [], None
+
+    holdings: list = []
+    holdings_date = next((r.get("sdate") for r in rows if r.get("sdate")), None)
+    for item in rows:
+        group = item.get("group")
+        if group == "1":
+            weight, shares = parse_number(item.get("C")), parse_number(item.get("D"))
+            if weight is None or round(weight, 2) <= 0:
+                continue
+            # 官網名稱尾端會帶「*」（愛普*），和聯邦、華南一樣去掉
+            entry: dict = {"name": clean_holding_name(item.get("B")),
+                           "weight": round(weight, 2),
+                           "shares": int(shares) if shares is not None else None}
+            tw_code, foreign_code = classify_holding_code(item.get("A"), entry["name"])
+            if tw_code:
+                entry["code"] = tw_code
+            elif foreign_code:
+                entry["foreignCode"] = foreign_code
+            holdings.append(entry)
+        elif group == "2":
+            name = clean_holding_name(item.get("A"))
+            # 商品代碼查不到時代碼只剩年月、看不懂會告警：名稱要加進 FUTURES_PRODUCT
+            h = futures_holding(etf_code, name, parse_number(item.get("B")), parse_number(item.get("C")),
+                                f"{str(item.get('D', '')).strip()}{FUTURES_PRODUCT.get(name, '')}")
+            if h:
+                holdings.append(h)
+    if not holdings:
+        return [], None
+    return holdings, holdings_date
+
 
 def update_etf_json(etf_code: str, holdings: list, tran_date: Optional[str]) -> bool:
     return write_holdings_update(
