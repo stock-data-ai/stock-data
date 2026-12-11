@@ -11,12 +11,14 @@
   - 週日本機排程（stock-data scripts/local/etf-passive-weekly.sh）再跑一次，帶 --strict：只補週六沒拿到的
     （已到應有日期的直接跳過），仍缺就回傳 1，由本機 launcher 寄信（信裡附這裡印的摘要）。
 
-「應有日期」＝最近一個台股交易日（台北 15 點前執行則取前一交易日），與主動式同一個算法。
+「應有日期」＝最近一個台股交易日（台北 15 點前執行則取前一交易日），與主動式同一個算法；
+爬蟲模組 PASSIVE_LAGGED 列的海外型（持股標海外收盤日）再往前一個交易日。
 
 寫入規則（etf_utils.write_holdings_update，被動式路徑）：
   - holdings 含股票與期貨，不含現金、保證金（爬蟲端就不放）。
-  - holdingsHistory 快照只存 name／weight／shares／code，與 CMoney 時期的舊歷史同格式，
-    網站比對異動時才接得起來（ETFDailyChangesTab 用 code，沒有就用名稱）。
+  - holdingsHistory 快照存 name／weight／shares／code／foreignCode。網站比對異動用 code，沒有就用名稱
+    （ETFDailyChangesTab）；foreignCode 讓網站認得期貨——「富時中國A50指數」「台指」這類名稱沒有「期貨」二字，
+    CMoney 時期的快照沒存代號，網站一直把它們當成股票（2026-12 換來源時補上）。
 
 用法：
   uv run python etf_Crawler/run_passive_etf.py                    # 全部補一輪
@@ -36,7 +38,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from etf_utils import write_holdings_update  # noqa: E402
+from etf_utils import prev_trading_day, write_holdings_update  # noqa: E402
 from run_active_etf import current_date, latest_trading_day  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -62,6 +64,8 @@ SOURCES = [
     ("玉山",     "fetch_etf_esun"),
     ("華南",     "fetch_etf_hnfunds"),
     ("聯邦",     "fetch_etf_union"),
+    ("街口",     "fetch_etf_jko"),
+    ("聯博",     "fetch_active_etf_allianceb"),
 ]
 
 # 刻意不抓的被動式：官網擋程式（Akamai WAF），持股全是海外資產、不影響公司頁（2026-12-11 使用者決定）。
@@ -78,6 +82,15 @@ def passive_index_codes() -> list:
             return sorted(e["code"] for e in json.load(open(p, encoding="utf-8"))
                           if not e["code"].endswith("A"))
     return []
+
+
+def expected_date(code: str, owner: dict, last_td: str) -> str:
+    """應有日期；模組 PASSIVE_LAGGED 裡的海外型（持股標海外收盤日，比台股晚一個交易日）再往前一天。"""
+    return prev_trading_day(last_td) if code in getattr(owner[code][1], "PASSIVE_LAGGED", ()) else last_td
+
+
+def is_pending(code: str, owner: dict, last_td: str) -> bool:
+    return (current_date(code) or "") < expected_date(code, owner, last_td)
 
 
 def load_sources() -> dict:
@@ -100,7 +113,7 @@ def write_output(key: str, value: str) -> None:
 
 
 def summary(codes: list, last_td: str, owner: dict, unsupported: list, failed: dict) -> str:
-    still = [c for c in codes if (current_date(c) or "") < last_td]
+    still = [c for c in codes if is_pending(c, owner, last_td)]
     lines = [f"## 被動式 ETF 持股（應有日期 {last_td}）", "",
              f"**{len(codes) - len(still)}/{len(codes)} 檔已到應有日期**"
              + (f"；仍缺：{', '.join(still)}" if still else "")]
@@ -138,7 +151,7 @@ def main():
         print(f"[WARN] 沒有爬蟲支援，略過：{' '.join(unknown)}")
 
     last_td = latest_trading_day()
-    todo = codes if force or dry_dir else [c for c in codes if (current_date(c) or "") < last_td]
+    todo = codes if force or dry_dir else [c for c in codes if is_pending(c, owner, last_td)]
     print(f"應有日期 {last_td}；{len(codes)} 檔中待補 {len(todo)} 檔：{' '.join(todo) or '（無）'}")
 
     failed = {}
@@ -161,17 +174,18 @@ def main():
             if not holdings or not holdings_date:
                 failed[c] = "官網沒有回持股"
                 continue
-            if holdings_date < last_td:
-                print(f"  [WARN] {c} 官網最新只到 {holdings_date}（應有 {last_td}）")
+            exp = expected_date(c, owner, last_td)
+            if holdings_date < exp:
+                print(f"  [WARN] {c} 官網最新只到 {holdings_date}（應有 {exp}）")
             if dry_dir:
                 with open(dry_dir / f"{c}.json", "w", encoding="utf-8") as f:
                     json.dump({"date": holdings_date, "holdings": holdings}, f, ensure_ascii=False, indent=1)
                 print(f"  [DRY] {c} {holdings_date} {len(holdings)} 筆")
                 continue
-            ok = write_holdings_update(ETF_DIR / f"{c}.json", c, holdings, holdings_date)
+            ok = write_holdings_update(ETF_DIR / f"{c}.json", c, holdings, holdings_date, has_foreign_code=True)
             if not ok:
                 failed[c] = "寫入失敗"
-            elif holdings_date < last_td:
+            elif holdings_date < exp:
                 failed[c] = f"官網最新只到 {holdings_date}"
 
     if dry_dir:
@@ -180,7 +194,7 @@ def main():
             print(f"  ✗ {c} {owner[c][0]}：{why}")
         return
 
-    still = [c for c in codes if (current_date(c) or "") < last_td]
+    still = [c for c in codes if is_pending(c, owner, last_td)]
     text = summary(codes, last_td, owner, unsupported, failed)
     print("\n" + text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -3,17 +3,22 @@
 富蘭克林華美投信 ETF 持股爬蟲（被動式）
 
 支援 ETF（PASSIVE_ETFS，代號 → 官網 ftftId）：
-  00905  富蘭克林華美臺灣Smart        131
-  00961  富蘭克林華美台灣高股息成長   162
+  00905   富蘭克林華美臺灣Smart        131
+  00961   富蘭克林華美台灣高股息成長   162
+  00899   FT潔淨能源（海外）            130
+  009831  FT核心AI電力算力（海外）      191
 
 資料來源：https://www.ftft.com.tw/official/api（官網前端呼叫的 JSON API，不需登入／token）
   1. GET /etf/share-dates/{ftftId}           可查持股的日期清單（UTC，例："2026-12-09T16:00:00Z"）
   2. GET /etf/shares/{ftftId}?date=YYYYMMDD   該日持股：Secs[] 股票、Futs[] 期貨
   取 share-dates 最新一天。日期一律是 UTC 午夜前 8 小時，換成台北才是持股日
   （2026-12-09T16:00Z＝台北 12/10）。
+  海外型也直接用這個台北日期，不往前推：2026-12-11 實測 00899 查 12/03 的權重與 CMoney 標 12-03 的
+  31 檔逐筆相同（查 12/04 則全不同），兩邊同一套標法。
 
   Secs：SecuritiesCode、SecuritiesName、Shares、WeightingPercentage（"31.44%" 字串）
   Futs：FutCode（TX）、FutName（台指期）、Lot（口數）、ContractDate（"2026/12"）、WeightingPercentage
+  海外股代號照官網格式（"TSLA US"、"9503 JP"），經 classify_holding_code 放 foreignCode。
   現金、保證金只在 Categories（資產類別合計），不在 Secs／Futs，不會混進持股。
 
 編號怎麼查：POST /official/api/newetf/Fund/List（body {}）回全部 ETF，
@@ -32,7 +37,9 @@ from etf_utils import classify_holding_code, clean_holding_name, create_session,
 from finance_tools.core.timezone import TAIPEI  # etf_utils 已把 repo root 放進 sys.path
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
-PASSIVE_ETFS = {"00905": "131", "00961": "162"}
+PASSIVE_ETFS = {"00905": "131", "00961": "162", "00899": "130", "009831": "191"}
+# 海外型：要等海外收盤才有持股，可能比台股型晚一個交易日才出（run_passive_etf.py 據此把應有日期往前一天）
+PASSIVE_LAGGED = {"00899", "009831"}
 
 API = "https://www.ftft.com.tw/official/api"
 HEADERS = {

@@ -122,15 +122,26 @@ def fetch_holdings(etf_code: str) -> tuple:
 
 # ─── 被動式 ────────────────────────────────────────────────────────────────────
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundID
+# 編號：/Fund/RedemptionList 的分頁資料 js-redemption-tab-data-{0,1,2}（股票／平衡／債券三個 tab）
 PASSIVE_ETFS = {
     "00915": "J015",   # 凱基優選高股息30
     "00938": "J017",   # 凱基優選30
     "00952": "J020",   # 凱基台灣AI50
     "009816": "J023",  # 凱基台灣TOP50
+    "00926": "J016",   # 凱基全球菁英55（海外股，代號 AAPL_US）
+    "00945B": "J018",  # 凱基美國非投等債
+    "00950B": "J019",  # 凱基A級公司債
+    "00981T": "J022",  # 平衡凱基雙核收息（台股＋期貨＋債券）
 }
+# 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
+# 淨值日本身就是 CMoney 舊資料的標法，不換算。
+PASSIVE_LAGGED = {"00926", "00945B", "00950B", "00981T"}
 _SECTION_RE = re.compile(r'<h4 class="redemption-rest__sub-title">(.*?)</h4>', re.S)
 _TR_RE = re.compile(r'<tr name="content"[^>]*>(.*?)</tr>', re.S)
 _TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+_LI_RE = re.compile(r'<li name="content"[^>]*>(.*?)</li>', re.S)
+_SPAN_RE = re.compile(r"<span[^>]*>(.*?)</span>", re.S)
+_BOND_TITLES = ("債券", "債劵")   # 官網寫「債劵」
 
 
 def fetch_passive(etf_code: str) -> tuple:
@@ -139,7 +150,9 @@ def fetch_passive(etf_code: str) -> tuple:
     同一支 RedemptionVC（一次請求、不重試）。回應整份是 HTML 實體編碼（&#x80A1;…），
     先 html.unescape 再解析：持股日取「(YYYY/MM/DD)每受益權單位淨資產價值」，抓不到才退回
     pcf_to_holdings_date(DataDate)。表格依 <h4> 分段：「股票」（代號、名稱、股數、權重%）、
-    「期貨」（代號、名稱、口數、權重%、契約年月 YYYY/MM）。名稱只合併多餘空白（英文名保留字間空白）。
+    「期貨」（代號、名稱、口數、權重%、契約年月 YYYY/MM）、「債劵」（<li> 清單：Bloomberg ID、名稱、
+    面額、市值、持債比例%；ID 放 foreignCode、面額放 shares）。名稱只合併多餘空白（英文名保留字間空白）。
+    債券型的淨值日比 DataDate 早兩個交易日，所以一定要用淨值日。
     """
     resp = session.post(API_URL, data={"fundID": PASSIVE_ETFS[etf_code]}, headers=HEADERS, timeout=45)
     resp.raise_for_status()
@@ -156,6 +169,20 @@ def fetch_passive(etf_code: str) -> tuple:
     parts = _SECTION_RE.split(page)
     for title, body in zip(parts[1::2], parts[2::2]):
         title = title.strip()
+        if title in _BOND_TITLES:
+            for li in _LI_RE.findall(body):
+                cols = [" ".join(_strip_tags(sp).split()) for sp in _SPAN_RE.findall(li)]
+                if len(cols) < 5:
+                    continue
+                weight, face = parse_number(cols[4]), parse_number(cols[2])
+                if weight is None or round(weight, 2) <= 0:
+                    continue
+                entry = {"name": clean_holding_name(cols[1]), "weight": round(weight, 2),
+                         "shares": int(round(face)) if face is not None else None}
+                if cols[0]:
+                    entry["foreignCode"] = cols[0]
+                holdings.append(entry)
+            continue
         for tr in _TR_RE.findall(body):
             cols = [" ".join(_strip_tags(td).split()) for td in _TD_RE.findall(tr)]
             if title == "股票" and len(cols) >= 4:

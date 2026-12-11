@@ -17,7 +17,8 @@ fetch_active_etf_first_financial.py
 被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
   00728  第一金工業30 (Internal ID: D90)
   Get_hd 的 group 1＝股票（A 代號、B 名稱、C 權重、D 股數）、group 2＝期貨（A 名稱、B 權重、C 口數、
-  D 契約年月）、group 4＝現金／保證金（不收）。期貨列沒有商品代碼，用名稱對照 FUTURES_PRODUCT。
+  D 契約年月）、group 6＝債券（A ISIN、B 名稱、C 面額、E 權重）、group 4＝現金／保證金（不收）。
+  期貨列沒有商品代碼，用名稱對照 FUTURES_PRODUCT。PASSIVE_ETFS 另列海外股、債券型。
 """
 
 import json
@@ -57,14 +58,23 @@ FIRST_FINANCIAL_ACTIVE_ETFS = {
 }
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+# 編號取自官網首頁基金淨值表的 FundDetail.aspx?ID=…
 PASSIVE_ETFS = {
-    "00728": "D90",  # 第一金工業30
+    "00728": "D90",   # 第一金工業30
+    "00910": "167",   # 第一金太空衛星（海外股＋美股指數期貨）
+    "00981B": "177",  # 第一金優選非投債
 }
+# 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
+# 官網 sdate 本身就與 CMoney 舊資料同一套標法（00981B sdate 12-03 的面額與權重逐筆等於 CMoney 12-03），不換算。
+PASSIVE_LAGGED = {"00910", "00981B"}
 
-# 期貨名稱 → 期交所商品代碼（官網期貨列不給代碼）。遇到沒列的名稱會告警並略過該列，看到再補。
+# 期貨名稱 → 商品代碼（官網期貨列不給代碼）。遇到沒列的名稱會告警並略過該列，看到再補。
 FUTURES_PRODUCT = {
     "台股期貨": "TX",
     "台指期貨": "TX",
+    "美國那斯達克100期貨": "NQ",
+    "美國標普500期貨": "ES",
+    "美國道瓊期貨": "YM",
 }
 
 session = create_session()
@@ -198,6 +208,16 @@ def fetch_passive(etf_code: str) -> tuple:
                                 f"{str(item.get('D', '')).strip()}{FUTURES_PRODUCT.get(name, '')}")
             if h:
                 holdings.append(h)
+        elif group == "6":   # 債券：A＝ISIN、B＝名稱、C＝面額、D＝市值、E＝權重
+            weight, face = parse_number(item.get("E")), parse_number(item.get("C"))
+            if weight is None or round(weight, 2) <= 0:
+                continue
+            entry = {"name": clean_holding_name(item.get("B")), "weight": round(weight, 2),
+                     "shares": int(round(face)) if face is not None else None}
+            isin = str(item.get("A") or "").strip()
+            if isin:
+                entry["foreignCode"] = isin
+            holdings.append(entry)
     if not holdings:
         return [], None
     return holdings, holdings_date

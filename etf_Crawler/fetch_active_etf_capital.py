@@ -9,7 +9,8 @@ fetch_active_etf_capital.py
 
 從群益投信官網 API 爬取主動型 ETF 每日持股明細，
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
-另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票＋期貨）。
+另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫：台股、海外股、債券、
+槓桿／反向期貨；PASSIVE_LAGGED 列海外收盤日型，給統籌程式算應有日期）。
 
 支援 ETF（主動式；被動式見 PASSIVE_ETFS）：
   00982A (fundId=399) 群益台灣精選強棒主動式ETF基金
@@ -32,7 +33,7 @@ import sys
 import time
 from datetime import date
 from etf_utils import create_session, pcf_to_holdings_date, write_github_output, write_holdings_update, classify_holding_code
-from etf_utils import futures_holding, parse_number
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from pathlib import Path
 from typing import Optional
 
@@ -156,23 +157,54 @@ def fetch_holdings(etf_code: str, fund_id: str) -> tuple:
 
 
 # ─── 被動式 ────────────────────────────────────────────────────────────────────
-# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundId
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 fundId（對照來源：POST /CFWeb/api/etf/items 的 stockNo → fundNo）
 PASSIVE_ETFS = {
-    "00919": "195",  # 群益台灣精選高息
-    "00923": "365",  # 群益台ESG低碳50
-    "00927": "366",  # 群益半導體收益
-    "00946": "388",  # 群益科技高息成長
+    "00919": "195",   # 群益台灣精選高息
+    "00923": "365",   # 群益台ESG低碳50
+    "00927": "366",   # 群益半導體收益
+    "00946": "388",   # 群益科技高息成長
+    # 海外股票（含少量期貨）
+    "00643": "069",   # 群益深証中小
+    "00678": "093",   # 群益那斯達克生技
+    "00714": "102",   # 群益道瓊美國地產
+    "009824": "503",  # 群益美國科技巨頭
+    # 槓桿／反向（期貨）
+    "00685L": "094",  # 群益臺灣加權正2
+    "00686R": "095",  # 群益臺灣加權反1
+    # 債券
+    "00722B": "103",  # 群益投資級電信債
+    "00764B": "175",  # 群益25年美債
+    "00937B": "378",  # 群益ESG投等債20+
+    "00953B": "389",  # 群益優選非投等債
+    "00985B": "390",  # 群益ESG投等債0-5
 }
+# 持股標海外收盤日的被動式（CMoney 時期就比台股晚一個交易日）。群益的 pcf.date2 本來就是海外收盤日，
+# fetch_passive 不用再換算；這裡只給 run_passive_etf.py 把應有日期往前一天。
+PASSIVE_LAGGED = {"00678", "00714", "009824", "00722B", "00764B", "00937B", "00953B", "00985B"}
+# 海外期貨的 txEname 是英文全名（「Micro E-mini NASDAQ 100 Index Futures 202612」），沒有商品代碼；
+# 台指期是「TX202612」。全名 → 代碼（與 CMoney 舊資料一致），沒列到的 futures_holding 會印警告並略過。
+_FUTURES_SYMBOLS = {
+    "Micro E-mini NASDAQ 100 Index Futures": "MNQ",
+    "FTSE China A50 Index Futures": "CN",
+}
+
+
+def _futures_symbol(tx_ename) -> str:
+    """txEname 去掉尾端契約年月 → 商品代碼。"""
+    base = re.sub(r"\d{6}$", "", str(tx_ename or "")).strip()
+    return _FUTURES_SYMBOLS.get(base, base)
 
 
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
 
     同一支 buyback（一次請求、不重試：群益曾因請求太多擋 403）。data 內：
-      pcf.date2＝持股日（date1 是申購買回清單日；沒有 date2 才用 pcf_to_holdings_date(date1)）
-      stocks：stocNo／stocName／weight／share
-      futures：txDesc「台指期202612」、weightRound（曝險%）、lotRound（口數）、txDate「202612」、txEname「TX202612」
-      assets（保證金、現金）、rps（附買回）不抓。
+      pcf.date2＝持股日（海外型就是海外收盤日；date1 是申購買回清單日，沒有 date2 才用 pcf_to_holdings_date(date1)）
+      stocks：stocNo（海外「AAPL US」）／stocName／weight／share
+      bonds：bondNo（ISIN）／bondName／weight／faceValue 面額
+      futures：txDesc「台指期202612」、weightRound（曝險%）、lotRound（口數）、txDate「202612」、
+        txEname「TX202612」（海外是英文全名，見 _FUTURES_SYMBOLS）
+      assets（保證金、現金、應收付）、rps（附買回）不抓。
     """
     fund_id = PASSIVE_ETFS[etf_code]
     headers = {**BASE_HEADERS,
@@ -193,7 +225,7 @@ def fetch_passive(etf_code: str) -> tuple:
         weight = round(parse_number(s.get("weight")) or 0, 2)
         if weight <= 0:
             continue
-        name = str(s.get("stocName", "")).strip()
+        name = clean_holding_name(s.get("stocName"))
         entry: dict = {"name": name, "weight": weight}
         shares = parse_number(s.get("share"))
         if shares is not None:
@@ -205,11 +237,23 @@ def fetch_passive(etf_code: str) -> tuple:
             entry["foreignCode"] = foreign_code
         holdings.append(entry)
 
+    for b in data.get("bonds") or []:
+        weight = round(parse_number(b.get("weight")) or 0, 2)
+        if weight <= 0:
+            continue
+        face = parse_number(b.get("faceValue"))
+        entry = {"name": clean_holding_name(b.get("bondName") or b.get("bondEname")), "weight": weight,
+                 "shares": int(face) if face is not None else None}
+        bond_code = str(b.get("bondNo") or "").strip()
+        if bond_code:
+            entry["foreignCode"] = bond_code
+        holdings.append(entry)
+
     for f in data.get("futures") or []:
-        symbol = re.sub(r"\d+$", "", str(f.get("txEname") or "").strip())  # TX202612 → TX
         h = futures_holding(etf_code, re.sub(r"\d{6}$", "", str(f.get("txDesc") or "")),
                             parse_number(f.get("weightRound", f.get("weight"))),
-                            parse_number(f.get("lotRound", f.get("lot"))), f"{f.get('txDate') or ''}{symbol}")
+                            parse_number(f.get("lotRound", f.get("lot"))),
+                            f"{f.get('txDate') or ''}{_futures_symbol(f.get('txEname'))}")
         if h:
             holdings.append(h)
 

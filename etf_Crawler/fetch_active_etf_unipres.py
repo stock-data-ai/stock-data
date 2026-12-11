@@ -17,9 +17,10 @@ fetch_active_etf_unipres.py
   00403A (fundCode=63YTW) 主動統一升級50
 
 被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
-  00939 (fundCode=46YTW) 統一台灣高息動能
-  同一頁 DataAsset：AssetCode ST＝股票、GD＝期貨（DetailCode 商品代碼、MTH「2026/12」、
-  Position B／S、Share 口數）；CASH、GDM、RP、APAR 等非持股不收。
+  00939 (fundCode=46YTW) 統一台灣高息動能，以及 PASSIVE_ETFS 列的海外股、債券型
+  同一頁 DataAsset：AssetCode ST＝股票、BD＝債券（DetailCode 是 ISIN、Share 是面額）、
+  GD＝期貨（DetailCode 商品代碼、MTH「2026/12」、Position B／S、Share 口數）；
+  CASH、GDM、RP、APAR 等非持股不收。
 
 用法：
     uv run etf_Crawler/fetch_active_etf_unipres.py          # 更新全部
@@ -66,9 +67,16 @@ UNIPRES_ACTIVE_ETFS = {
 }
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+# 編號：https://www.ezmoney.com.tw/ETF/ 清單裡各檔連結的 fundCode
 PASSIVE_ETFS = {
-    "00939": "46YTW",  # 統一台灣高息動能
+    "00939": "46YTW",   # 統一台灣高息動能
+    "00757": "36YTW",   # 統一FANG+（美股，代號 AMZN US）
+    "009811": "50YTW",  # 統一美國50
+    "00931B": "44YTW",  # 統一美債20年
 }
+# 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
+# 官網 TranDate 本身就是海外收盤日（2026-12-11 抓到 12-09，台股型是 12-10），不換算。
+PASSIVE_LAGGED = {"00757", "009811", "00931B"}
 
 _passive_session: Optional[requests.Session] = None
 
@@ -98,13 +106,13 @@ def fetch_passive(etf_code: str) -> tuple:
     blocks = {a.get("AssetCode"): a.get("Details") or [] for a in assets}
     holdings: list = []
     holdings_date = None
-    for d in blocks.get("ST", []):
+    for d in blocks.get("ST", []) + blocks.get("BD", []):
         holdings_date = holdings_date or str(d.get("TranDate", ""))[:10] or None
         weight, shares = parse_number(d.get("NavRate")), parse_number(d.get("Share"))
         if weight is None or round(weight, 2) <= 0:
             continue
         entry: dict = {"name": clean_holding_name(d.get("DetailName")), "weight": round(weight, 2),
-                       "shares": int(shares) if shares is not None else None}
+                       "shares": int(round(shares)) if shares is not None else None}
         tw_code, foreign_code = classify_holding_code(d.get("DetailCode"), entry["name"])
         if tw_code:
             entry["code"] = tw_code

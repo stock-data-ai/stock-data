@@ -12,6 +12,7 @@ fetch_etf_hnfunds.py
 
 支援 ETF：
   009808  華南永昌台灣優選50
+  009818  華南永昌NASDAQ100科技（海外股；BalDate 與 CMoney 同標台股日期，不列 PASSIVE_LAGGED）
 
 來源（官網前端用的公開 API，不需帳號）：
   1. 匿名 token：POST /WEB_API/HN_OW_PROD/Auth/SysLogin，header Client_Id: WFPAPIPublicClient
@@ -19,7 +20,7 @@ fetch_etf_hnfunds.py
   2. 持股：POST /WEB_API/HN_OW_PROD/ETF/BuyBack，body {"ETFID": <代號>, "DataDate": null}（null＝最新）
      Data.DataDate 是申購買回清單日；持股日用 Data.Pcf.BalDate（期貨列的 DataDate 同一天），
      都沒有時才用 etf_utils.pcf_to_holdings_date 往回推。
-     StockList：StockNo／StockName／Share／Weight（Weight 是小數，×100 才是 %）
+     StockList：StockNo（台股 "2330"、美股 "AAPL US"）／StockName／Share／Weight（Weight 是小數，×100 才是 %）
      Futures：TxID／FutureYM／TxName／Lot／Weight → foreignCode 202612TX
      OtherAsset（現金、保證金、應付贖回款）不收。
 
@@ -57,6 +58,7 @@ HEADERS = {
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號（API 的 ETFID 就是代號）
 PASSIVE_ETFS = {
     "009808": "009808",  # 華南永昌台灣優選50
+    "009818": "009818",  # 華南永昌NASDAQ100科技
 }
 
 REQUEST_GAP_SEC = 1.5

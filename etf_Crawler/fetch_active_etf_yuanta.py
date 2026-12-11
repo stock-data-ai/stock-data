@@ -10,7 +10,7 @@ fetch_active_etf_yuanta.py
 
 從元大投信官網 (yuantaetfs.com) 爬取主動型 ETF 每日持股明細，
 更新 src/data/etf/{code}.json 的 topHoldings 與 holdingsHistory 欄位。
-另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票＋期貨）。
+另有被動式入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫，股票、子 ETF、期貨、債券）。
 
 原理：
   頁面使用 Nuxt SSR，持股資料已嵌入 HTML 的 window.__NUXT__ 中，
@@ -22,9 +22,13 @@ fetch_active_etf_yuanta.py
   被動式 見 PASSIVE_ETFS
 
 被動式持股日用 PCF.trandate：台股型 predate 與 trandate 相同（2026-12-10 對過 9 檔，
-有些 predate 是 null）；海外型 predate 會晚一天。主動式沿用 predate 優先，不動。
-期貨在同一份 weightData.FundWeights.FutureWeights：{code, ym, name, weights, qty}，
-qty 已帶正負號（反向為負）。現金、保證金在 weightData.Cash，不抓。
+有些 predate 是 null）；海外型 predate 會晚一天，trandate 才是海外收盤日（與 CMoney 時期同標法，
+這些列在 PASSIVE_LAGGED）。主動式沿用 predate 優先，不動。
+weightData.FundWeights 有四類，每列 {code, ym, name, weights, qty}：
+  StockWeights／ETFWeights：qty 是股數；code 原樣保留（AAPL UQ、600519 CH、2827 HK）。
+  FutureWeights：qty 是口數且已帶正負號（反向為負），代碼＝ym＋code。
+  BondWeights：qty 是市值不是面額，面額在 FACE_AMT；code 是 ISIN 或 Bloomberg 代碼。
+現金、保證金、應收付在 weightData.Cash，不抓。
 
 用法：
     uv run etf_Crawler/fetch_active_etf_yuanta.py          # 更新全部
@@ -37,7 +41,8 @@ import sys
 import tempfile
 import time
 from datetime import date
-from etf_utils import create_session, futures_holding, parse_number, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import (classify_holding_code, clean_holding_name, create_session, futures_holding, parse_number,
+                       write_github_output, write_holdings_update)
 from pathlib import Path
 from typing import Optional
 
@@ -110,6 +115,7 @@ process.stdout.write(JSON.stringify({
   pcfTrandate: (wd.PCF && wd.PCF.trandate) || '',
   etfs: fw.ETFWeights || [],
   futures: fw.FutureWeights || [],
+  bonds: fw.BondWeights || [],
 }));
 """
 
@@ -176,21 +182,16 @@ def _stock_entries(stocks: list) -> list:
     holdings = []
     for s in stocks:
         code_raw = str(s.get("code", "")).strip()
-        name = str(s.get("name", "")).strip()
-        weight = s.get("weights")
-        qty = s.get("qty")
-
+        weight = parse_number(s.get("weights"))
+        qty = parse_number(s.get("qty"))
         if weight is None:
             continue
-        try:
-            weight = round(float(weight), 2)
-        except (ValueError, TypeError):
-            continue
+        weight = round(weight, 2)
         if weight <= 0:
             continue
 
         entry: dict = {
-            "name": name,
+            "name": clean_holding_name(s.get("name")),
             "weight": weight,
             "shares": int(qty) if qty is not None else None,
         }
@@ -205,8 +206,14 @@ def _stock_entries(stocks: list) -> list:
     return holdings
 
 
-def _fetch_parsed(etf_code: str, node_bin: str) -> Optional[dict]:
-    """抓 ratio 頁並解析 window.__NUXT__；有股票持股才回傳（失敗重試 3 次），否則 None。"""
+_WEIGHT_KEYS = ("stocks", "etfs", "futures", "bonds")
+
+
+def _fetch_parsed(etf_code: str, node_bin: str, require_stocks: bool = True) -> Optional[dict]:
+    """抓 ratio 頁並解析 window.__NUXT__；有持股才回傳（失敗重試 3 次），否則 None。
+
+    require_stocks：主動式要有股票才算；被動式（期貨型、債券型沒有股票）四類任一有資料就算。
+    """
     url = BASE_URL.format(code=etf_code)
     print(f"  抓取 {url}")
 
@@ -238,7 +245,8 @@ def _fetch_parsed(etf_code: str, node_bin: str) -> Optional[dict]:
                     continue
                 return None
 
-            if not parsed.get("stocks", []):
+            keys = ("stocks",) if require_stocks else _WEIGHT_KEYS
+            if not any(parsed.get(k) for k in keys):
                 print(f"  [WARN] 無持股資料（第 {attempt}/{max_attempts} 次）")
                 if attempt < max_attempts:
                     time.sleep(attempt * 10)
@@ -279,6 +287,50 @@ PASSIVE_ETFS = {
     "00713": "00713",    # 元大台灣高息低波
     "00850": "00850",    # 元大臺灣ESG永續
     "00940": "00940",    # 元大台灣價值高息
+    "0061": "0061",      # 元大寶滬深
+    "006206": "006206",  # 元大上證50
+    "00631L": "00631L",  # 元大台灣50正2
+    "00632R": "00632R",  # 元大台灣50反1
+    "00635U": "00635U",  # 期元大S&P黃金
+    "00637L": "00637L",  # 元大滬深300正2
+    "00638R": "00638R",  # 元大滬深300反1
+    "00642U": "00642U",  # 期元大S&P石油
+    "00646": "00646",    # 元大S&P500
+    "00647L": "00647L",  # 元大S&P500正2
+    "00648R": "00648R",  # 元大S&P500反1
+    "00660": "00660",    # 元大歐洲50
+    "00661": "00661",    # 元大日經225
+    "00673R": "00673R",  # 期元大S&P原油反1
+    "00674R": "00674R",  # 期元大S&P黃金反1
+    "00680L": "00680L",  # 元大美債20正2
+    "00681R": "00681R",  # 元大美債20反1
+    "00682U": "00682U",  # 期元大美元指數
+    "00683L": "00683L",  # 期元大美元指正2
+    "00684R": "00684R",  # 期元大美元指反1
+    "00706L": "00706L",  # 期元大S&P日圓正2
+    "00707R": "00707R",  # 期元大S&P日圓反1
+    "00708L": "00708L",  # 期元大S&P黃金正2
+    "00738U": "00738U",  # 期元大道瓊白銀
+    "00739": "00739",    # 元大MSCIA股
+    "00762": "00762",    # 元大全球AI
+    "00771": "00771",    # 元大US高息特別股
+    "00861": "00861",    # 元大全球未來通訊
+    "00876": "00876",    # 元大全球5G
+    "00965": "00965",    # 元大航太防衛科技
+    "009820": "009820",  # 元大納斯達克精選
+    "00679B": "00679B",  # 元大美債20年
+    "00719B": "00719B",  # 元大美債1-3
+    "00720B": "00720B",  # 元大投資級公司債
+    "00751B": "00751B",  # 元大AAA至A公司債
+    "00968B": "00968B",  # 元大優息投等債
+}
+
+# 持股標海外收盤日的（同一時間抓，PCF.trandate 比台股型早一個交易日；run_passive_etf.py 據此把應有日期往前一天）。
+# 2026-12-11 對過：CMoney 時期這些標 12-03、台股型標 12-04。官網海外型約 14:10 換新一天的清單，各檔先後不一。
+PASSIVE_LAGGED = {
+    "00635U", "00642U", "00646", "00647L", "00648R", "00660", "00673R", "00674R", "00680L", "00681R",
+    "00682U", "00683L", "00684R", "00706L", "00707R", "00708L", "00738U", "00739", "00762", "00771",
+    "00861", "00876", "00965", "009820", "00679B", "00719B", "00720B", "00751B", "00968B",
 }
 
 
@@ -293,17 +345,35 @@ def _futures_entries(etf_code: str, futures: list) -> list:
     return holdings
 
 
+def _bond_entries(bonds: list) -> list:
+    """BondWeights → holdings：shares＝面額（FACE_AMT；qty 是市值），foreignCode＝官網代碼（ISIN／BBG…）。"""
+    holdings = []
+    for b in bonds:
+        weight = parse_number(b.get("weights"))
+        if weight is None or round(weight, 2) <= 0:
+            continue
+        face = parse_number(b.get("FACE_AMT"))
+        entry: dict = {"name": clean_holding_name(b.get("name") or b.get("ename")), "weight": round(weight, 2),
+                       "shares": int(face) if face is not None else None}
+        code = str(b.get("code") or "").strip()
+        if code:
+            entry["foreignCode"] = code
+        holdings.append(entry)
+    return holdings
+
+
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。"""
     node_bin = _find_node()
     if not node_bin:
         print("  [ERROR] 找不到 node，請先安裝 Node.js")
         return [], None
-    parsed = _fetch_parsed(PASSIVE_ETFS[etf_code], node_bin)
+    parsed = _fetch_parsed(PASSIVE_ETFS[etf_code], node_bin, require_stocks=False)
     if not parsed:
         return [], None
     holdings = _stock_entries(parsed.get("stocks", []) + parsed.get("etfs", []))
     holdings += _futures_entries(etf_code, parsed.get("futures", []))
+    holdings += _bond_entries(parsed.get("bonds", []))
     holdings.sort(key=lambda h: h["weight"], reverse=True)
     return holdings, _parse_trandate(parsed.get("pcfTrandate") or parsed.get("trandate", ""))
 

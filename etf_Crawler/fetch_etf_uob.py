@@ -3,7 +3,10 @@
 大華銀投信 ETF 持股爬蟲（被動式）
 
 支援 ETF（PASSIVE_ETFS，代號 → 官網 8 碼基金編號）：
-  00918  大華優利高填息30   88329556
+  00918   大華優利高填息30         88329556
+  00959B  大華投等美債15Y+（債券）  00515073
+  009815  大華美國MAG7+（海外）     00648622
+  009829  大華韓國KOSPI50（海外）   00719554
 
 資料來源：GET https://www.uobam.com.tw/api/WebSite/pcfexcel/{8碼}/{YYYYMMDD}
   申購買回清單 Excel（xlsx，但網址沒有副檔名），不需登入。網址日期是「清單日」；
@@ -11,9 +14,13 @@
   一次就拿到最新。回應壞掉或沒有持股才往前一個交易日再查，最多往回 3 個交易日。
 
   Excel 內容（工作表一張，分段）：
-    「YYYY/MM/DD 基金凈資產價值(元)」那列的日期＝持股日（清單日是下一交易日）
+    「YYYY/MM/DD 基金凈資產價值(元)」那列的日期＝持股日（台股型清單日是下一交易日；
+      海外型早兩個交易日，清單 12/10 的資產日是 12/08）。一律以這個資產日為準，不另換算：
+      2026-12-11 實測 009815 清單 12/07（資產日 12/03）30 檔權重與 CMoney 標 12-03 的逐筆相同。
     「股票代號 / 股票名稱 / 佔基金淨資產之權重(%) / 股數 / 金額(元)」股票表；
       台股代號存成數字（2603）、股數是帶逗號的字串
+    「債券代號 / 債券名稱 / 持股權重(%) / 面額 / 市值(元)」債券表（00959B）：代號是 ISIN → foreignCode，
+      shares 放面額
     「期貨代號 / 期貨名稱 / 契約年月 / 持股權重(%) / 口數 / 金額(元)」期貨表（有持有才出現）
     現金、保證金在「項目 / 金額(元)」表，不收。
 
@@ -41,7 +48,9 @@ from finance_tools.core.timezone import taipei_today  # etf_utils 已把 repo ro
 from finance_tools.core.trading_day import is_tw_trading_day, prev_trading_day
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
-PASSIVE_ETFS = {"00918": "88329556"}
+PASSIVE_ETFS = {"00918": "88329556", "00959B": "00515073", "009815": "00648622", "009829": "00719554"}
+# 海外型：持股標海外收盤日，可能比台股型晚一個交易日才出（run_passive_etf.py 據此把應有日期往前一天）
+PASSIVE_LAGGED = {"00959B", "009815", "009829"}
 
 PCF_URL = "https://www.uobam.com.tw/api/WebSite/pcfexcel/{fund_id}/{ymd}"
 HEADERS = {
@@ -55,6 +64,7 @@ HEADERS = {
 REQUEST_GAP = 1.5  # 同一官網兩次請求至少間隔（秒）
 MAX_LOOKBACK = 3   # 下一交易日查不到時，最多再往回幾個交易日
 
+_SECTIONS = {"股票代號": "stock", "債券代號": "bond", "期貨代號": "future"}
 NAV_DATE_RE = re.compile(r"^(\d{4})/(\d{2})/(\d{2})\s*基金[凈淨]資產價值")
 
 session = create_session()
@@ -113,8 +123,8 @@ def _parse(etf_code: str, content: bytes) -> tuple:
             holdings_date = "-".join(m.groups())
             continue
 
-        if first in ("股票代號", "期貨代號"):
-            section = "stock" if first == "股票代號" else "future"
+        if first in _SECTIONS:
+            section = _SECTIONS[first]
             cols = {str(c).strip(): i for i, c in enumerate(row)}
             continue
         if section is None:
@@ -137,6 +147,13 @@ def _parse(etf_code: str, content: bytes) -> tuple:
                 elif foreign_code:
                     entry["foreignCode"] = foreign_code
                 holdings.append(entry)
+            elif section == "bond":
+                weight = round(parse_number(row[cols["持股權重(%)"]]), 2)
+                if weight == 0:
+                    continue
+                holdings.append({"name": clean_holding_name(row[cols["債券名稱"]]), "weight": weight,
+                                 "shares": int(parse_number(row[cols["面額"]])),
+                                 "foreignCode": str(row[cols["債券代號"]]).strip()})
             else:
                 ym = str(row[cols["契約年月"]]).replace("/", "").strip()
                 h = futures_holding(etf_code, row[cols["期貨名稱"]], parse_number(row[cols["持股權重(%)"]]),

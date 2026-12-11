@@ -7,7 +7,7 @@
   主動式 00410A  主動永豐科技趨勢
   被動式 見 PASSIVE_ETFS
 
-被動式只有股票：申購買回清單頁只有「基金資產」與「股票」兩區，沒有期貨（2026-12-10 看過
+被動式收股票與債券（債券型 00857B 是「債券」區：ISIN、面額）。申購買回清單頁沒有期貨（2026-12-10 看過
 006204／00888／00901／00907／00930；CMoney 12/04 的 00888 有台指期 4.45%，官網這頁看不到）。
 
 資料來源：GET https://sitc.sinopac.com/SinopacEtfs/Etfs/Pcf/{code}
@@ -32,7 +32,8 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from etf_utils import create_session, pcf_to_holdings_date, write_github_output, write_holdings_update, classify_holding_code
+from etf_utils import (classify_holding_code, clean_holding_name, create_session, parse_number, pcf_to_holdings_date,
+                       prev_trading_day, write_github_output, write_holdings_update)
 
 REPO_ROOT = Path(__file__).parent.parent
 ETF_DATA_DIR = REPO_ROOT / "src/data/etf"
@@ -99,23 +100,47 @@ def _active_entries(rows: list) -> list:
     return holdings
 
 
-def _passive_entries(rows: list) -> list:
+# 被動式：股票表與債券表（桌機版）。00887 股票表裡代號尾碼 CNH、USD 的列是幣別／現金，不收。
+BOND_TABLE_RE = re.compile(r'cash_title-s">債券</div>.*?<table class="tab_sh tab_sh-w[^>]*>(.*?)</table>', re.S)
+_CASH_CODE_SUFFIXES = ("CNH", "USD")
+
+
+def _table_cells(table_html: str) -> list:
+    return [[_strip_tags(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.S)]
+
+
+def _passive_entries(page: str) -> list:
+    """股票（代號原樣分台股／海外）＋債券（ISIN、面額）→ holdings。"""
     holdings = []
-    for code, name, shares, weight in rows:
-        if weight <= 0:
-            continue
-        entry = {"name": name, "weight": weight, "shares": shares}
-        tw_code, foreign_code = classify_holding_code(code, name)
-        if tw_code:
-            entry["code"] = tw_code
-        elif foreign_code:
-            entry["foreignCode"] = foreign_code
-        holdings.append(entry)
+    for table_re, is_bond in ((STOCK_TABLE_RE, False), (BOND_TABLE_RE, True)):
+        t = table_re.search(page)
+        for tds in _table_cells(t.group(1) if t else ""):
+            if len(tds) < 4:
+                continue
+            code_raw = tds[0].strip()
+            if not is_bond and code_raw.upper().endswith(_CASH_CODE_SUFFIXES):
+                continue
+            weight, qty = parse_number(tds[-1]), parse_number(tds[2])
+            if weight is None or round(weight, 2) <= 0:
+                continue
+            entry = {"name": clean_holding_name(tds[1]), "weight": round(weight, 2),
+                     "shares": int(round(qty)) if qty is not None else None}
+            if is_bond:
+                if code_raw:
+                    entry["foreignCode"] = code_raw
+            else:
+                tw_code, foreign_code = classify_holding_code(code_raw, entry["name"])
+                if tw_code:
+                    entry["code"] = tw_code
+                elif foreign_code:
+                    entry["foreignCode"] = foreign_code
+            holdings.append(entry)
     return holdings
 
 
-def fetch_holdings(etf_code: str, build=_active_entries) -> tuple:
-    """回傳 (holdings, tran_date_str)。build：股票列 → holdings（預設主動式規則）。"""
+def fetch_holdings(etf_code: str, build=None) -> tuple:
+    """回傳 (holdings, tran_date_str)。build：頁面 HTML → holdings（預設主動式：股票表、只收台股代號）。"""
     url = PAGE_URL.format(code=etf_code)
     print(f"  抓取 {url}", end=" ... ", flush=True)
 
@@ -127,7 +152,7 @@ def fetch_holdings(etf_code: str, build=_active_entries) -> tuple:
             page = resp.text
 
             tran_date = _holdings_date(page)
-            holdings = build(_stock_rows(page))
+            holdings = build(page) if build else _active_entries(_stock_rows(page))
 
             if not holdings:
                 print(f"找不到持股表格（第 {attempt}/{max_attempts} 次）")
@@ -155,14 +180,22 @@ PASSIVE_ETFS = {
     "00901": "00901",    # 永豐智能車供應鏈
     "00907": "00907",    # 永豐優息存股
     "00930": "00930",    # 永豐ESG低碳高息
+    "00857B": "00857B",  # 永豐20年美公債
+    "00858": "00858",    # 永豐美國500大
+    "00887": "00887",    # 永豐中國科技50大
 }
+
+# 持股標海外收盤日的（與 CMoney 時期同一套標法）：官網「資料日期」是台灣日期，往前一個交易日。
+PASSIVE_LAGGED = {"00857B", "00858", "00887"}
 
 
 def fetch_passive(etf_code: str) -> tuple:
-    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。只有股票（官網這頁沒有期貨）。"""
+    """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。股票、債券（官網這頁沒有期貨）。"""
     holdings, tran_date = fetch_holdings(PASSIVE_ETFS[etf_code], build=_passive_entries)
     if not holdings:
         return [], None
+    if etf_code in PASSIVE_LAGGED and tran_date:
+        tran_date = prev_trading_day(tran_date)
     holdings.sort(key=lambda h: h["weight"], reverse=True)
     return holdings, tran_date
 

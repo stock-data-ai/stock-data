@@ -18,28 +18,28 @@
       "weight": 15.52,
       "shares": 217950000,
       "foreignCode": "US912810TV08",
-      "previousWeight": 15.51,
-      "weightChange": 0.01,
+      "previousWeight": 15.52,
+      "weightChange": 0.0,
       "previousShares": 217950000,
       "sharesChange": 0
     },
     {
       "name": "T 4 5/8 05/15/54",
-      "weight": 13.78,
+      "weight": 13.79,
       "shares": 197350000,
       "foreignCode": "US912810UA42",
-      "previousWeight": 13.77,
+      "previousWeight": 13.78,
       "weightChange": 0.01,
       "previousShares": 197350000,
       "sharesChange": 0
     },
     {
       "name": "T 4 1/4 02/15/54",
-      "weight": 9.76,
+      "weight": 9.77,
       "shares": 146960000,
       "foreignCode": "US912810TX63",
       "previousWeight": 9.76,
-      "weightChange": 0.0,
+      "weightChange": 0.01,
       "previousShares": 146960000,
       "sharesChange": 0
     },
@@ -78,18 +78,18 @@
       "weight": 7.5,
       "shares": 103780000,
       "foreignCode": "US912810UR76",
-      "previousWeight": 7.49,
-      "weightChange": 0.01,
+      "previousWeight": 7.5,
+      "weightChange": 0.0,
       "previousShares": 103780000,
       "sharesChange": 0
     },
     {
       "name": "T 4 5/8 02/15/55",
-      "weight": 7.24,
+      "weight": 7.23,
       "shares": 102310000,
       "foreignCode": "US912810UG12",
-      "previousWeight": 7.23,
-      "weightChange": 0.01,
+      "previousWeight": 7.24,
+      "weightChange": -0.01,
       "previousShares": 102310000,
       "sharesChange": 0
     },
@@ -98,8 +98,8 @@
       "weight": 7.05,
       "shares": 100900000,
       "foreignCode": "US912810UP11",
-      "previousWeight": 7.04,
-      "weightChange": 0.01,
+      "previousWeight": 7.05,
+      "weightChange": 0.0,
       "previousShares": 100900000,
       "sharesChange": 0
     },
@@ -118,10 +118,10 @@
       "weight": 2.82,
       "shares": 43260000,
       "foreignCode": "US912810TT51",
-      "previousWeight": 2.88,
-      "weightChange": -0.06,
-      "previousShares": 44290000,
-      "sharesChange": -1030000
+      "previousWeight": 2.82,
+      "weightChange": 0.0,
+      "previousShares": 43260000,
+      "sharesChange": 0
     },
     {
       "name": "T 5 05/15/56",
@@ -138,8 +138,8 @@
       "weight": 1.45,
       "shares": 18830000,
       "foreignCode": "US912810UW61",
-      "previousWeight": 1.44,
-      "weightChange": 0.01,
+      "previousWeight": 1.45,
+      "weightChange": 0.0,
       "previousShares": 18830000,
       "sharesChange": 0
     },
@@ -148,10 +148,10 @@
       "weight": 0.95,
       "shares": 12020000,
       "foreignCode": "US912810UY28",
-      "previousWeight": 0,
-      "weightChange": 0.95,
-      "previousShares": 0,
-      "sharesChange": 12020000
+      "previousWeight": 0.95,
+      "weightChange": 0.0,
+      "previousShares": 12020000,
+      "sharesChange": 0
     },
     {
       "name": "T 4 11/15/52",
@@ -194,16 +194,6 @@
       "sharesChange": 0
     },
     {
-      "name": "T 3 08/15/52",
-      "weight": 0.03,
-      "shares": 500000,
-      "foreignCode": "US912810TJ79",
-      "previousWeight": 0.03,
-      "weightChange": 0.0,
-      "previousShares": 500000,
-      "sharesChange": 0
-    },
-    {
       "name": "T 2 1/4 02/15/52",
       "weight": 0.03,
       "shares": 640000,
@@ -211,6 +201,16 @@
       "previousWeight": 0.03,
       "weightChange": 0.0,
       "previousShares": 640000,
+      "sharesChange": 0
+    },
+    {
+      "name": "T 3 08/15/52",
+      "weight": 0.03,
+      "shares": 500000,
+      "foreignCode": "US912810TJ79",
+      "previousWeight": 0.03,
+      "weightChange": 0.0,
+      "previousShares": 500000,
       "sharesChange": 0
     }
   ],
@@ -2425,7 +2425,129 @@
         "weight": 0.03,
         "shares": 640000
       }
+    ],
+    "2026-12-10": [
+      {
+        "name": "T 4 3/4 11/15/53",
+        "weight": 15.52,
+        "shares": 217950000,
+        "foreignCode": "US912810TV08"
+      },
+      {
+        "name": "T 4 5/8 05/15/54",
+        "weight": 13.79,
+        "shares": 197350000,
+        "foreignCode": "US912810UA42"
+      },
+      {
+        "name": "T 4 1/4 02/15/54",
+        "weight": 9.77,
+        "shares": 146960000,
+        "foreignCode": "US912810TX63"
+      },
+      {
+        "name": "T 4 1/4 08/15/54",
+        "weight": 9.23,
+        "shares": 138990000,
+        "foreignCode": "US912810UC08"
+      },
+      {
+        "name": "T 4 3/4 05/15/55",
+        "weight": 7.66,
+        "shares": 107500000,
+        "foreignCode": "US912810UK24"
+      },
+      {
+        "name": "T 4 3/4 08/15/55",
+        "weight": 7.55,
+        "shares": 104630000,
+        "foreignCode": "US912810UM89"
+      },
+      {
+        "name": "T 4 3/4 02/15/56",
+        "weight": 7.5,
+        "shares": 103780000,
+        "foreignCode": "US912810UR76"
+      },
+      {
+        "name": "T 4 5/8 02/15/55",
+        "weight": 7.23,
+        "shares": 102310000,
+        "foreignCode": "US912810UG12"
+      },
+      {
+        "name": "T 4 5/8 11/15/55",
+        "weight": 7.05,
+        "shares": 100900000,
+        "foreignCode": "US912810UP11"
+      },
+      {
+        "name": "T 4 1/2 11/15/54",
+        "weight": 6.88,
+        "shares": 100580000,
+        "foreignCode": "US912810UE63"
+      },
+      {
+        "name": "T 4 1/8 08/15/53",
+        "weight": 2.82,
+        "shares": 43260000,
+        "foreignCode": "US912810TT51"
+      },
+      {
+        "name": "T 5 05/15/56",
+        "weight": 2.04,
+        "shares": 27500000,
+        "foreignCode": "US912810UU06"
+      },
+      {
+        "name": "T 5 1/8 08/15/56",
+        "weight": 1.45,
+        "shares": 18830000,
+        "foreignCode": "US912810UW61"
+      },
+      {
+        "name": "T 5 3/8 11/15/56",
+        "weight": 0.95,
+        "shares": 12020000,
+        "foreignCode": "US912810UY28"
+      },
+      {
+        "name": "T 4 11/15/52",
+        "weight": 0.32,
+        "shares": 5070000,
+        "foreignCode": "US912810TL26"
+      },
+      {
+        "name": "T 3 5/8 02/15/53",
+        "weight": 0.09,
+        "shares": 1450000,
+        "foreignCode": "US912810TN81"
+      },
+      {
+        "name": "T 3 5/8 05/15/53",
+        "weight": 0.06,
+        "shares": 1000000,
+        "foreignCode": "US912810TR95"
+      },
+      {
+        "name": "T 2 7/8 05/15/52",
+        "weight": 0.04,
+        "shares": 700000,
+        "foreignCode": "US912810TG31"
+      },
+      {
+        "name": "T 2 1/4 02/15/52",
+        "weight": 0.03,
+        "shares": 640000,
+        "foreignCode": "US912810TD00"
+      },
+      {
+        "name": "T 3 08/15/52",
+        "weight": 0.03,
+        "shares": 500000,
+        "foreignCode": "US912810TJ79"
+      }
     ]
   },
-  "lastUpdated": "2026-12-03"
+  "lastUpdated": "2026-12-10"
 }

@@ -3,13 +3,16 @@
 玉山投信 ETF 持股爬蟲（被動式）
 
 支援 ETF（PASSIVE_ETFS，代號 → 官網 FundID）：
-  009803  玉山台灣領袖50   50
+  009803  玉山台灣領袖50             50
+  009810  玉山全球藍籌100（海外）     51
+  009827  玉山未來全球算力（海外）    53
 
 資料來源：POST https://www.esunam.com/ETFAPI/GetFundAssets  JSON {"FundID": "50"}
   官網 ETF 頁「基金資產」區塊呼叫的 API，不需登入；只回最新一天（沒有日期參數）。
-  Entries.Data.FundAsset.NavDate（"2026/12/10"）＝持股日。
+  Entries.Data.FundAsset.NavDate（"2026/12/10"）＝持股日。海外型的 NavDate 本身就是海外收盤日
+  （2026-12-11 上午台股型 12/10、海外型 12/09），與 CMoney 同一套標法，不另換算。
   Entries.Data.Table[]：依 TableTitle 分表
-    「股票」[股票代號, 股票名稱, 股數, 權重(%)]
+    「股票」[股票代號, 股票名稱, 股數, 權重(%)]；海外股代號照官網格式（"AAPL US"、"6861 JP"）
     「期貨」[期貨代號, 期貨名稱, 口數, 權重(%), 契約年月("2026/12")]
     TableTitle 為空的那張是資產類別合計（股票／期貨／現金／保證金），不收。
 
@@ -29,7 +32,9 @@ import time
 from etf_utils import classify_holding_code, clean_holding_name, create_session, futures_holding, is_non_stock, parse_number
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
-PASSIVE_ETFS = {"009803": "50"}
+PASSIVE_ETFS = {"009803": "50", "009810": "51", "009827": "53"}
+# 海外型：持股標海外收盤日，可能比台股型晚一個交易日才出（run_passive_etf.py 據此把應有日期往前一天）
+PASSIVE_LAGGED = {"009810", "009827"}
 
 ASSETS_URL = "https://www.esunam.com/ETFAPI/GetFundAssets"
 HEADERS = {

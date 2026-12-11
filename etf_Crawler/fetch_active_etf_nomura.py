@@ -19,8 +19,8 @@ API：POST https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundAssets
      Body: {"FundID": "<code>", "SearchDate": null | "YYYY-MM-DD"}
 
 被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
-  00935 野村臺灣新科技50、00944 野村趨勢動能高息（FundID 就是代號）
-  Table 的「股票」表＋「期貨」表。期貨表只有商品代碼（TX）沒有契約月份，
+  PASSIVE_ETFS 列的台股、海外股型（FundID 就是代號）。
+  Table 的「股票」表（009812 是「ETF」表）＋「期貨」表；代號原樣保留（AAPL US、4502 JP）。期貨表只有商品代碼（TX）沒有契約月份，
   月份以持股日推算近月合約（_front_month，見該函式說明）。
 
 用法：
@@ -71,9 +71,21 @@ NOMURA_ACTIVE_ETFS = [
 
 # 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號（野村的 API 直接用代號）
 PASSIVE_ETFS = {
-    "00935": "00935",  # 野村臺灣新科技50
-    "00944": "00944",  # 野村趨勢動能高息
+    "00935": "00935",    # 野村臺灣新科技50
+    "00944": "00944",    # 野村趨勢動能高息
+    "00960": "00960",    # 野村全球航運龍頭（台股＋海外股）
+    "00971": "00971",    # 野村美國研發龍頭
+    "00972": "00972",    # 野村日本動能高息
+    "009812": "009812",  # 野村日本東證（「ETF」表＋TOPIX 期貨）
+    "009821": "009821",  # 野村稀土關鍵資源
 }
+
+# 持股標海外收盤日的被動式（比台股晚一個交易日公布）：run_passive_etf.py 據此把應有日期往前一天。
+# 官網 NavDate 本身就與 CMoney 舊資料同一套標法（00971、00960 的 2026-12-03 逐筆等於 CMoney 12-03），不換算。
+PASSIVE_LAGGED = {"00960", "00971", "009821"}
+
+# 被動式要收的持股表（另有「期貨」表與無標題的現金／保證金彙總表）
+_PASSIVE_STOCK_TABLES = ("股票", "ETF")
 
 STATUS_NO_DATA = 5  # API 回傳「此搜尋條件尚無相關資料」
 
@@ -171,15 +183,29 @@ def fetch_holdings(etf_code: str, search_date: Optional[str] = None) -> tuple:
 
 # ─── 被動式 ────────────────────────────────────────────────────────────────────
 
-def _front_month(holdings_date: str) -> str:
-    """持股日所持有的台指期近月合約年月（YYYYMM）。
+# 季月合約（3／6／9／12 月）的商品 → 最後結算日是該月第幾個星期五（TOPIX 是第二個星期五 SQ 日，
+# 美國指數期貨是第三個星期五）。不在這裡的當台指期（每月合約、第三個星期三）。
+_QUARTERLY_FRIDAY = {"TP": 2, "NQ": 3, "ES": 3, "YM": 3}
+
+
+def _front_month(holdings_date: str, product: str = "TX") -> str:
+    """持股日所持有的期貨近月合約年月（YYYYMM）。
 
     野村期貨表沒有契約月份。台指期最後交易日是每月第三個星期三（遇休市順延到下一個交易日），
     當天收盤後到期合約已結算，所以持股日在最後交易日當天或之後就是下個月的合約。
-    假設基金持有近月合約；若提前轉倉到次月，這裡會晚一個月。
+    季月商品（_QUARTERLY_FRIDAY：009812、00972 的 TOPIX，00971 的那斯達克）持股日在結算日當天
+    或之後就是下一季合約（不看外國假日，結算日遇假日的那季會差一天）。
+    假設基金持有近月合約；若提前轉倉，這裡會晚一期。
     """
     d = date.fromisoformat(holdings_date)
     first = d.replace(day=1)
+    if product in _QUARTERLY_FRIDAY:
+        while True:
+            if first.month % 3 == 0:
+                settle = first + timedelta(days=(4 - first.weekday()) % 7 + 7 * (_QUARTERLY_FRIDAY[product] - 1))
+                if d < settle:
+                    return f"{first.year}{first.month:02d}"
+            first = (first + timedelta(days=32)).replace(day=1)
     last_trading = first + timedelta(days=(2 - first.weekday()) % 7 + 14)   # 第三個星期三
     while not is_tw_trading_day(last_trading):
         last_trading += timedelta(days=1)
@@ -208,12 +234,16 @@ def fetch_passive(etf_code: str) -> tuple:
     fund_data = (data.get("Entries") or {}).get("Data") or {}
     holdings_date = _parse_date((fund_data.get("FundAsset") or {}).get("NavDate", ""))
     tables = {t.get("TableTitle"): t.get("Rows") or [] for t in fund_data.get("Table") or []}
-    if not holdings_date or not tables.get("股票"):
+    stock_rows = [row for title in _PASSIVE_STOCK_TABLES for row in tables.get(title, [])]
+    if not holdings_date or not stock_rows:
         print(f"  [ERROR] {etf_code} 沒有日期或股票表")
         return [], None
+    unknown = [t for t, rows in tables.items() if t and rows and t not in _PASSIVE_STOCK_TABLES and t != "期貨"]
+    if unknown:
+        print(f"  [WARN] {etf_code} 有沒處理的持股表：{'、'.join(unknown)}")
 
     holdings: list = []
-    for row in tables["股票"]:          # 股票代號、股票名稱、股數、權重(%)
+    for row in stock_rows:              # 代號（2603、AAPL US、1306 JP）、名稱、股數、權重(%)
         if len(row) < 4:
             continue
         weight, shares = parse_number(row[3]), parse_number(row[2])
@@ -235,7 +265,7 @@ def fetch_passive(etf_code: str) -> tuple:
         if not product:
             continue
         h = futures_holding(etf_code, row[1], parse_number(row[3]), parse_number(row[2]),
-                            f"{_front_month(holdings_date)}{product}")
+                            f"{_front_month(holdings_date, product)}{product}")
         if h:
             holdings.append(h)
     return holdings, holdings_date

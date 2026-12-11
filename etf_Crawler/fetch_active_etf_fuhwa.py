@@ -22,10 +22,10 @@ fetch_active_etf_fuhwa.py
   00998A (fundId=ETF24) 復華全球金融股息主動式ETF基金
   00409A (fundId=ETF26) 復華全球未來50主動式ETF基金
 
-被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：
-  00731 (ETF08) 復華富時台灣高股息低波動、00929 (ETF21) 復華台灣科技優息
-  同一份 Excel：表頭前有「日期: YYYY/MM/DD」（持股日），股票表後接期貨表
-  （表頭「期貨代號」，代號 WTX202612 → foreignCode 202612WTX）。
+被動式（fetch_passive，由 run_passive_etf.py 呼叫，不寫檔）：PASSIVE_ETFS 列的台股、海外股、債券、
+  槓桿／反向型。同一份 Excel：表頭前有「日期: YYYY/MM/DD」（持股日），股票表（表頭「證券代號」）
+  或債券表（「證券代碼」＝ISIN、「面額」）後接期貨表（表頭「期貨代號」，代號 WTX202612 → foreignCode 202612WTX）。
+  債券型的 Excel 日期是申購買回清單日，持股日往前一個交易日（_PCF_DATED）。
 
 用法：
     uv run etf_Crawler/fetch_active_etf_fuhwa.py                       # 更新全部（最新）
@@ -42,7 +42,7 @@ import sys
 import time
 from datetime import timedelta
 from etf_utils import classify_holding_code, create_session, prev_trading_day, write_github_output, write_holdings_update
-from etf_utils import clean_holding_name, futures_holding, parse_number
+from etf_utils import clean_holding_name, futures_holding, parse_number, pcf_to_holdings_date
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -64,11 +64,28 @@ FUHWA_ACTIVE_ETFS = {
     "00409A": "ETF26",  # 復華全球未來50主動式ETF基金
 }
 
-# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網編號（完整對照見 https://www.fhtrust.com.tw/ETF/etf_list，
+# /ETF/ 首頁只列熱門卡片）
 PASSIVE_ETFS = {
-    "00731": "ETF08",  # 復華富時台灣高股息低波動
-    "00929": "ETF21",  # 復華台灣科技優息
+    "00731": "ETF08",   # 復華富時台灣高股息低波動
+    "00929": "ETF21",   # 復華台灣科技優息
+    "006207": "ETF01",  # 復華滬深（陸股＋A50 期貨）
+    "00650L": "ETF03",  # 復華香港正2（恆指期貨）
+    "00651R": "ETF04",  # 復華香港反1（恆指期貨空單）
+    "00710B": "ETF05",  # 復華彭博非投等債
+    "00711B": "ETF06",  # 復華彭博新興債
+    "00712": "ETF07",   # 復華富時不動產（美股 REITs）
+    "00877": "ETF19",   # 復華中國5G
+    "00924": "ETF20",   # 復華S&P500成長
+    "00949": "ETF22",   # 復華日本龍頭
 }
+
+# 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
+PASSIVE_LAGGED = {"00710B", "00711B", "00712", "00924"}
+# 其中債券型的 Excel「日期」是申購買回清單日，比 CMoney 舊資料的持股日晚一個交易日
+# （2026-12-04 的 Excel＝CMoney 12-03 的面額，逐筆相同），要往回換算；
+# 股票型（00712、00924）的 Excel 日期本身就與 CMoney 相同（12-03 的 Excel＝CMoney 12-03），不換算。
+_PCF_DATED = {"00710B", "00711B"}
 
 BASE_URL = "https://www.fhtrust.com.tw/ETF/etf_detail/{fund_id}"
 EXCEL_URL = "https://www.fhtrust.com.tw/api/assetsExcel/{fund_id}/{date_compact}"
@@ -192,10 +209,15 @@ def fetch_holdings(etf_code: str, fund_id: str, search_date: Optional[str] = Non
 REQUEST_GAP_SEC = 1.5
 _EXCEL_DATE_RE = re.compile(r"日期[:：]\s*(\d{4})/(\d{1,2})/(\d{1,2})")
 _FUHWA_FUTURES_RE = re.compile(r"^([A-Z]+)(\d{6})$")   # WTX202612
+_FACE_CCY_RE = re.compile(r"^\([A-Z]{3}\)")             # 債券面額「(USD)1,500,000」的幣別
+_PASSIVE_HEADERS = ("證券代號", "證券代碼", "期貨代號")
 
 
 def _parse_excel_passive(etf_code: str, content: bytes) -> Tuple[List[dict], Optional[str]]:
-    """被動式：股票表＋期貨表都收，日期取 Excel 表頭前的「日期:」。"""
+    """被動式：股票表（證券代號／股數）、債券表（證券代碼／面額）、期貨表都收，日期取 Excel 表頭前的「日期:」。
+
+    債券的代碼是 ISIN（USU4434TAH42），放 foreignCode；面額放 shares。
+    """
     df = pd.read_excel(io.BytesIO(content), header=None, dtype=str)
     holdings: List[dict] = []
     holdings_date, header = None, None
@@ -209,7 +231,7 @@ def _parse_excel_passive(etf_code: str, content: bytes) -> Tuple[List[dict], Opt
         if m:
             holdings_date = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
             continue
-        if filled[0] in ("證券代號", "期貨代號"):
+        if filled[0] in _PASSIVE_HEADERS:
             header = cells
             continue
         if not header:
@@ -225,10 +247,10 @@ def _parse_excel_passive(etf_code: str, content: bytes) -> Tuple[List[dict], Opt
             if h:
                 holdings.append(h)
             continue
-        shares = parse_number(rec.get("股數"))
+        shares = parse_number(rec["股數"] if "股數" in rec else _FACE_CCY_RE.sub("", rec.get("面額", "")))
         entry: dict = {"name": clean_holding_name(rec.get("證券名稱")), "weight": round(weight, 2),
-                       "shares": int(shares) if shares is not None else None}
-        tw_code, foreign_code = classify_holding_code(rec.get("證券代號"), entry["name"])
+                       "shares": int(round(shares)) if shares is not None else None}
+        tw_code, foreign_code = classify_holding_code(rec.get("證券代號") or rec.get("證券代碼"), entry["name"])
         if tw_code:
             entry["code"] = tw_code
         elif foreign_code:
@@ -262,7 +284,10 @@ def fetch_passive(etf_code: str) -> tuple:
             if not holdings:
                 print(f"  [ERROR] {etf_code} {d} Excel 解析不到持股")
                 return [], None
-            return holdings, holdings_date or d
+            holdings_date = holdings_date or d
+            if etf_code in _PCF_DATED:
+                holdings_date = pcf_to_holdings_date(holdings_date)
+            return holdings, holdings_date
         d = prev_trading_day(d)
     print(f"  [WARN] {etf_code} 近 {LOOKBACK_TRADING_DAYS} 個交易日都沒有 Excel")
     return [], None

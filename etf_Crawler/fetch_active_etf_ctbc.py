@@ -16,7 +16,8 @@ fetch_active_etf_ctbc.py
   再呼叫 etf/ETFHoldingWeight 取得持股清單。
 
 被動式另有入口 fetch_passive()（PASSIVE_ETFS，由 run_passive_etf.py 呼叫）：同一支
-ETFHoldingWeight，取 STOCK 與 FUTURE 段（股票＋期貨），token 一次執行只取一次。
+ETFHoldingWeight，取 STOCK／ETF／BOND 與 FUTURE 段（台股、海外股、子 ETF、債券、期貨），
+token 一次執行只取一次；PASSIVE_LAGGED 列的海外收盤日型持股日往前一個交易日。
 
 支援 ETF（主動式；被動式見 PASSIVE_ETFS）：
   00406A  中國信託台灣收益成長主動式ETF基金
@@ -32,7 +33,7 @@ import json
 import sys
 import time
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
-from etf_utils import futures_holding, parse_number
+from etf_utils import clean_holding_name, futures_holding, parse_number, prev_trading_day
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from pathlib import Path
 from typing import Optional
@@ -187,14 +188,46 @@ def fetch_holdings(etf_code: str, fid: str, token: str) -> tuple:
     return [], None
 
 # ─── 被動式 ────────────────────────────────────────────────────────────────────
-# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 FID
+# 被動式 ETF（run_passive_etf.py 使用）：代號 → 官網 FID（對照來源：etf/ETFINav 的 FID）
 PASSIVE_ETFS = {
-    "00891": "E0017",  # 中信關鍵半導體
-    "00894": "E0018",  # 中信小資高價30
-    "00896": "E0019",  # 中信綠能及電動車
-    "00912": "E0021",  # 中信臺灣智慧50
-    "00934": "E0024",  # 中信成長高股息
+    "00891": "E0017",   # 中信關鍵半導體
+    "00894": "E0018",   # 中信小資高價30
+    "00896": "E0019",   # 中信綠能及電動車
+    "00912": "E0021",   # 中信臺灣智慧50
+    "00934": "E0024",   # 中信成長高股息
+    # 海外股票（含少量期貨）
+    "00752": "E0001",   # 中信中國50
+    "00882": "E0014",   # 中信中國高股息
+    "00902": "E0020",   # 中信電池及儲能
+    "00917": "E0022",   # 中信特選金融
+    "00941": "E0025",   # 中信上游半導體
+    "00954": "E0027",   # 中信日本半導體
+    "00955": "E0028",   # 中信日本商社
+    "00956": "E0029",   # 中信日經高股息
+    "00963": "E0030",   # 中信全球高股息
+    "00964": "E0031",   # 中信亞太高股息
+    "009800": "E0032",  # 中信NASDAQ
+    "009801": "E0033",  # 中信美國創新科技
+    "009819": "E0037",  # 中信數據及電力
+    "009828": "E0039",  # 中信台日韓PCB
+    # 槓桿（期貨＋子 ETF）
+    "00753L": "E0002",  # 中信中國50正2
+    # 債券
+    "00772B": "E0003",  # 中信高評級公司債
+    "00773B": "E0004",  # 中信優先金融債
+    "00795B": "E0005",  # 中信美國公債20年
+    "00948B": "E0026",  # 中信優息投資級債
+    "00981D": "E0035",  # 主動中信非投等債（代號 D 結尾，走被動式路徑）
 }
+# 持股標海外收盤日的被動式（CMoney 時期就比台股晚一個交易日）。官網 NAV_DT 是台灣日期，
+# fetch_passive 對這些往前一個交易日；run_passive_etf.py 也據此把應有日期往前一天。
+PASSIVE_LAGGED = {
+    "00752", "00753L", "00882", "00902", "00917", "00941", "00954", "00955", "00956", "00963",
+    "00964", "009800", "009801", "009819", "009828", "00772B", "00773B", "00795B", "00948B", "00981D",
+}
+# 收進 holdings 的段落：股票、子 ETF、債券（代碼＝ISIN，qty_＝面額）；FUTURE 另走 futures_holding，
+# CASH（含應收付）、MARGIN 不收
+_PASSIVE_SECURITY_SECTIONS = ("STOCK", "ETF", "BOND")
 # 中信曾因請求太多暫時封鎖：token 一次執行只取一次，每次請求後至少等這麼久（秒）
 PASSIVE_GAP = 2.5
 _passive_token: Optional[str] = None
@@ -203,9 +236,10 @@ _passive_token: Optional[str] = None
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
 
-    同一支 ETFHoldingWeight（一次請求、不重試）。Data.FundAssets[0].NAV_DT＝持股日；
-    FundAssetsDetail 依 Code 分段，只取 STOCK（code_／name_／qty_ 股數／weights_）與
-    FUTURE（code_ 商品代碼、ym_ 契約年月、qty_ 口數、weights_ 曝險%）；CASH、MARGIN 等不抓。
+    同一支 ETFHoldingWeight（一次請求、不重試）。Data.FundAssets[0].NAV_DT＝持股日（台灣日期，
+    PASSIVE_LAGGED 往前一個交易日）；FundAssetsDetail 依 Code 分段，取 STOCK／ETF／BOND
+    （code_／name_／qty_ 股數或面額／weights_）與 FUTURE（code_ 商品代碼、ym_ 契約年月、
+    qty_ 口數、weights_ 曝險%）；CASH、MARGIN 等不抓。
     """
     global _passive_token
     if _passive_token is None:
@@ -233,15 +267,17 @@ def fetch_passive(etf_code: str) -> tuple:
     fund_assets = api_data.get("FundAssets") or []
     raw_dt = str(fund_assets[0].get("NAV_DT") or "") if fund_assets else ""
     holdings_date = raw_dt.split("T")[0].replace("/", "-") or None
+    if holdings_date and etf_code in PASSIVE_LAGGED:
+        holdings_date = prev_trading_day(holdings_date)
 
     holdings = []
     for section in api_data.get("FundAssetsDetail") or []:
         kind = section.get("Code")
         for item in section.get("Data") or []:
-            name = str(item.get("name_", "")).strip()
+            name = clean_holding_name(item.get("name_"))
             weight = parse_number(item.get("weights_")) or 0
             qty = parse_number(item.get("qty_"))
-            if kind == "STOCK":
+            if kind in _PASSIVE_SECURITY_SECTIONS:
                 if round(weight, 2) <= 0:
                     continue
                 entry: dict = {"name": name, "weight": round(weight, 2)}

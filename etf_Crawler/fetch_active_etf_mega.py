@@ -24,7 +24,7 @@ import sys
 import time
 from datetime import date, datetime
 from etf_utils import create_session, write_github_output, write_holdings_update, classify_holding_code
-from etf_utils import futures_holding, parse_number
+from etf_utils import clean_holding_name, futures_holding, parse_number
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 
@@ -164,15 +164,22 @@ PASSIVE_ETFS = {
     "00921": "18",  # 兆豐龍頭等權重
     "00932": "19",  # 兆豐永續高息等權
     "00943": "20",  # 兆豐電子高息等權
+    "00982T": "22",  # 平衡兆豐台美動能（台股＋美國公債）
+    "009832": "24",  # 兆豐美國黃金（美股，foreignCode 如 NEM_US）
 }
+# 持股標海外收盤日的被動式（比台股晚一個交易日）：run_passive_etf.py 據此把應有日期往前一天。
+# 頁面只有一個日期「資料來源：兆豐投信，YYYY/MM/DD」、也查不到歷史，無法逐筆對 CMoney 舊資料；
+# 2026-12-11 下午抓到 12/10，公債市值與統一 00931B（12-09）、中信 00795B（12-10）都不同，
+# 判斷是淨值日（與 CMoney 同一套標法），不換算。
+PASSIVE_LAGGED = {"00982T", "009832"}
 
 
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
 
     同一頁（一次請求、不重試）：股票同主動式（#fund_content_list_1），期貨在「基金配置 → 期貨」
-    分頁的 #fund_content_list_2（期貨代號、名稱、契約年月 YYYY/MM、口數、權重；
-    #fund_content_list_2_mobile 是手機版重複的一份，不取）。
+    分頁的 #fund_content_list_2（期貨代號、名稱、契約年月 YYYY/MM、口數、權重），債券在「債券」分頁的
+    #fund_content_list_6（ISIN、名稱、面額、市值、權重）；*_mobile 是手機版重複的一份，不取。
     兆豐官網擋 GitHub Actions（403），只有本機抓得到。
     """
     resp = session.get(BASE_URL.format(fund_id=PASSIVE_ETFS[etf_code]), headers=HEADERS, timeout=45)
@@ -194,6 +201,20 @@ def fetch_passive(etf_code: str) -> tuple:
                             f"{ym.replace('/', '')}{symbol}")
         if h:
             holdings.append(h)
+
+    bonds = soup.find(id="fund_content_list_6")   # 債券（平衡型）：代號＝ISIN、名稱、面額、市值、權重
+    for row in bonds.find_all("div", class_="fund-info") if bonds else []:
+        cols = [c.get_text(strip=True) for c in row.find_all("div", class_="fund-content")]
+        if len(cols) < 5:
+            continue
+        weight, face = parse_number(cols[4]), parse_number(cols[2])
+        if weight is None or round(weight, 2) <= 0:
+            continue
+        entry = {"name": clean_holding_name(cols[1]), "weight": round(weight, 2),
+                 "shares": int(round(face)) if face is not None else None}
+        if cols[0]:
+            entry["foreignCode"] = cols[0]
+        holdings.append(entry)
 
     holdings.sort(key=lambda h: h["weight"], reverse=True)
     return holdings, _parse_date(soup)
