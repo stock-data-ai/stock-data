@@ -212,7 +212,7 @@ PASSIVE_LAGGED = {
     "00865B", "00875", "00893", "00898", "00909", "00916", "00687B", "00725B", "00933B",
 }
 DETAIL_API = "https://cwapi.cathaysite.com.tw/api/ETF/"
-PASSIVE_GAP = 1.6  # 同站兩次請求間隔（秒）
+PASSIVE_GAP = 4  # 同站兩次請求間隔（秒）。國泰防火牆對連續請求很敏感（2026-12-11 兩度 403），寧可慢
 
 
 def _passive_get(endpoint: str, **params):

@@ -71,8 +71,11 @@ SOURCES = [
 # 刻意不抓的被動式：官網擋程式（Akamai WAF），持股全是海外資產、不影響公司頁（2026-12-11 使用者決定）。
 EXCLUDED = {"009813", "009826", "00991B"}  # 貝萊德
 
-# 同一官網兩次請求間隔（秒）。中信、群益都曾因短時間請求過多暫時封鎖。
+# 同一官網兩次請求間隔（秒）。中信、群益、國泰都曾因短時間請求過多暫時封鎖。
 REQUEST_GAP = 1.5
+# 同一投信連續失敗幾檔就放棄它這一輪剩下的：多半是被防火牆擋了（403），繼續打只會延長封鎖
+# （2026-12-11 國泰：第一檔就 403，程式照打完 27 檔）。下一班（週日本機）再補。
+MAX_CONSECUTIVE_FAILS = 2
 
 
 def passive_index_codes() -> list:
@@ -159,8 +162,12 @@ def main():
         # 同一投信的代號排在一起，請求間隔只需在同站之間
         todo.sort(key=lambda c: ([s[0] for s in SOURCES].index(owner[c][0]), c))
         prev_issuer = None
+        streak = {}                                            # 投信 → 連續失敗檔數
         for c in todo:
             issuer, mod = owner[c]
+            if streak.get(issuer, 0) >= MAX_CONSECUTIVE_FAILS:
+                failed[c] = f"{issuer}連續 {MAX_CONSECUTIVE_FAILS} 檔失敗，這一輪不再打（可能被擋）"
+                continue
             if prev_issuer == issuer:
                 time.sleep(REQUEST_GAP)
             prev_issuer = issuer
@@ -169,11 +176,13 @@ def main():
                 holdings, holdings_date = mod.fetch_passive(c)
             except Exception as e:                             # noqa: BLE001
                 traceback.print_exc()
+                holdings, holdings_date = [], None
                 failed[c] = f"例外：{e!r}"[:200]
-                continue
             if not holdings or not holdings_date:
-                failed[c] = "官網沒有回持股"
+                failed.setdefault(c, "官網沒有回持股")
+                streak[issuer] = streak.get(issuer, 0) + 1
                 continue
+            streak[issuer] = 0
             exp = expected_date(c, owner, last_td)
             if holdings_date < exp:
                 print(f"  [WARN] {c} 官網最新只到 {holdings_date}（應有 {exp}）")
