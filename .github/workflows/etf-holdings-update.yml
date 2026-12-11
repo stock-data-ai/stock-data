@@ -50,7 +50,19 @@ jobs:
       - name: Create skeletons for new ETFs
         run: uv run python etf_Crawler/update_etf_basics.py --skeletons-only
 
-      # 被動式 ETF 持股（CMoney 網頁）2026-12-11 起不抓：授權未確認。fetch_etf_holdings_cmoney.py 保留但不在任何排程。
+      - name: Set up Node.js (for 元大投信 NUXT parser)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 被動式 ETF 持股：各投信官網（2026-12 起取代 CMoney，授權未確認）。只抓還沒到應有日期的。
+      # 兆豐官網擋 GitHub（403），這裡一定抓不到，由週日本機排程（run_passive_etf.py --strict）補上，
+      # 所以這步失敗不紅燈、不寄信；仍缺的列在 Job Summary。
+      - name: Update passive ETF holdings (official sites)
+        id: passive
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: uv run python etf_Crawler/run_passive_etf.py ${{ inputs.codes }}
 
       # 配息紀錄（FinMind 除權息結果）：2026-11-04 前由已刪除的手動腳本爬玩股網，5/7 後停更半年沒人發現
       - name: Update ETF dividends (FinMind)

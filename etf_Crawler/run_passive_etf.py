@@ -8,7 +8,8 @@
 
 排程：
   - 週六 GitHub Actions（etf-holdings-update.yml）跑一次。兆豐官網會擋 GitHub（403），週六一定抓不到。
-  - 週日本機排程再跑一次，帶 --alert：只會補週六沒拿到的（已到應有日期的直接跳過），仍缺才寄信。
+  - 週日本機排程（stock-data scripts/local/etf-passive-weekly.sh）再跑一次，帶 --strict：只補週六沒拿到的
+    （已到應有日期的直接跳過），仍缺就回傳 1，由本機 launcher 寄信（信裡附這裡印的摘要）。
 
 「應有日期」＝最近一個台股交易日（台北 15 點前執行則取前一交易日），與主動式同一個算法。
 
@@ -22,7 +23,7 @@
   uv run python etf_Crawler/run_passive_etf.py 0050 00878          # 只處理指定代號
   uv run python etf_Crawler/run_passive_etf.py --status            # 只印狀態，不抓
   uv run python etf_Crawler/run_passive_etf.py --dry-run DIR       # 抓但不寫，結果存到 DIR/{code}.json
-  uv run python etf_Crawler/run_passive_etf.py --alert             # 跑完仍缺就寄信（週日本機那班）
+  uv run python etf_Crawler/run_passive_etf.py --strict            # 跑完仍缺就回傳 1（週日本機那班）
   uv run python etf_Crawler/run_passive_etf.py --force 0050        # 已到應有日期也重抓
 """
 
@@ -36,7 +37,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from etf_utils import write_holdings_update  # noqa: E402
-from finance_tools.core.timezone import taipei_today  # noqa: E402  （etf_utils 已把 repo root 放進 sys.path）
 from run_active_etf import current_date, latest_trading_day  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -113,22 +113,10 @@ def summary(codes: list, last_td: str, owner: dict, unsupported: list, failed: d
     return "\n".join(lines)
 
 
-def send_alert(still: list, last_td: str, owner: dict, failed: dict) -> None:
-    from notify_mail import send_mail
-    cell = "style='padding:4px 10px;border:1px solid #e2e8f0'"
-    rows = "".join(
-        f"<tr><td {cell}>{c}</td><td {cell}>{owner[c][0]}</td><td {cell}>{current_date(c) or '—'}</td>"
-        f"<td {cell}>{failed.get(c, '')}</td></tr>" for c in still)
-    html = (f"<p>被動式 ETF 週更跑完（週六 GitHub＋週日本機），以下仍未拿到 {last_td} 的持股：</p>"
-            f"<table style='border-collapse:collapse;font-size:13px'><tr><th {cell}>ETF</th><th {cell}>投信</th>"
-            f"<th {cell}>目前資料日</th><th {cell}>原因</th></tr>{rows}</table>")
-    send_mail(f"🚨 被動式 ETF 持股未補齊：{len(still)} 檔（{taipei_today().isoformat()}）", html)
-
-
 def main():
     args = sys.argv[1:]
     status_only = "--status" in args
-    alert = "--alert" in args
+    strict = "--strict" in args
     force = "--force" in args
     dry_dir = None
     if "--dry-run" in args:
@@ -199,9 +187,7 @@ def main():
             f.write(text + "\n")
     write_output("missing", " ".join(still))
 
-    if still and alert and not status_only:
-        send_alert(still, last_td, owner, failed)
-    sys.exit(1 if still and alert and not status_only else 0)
+    sys.exit(1 if still and strict and not status_only else 0)
 
 
 if __name__ == "__main__":
