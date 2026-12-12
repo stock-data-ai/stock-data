@@ -7,29 +7,33 @@
   "managementFee": 0.34,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-03-30",
-  "fundSize": 1017.34,
+  "fundSize": 821.6,
   "issuer": "群益投信",
   "beneficiaryCount": 247715,
   "description": null,
   "topHoldings": [
     {
       "name": "台指期",
-      "weight": 200.48,
-      "shares": 24151,
+      "weight": 182.66,
+      "shares": 21091,
       "foreignCode": "202612TX",
-      "previousWeight": 202.04,
-      "weightChange": -1.56,
-      "previousShares": 24921,
-      "sharesChange": -770
+      "previousWeight": 200.48,
+      "weightChange": -17.82,
+      "previousShares": 24151,
+      "sharesChange": -3060
+    },
+    {
+      "name": "台指期",
+      "weight": 17.39,
+      "shares": 2000,
+      "foreignCode": "202701TX",
+      "previousWeight": 0,
+      "weightChange": 17.39,
+      "previousShares": 0,
+      "sharesChange": 2000
     }
   ],
   "holdingsHistory": {
-    "2026-05-21": [
-      {
-        "name": "台指期202606",
-        "weight": 200.52
-      }
-    ],
     "2026-05-28": [
       {
         "name": "台指期202606",
@@ -289,8 +293,22 @@
         "shares": 24151,
         "foreignCode": "202612TX"
       }
+    ],
+    "2026-12-11": [
+      {
+        "name": "台指期",
+        "weight": 182.66,
+        "shares": 21091,
+        "foreignCode": "202612TX"
+      },
+      {
+        "name": "台指期",
+        "weight": 17.39,
+        "shares": 2000,
+        "foreignCode": "202701TX"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "trailingYield": 0.0
 }

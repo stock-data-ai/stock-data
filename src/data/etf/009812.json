@@ -7,40 +7,33 @@
   "managementFee": 0.37,
   "dividendFrequency": null,
   "inceptionDate": "2025-09-18",
-  "fundSize": 11.5,
+  "fundSize": 10.96,
   "issuer": "野村投信",
   "beneficiaryCount": 5566,
   "description": null,
   "topHoldings": [
     {
       "name": "NEXT FUNDS東證股價指數交易所",
-      "weight": 97.76,
+      "weight": 97.75,
       "shares": 13128090,
       "foreignCode": "1306 JP",
-      "previousWeight": 97.79,
-      "weightChange": -0.03,
-      "previousShares": 13281810,
-      "sharesChange": -153720
+      "previousWeight": 97.76,
+      "weightChange": -0.01,
+      "previousShares": 13128090,
+      "sharesChange": 0
     },
     {
       "name": "Tokyo Stock Price Index",
       "weight": 2.13,
       "shares": 3,
-      "foreignCode": "202612TP",
-      "previousWeight": 2.11,
-      "weightChange": 0.02,
-      "previousShares": 3,
-      "sharesChange": 0
+      "foreignCode": "202703TP",
+      "previousWeight": 0,
+      "weightChange": 2.13,
+      "previousShares": 0,
+      "sharesChange": 3
     }
   ],
   "holdingsHistory": {
-    "2026-05-21": [
-      {
-        "name": "NEXT FUNDS TOPIX ETF",
-        "weight": 96.53,
-        "shares": 16008770
-      }
-    ],
     "2026-05-29": [
       {
         "name": "NEXT FUNDS TOPIX ETF",
@@ -400,8 +393,22 @@
         "shares": 3,
         "foreignCode": "202612TP"
       }
+    ],
+    "2026-12-11": [
+      {
+        "name": "NEXT FUNDS東證股價指數交易所",
+        "weight": 97.75,
+        "shares": 13128090,
+        "foreignCode": "1306 JP"
+      },
+      {
+        "name": "Tokyo Stock Price Index",
+        "weight": 2.13,
+        "shares": 3,
+        "foreignCode": "202703TP"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "trailingYield": 0.0
 }

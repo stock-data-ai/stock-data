@@ -6,7 +6,7 @@
   "managementFee": 0.69,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-10-05",
-  "fundSize": 294.48,
+  "fundSize": 229.8,
   "issuer": "富邦投信",
   "beneficiaryCount": 19843,
   "description": "",
@@ -14,37 +14,36 @@
   "topHoldings": [
     {
       "name": "台股指數期貨",
-      "weight": 200.22,
-      "shares": 6768,
+      "weight": 103.28,
+      "shares": 3218,
       "foreignCode": "202612WTXZ6F",
-      "previousWeight": 201.03,
-      "weightChange": -0.81,
-      "previousShares": 7198,
-      "sharesChange": -430
+      "previousWeight": 200.22,
+      "weightChange": -96.94,
+      "previousShares": 6768,
+      "sharesChange": -3550
+    },
+    {
+      "name": "台股指數期貨",
+      "weight": 96.69,
+      "shares": 3000,
+      "foreignCode": "202701WTXF7F",
+      "previousWeight": 0,
+      "weightChange": 96.69,
+      "previousShares": 0,
+      "sharesChange": 3000
     },
     {
       "name": "富邦吉祥貨幣市場",
-      "weight": 4.29,
+      "weight": 4.96,
       "shares": 67139533,
       "foreignCode": "97980579",
-      "previousWeight": 3.88,
-      "weightChange": 0.41,
+      "previousWeight": 4.29,
+      "weightChange": 0.67,
       "previousShares": 67139533,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-21": [
-      {
-        "name": "2026/06台股指數期貨",
-        "weight": 200.19
-      },
-      {
-        "name": "富邦吉祥貨幣市場",
-        "weight": 3.74,
-        "shares": 67139533
-      }
-    ],
     "2026-05-29": [
       {
         "name": "2026/06台股指數期貨",
@@ -420,8 +419,28 @@
         "shares": 67139533,
         "foreignCode": "97980579"
       }
+    ],
+    "2026-12-11": [
+      {
+        "name": "台股指數期貨",
+        "weight": 103.28,
+        "shares": 3218,
+        "foreignCode": "202612WTXZ6F"
+      },
+      {
+        "name": "台股指數期貨",
+        "weight": 96.69,
+        "shares": 3000,
+        "foreignCode": "202701WTXF7F"
+      },
+      {
+        "name": "富邦吉祥貨幣市場",
+        "weight": 4.96,
+        "shares": 67139533,
+        "foreignCode": "97980579"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "trailingYield": 0.0
 }
