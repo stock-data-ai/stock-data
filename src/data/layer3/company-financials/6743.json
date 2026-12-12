@@ -12995,7 +12995,7 @@
       }
     }
   },
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-12",
   "dataQuality": "high",
   "shareholderDataHistory": {
     "20260213": [
@@ -17671,106 +17671,220 @@
         "shares": 0,
         "ratio_pct": 0.0
       }
+    ],
+    "20261211": [
+      {
+        "序": 1,
+        "holding_range": "1-999",
+        "holder_count": 2267,
+        "shares": 342928,
+        "ratio_pct": 0.23
+      },
+      {
+        "序": 2,
+        "holding_range": "1,000-5,000",
+        "holder_count": 4492,
+        "shares": 9566074,
+        "ratio_pct": 6.48
+      },
+      {
+        "序": 3,
+        "holding_range": "5,001-10,000",
+        "holder_count": 690,
+        "shares": 5242103,
+        "ratio_pct": 3.55
+      },
+      {
+        "序": 4,
+        "holding_range": "10,001-15,000",
+        "holder_count": 258,
+        "shares": 3229728,
+        "ratio_pct": 2.18
+      },
+      {
+        "序": 5,
+        "holding_range": "15,001-20,000",
+        "holder_count": 151,
+        "shares": 2745832,
+        "ratio_pct": 1.86
+      },
+      {
+        "序": 6,
+        "holding_range": "20,001-30,000",
+        "holder_count": 147,
+        "shares": 3756039,
+        "ratio_pct": 2.54
+      },
+      {
+        "序": 7,
+        "holding_range": "30,001-40,000",
+        "holder_count": 103,
+        "shares": 3612201,
+        "ratio_pct": 2.44
+      },
+      {
+        "序": 8,
+        "holding_range": "40,001-50,000",
+        "holder_count": 56,
+        "shares": 2606254,
+        "ratio_pct": 1.76
+      },
+      {
+        "序": 9,
+        "holding_range": "50,001-100,000",
+        "holder_count": 89,
+        "shares": 6446372,
+        "ratio_pct": 4.37
+      },
+      {
+        "序": 10,
+        "holding_range": "100,001-200,000",
+        "holder_count": 53,
+        "shares": 7222094,
+        "ratio_pct": 4.89
+      },
+      {
+        "序": 11,
+        "holding_range": "200,001-400,000",
+        "holder_count": 14,
+        "shares": 3570488,
+        "ratio_pct": 2.42
+      },
+      {
+        "序": 12,
+        "holding_range": "400,001-600,000",
+        "holder_count": 14,
+        "shares": 7050241,
+        "ratio_pct": 4.77
+      },
+      {
+        "序": 13,
+        "holding_range": "600,001-800,000",
+        "holder_count": 3,
+        "shares": 2151145,
+        "ratio_pct": 1.45
+      },
+      {
+        "序": 14,
+        "holding_range": "800,001-1,000,000",
+        "holder_count": 3,
+        "shares": 2761948,
+        "ratio_pct": 1.87
+      },
+      {
+        "序": 15,
+        "holding_range": "1,000,001以上",
+        "holder_count": 14,
+        "shares": 87196553,
+        "ratio_pct": 59.11
+      },
+      {
+        "序": 16,
+        "holding_range": "合計",
+        "holder_count": 0,
+        "shares": 0,
+        "ratio_pct": 0.0
+      }
     ]
   },
   "shareholderDataRecent": [
     {
       "序": 1,
       "holding_range": "1-999",
-      "holder_count": 2264,
-      "shares": 340714,
+      "holder_count": 2267,
+      "shares": 342928,
       "ratio_pct": 0.23
     },
     {
       "序": 2,
       "holding_range": "1,000-5,000",
-      "holder_count": 4500,
-      "shares": 9562977,
+      "holder_count": 4492,
+      "shares": 9566074,
       "ratio_pct": 6.48
     },
     {
       "序": 3,
       "holding_range": "5,001-10,000",
-      "holder_count": 700,
-      "shares": 5312343,
-      "ratio_pct": 3.6
+      "holder_count": 690,
+      "shares": 5242103,
+      "ratio_pct": 3.55
     },
     {
       "序": 4,
       "holding_range": "10,001-15,000",
-      "holder_count": 255,
-      "shares": 3186728,
-      "ratio_pct": 2.16
+      "holder_count": 258,
+      "shares": 3229728,
+      "ratio_pct": 2.18
     },
     {
       "序": 5,
       "holding_range": "15,001-20,000",
-      "holder_count": 154,
-      "shares": 2805683,
-      "ratio_pct": 1.9
+      "holder_count": 151,
+      "shares": 2745832,
+      "ratio_pct": 1.86
     },
     {
       "序": 6,
       "holding_range": "20,001-30,000",
-      "holder_count": 152,
-      "shares": 3892842,
-      "ratio_pct": 2.63
+      "holder_count": 147,
+      "shares": 3756039,
+      "ratio_pct": 2.54
     },
     {
       "序": 7,
       "holding_range": "30,001-40,000",
-      "holder_count": 96,
-      "shares": 3372858,
-      "ratio_pct": 2.28
+      "holder_count": 103,
+      "shares": 3612201,
+      "ratio_pct": 2.44
     },
     {
       "序": 8,
       "holding_range": "40,001-50,000",
-      "holder_count": 58,
-      "shares": 2719254,
-      "ratio_pct": 1.84
+      "holder_count": 56,
+      "shares": 2606254,
+      "ratio_pct": 1.76
     },
     {
       "序": 9,
       "holding_range": "50,001-100,000",
-      "holder_count": 90,
-      "shares": 6553372,
-      "ratio_pct": 4.44
+      "holder_count": 89,
+      "shares": 6446372,
+      "ratio_pct": 4.37
     },
     {
       "序": 10,
       "holding_range": "100,001-200,000",
-      "holder_count": 55,
-      "shares": 7613360,
-      "ratio_pct": 5.16
+      "holder_count": 53,
+      "shares": 7222094,
+      "ratio_pct": 4.89
     },
     {
       "序": 11,
       "holding_range": "200,001-400,000",
       "holder_count": 14,
-      "shares": 3879379,
-      "ratio_pct": 2.63
+      "shares": 3570488,
+      "ratio_pct": 2.42
     },
     {
       "序": 12,
       "holding_range": "400,001-600,000",
-      "holder_count": 11,
-      "shares": 5466156,
-      "ratio_pct": 3.7
+      "holder_count": 14,
+      "shares": 7050241,
+      "ratio_pct": 4.77
     },
     {
       "序": 13,
       "holding_range": "600,001-800,000",
-      "holder_count": 4,
-      "shares": 2841833,
-      "ratio_pct": 1.92
+      "holder_count": 3,
+      "shares": 2151145,
+      "ratio_pct": 1.45
     },
     {
       "序": 14,
       "holding_range": "800,001-1,000,000",
       "holder_count": 3,
-      "shares": 2755948,
-      "ratio_pct": 1.86
+      "shares": 2761948,
+      "ratio_pct": 1.87
     },
     {
       "序": 15,
