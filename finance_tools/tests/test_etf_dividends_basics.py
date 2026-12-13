@@ -62,11 +62,12 @@ def test_compute_size_holders_yield(monkeypatch):
     out = basics.compute(
         "0056", date(2026, 11, 4),
         funds={"0056": {"listed": "2007-12-26", "units": 2_000_000_000}},
-        closes={"0056": {"close": 53.55}},
+        closes={"0056": {"close": 53.55, "date": "2026-11-03"}},
         tdcc={"0056": {"holders": 1_500_000, "units": 1_990_000_000}},
         current={},
     )
     assert out["fundSize"] == round(2_000_000_000 * 53.55 / 1e8, 2), "單位數優先用證交所發行單位數"
+    assert out["fundSizeDate"] == "2026-11-03", "規模附上收盤價日期"
     assert out["beneficiaryCount"] == 1_500_000
     assert out["trailingYield"] == round(4.936 / 53.55 * 100, 2)
     assert out["dividendFrequency"] == "季配"
@@ -78,6 +79,7 @@ def test_compute_falls_back_to_tdcc_units_for_tpex():
                          tdcc={"00679B": {"holders": 227909, "units": 6_120_692_000}}, current={"inceptionDate": "2017-01-17"})
     assert out["fundSize"] == round(6_120_692_000 * 26.54 / 1e8, 2), "上櫃沒有證交所單位數，用集保合計股數"
     assert out["inceptionDate"] is None, "沒有官方上市日期就不動原值"
+    assert out["fundSizeDate"] is None, "收盤沒有日期就不寫，不動原值"
 
 
 def test_compute_marks_old_non_paying_etf(monkeypatch):

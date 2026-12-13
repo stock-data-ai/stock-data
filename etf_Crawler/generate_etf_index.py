@@ -5,7 +5,7 @@ generate_etf_index.py
 
 {code}.json 是 single source of truth for:
   code, name, assetClass, categoryId, trackingIndex,
-  managementFee, dividendFrequency, inceptionDate, fundSize, issuer,
+  managementFee, dividendFrequency, inceptionDate, fundSize, fundSizeDate, issuer,
   trailingYield, beneficiaryCount
 
 ETF 清單順序與現有 index.json 一致；新 ETF 附加到末尾。
@@ -28,6 +28,7 @@ CRAWLER_FIELDS = [
     "dividendFrequency",
     "inceptionDate",
     "fundSize",
+    "fundSizeDate",
     "issuer",
     "trailingYield",
     "beneficiaryCount",

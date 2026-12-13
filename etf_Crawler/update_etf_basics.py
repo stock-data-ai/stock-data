@@ -48,7 +48,8 @@ TPEX_CLOSE_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_
 # 先試快的，失敗再換另一個
 TDCC_URLS = ["https://opendata.tdcc.com.tw/getOD.ashx?id=1-5", "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5"]
 
-FIELDS = ["inceptionDate", "beneficiaryCount", "fundSize", "trailingYield", "dividendFrequency"]
+# fundSizeDate：規模用的收盤價日期，網站靜態頁顯示規模時一定要附上
+FIELDS = ["inceptionDate", "beneficiaryCount", "fundSize", "fundSizeDate", "trailingYield", "dividendFrequency"]
 PAYMENTS_PER_YEAR = {"月配": 12, "雙月配": 6, "季配": 4, "半年配": 2, "年配": 1}
 # compute() 回這個＝明確清成 null（None 是「這次算不出來，不動原值」）
 CLEAR = "__clear__"
@@ -156,6 +157,7 @@ def compute(code: str, today: date, funds: Dict, closes: Dict, tdcc: Dict, curre
     out["inceptionDate"] = f.get("listed")
     out["beneficiaryCount"] = t.get("holders")
     out["fundSize"] = round(units * px / 1e8, 2) if units and px else None
+    out["fundSizeDate"] = closes.get(code, {}).get("date") if out["fundSize"] is not None else None
     recent = [d for d in recent_dividends(code, today, 3 * 365) if d.get("date")]
     paid = [d["date"] for d in recent]
     out["dividendFrequency"] = infer_frequency(paid)
