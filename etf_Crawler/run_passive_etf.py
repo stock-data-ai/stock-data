@@ -11,8 +11,10 @@
   - 週日本機排程（stock-data scripts/local/etf-passive-weekly.sh）再跑一次，帶 --strict：只補週六沒拿到的
     （已到應有日期的直接跳過），仍缺就回傳 1，由本機 launcher 寄信（信裡附這裡印的摘要）。
 
-「應有日期」＝最近一個台股交易日（台北 15 點前執行則取前一交易日），與主動式同一個算法；
-爬蟲模組 PASSIVE_LAGGED 列的海外型（持股標海外收盤日）再往前一個交易日。
+「應有日期」＝最近一個台股交易日（台北 15 點前執行則取前一交易日）的再前一個交易日：
+富邦、中信海外型、台新、永豐、兆豐等官網隔一個交易日才放出前一天的持股（週五的要週一才上架），
+週末只拿得到週四的（2026-12-13 實測）；照主動式的標準會把 30 多檔已是官網最新的誤報成失敗。
+週更資料晚一天無妨。爬蟲模組 PASSIVE_LAGGED 列的海外型（持股標海外收盤日）再往前一個交易日。
 
 寫入規則（etf_utils.write_holdings_update，被動式路徑）：
   - holdings 含股票與期貨，不含現金、保證金（爬蟲端就不放）。
@@ -89,8 +91,10 @@ def passive_index_codes() -> list:
 
 
 def expected_date(code: str, owner: dict, last_td: str) -> str:
-    """應有日期；模組 PASSIVE_LAGGED 裡的海外型（持股標海外收盤日，比台股晚一個交易日）再往前一天。"""
-    return prev_trading_day(last_td) if code in getattr(owner[code][1], "PASSIVE_LAGGED", ()) else last_td
+    """應有日期：最近交易日的前一個交易日（官網晚一天上架，見檔頭）；
+    模組 PASSIVE_LAGGED 裡的海外型（持股標海外收盤日，比台股晚一個交易日）再往前一天。"""
+    d = prev_trading_day(last_td)
+    return prev_trading_day(d) if code in getattr(owner[code][1], "PASSIVE_LAGGED", ()) else d
 
 
 def is_pending(code: str, owner: dict, last_td: str) -> bool:
@@ -124,7 +128,7 @@ def write_output(key: str, value: str) -> None:
 
 def summary(codes: list, last_td: str, owner: dict, unsupported: list, failed: dict) -> str:
     still = [c for c in codes if is_pending(c, owner, last_td)]
-    lines = [f"## 被動式 ETF 持股（應有日期 {last_td}）", "",
+    lines = [f"## 被動式 ETF 持股（應有日期 {prev_trading_day(last_td)}，海外型再前一個交易日）", "",
              f"**{len(codes) - len(still)}/{len(codes)} 檔已到應有日期**"
              + (f"；仍缺：{', '.join(still)}" if still else "")]
     if unsupported:
@@ -165,7 +169,7 @@ def main():
 
     last_td = latest_trading_day()
     todo = codes if force or dry_dir else [c for c in codes if is_pending(c, owner, last_td)]
-    print(f"應有日期 {last_td}；{len(codes)} 檔中待補 {len(todo)} 檔：{' '.join(todo) or '（無）'}")
+    print(f"應有日期 {prev_trading_day(last_td)}（海外型再前一個交易日）；{len(codes)} 檔中待補 {len(todo)} 檔：{' '.join(todo) or '（無）'}")
 
     failed = {}
     if not status_only:

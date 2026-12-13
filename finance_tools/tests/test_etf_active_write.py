@@ -96,3 +96,20 @@ def test_finmind_lagged_expects_previous_trading_day(tmp_path, monkeypatch):
     _etf(tmp_path, "00981A", "2026-12-10", {"2026-12-09": [STOCK], "2026-12-10": [STOCK]})
     assert r.expected_date("00996A", "2026-12-11") == "2026-12-10"
     assert r.pending(["00996A", "00981A"], "2026-12-11") == ["00981A"]
+
+
+def test_passive_unchanged_source_writes_no_run_date_snapshot(tmp_path):
+    # 2026-12-12／13：被動式週末跑、官網還沒更新，以前用執行日抄一份相同快照，
+    # 異動分頁拿週日比週六，整週顯示「沒有異動」
+    p = _etf(tmp_path, "00882", "2026-12-09", {"2026-12-09": [STOCK]})
+    assert write_holdings_update(p, "00882", [dict(STOCK)], "2026-12-09") == "unchanged"
+    assert list(json.loads(p.read_text())["holdingsHistory"]) == ["2026-12-09"]
+
+
+def test_passive_expected_date_allows_one_day_publish_lag():
+    # 官網隔一個交易日才放持股：週日（最近交易日 12-11）拿到週四 12-10 就算到；海外型再前一天
+    import run_passive_etf as r
+    taiwan, overseas = type("M", (), {})(), type("M", (), {"PASSIVE_LAGGED": {"00882"}})()
+    owner = {"00904": ("台新", taiwan), "00882": ("中信", overseas)}
+    assert r.expected_date("00904", owner, "2026-12-11") == "2026-12-10"
+    assert r.expected_date("00882", owner, "2026-12-11") == "2026-12-09"

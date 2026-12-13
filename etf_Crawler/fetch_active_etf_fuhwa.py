@@ -44,6 +44,7 @@ from datetime import timedelta
 from etf_utils import classify_holding_code, create_session, prev_trading_day, write_github_output, write_holdings_update
 from etf_utils import clean_holding_name, futures_holding, parse_number, pcf_to_holdings_date
 from finance_tools.core.timezone import taipei_today  # noqa: E402
+from finance_tools.core.trading_day import is_tw_trading_day  # noqa: E402
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -257,13 +258,16 @@ def _parse_excel_passive(etf_code: str, content: bytes) -> Tuple[List[dict], Opt
 def fetch_passive(etf_code: str) -> tuple:
     """被動式：回傳 (holdings, 持股日 YYYY-MM-DD)；抓不到回 ([], None)。
 
-    從台北今天往回找最多 LOOKBACK_TRADING_DAYS 個交易日，取第一份有資料的 Excel。
+    從台北今天（非交易日則前一交易日）往回找最多 LOOKBACK_TRADING_DAYS 個交易日，取第一份有資料的 Excel。
+    官網維護時 Excel 網址回 HTML 公告頁（2026-12-12～13），直接回報，不再當 Excel 解析。
     """
     fund_id = PASSIVE_ETFS.get(etf_code)
     if not fund_id:
         print(f"  [ERROR] 不支援的被動式 ETF：{etf_code}")
         return [], None
     d = taipei_today().isoformat()
+    if not is_tw_trading_day(d):
+        d = prev_trading_day(d)
     for i in range(LOOKBACK_TRADING_DAYS + 1):
         if i:
             time.sleep(REQUEST_GAP_SEC)
@@ -275,6 +279,9 @@ def fetch_passive(etf_code: str) -> tuple:
             print(f"  [ERROR] {etf_code} 下載失敗：{e}")
             return [], None
         if len(resp.content) >= 100:
+            if "html" in resp.headers.get("Content-Type", "").lower():
+                print(f"  [ERROR] {etf_code} 官網回傳網頁而不是 Excel（可能維護中）：{url}")
+                return [], None
             holdings, holdings_date = _parse_excel_passive(etf_code, resp.content)
             if not holdings:
                 print(f"  [ERROR] {etf_code} {d} Excel 解析不到持股")

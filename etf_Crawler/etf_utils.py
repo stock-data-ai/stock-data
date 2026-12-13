@@ -5,7 +5,6 @@ etf_utils.py — 主動式 ETF 爬蟲共用工具
   create_session()           建立帶重試機制的 Session
   clean_snapshot()           提取持股乾淨欄位
   write_holdings_update()    統一寫入 topHoldings / holdingsHistory
-  record_unchanged_snapshot() 無更新時仍記錄當日快照（只給被動式；主動式不抄）
   active_stocks_only()       主動式只留股票：去掉期貨、現金、保證金與權重 0 的列
   write_github_output()      輸出逐筆 ETF 狀態到 GITHUB_OUTPUT
   pcf_to_holdings_date()     申購買回清單日期 → 持股所屬交易日
@@ -225,35 +224,6 @@ def clean_snapshot(h: dict, *, has_foreign_code: bool = False) -> dict:
     return result
 
 
-def record_unchanged_snapshot(
-    json_path: Path,
-    data: dict,
-    etf_code: str,
-    holdings_clean: List[dict],
-    source_date: str,
-) -> bool:
-    """
-    當來源網站尚未發佈新資料（source_date == lastUpdated），
-    仍以今天的執行日期寫一筆相同快照到 holdingsHistory，
-    讓歷史記錄連續、不留空白交易日。
-    topHoldings 與 lastUpdated 不更動。
-    """
-    today = taipei_today().isoformat()
-    if "holdingsHistory" not in data:
-        data["holdingsHistory"] = {}
-
-    if today != source_date and today not in data["holdingsHistory"]:
-        data["holdingsHistory"][today] = holdings_clean
-        for old_d in sorted(data["holdingsHistory"].keys(), reverse=True)[HISTORY_KEEP_DAYS:]:
-            del data["holdingsHistory"][old_d]
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        print(f"  [OK] {etf_code} 來源未更新，記錄 {today} 快照（持股同 {source_date}）")
-    else:
-        print(f"  [SKIP] {etf_code} 數據無變化（{source_date}），今日已有記錄")
-    return "unchanged"
-
-
 def write_holdings_update(
     json_path: Path,
     etf_code: str,
@@ -347,9 +317,10 @@ def write_holdings_update(
             if tran_date == prev_date and prev_holdings:
                 if sorted([_snap(h) for h in holdings], key=_key) == \
                         sorted([_snap(h) for h in prev_holdings], key=_key):
-                    return record_unchanged_snapshot(
-                        json_path, data, etf_code, [_snap(h) for h in holdings], tran_date
-                    )
+                    # 官網還沒更新：不用執行日抄一份。被動式週六、週日跑，以前會冒出週末日期的
+                    # 相同快照（2026-12-12／13，55 檔），異動分頁拿它比前一份，整週顯示「沒有異動」。
+                    print(f"  [SKIP] {etf_code} 官網持股同 {tran_date}，沒有更新")
+                    return "unchanged"
 
             if prev_date and prev_holdings and prev_date not in data["holdingsHistory"]:
                 data["holdingsHistory"][prev_date] = [_snap(h) for h in prev_holdings]
