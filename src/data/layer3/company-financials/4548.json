@@ -332,10 +332,10 @@
         "operatingMargin": 22.65,
         "netMargin": 18.73,
         "revenueYoY": 12.67,
-        "ocf": 158057000.0,
-        "fcf": 138214000.0,
         "roe": 13.83,
         "roa": 11.39,
+        "ocf": 158057000.0,
+        "fcf": 138214000.0,
         "debtRatio": 17.69
       },
       {
@@ -349,10 +349,10 @@
         "operatingMargin": 21.21,
         "netMargin": 17.28,
         "revenueYoY": 32.23,
-        "ocf": 68997000.0,
-        "fcf": 58794000.0,
         "roe": 13.58,
         "roa": 10.25,
+        "ocf": 68997000.0,
+        "fcf": 58794000.0,
         "debtRatio": 24.51
       },
       {
@@ -497,13 +497,13 @@
         "grossMargin": 36.48,
         "operatingMargin": 19.51,
         "netMargin": 16.9,
-        "ocf": 51816000.0,
-        "capex": -2618000.0,
-        "fcf": 49198000.0,
         "currentRatio": 323.97,
         "debtRatio": 17.69,
         "accountsReceivable": 231709000.0,
-        "inventory": 114024000.0
+        "inventory": 114024000.0,
+        "ocf": 51816000.0,
+        "capex": -2618000.0,
+        "fcf": 49198000.0
       },
       {
         "year": 2025,
@@ -518,13 +518,13 @@
         "grossMargin": 41.81,
         "operatingMargin": 25.5,
         "netMargin": 20.39,
-        "ocf": 106241000.0,
-        "capex": -17225000.0,
-        "fcf": 89016000.0,
         "currentRatio": 198.09,
         "debtRatio": 35.66,
         "accountsReceivable": 209191000.0,
-        "inventory": 125147000.0
+        "inventory": 125147000.0,
+        "ocf": 106241000.0,
+        "capex": -17225000.0,
+        "fcf": 89016000.0
       },
       {
         "year": 2024,
@@ -539,13 +539,13 @@
         "grossMargin": 40.74,
         "operatingMargin": 23.78,
         "netMargin": 19.0,
-        "ocf": 26432000.0,
-        "capex": -1801000.0,
-        "fcf": 24631000.0,
         "currentRatio": 294.91,
         "debtRatio": 24.51,
         "accountsReceivable": 245507000.0,
-        "inventory": 117698000.0
+        "inventory": 117698000.0,
+        "ocf": 26432000.0,
+        "capex": -1801000.0,
+        "fcf": 24631000.0
       },
       {
         "year": 2024,
@@ -560,13 +560,13 @@
         "grossMargin": 37.8,
         "operatingMargin": 18.06,
         "netMargin": 15.16,
-        "ocf": 42565000.0,
-        "capex": -8402000.0,
-        "fcf": 34163000.0,
         "currentRatio": 204.6,
         "debtRatio": 31.77,
         "accountsReceivable": 146766000.0,
-        "inventory": 98940000.0
+        "inventory": 98940000.0,
+        "ocf": 42565000.0,
+        "capex": -8402000.0,
+        "fcf": 34163000.0
       },
       {
         "year": 2023,
@@ -826,6 +826,12 @@
     "monthlyRevenue": [
       {
         "year": 2026,
+        "month": 11,
+        "revenue": 106904000.0,
+        "yoy": 98.7
+      },
+      {
+        "year": 2026,
         "month": 10,
         "revenue": 76562000.0,
         "yoy": 64.8
@@ -971,7 +977,7 @@
     ],
     "dividends": null
   },
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "shareholderDataHistory": {
     "20261127": [
       {

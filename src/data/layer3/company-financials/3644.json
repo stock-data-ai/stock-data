@@ -10,7 +10,7 @@
     "netMargin": 32.19,
     "eps": 2.48
   },
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "historical": {
     "institutionalInvestors": {
       "2026-09-10": {
@@ -1341,9 +1341,9 @@
         "revenueYoY": null,
         "roe": 13.76,
         "roa": 9.43,
-        "debtRatio": 31.45,
         "ocf": 406837000.0,
-        "fcf": 214705000.0
+        "fcf": 214705000.0,
+        "debtRatio": 31.45
       },
       {
         "year": 2018,
@@ -1351,7 +1351,7 @@
         "grossProfit": 44844000.0,
         "operatingIncome": -32155000.0,
         "netIncome": -18890000.0,
-        "eps": null,
+        "eps": -0.36,
         "grossMargin": 15.68,
         "operatingMargin": -11.24,
         "netMargin": -6.6,
@@ -1364,7 +1364,7 @@
         "grossProfit": 71726000.0,
         "operatingIncome": -82320000.0,
         "netIncome": -104096000.0,
-        "eps": null,
+        "eps": -1.96,
         "grossMargin": 8.32,
         "operatingMargin": -9.54,
         "netMargin": -12.07,
@@ -1376,7 +1376,7 @@
         "grossProfit": 78596000.0,
         "operatingIncome": -88363000.0,
         "netIncome": -118298000.0,
-        "eps": null,
+        "eps": -2.23,
         "grossMargin": 18.92,
         "operatingMargin": -21.27,
         "netMargin": -28.48,
@@ -1508,7 +1508,7 @@
         "grossProfit": 44844000.0,
         "operatingIncome": -32155000.0,
         "netIncome": -18890000.0,
-        "eps": null,
+        "eps": -0.36,
         "preTaxIncome": -15732000.0,
         "incomeTax": 3158000.0,
         "grossMargin": 15.68,
@@ -1522,7 +1522,7 @@
         "grossProfit": 35440000.0,
         "operatingIncome": -51689000.0,
         "netIncome": -57695000.0,
-        "eps": null,
+        "eps": -1.08,
         "preTaxIncome": -48114000.0,
         "incomeTax": 9581000.0,
         "grossMargin": 5.27,
@@ -1536,7 +1536,7 @@
         "grossProfit": 36286000.0,
         "operatingIncome": -30631000.0,
         "netIncome": -46401000.0,
-        "eps": null,
+        "eps": -0.88,
         "preTaxIncome": -52946000.0,
         "incomeTax": -6545000.0,
         "grossMargin": 19.12,
@@ -1550,7 +1550,7 @@
         "grossProfit": 65059000.0,
         "operatingIncome": -27984000.0,
         "netIncome": -45702000.0,
-        "eps": null,
+        "eps": -0.86,
         "preTaxIncome": -47815000.0,
         "incomeTax": -2113000.0,
         "grossMargin": 24.22,
@@ -1564,7 +1564,7 @@
         "grossProfit": 13537000.0,
         "operatingIncome": -60379000.0,
         "netIncome": -72596000.0,
-        "eps": null,
+        "eps": -1.37,
         "preTaxIncome": -79885000.0,
         "incomeTax": -7289000.0,
         "grossMargin": 9.22,
@@ -1573,6 +1573,12 @@
       }
     ],
     "monthlyRevenue": [
+      {
+        "year": 2026,
+        "month": 11,
+        "revenue": 181596000.0,
+        "yoy": null
+      },
       {
         "year": 2026,
         "month": 10,

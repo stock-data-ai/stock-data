@@ -314,9 +314,9 @@
         "revenueYoY": 231.0,
         "roe": 31.28,
         "roa": 8.03,
-        "debtRatio": 74.32,
         "ocf": 90454000.0,
-        "fcf": -22549000.0
+        "fcf": -22549000.0,
+        "debtRatio": 74.32
       },
       {
         "year": 2024,
@@ -332,9 +332,9 @@
         "revenueYoY": null,
         "roe": 13.88,
         "roa": 3.13,
-        "debtRatio": 77.42,
         "ocf": -22628000.0,
-        "fcf": -148689000.0
+        "fcf": -148689000.0,
+        "debtRatio": 77.42
       }
     ],
     "quarterly": [
@@ -402,10 +402,17 @@
         "fcf": -148689000.0
       }
     ],
-    "monthlyRevenue": null,
+    "monthlyRevenue": [
+      {
+        "year": 2026,
+        "month": 11,
+        "revenue": 54463000.0,
+        "yoy": null
+      }
+    ],
     "dividends": null
   },
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "shareholderDataHistory": {
     "20261127": [
       {
@@ -866,5 +873,5 @@
   ],
   "companyCode": "7961",
   "companyName": "凱智綠能科技股份有限公司",
-  "dataQuality": "medium"
+  "dataQuality": "high"
 }
