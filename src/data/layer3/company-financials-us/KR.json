@@ -4,15 +4,15 @@
   "latest": {
     "year": 2027,
     "quarter": 3,
-    "revenue": 34621000000,
-    "yoy": 2.0,
+    "revenue": 34874000000,
+    "yoy": 2.8,
     "grossMargin": null,
-    "operatingMargin": 2.8,
-    "netMargin": 1.85,
-    "eps": 1.05,
-    "pe": 14.27,
-    "pb": 7.33,
-    "marketCap": 40524333056
+    "operatingMargin": 2.86,
+    "netMargin": 1.9,
+    "eps": 1.11,
+    "pe": 13.57,
+    "pb": 7.06,
+    "marketCap": 39014359040
   },
   "historical": {
     "annual": [
@@ -243,6 +243,28 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2027,
+        "quarter": 3,
+        "periodEnd": "2026-11-07",
+        "revenue": 34874000000,
+        "grossProfit": null,
+        "operatingIncome": 996000000,
+        "netIncome": 662000000,
+        "eps": 1.11,
+        "grossMargin": null,
+        "operatingMargin": 2.86,
+        "netMargin": 1.9,
+        "preTaxIncome": 869000000,
+        "incomeTax": 204000000,
+        "ocf": 978000000,
+        "capex": -1031000000,
+        "fcf": -53000000,
+        "cashAndEquivalents": 1310000000,
+        "currentRatio": 75.93,
+        "debtRatio": 88.94,
+        "revenueYoY": 2.8
+      },
       {
         "year": 2027,
         "quarter": 3,
@@ -868,7 +890,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-13",
   "dataSource": "sec-edgar+yahoo-finance",
   "financialCurrency": "USD",
   "periodBasis": "fiscal",
