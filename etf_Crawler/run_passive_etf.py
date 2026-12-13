@@ -74,6 +74,11 @@ SOURCES = [
 # 刻意不抓的被動式：官網擋程式（Akamai WAF），持股全是海外資產、不影響公司頁（2026-12-11 使用者決定）。
 EXCLUDED = {"009813", "009826", "00991B"}  # 貝萊德
 
+# CMoney 備援（2026-12-13 使用者決定，授權未確認）：國泰官網 cwapi 自 2026-12-11 起擋程式（403）。
+# 這些投信 PASSIVE_ETFS 官網抓不到才改抓 CMoney；PASSIVE_ETFS_PENDING（官網沒實測過）直接抓 CMoney。
+# 國泰解封、PENDING 實測併進 PASSIVE_ETFS 後，從這裡拿掉即回到純官網。
+CMONEY_FALLBACK_ISSUERS = {"國泰"}
+
 # 同一官網兩次請求間隔（秒）。中信、群益、國泰都曾因短時間請求過多暫時封鎖。
 REQUEST_GAP = 1.5
 # 同一投信連續失敗幾檔就放棄它這一輪剩下的：多半是被防火牆擋了（403），繼續打只會延長封鎖
@@ -101,22 +106,51 @@ def is_pending(code: str, owner: dict, last_td: str) -> bool:
     return (current_date(code) or "") < expected_date(code, owner, last_td)
 
 
-def load_sources(include_pending: bool = False) -> dict:
-    """{代號: (投信, 模組)}。同一代號被兩支爬蟲認領代表對照表寫錯，直接報錯。
+def load_sources(include_pending: bool = False) -> tuple:
+    """({代號: (投信, 模組)}, 只走 CMoney 的代號)。同一代號被兩支爬蟲認領代表對照表寫錯，直接報錯。
 
-    include_pending：連模組的 PASSIVE_ETFS_PENDING（程式寫好、還沒實測進排程的）也算，只給 --dry-run 用。
+    include_pending：連模組的 PASSIVE_ETFS_PENDING（程式寫好、還沒實測進排程的）也算官網抓，只給 --dry-run 用；
+    否則 CMONEY_FALLBACK_ISSUERS 的 PENDING 列入、但只走 CMoney。
     """
-    owner = {}
+    owner, cmoney_only = {}, set()
     for issuer, mod_name in SOURCES:
         mod = importlib.import_module(mod_name)
         codes = list(getattr(mod, "PASSIVE_ETFS", {}))
+        pending = list(getattr(mod, "PASSIVE_ETFS_PENDING", {}))
         if include_pending:
-            codes += list(getattr(mod, "PASSIVE_ETFS_PENDING", {}))
+            codes += pending
+        elif issuer in CMONEY_FALLBACK_ISSUERS:
+            codes += pending
+            cmoney_only |= set(pending)
         for code in codes:
             if code in owner:
                 raise SystemExit(f"[ERROR] {code} 同時列在 {owner[code][0]} 與 {issuer} 的 PASSIVE_ETFS")
             owner[code] = (issuer, mod)
-    return owner
+    return owner, cmoney_only
+
+
+def cmoney_fallback(codes: list, owner: dict, last_td: str, failed: dict) -> list:
+    """CMONEY_FALLBACK_ISSUERS 裡還沒到應有日期的改抓 CMoney 寫入；回傳成功的代號。"""
+    import fetch_etf_holdings_cmoney as cmoney
+    done = []
+    for c in codes:
+        if owner[c][0] not in CMONEY_FALLBACK_ISSUERS or not is_pending(c, owner, last_td):
+            continue
+        print(f"\n[CMoney 備援] {c}", flush=True)
+        by_date = cmoney.fetch_all_dates(c)
+        time.sleep(0.3)
+        if not by_date:
+            failed[c] = (failed.get(c, "") + "；CMoney 也沒有資料").lstrip("；")
+            continue
+        latest = max(by_date)
+        if not write_holdings_update(ETF_DIR / f"{c}.json", c, by_date[latest], latest, has_foreign_code=True):
+            failed[c] = "CMoney 寫入失敗"
+        elif latest < expected_date(c, owner, last_td):
+            failed[c] = f"官網失敗，CMoney 最新只到 {latest}"
+        else:
+            failed.pop(c, None)
+            done.append(c)
+    return done
 
 
 def write_output(key: str, value: str) -> None:
@@ -126,11 +160,13 @@ def write_output(key: str, value: str) -> None:
             f.write(f"{key}={value}\n")
 
 
-def summary(codes: list, last_td: str, owner: dict, unsupported: list, failed: dict) -> str:
+def summary(codes: list, last_td: str, owner: dict, unsupported: list, failed: dict, via_cmoney: list) -> str:
     still = [c for c in codes if is_pending(c, owner, last_td)]
     lines = [f"## 被動式 ETF 持股（應有日期 {prev_trading_day(last_td)}，海外型再前一個交易日）", "",
              f"**{len(codes) - len(still)}/{len(codes)} 檔已到應有日期**"
              + (f"；仍缺：{', '.join(still)}" if still else "")]
+    if via_cmoney:
+        lines.append(f"\nCMoney 備援補上（{len(via_cmoney)} 檔）：{', '.join(via_cmoney)}")
     if unsupported:
         lines.append(f"\n沒有爬蟲支援（index.json 有、PASSIVE_ETFS 沒列）：{', '.join(unsupported)}")
     if failed:
@@ -158,7 +194,7 @@ def main():
     include_pending = "--include-pending" in args
     if include_pending and not dry_dir:
         raise SystemExit("[ERROR] --include-pending 只能搭配 --dry-run（待實測的不可直接寫入）")
-    owner = load_sources(include_pending)
+    owner, cmoney_only = load_sources(include_pending)
     # 要抓哪些由各爬蟲的 PASSIVE_ETFS 決定；index.json 只用來列「有、但沒爬蟲支援」的
     # （本機排程的 clone 沒有 index.json——它不進 git，workflow 每次從 stock_map 下載）
     unsupported = [c for c in passive_index_codes() if c not in owner and c not in EXCLUDED]
@@ -179,6 +215,8 @@ def main():
         streak = {}                                            # 投信 → 連續失敗檔數
         for c in todo:
             issuer, mod = owner[c]
+            if c in cmoney_only:
+                continue
             if streak.get(issuer, 0) >= MAX_CONSECUTIVE_FAILS:
                 failed[c] = f"{issuer}連續 {MAX_CONSECUTIVE_FAILS} 檔失敗，這一輪不再打（可能被擋）"
                 continue
@@ -217,8 +255,9 @@ def main():
             print(f"  ✗ {c} {owner[c][0]}：{why}")
         return
 
+    via_cmoney = [] if status_only else cmoney_fallback(todo, owner, last_td, failed)
     still = [c for c in codes if is_pending(c, owner, last_td)]
-    text = summary(codes, last_td, owner, unsupported, failed)
+    text = summary(codes, last_td, owner, unsupported, failed, via_cmoney)
     print("\n" + text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:

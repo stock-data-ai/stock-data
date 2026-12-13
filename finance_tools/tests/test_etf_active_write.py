@@ -113,3 +113,24 @@ def test_passive_expected_date_allows_one_day_publish_lag():
     owner = {"00904": ("台新", taiwan), "00882": ("中信", overseas)}
     assert r.expected_date("00904", owner, "2026-12-11") == "2026-12-10"
     assert r.expected_date("00882", owner, "2026-12-11") == "2026-12-09"
+
+
+def test_cmoney_fallback_only_for_listed_issuer_and_pending(tmp_path, monkeypatch):
+    # 2026-12-13：國泰官網 403，改用 CMoney 補；其他投信不走 CMoney
+    import sys as _sys
+    import types
+    import run_passive_etf as r
+    fake = types.ModuleType("fetch_etf_holdings_cmoney")
+    fake.fetch_all_dates = lambda code: {"2026-12-11": [dict(STOCK)]}
+    monkeypatch.setitem(_sys.modules, "fetch_etf_holdings_cmoney", fake)
+    monkeypatch.setattr(r, "ETF_DIR", tmp_path)
+    monkeypatch.setattr(r, "current_date", lambda c: json.loads((tmp_path / f"{c}.json").read_text())["lastUpdated"])
+    monkeypatch.setattr(r.time, "sleep", lambda s: None)
+    mod = type("M", (), {})()
+    owner = {"00878": ("國泰", mod), "00904": ("台新", mod)}
+    for c in owner:
+        _etf(tmp_path, c, "2026-12-04", {"2026-12-04": [STOCK]})
+    failed = {"00878": "例外：403", "00904": "官網沒有回持股"}
+    assert r.cmoney_fallback(["00878", "00904"], owner, "2026-12-11", failed) == ["00878"]
+    assert failed == {"00904": "官網沒有回持股"}
+    assert json.loads((tmp_path / "00878.json").read_text())["lastUpdated"] == "2026-12-11"
