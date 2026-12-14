@@ -14,7 +14,9 @@
     "marketCap": 559975500.0,
     "pe": 15.72,
     "pb": 1.73,
-    "dividendYield": 4.92
+    "dividendYield": 4.92,
+    "marginBalance": 0,
+    "shortBalance": 0
   },
   "historical": {
     "annual": [
@@ -3577,6 +3579,16 @@
         "code": "6884",
         "foreign_ratio": 5.67,
         "foreign_shares": 1043
+      }
+    },
+    "marginTrading": {
+      "2026-12-14": {
+        "marginBuy": 0,
+        "marginSell": 0,
+        "marginBalance": 0,
+        "shortBuy": 0,
+        "shortSell": 0,
+        "shortBalance": 0
       }
     }
   },
