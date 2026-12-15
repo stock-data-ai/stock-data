@@ -14,7 +14,9 @@
     "dividendFrequency": "年",
     "pe": 865.0,
     "pb": 0.75,
-    "dividendYield": 4.78
+    "dividendYield": 4.78,
+    "marginBalance": 0,
+    "shortBalance": 0
   },
   "historical": {
     "annual": [
@@ -4999,6 +5001,16 @@
         "code": "6908",
         "foreign_ratio": 0.87,
         "foreign_shares": 327
+      }
+    },
+    "marginTrading": {
+      "2026-12-15": {
+        "marginBuy": 0,
+        "marginSell": 0,
+        "marginBalance": 0,
+        "shortBuy": 0,
+        "shortSell": 0,
+        "shortBalance": 0
       }
     }
   },
