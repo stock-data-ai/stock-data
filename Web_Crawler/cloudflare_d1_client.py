@@ -1,4 +1,5 @@
 import os
+import time
 import requests
 import json
 from pathlib import Path
@@ -17,6 +18,11 @@ for env_path in env_paths:
         break
 else:
     load_dotenv()  # Fallback to default behavior
+
+# Cloudflare API 偶爾對有效金鑰回 401（2026-12-16 MOPS 班：前一秒同金鑰剛成功）
+_RETRY_STATUS = {401, 429}
+_RETRY_DELAYS = (3, 10, 30)  # 秒；共 4 次嘗試
+
 
 class CloudflareD1Client:
     """
@@ -48,16 +54,22 @@ class CloudflareD1Client:
         if params:
             payload["params"] = params
 
-        try:
-            response = requests.post(self.base_url, headers=self.headers, json=payload)
-            response.raise_for_status()
-            return response.json()
-        except requests.exceptions.RequestException as e:
-            print(f"Error executing D1 query: {e}")
-            resp = getattr(e, "response", None)
-            if resp is not None:
-                print(f"Response body: {resp.text}")
-            raise
+        for attempt, delay in enumerate(_RETRY_DELAYS + (None,), start=1):
+            try:
+                response = requests.post(self.base_url, headers=self.headers, json=payload, timeout=60)
+                response.raise_for_status()
+                return response.json()
+            except requests.exceptions.RequestException as e:
+                print(f"Error executing D1 query: {e}")
+                resp = getattr(e, "response", None)
+                if resp is not None:
+                    print(f"Response body: {resp.text}")
+                # SQL 錯誤（400）重試也一樣，直接拋；Cloudflare 偶發的 401、限流、5xx、斷線才重試
+                retryable = resp is None or resp.status_code in _RETRY_STATUS or resp.status_code >= 500
+                if not retryable or delay is None:
+                    raise
+                print(f"D1 第 {attempt} 次失敗，{delay}s 後重試...")
+                time.sleep(delay)
 
     def batch_execute_query(self, sql: str, params_list: List[List[Any]]) -> List[Dict[str, Any]]:
         """
