@@ -14,10 +14,10 @@
     "pe": 9.16,
     "pb": 0.95,
     "dividendFrequency": "半年",
-    "marginBalance": 5946,
-    "shortBalance": 2,
+    "marginBalance": 6022,
+    "shortBalance": 0,
     "dividendYield": 17.14,
-    "sblBalance": 5893
+    "sblBalance": 5830
   },
   "historical": {
     "annual": [
@@ -12076,6 +12076,14 @@
         "shortBuy": 1,
         "shortSell": 0,
         "shortBalance": 2
+      },
+      "2026-12-18": {
+        "marginBuy": 103,
+        "marginSell": 17,
+        "marginBalance": 6022,
+        "shortBuy": 2,
+        "shortSell": 0,
+        "shortBalance": 0
       }
     },
     "securitiesLending": {
@@ -13371,6 +13379,13 @@
         "sblBalance": 5893,
         "sblShortSales": 0,
         "sblReturns": 11,
+        "sblAdjustments": 0,
+        "sblAvailable": 5
+      },
+      "2026-12-18": {
+        "sblBalance": 5830,
+        "sblShortSales": 5,
+        "sblReturns": 68,
         "sblAdjustments": 0,
         "sblAvailable": 5
       }
