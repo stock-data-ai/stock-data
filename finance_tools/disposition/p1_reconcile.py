@@ -90,6 +90,29 @@ CFG = {
 # 新制只對 as_of >= 施行日生效，舊資料仍走舊制，否則歷史準確度會被今天的規則污染。
 RULE_2026_08_10 = "20260810"
 
+# ── 2026-12-18 新制（金管會 2026-12-17 公告，證交所／櫃買同步，自 2026/12/18 施行）──────
+#   款1 只剩高標一條：6 日累積漲跌幅 上市 32→**35**、上櫃 30→**35**；
+#   與全體及同類平均的差幅 20→**30**；低標＋起迄價差（上市 25%＋50 元、上櫃 23%＋40 元）**刪除**。
+#   公告只講款1。款3/4/7 前置（pre＋20 差幅）與款2 豁免的門檻未見修正，先維持舊值，
+#   新制滿幾天後用 reconcile 對官方名單確認，有證據再動。
+#   與 RULE_2026_08_10 相同：只對資料日 >= 施行日生效，歷史對帳仍走舊制。
+RULE_2026_12_18 = "20261218"
+K1_2026_12_18 = {"std1": 35.0, "std2": None, "gap": None, "diff": 30.0}
+
+def k1_cfg(market, date):
+    """market 在資料日 date（YYYYMMDD）適用的款1 門檻：std1／std2／gap／pre／diff。
+    std2、gap 為 None 表示沒有低標＋價差那條路徑。"""
+    t = {**CFG[market]["k1"], "diff": DIFF}
+    if date >= RULE_2026_12_18:
+        t.update(K1_2026_12_18)
+    return t
+
+def _k1_base_ok(t, a, g):
+    """款1 漲跌幅本身是否達標（高標，或仍有低標時：低標＋起迄價差）；不含與大盤／同類的差幅。"""
+    if abs(a) > t["std1"]:
+        return True
+    return t["std2"] is not None and abs(a) > t["std2"] and g is not None and g >= t["gap"]
+
 # > [!CAUTION]
 # > **款11 ≠ 款1 的低標版。** 兩者都叫「6 個營業日收盤價起迄價差」，但是**兩條獨立的款**：
 # >   款11  獨立成款，官方名單裡單獨出現 396 次，收盤價中位數 1140 元（高價股專屬），
@@ -100,7 +123,7 @@ RULE_2026_08_10 = "20260810"
 # > 款11 本引擎不實作（只公布、不累積）。新制門檻留作紀錄：收盤價 >1000 元才適用，
 # > 價差 300 元起、>2000 元後每 1000 元級距 +150 元；舊制一律 100 元。
 
-DIFF = 20.0                    # 款1 6日雙差幅門檻
+DIFF = 20.0                    # 款1 6日雙差幅門檻（舊制）；款2 豁免與款3/4/7 前置沿用此值
 PRICE_FLOOR = 5.0             # 收盤<5元 除外（款1，連帶其前置款3/4/7）
 PE_LO = 0.0                  # 款1 類股比較豁免：PE<0；上限見 CFG[market]["pe_hi"]（市場不同）
 MIN_PEERS = 5                # 款1 類股比較豁免：同類<5檔
@@ -474,15 +497,15 @@ def _cum_break(series, c, n=6):
     seq = [e[1][c]["close"] for e in series if c in e[1] and e[1][c].get("close")]
     return _has_jump(seq[-(n + 1):])
 
-def self_k1_history(series, sector, cfg, lookback=30):
+def self_k1_history(series, sector, market, lookback=30):
     """自算的「近 lookback 日曾符合款1(25%版)」代號集合 —— 官方名單不可回溯的市場（上櫃）
     用它當款2 豁免的 proxy。純用手上的 series 逐日重算，不讀 predictions/，故與執行順序無關。
     比官方標籤粗（省略 PE 豁免、用同類≥5 判定），但豁免本身只是「曾被點名過」的粗篩。"""
     out = set()
     # 必須套**完整**款1 條件（高標 or 低標＋起迄價差）。只用 std2 當門檻的話，
     # 上櫃低標 23% 沒有價差把關會過度寬鬆 → 款2 被過度豁免（實測 TP 96→84）。
-    t1 = cfg["k1"]
     for t in range(len(series) - 1, max(len(series) - 1 - lookback, 6), -1):
+        t1 = k1_cfg(market, series[t][0])      # 每一天用當天施行的門檻
         today = series[t][1]
         rets, by_sec = {}, {}
         for c, row in today.items():
@@ -502,14 +525,12 @@ def self_k1_history(series, sector, cfg, lookback=30):
         peer = {s: statistics.mean(v) for s, v in by_sec.items()}
         pn = {s: len(v) for s, v in by_sec.items()}
         for c, a in rets.items():
-            if abs(a - mkt) < DIFF:
+            if abs(a - mkt) < t1["diff"]:
                 continue
-            if abs(a) <= t1["std1"]:
-                g = _gap(series[:t + 1], c, 5)
-                if not (abs(a) > t1["std2"] and g is not None and g >= t1["gap"]):
-                    continue
+            if not _k1_base_ok(t1, a, _gap(series[:t + 1], c, 5)):
+                continue
             s = sector.get(c, "?")
-            if pn.get(s, 0) >= MIN_PEERS and abs(a - peer[s]) < DIFF:
+            if pn.get(s, 0) >= MIN_PEERS and abs(a - peer[s]) < t1["diff"]:
                 continue
             out.add(c)
     return out
@@ -532,13 +553,13 @@ DAY_LIMIT = 10.0       # 台股單日漲跌幅上限 → 明天的 6 日累積�
 # |pct| 越小代表門檻價越高、其實越難觸發，會挑到錯的那條。
 _KIND_RANK = {"certain": 0, "hold": 1, "rise": 1, "fall": 2}
 
-def _trigger_route(base5, close, start, base_th, gap_th, mkt6, peer6, peer_ok_flag):
+def _trigger_route(base5, close, start, base_th, gap_th, mkt6, peer6, peer_ok_flag, diff=DIFF):
     """單一觸發路徑（高標版無價差要求；低標版另需起迄價差 ≥ gap_th）→ 明天的觸發價。"""
-    ups = [base_th, (mkt6 + DIFF) if mkt6 is not None else base_th]
-    dns = [-base_th, (mkt6 - DIFF) if mkt6 is not None else -base_th]
+    ups = [base_th, (mkt6 + diff) if mkt6 is not None else base_th]
+    dns = [-base_th, (mkt6 - diff) if mkt6 is not None else -base_th]
     if peer_ok_flag and peer6 is not None:
-        ups.append(peer6 + DIFF)
-        dns.append(peer6 - DIFF)
+        ups.append(peer6 + diff)
+        dns.append(peer6 - diff)
     up, dn = max(ups), min(dns)
     need_up, need_dn = up - base5, dn - base5
 
@@ -579,9 +600,10 @@ def _trigger(series, c, close, cfg_k1, mkt6, peer6, peer_ok_flag):
       否則              → 要漲/跌到某價位才觸發（rise/fall），差太遠則明天到不了（None）
 
     款1 有兩條路徑（高標版 32%/30%、低標版 25%/23%＋起迄價差），兩條都算再取**最易觸發**者。
+    2026-12-18 新制起只剩高標 35%、差幅 30%（見 RULE_2026_12_18），門檻由 k1_cfg() 依日期給。
     （2026-08-10 新制改的是款11 的高價股價差，不影響這裡，見 RULE_2026_08_10 下方 CAUTION。）
 
-    門檻用「基準 vs 大盤均值±20%」取較嚴者——即文件 §4.2 說的「有效門檻」，僅供顯示。
+    門檻用「基準 vs 大盤均值±差幅」取較嚴者——即文件 §4.2 說的「有效門檻」，僅供顯示。
     大盤均值盤中會動，故觸發價是**估計值**，不是保證。
     """
     seq = [e[1][c]["close"] for e in series if c in e[1] and e[1][c].get("close")]
@@ -594,10 +616,13 @@ def _trigger(series, c, close, cfg_k1, mkt6, peer6, peer_ok_flag):
         return None
     base5 = sum((seq[i] / seq[i - 1] - 1) * 100 for i in range(1, 6))
 
-    routes = [(cfg_k1["std1"], None), (cfg_k1["std2"], cfg_k1["gap"])]
+    routes = [(cfg_k1["std1"], None)]
+    if cfg_k1.get("std2") is not None:                 # 2026-12-18 新制起沒有低標＋價差路徑
+        routes.append((cfg_k1["std2"], cfg_k1["gap"]))
     # 明天那個 6 營業日窗的**起始日收盤** = seq[1]（明天入窗、最舊那天出窗）。
     # 不是 seq[0]——seq[0] 只參與累積漲跌幅的第一個日變動，價差窗比累積窗少一個點，見 _gap()。
-    cands = [r for r in (_trigger_route(base5, close, seq[1], bt, gt, mkt6, peer6, peer_ok_flag)
+    cands = [r for r in (_trigger_route(base5, close, seq[1], bt, gt, mkt6, peer6, peer_ok_flag,
+                                        cfg_k1.get("diff", DIFF))
                          for bt, gt in routes) if r]
     if not cands:
         return None
@@ -639,6 +664,10 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
                       official_hist, disposed):
     loader = mi_index if market == "TWSE" else tpex_daily
     cfg = CFG[market]
+    k1_today = k1_cfg(market, market_date)
+    # 觸發價估的是「下一個交易日」→ 用隔天的門檻。施行日本身是交易日，比隔一個日曆天就夠。
+    k1_next = k1_cfg(market, (datetime.datetime.strptime(market_date, "%Y%m%d")
+                              + datetime.timedelta(days=1)).strftime("%Y%m%d"))
     # 款2 豁免用：近30日曾被官方公告款1 的代號（official_hist = official_index()）
     k1_recent = official_k1_recent(official_hist, market_date) if official_hist else set()
     series, gaps = _series(loader, market_date, 90)
@@ -658,7 +687,7 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
     # 否則豁免形同失效、冷卻股舊帳會一路累積成假 danger（見文件 §0f）。
     cov, tot = official_coverage(market, market_date)
     if tot and cov < tot * 0.5:
-        k1_recent |= self_k1_history(series, sector, cfg)
+        k1_recent |= self_k1_history(series, sector, market)
     # 款1 本益比豁免與款6 都用「當日」PE/PB。FinMind TaiwanStockPER 上市上櫃都有
     # （2026-11-04 實測 1,980 筆，含群聯、信驊）。原本只給上市用，上櫃 PE 一律是空值
     # （BWIBBU_ALL 只有上市）→ 上櫃款1 的 PE≥65 豁免從沒作用、款6 回測 0/85。
@@ -728,7 +757,7 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
         s = m["sector"]
 
         # ── 明天的觸發價（反推，盤後即可定案）──
-        tg = _trigger(series, c, cl, cfg["k1"], A6[0],
+        tg = _trigger(series, c, cl, k1_next, A6[0],
                       A6[1].get(s), peer_ok(s, A6[2], c))
         if tg:
             triggers[c] = {"name": m["name"], "market": market, "close": cl, **tg}
@@ -740,13 +769,13 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
             papp = peer_ok(s, pn6, c)
             mdiff = abs(a - mkt6) if mkt6 is not None else None
             pdiff = abs(a - peer6[s]) if (papp and s in peer6) else None
-            m_ok = mdiff is not None and mdiff >= DIFF
-            p_ok = (pdiff is not None and pdiff >= DIFF) if papp else True
-            t = cfg["k1"]
+            t = k1_today
+            m_ok = mdiff is not None and mdiff >= t["diff"]
+            p_ok = (pdiff is not None and pdiff >= t["diff"]) if papp else True
             g = _gap(series, c, 5)          # 6 個營業日的頭尾價差，非 _ret_cum 的 7 點窗
-            lo_ok = abs(a) > t["std2"] and g is not None and g >= t["gap"]
-            base_ok = abs(a) > t["std1"] or lo_ok
+            base_ok = _k1_base_ok(t, a, g)
             if base_ok and m_ok and p_ok:
+                # 標籤沿用舊字串（前端與歷史快照都看這兩個值）；新制只會出現高標版
                 std = "32%版" if abs(a) > t["std1"] else "25%版"
                 add(c, {"clause": 1, "standard": std,
                         "metrics": {"return_6d": round(a, 2), "market_diff": round(mdiff, 2) if mdiff else None,
@@ -754,13 +783,16 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
                                     "peer_applicable": papp,
                                     # 實際起迄價差留檔：門檻是逆推校準值，日後重掃門檻不必再全期重跑 predict
                                     "gap": round(g, 2) if g is not None else None},
-                        "thresholds": {"return": t["std1"] if std == "32%版" else t["std2"], "diff": DIFF},
-                        "reason": f"6日累積{a:+.1f}%(>{t['std2' if std=='25%版' else 'std1']}%) 且 與大盤差{mdiff:.1f}%"
-                                  + (f"、與同類差{pdiff:.1f}%(均≥20%)" if papp and pdiff is not None else "、同類比較豁免")})
+                        "thresholds": {"return": t["std1"] if std == "32%版" else t["std2"], "diff": t["diff"]},
+                        "reason": f"6日累積{a:+.1f}%(>{t['std2' if std=='25%版' else 'std1']:g}%) 且 與大盤差{mdiff:.1f}%"
+                                  + (f"、與同類差{pdiff:.1f}%(均≥{t['diff']:g}%)" if papp and pdiff is not None else "、同類比較豁免")})
             # k1_25：符合款1「25%版」門檻（供款3/4/7 前置）。
             # 刻意不套價差／2026-08 新制的高價股限制——這是對帳校準出來的寬鬆前置，
             # 綁上款1 的完整條件會連動改變款3/4/7 的命中率，需另行校準才能動。
-            k1_25 = (abs(a) > t.get("pre", t["std2"])) and m_ok and p_ok
+            # 前置的差幅沿用舊制 20（新制公告只改款1，見 RULE_2026_12_18）。
+            m_pre = mdiff is not None and mdiff >= DIFF
+            p_pre = (pdiff is not None and pdiff >= DIFF) if papp else True
+            k1_25 = (abs(a) > t["pre"]) and m_pre and p_pre
 
         # ── 款2（30/60/90 中長期）── 需長期資料 + 方向 + 豁免
         for p in (30, 60, 90):
