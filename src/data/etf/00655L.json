@@ -7,45 +7,33 @@
   "managementFee": 1.16,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-03-18",
-  "fundSize": 16.78,
+  "fundSize": 16.9,
   "issuer": "國泰投信",
-  "beneficiaryCount": 2284,
+  "beneficiaryCount": 2254,
   "description": null,
   "topHoldings": [
     {
       "name": "SGX FTSE CHINA A50",
-      "weight": 197.54,
+      "weight": 195.82,
       "shares": 7919,
       "foreignCode": "202612SCN",
-      "previousWeight": 196.75,
-      "weightChange": 0.79,
-      "previousShares": 7949,
-      "sharesChange": -30
+      "previousWeight": 197.54,
+      "weightChange": -1.72,
+      "previousShares": 7919,
+      "sharesChange": 0
     },
     {
       "name": "CFA50",
-      "weight": 2.98,
+      "weight": 2.92,
       "shares": 2000000,
       "code": "00636",
-      "previousWeight": 2.96,
-      "weightChange": 0.02,
+      "previousWeight": 2.98,
+      "weightChange": -0.06,
       "previousShares": 2000000,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-04-30": [
-      {
-        "name": "中國信託華盈貨幣市場基金",
-        "weight": 3.87,
-        "shares": 9031629
-      },
-      {
-        "name": "國泰富時中國A50基金",
-        "weight": 2.08,
-        "shares": 2000000
-      }
-    ],
     "2026-05-29": [
       {
         "name": "國泰中國A50",
@@ -408,8 +396,23 @@
         "shares": 2000000,
         "code": "00636"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "SGX FTSE CHINA A50",
+        "weight": 195.82,
+        "shares": 7919,
+        "foreignCode": "202612SCN"
+      },
+      {
+        "name": "CFA50",
+        "weight": 2.92,
+        "shares": 2000000,
+        "code": "00636"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

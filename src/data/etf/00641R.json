@@ -7,43 +7,33 @@
   "managementFee": 1.17,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-09-10",
-  "fundSize": 2.94,
+  "fundSize": 2.99,
   "issuer": "富邦投信",
-  "beneficiaryCount": 1168,
+  "beneficiaryCount": 1190,
   "description": null,
   "topHoldings": [
     {
       "name": "東證指數期貨",
-      "weight": 92.14,
-      "shares": -35,
+      "weight": 95.44,
+      "shares": -36,
       "foreignCode": "202703JTIH7F",
-      "previousWeight": 92.45,
-      "weightChange": -0.31,
-      "previousShares": -33,
-      "sharesChange": -2
+      "previousWeight": 92.14,
+      "weightChange": 3.3,
+      "previousShares": -35,
+      "sharesChange": -1
     },
     {
       "name": "迷你東證指數期貨",
-      "weight": 7.37,
-      "shares": -28,
+      "weight": 6.89,
+      "shares": -26,
       "foreignCode": "202703JTMH7F",
-      "previousWeight": 7.28,
-      "weightChange": 0.09,
-      "previousShares": -26,
-      "sharesChange": -2
+      "previousWeight": 7.37,
+      "weightChange": -0.48,
+      "previousShares": -28,
+      "sharesChange": 2
     }
   ],
   "holdingsHistory": {
-    "2026-05-29": [
-      {
-        "name": "2026/06東證指數期貨",
-        "weight": 89.73
-      },
-      {
-        "name": "2026/06迷你東證指數期貨",
-        "weight": 9.25
-      }
-    ],
     "2026-06-05": [
       {
         "name": "2026/06東證指數期貨",
@@ -441,8 +431,23 @@
         "shares": -28,
         "foreignCode": "202703JTMH7F"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "東證指數期貨",
+        "weight": 95.44,
+        "shares": -36,
+        "foreignCode": "202703JTIH7F"
+      },
+      {
+        "name": "迷你東證指數期貨",
+        "weight": 6.89,
+        "shares": -26,
+        "foreignCode": "202703JTMH7F"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

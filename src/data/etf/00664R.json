@@ -7,20 +7,20 @@
   "managementFee": 0.79,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-07-14",
-  "fundSize": 13.75,
+  "fundSize": 13.04,
   "issuer": "國泰投信",
-  "beneficiaryCount": 7351,
+  "beneficiaryCount": 6819,
   "description": null,
   "topHoldings": [
     {
       "name": "台股期貨",
-      "weight": 99.09,
-      "shares": -186,
-      "foreignCode": "202612TX",
-      "previousWeight": 98.44,
-      "weightChange": 0.65,
-      "previousShares": -150,
-      "sharesChange": -36
+      "weight": 101.72,
+      "shares": -170,
+      "foreignCode": "202701TX",
+      "previousWeight": 0,
+      "weightChange": 101.72,
+      "previousShares": 0,
+      "sharesChange": -170
     }
   ],
   "holdingsHistory": {
@@ -224,8 +224,17 @@
         "shares": -186,
         "foreignCode": "202612TX"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "台股期貨",
+        "weight": 101.72,
+        "shares": -170,
+        "foreignCode": "202701TX"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

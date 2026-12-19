@@ -7,30 +7,23 @@
   "managementFee": 0.95,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-09-01",
-  "fundSize": 19.72,
+  "fundSize": 20.04,
   "issuer": "元大投信",
-  "beneficiaryCount": 5486,
+  "beneficiaryCount": 5482,
   "description": null,
   "topHoldings": [
     {
       "name": "日圓",
-      "weight": 201.21,
-      "shares": 1540,
+      "weight": 199.22,
+      "shares": 1537,
       "foreignCode": "202703JY",
-      "previousWeight": 0,
-      "weightChange": 201.21,
-      "previousShares": 0,
-      "sharesChange": 1540
+      "previousWeight": 201.21,
+      "weightChange": -1.99,
+      "previousShares": 1540,
+      "sharesChange": -3
     }
   ],
   "holdingsHistory": {
-    "2026-05-20": [
-      {
-        "name": "日圓 202606",
-        "weight": 199.73,
-        "shares": 2455
-      }
-    ],
     "2026-05-28": [
       {
         "name": "日圓 202606",
@@ -259,8 +252,17 @@
         "shares": 1540,
         "foreignCode": "202703JY"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "日圓",
+        "weight": 199.22,
+        "shares": 1537,
+        "foreignCode": "202703JY"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

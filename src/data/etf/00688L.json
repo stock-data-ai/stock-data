@@ -5,9 +5,9 @@
   "managementFee": 0.86,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-04-13",
-  "fundSize": 29.44,
+  "fundSize": 27.98,
   "issuer": "國泰投信",
-  "beneficiaryCount": 7816,
+  "beneficiaryCount": 7594,
   "description": "國泰20年美債正2 (00688L) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00688L.TW"
@@ -15,13 +15,13 @@
   "topHoldings": [
     {
       "name": "美國超長期政府債券",
-      "weight": 199.5,
-      "shares": 1614,
+      "weight": 201.0,
+      "shares": 1569,
       "foreignCode": "202703UB",
-      "previousWeight": 199.79,
-      "weightChange": -0.29,
-      "previousShares": 1603,
-      "sharesChange": 11
+      "previousWeight": 199.5,
+      "weightChange": 1.5,
+      "previousShares": 1614,
+      "sharesChange": -45
     }
   ],
   "holdingsHistory": {
@@ -225,8 +225,17 @@
         "shares": 1614,
         "foreignCode": "202703UB"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "美國超長期政府債券",
+        "weight": 201.0,
+        "shares": 1569,
+        "foreignCode": "202703UB"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

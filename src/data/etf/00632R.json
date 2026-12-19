@@ -6,31 +6,24 @@
   "managementFee": 1.04,
   "dividendFrequency": "不配息",
   "inceptionDate": "2014-10-31",
-  "fundSize": 266.32,
+  "fundSize": 235.16,
   "issuer": "元大投信",
-  "beneficiaryCount": 57036,
+  "beneficiaryCount": 50502,
   "description": "",
   "references": [],
   "topHoldings": [
     {
       "name": "臺股期貨",
-      "weight": 99.97,
-      "shares": -3575,
-      "foreignCode": "202612TX",
-      "previousWeight": 99.62,
-      "weightChange": 0.35,
-      "previousShares": -3200,
-      "sharesChange": -375
+      "weight": 100.53,
+      "shares": -3055,
+      "foreignCode": "202701TX",
+      "previousWeight": 0,
+      "weightChange": 100.53,
+      "previousShares": 0,
+      "sharesChange": -3055
     }
   ],
   "holdingsHistory": {
-    "2026-05-29": [
-      {
-        "name": "臺股期貨 202606",
-        "weight": 97.55,
-        "shares": -2635
-      }
-    ],
     "2026-06-05": [
       {
         "name": "臺股期貨 202606",
@@ -260,8 +253,17 @@
         "shares": -3575,
         "foreignCode": "202612TX"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "臺股期貨",
+        "weight": 100.53,
+        "shares": -3055,
+        "foreignCode": "202701TX"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

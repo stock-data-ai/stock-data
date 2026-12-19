@@ -5,9 +5,9 @@
   "managementFee": 1.04,
   "dividendFrequency": "不配息",
   "inceptionDate": "2014-10-31",
-  "fundSize": 2390.12,
+  "fundSize": 2764.12,
   "issuer": "元大投信",
-  "beneficiaryCount": 412623,
+  "beneficiaryCount": 434948,
   "description": "元大台灣50正2 (00631L) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00631L.TW"
@@ -15,89 +15,46 @@
   "topHoldings": [
     {
       "name": "臺股期貨",
-      "weight": 127.3,
-      "shares": 42850,
-      "foreignCode": "202612TX",
-      "previousWeight": 139.71,
-      "weightChange": -12.41,
-      "previousShares": 48700,
-      "sharesChange": -5850
+      "weight": 151.96,
+      "shares": 54400,
+      "foreignCode": "202701TX",
+      "previousWeight": 22.37,
+      "weightChange": 129.59,
+      "previousShares": 7500,
+      "sharesChange": 46900
     },
     {
       "name": "台積電",
-      "weight": 35.81,
+      "weight": 33.57,
       "shares": 43800000,
       "code": "2330",
-      "previousWeight": 34.02,
-      "weightChange": 1.79,
+      "previousWeight": 35.81,
+      "weightChange": -2.24,
       "previousShares": 43800000,
       "sharesChange": 0
     },
     {
-      "name": "臺股期貨",
-      "weight": 22.37,
-      "shares": 7500,
-      "foreignCode": "202701TX",
-      "previousWeight": 12.96,
-      "weightChange": 9.41,
-      "previousShares": 4500,
-      "sharesChange": 3000
-    },
-    {
       "name": "台積電期貨",
-      "weight": 6.53,
-      "shares": 4000,
-      "foreignCode": "202612CDF",
-      "previousWeight": 7.79,
-      "weightChange": -1.26,
-      "previousShares": 5000,
-      "sharesChange": -1000
-    },
-    {
-      "name": "台灣50ETF股票期貨",
-      "weight": 5.59,
-      "shares": 16000,
-      "foreignCode": "202612NYF",
-      "previousWeight": 6.05,
-      "weightChange": -0.46,
-      "previousShares": 18000,
-      "sharesChange": -2000
-    },
-    {
-      "name": "台積電期貨",
-      "weight": 1.64,
-      "shares": 1000,
+      "weight": 7.7,
+      "shares": 5000,
       "foreignCode": "202701CDF",
-      "previousWeight": 0,
-      "weightChange": 1.64,
-      "previousShares": 0,
-      "sharesChange": 1000
+      "previousWeight": 1.64,
+      "weightChange": 6.06,
+      "previousShares": 1000,
+      "sharesChange": 4000
     },
     {
       "name": "台灣50ETF股票期貨",
-      "weight": 0.7,
-      "shares": 2000,
+      "weight": 6.21,
+      "shares": 19000,
       "foreignCode": "202701NYF",
-      "previousWeight": 0,
-      "weightChange": 0.7,
-      "previousShares": 0,
-      "sharesChange": 2000
+      "previousWeight": 0.7,
+      "weightChange": 5.51,
+      "previousShares": 2000,
+      "sharesChange": 17000
     }
   ],
   "holdingsHistory": {
-    "2026-05-29": [
-      {
-        "name": "臺股期貨 202606",
-        "weight": 161.99,
-        "shares": 30230
-      },
-      {
-        "name": "台積電",
-        "weight": 38.42,
-        "shares": 27595000,
-        "code": "2330"
-      }
-    ],
     "2026-06-05": [
       {
         "name": "臺股期貨 202606",
@@ -734,8 +691,35 @@
         "shares": 2000,
         "foreignCode": "202701NYF"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "臺股期貨",
+        "weight": 151.96,
+        "shares": 54400,
+        "foreignCode": "202701TX"
+      },
+      {
+        "name": "台積電",
+        "weight": 33.57,
+        "shares": 43800000,
+        "code": "2330"
+      },
+      {
+        "name": "台積電期貨",
+        "weight": 7.7,
+        "shares": 5000,
+        "foreignCode": "202701CDF"
+      },
+      {
+        "name": "台灣50ETF股票期貨",
+        "weight": 6.21,
+        "shares": 19000,
+        "foreignCode": "202701NYF"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

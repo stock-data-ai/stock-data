@@ -6,31 +6,24 @@
   "managementFee": 1.15,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-04-15",
-  "fundSize": 135.92,
+  "fundSize": 127.66,
   "issuer": "元大投信",
-  "beneficiaryCount": 57267,
+  "beneficiaryCount": 56879,
   "description": "",
   "references": [],
   "topHoldings": [
     {
       "name": "CMX黃金100盎司期貨",
-      "weight": 100.03,
-      "shares": 1120,
+      "weight": 100.24,
+      "shares": 1045,
       "foreignCode": "202702GC",
-      "previousWeight": 100.26,
-      "weightChange": -0.23,
-      "previousShares": 1130,
-      "sharesChange": -10
+      "previousWeight": 100.03,
+      "weightChange": 0.21,
+      "previousShares": 1120,
+      "sharesChange": -75
     }
   ],
   "holdingsHistory": {
-    "2026-05-20": [
-      {
-        "name": "CMX黃金100盎司期貨 202608",
-        "weight": 99.88,
-        "shares": 959
-      }
-    ],
     "2026-05-28": [
       {
         "name": "CMX黃金100盎司期貨 202608",
@@ -265,8 +258,17 @@
         "shares": 1120,
         "foreignCode": "202702GC"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "CMX黃金100盎司期貨",
+        "weight": 100.24,
+        "shares": 1045,
+        "foreignCode": "202702GC"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

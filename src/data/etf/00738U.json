@@ -6,31 +6,24 @@
   "managementFee": 1.15,
   "dividendFrequency": "不配息",
   "inceptionDate": "2018-06-01",
-  "fundSize": 85.15,
+  "fundSize": 85.07,
   "issuer": "元大投信",
-  "beneficiaryCount": 31596,
+  "beneficiaryCount": 31491,
   "description": "",
   "references": [],
   "topHoldings": [
     {
       "name": "白銀期貨",
-      "weight": 100.41,
-      "shares": 1208,
+      "weight": 100.32,
+      "shares": 1200,
       "foreignCode": "202703SI",
-      "previousWeight": 100.37,
-      "weightChange": 0.04,
+      "previousWeight": 100.41,
+      "weightChange": -0.09,
       "previousShares": 1208,
-      "sharesChange": 0
+      "sharesChange": -8
     }
   ],
   "holdingsHistory": {
-    "2026-05-20": [
-      {
-        "name": "白銀期貨 202607",
-        "weight": 99.84,
-        "shares": 1275
-      }
-    ],
     "2026-05-28": [
       {
         "name": "白銀期貨 202607",
@@ -259,8 +252,17 @@
         "shares": 1208,
         "foreignCode": "202703SI"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "白銀期貨",
+        "weight": 100.32,
+        "shares": 1200,
+        "foreignCode": "202703SI"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

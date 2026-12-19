@@ -7,30 +7,23 @@
   "managementFee": 1.19,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-12-14",
-  "fundSize": 5.74,
+  "fundSize": 6.57,
   "issuer": "元大投信",
-  "beneficiaryCount": 1511,
+  "beneficiaryCount": 1525,
   "description": null,
   "topHoldings": [
     {
       "name": "小S&P500指數期貨",
-      "weight": 206.06,
-      "shares": 102,
-      "foreignCode": "202612ES",
-      "previousWeight": 199.41,
-      "weightChange": 6.65,
-      "previousShares": 104,
-      "sharesChange": -2
+      "weight": 196.26,
+      "shares": 108,
+      "foreignCode": "202703ES",
+      "previousWeight": 0,
+      "weightChange": 196.26,
+      "previousShares": 0,
+      "sharesChange": 108
     }
   ],
   "holdingsHistory": {
-    "2026-05-20": [
-      {
-        "name": "小S&P500指數期貨 202606",
-        "weight": 199.12,
-        "shares": 144
-      }
-    ],
     "2026-05-28": [
       {
         "name": "小S&P500指數期貨 202606",
@@ -259,8 +252,17 @@
         "shares": 102,
         "foreignCode": "202612ES"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "小S&P500指數期貨",
+        "weight": 196.26,
+        "shares": 108,
+        "foreignCode": "202703ES"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

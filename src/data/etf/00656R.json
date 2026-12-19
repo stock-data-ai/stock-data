@@ -7,20 +7,20 @@
   "managementFee": 1.13,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-03-18",
-  "fundSize": 1.36,
+  "fundSize": 1.35,
   "issuer": "國泰投信",
-  "beneficiaryCount": 277,
+  "beneficiaryCount": 270,
   "description": null,
   "topHoldings": [
     {
       "name": "SGX FTSE CHINA A50",
-      "weight": 100.15,
-      "shares": -326,
+      "weight": 100.49,
+      "shares": -321,
       "foreignCode": "202612SCN",
-      "previousWeight": 100.3,
-      "weightChange": -0.15,
-      "previousShares": -323,
-      "sharesChange": -3
+      "previousWeight": 100.15,
+      "weightChange": 0.34,
+      "previousShares": -326,
+      "sharesChange": 5
     }
   ],
   "holdingsHistory": {
@@ -224,8 +224,17 @@
         "shares": -326,
         "foreignCode": "202612SCN"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "SGX FTSE CHINA A50",
+        "weight": 100.49,
+        "shares": -321,
+        "foreignCode": "202612SCN"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

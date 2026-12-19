@@ -7,30 +7,23 @@
   "managementFee": 0.95,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-03-14",
-  "fundSize": 2.67,
+  "fundSize": 2.68,
   "issuer": "元大投信",
-  "beneficiaryCount": 271,
+  "beneficiaryCount": 266,
   "description": null,
   "topHoldings": [
     {
       "name": "美元指數期貨",
-      "weight": 197.83,
-      "shares": 152,
+      "weight": 201.35,
+      "shares": 155,
       "foreignCode": "202703DX",
-      "previousWeight": 0,
-      "weightChange": 197.83,
-      "previousShares": 0,
-      "sharesChange": 152
+      "previousWeight": 197.83,
+      "weightChange": 3.52,
+      "previousShares": 152,
+      "sharesChange": 3
     }
   ],
   "holdingsHistory": {
-    "2026-05-20": [
-      {
-        "name": "美元指數期貨 202606",
-        "weight": 201.06,
-        "shares": 156
-      }
-    ],
     "2026-05-28": [
       {
         "name": "美元指數期貨 202606",
@@ -259,8 +252,17 @@
         "shares": 152,
         "foreignCode": "202703DX"
       }
+    ],
+    "2026-12-17": [
+      {
+        "name": "美元指數期貨",
+        "weight": 201.35,
+        "shares": 155,
+        "foreignCode": "202703DX"
+      }
     ]
   },
-  "lastUpdated": "2026-12-10",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-17",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }

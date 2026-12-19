@@ -7,45 +7,33 @@
   "managementFee": 0.4,
   "dividendFrequency": "不配息",
   "inceptionDate": "2009-08-17",
-  "fundSize": 19.96,
+  "fundSize": 19.85,
   "issuer": "元大投信",
-  "beneficiaryCount": 5888,
+  "beneficiaryCount": 5860,
   "description": null,
   "topHoldings": [
     {
       "name": "BOCI-PRUDENTIAL-W.I.S.E -HKD",
-      "weight": 95.37,
+      "weight": 95.33,
       "shares": 10946800,
       "foreignCode": "2827 HK",
-      "previousWeight": 95.41,
+      "previousWeight": 95.37,
       "weightChange": -0.04,
       "previousShares": 10946800,
       "sharesChange": 0
     },
     {
       "name": "富時中國A50指數期貨",
-      "weight": 4.17,
+      "weight": 4.22,
       "shares": 200,
       "foreignCode": "202612CN",
-      "previousWeight": 4.13,
-      "weightChange": 0.04,
+      "previousWeight": 4.17,
+      "weightChange": 0.05,
       "previousShares": 200,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-05-29": [
-      {
-        "name": "標智滬深３００",
-        "weight": 94.97,
-        "shares": 12375800
-      },
-      {
-        "name": "CNO Financial Group 5.125% SUB D",
-        "weight": 4.78,
-        "shares": 250
-      }
-    ],
     "2026-06-05": [
       {
         "name": "標智滬深３００",
@@ -422,8 +410,23 @@
         "shares": 200,
         "foreignCode": "202612CN"
       }
+    ],
+    "2026-12-18": [
+      {
+        "name": "BOCI-PRUDENTIAL-W.I.S.E -HKD",
+        "weight": 95.33,
+        "shares": 10946800,
+        "foreignCode": "2827 HK"
+      },
+      {
+        "name": "富時中國A50指數期貨",
+        "weight": 4.22,
+        "shares": 200,
+        "foreignCode": "202612CN"
+      }
     ]
   },
-  "lastUpdated": "2026-12-11",
-  "trailingYield": 0.0
+  "lastUpdated": "2026-12-18",
+  "trailingYield": 0.0,
+  "fundSizeDate": "2026-12-18"
 }
