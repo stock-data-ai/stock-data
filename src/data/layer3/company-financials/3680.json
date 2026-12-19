@@ -20291,7 +20291,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20300,8 +20300,8 @@
         "person": "邱銘乾",
         "elected": 6708527,
         "shares": 6208527,
-        "pledged": 3800000,
-        "pledgePct": 61.21
+        "pledged": 4300000,
+        "pledgePct": 69.26
       },
       {
         "roles": [
@@ -20380,7 +20380,7 @@
         ],
         "person": "李烈圩",
         "elected": 0,
-        "shares": 2000,
+        "shares": 3000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20391,6 +20391,16 @@
         "person": "王駿霖",
         "elected": 0,
         "shares": 2000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "林秀親",
+        "elected": 0,
+        "shares": 1000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20448,16 +20458,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "林秀親",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "鍾一正",
         "elected": 0,
         "shares": 0,
@@ -20467,15 +20467,15 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 10579128,
-      "pledged": 5800000,
-      "pledgePct": 54.82
+      "shares": 10581128,
+      "pledged": 6300000,
+      "pledgePct": 59.54
     },
     "boardTotals": {
       "people": 9,
       "shares": 10420245,
-      "pledged": 5800000,
-      "pledgePct": 55.66
+      "pledged": 6300000,
+      "pledgePct": 60.46
     }
   },
   "insiderHoldingsHistory": {
@@ -20534,6 +20534,20 @@
         "pledged": 5800000,
         "pledgePct": 55.66
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 10581128,
+        "pledged": 6300000,
+        "pledgePct": 59.54
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 10420245,
+        "pledged": 6300000,
+        "pledgePct": 60.46
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20566,6 +20580,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李烈圩",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 2000,
+          "to": 3000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林秀親",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": 1000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "邱銘乾",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 6208527,
+          "to": 6208527,
+          "pledgedFrom": 3800000,
+          "pledgedTo": 4300000
+        }
+      ]
     }
   }
 }

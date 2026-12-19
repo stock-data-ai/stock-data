@@ -20213,7 +20213,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20262,7 +20262,7 @@
         ],
         "person": "陳淑敏",
         "elected": 0,
-        "shares": 310585,
+        "shares": 285585,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20272,7 +20272,7 @@
         ],
         "person": "陳右政",
         "elected": 0,
-        "shares": 272767,
+        "shares": 267767,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20283,17 +20283,7 @@
         ],
         "person": "郭俊良",
         "elected": 0,
-        "shares": 153564,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "陳俊明",
-        "elected": 0,
-        "shares": 46000,
+        "shares": 145564,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20304,6 +20294,16 @@
         "person": "邱美純",
         "elected": 0,
         "shares": 44600,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "陳俊明",
+        "elected": 0,
+        "shares": 41000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20411,9 +20411,9 @@
     ],
     "totals": {
       "people": 19,
-      "shares": 6877313,
+      "shares": 6834313,
       "pledged": 1400000,
-      "pledgePct": 20.36
+      "pledgePct": 20.48
     },
     "boardTotals": {
       "people": 8,
@@ -20478,6 +20478,20 @@
         "pledged": 1400000,
         "pledgePct": 23.33
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 6834313,
+        "pledged": 1400000,
+        "pledgePct": 20.48
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 6000997,
+        "pledged": 1400000,
+        "pledgePct": 23.33
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20499,6 +20513,52 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳淑敏",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 310585,
+          "to": 285585,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "郭俊良",
+          "roles": [
+            "董事之法人代表人",
+            "副總經理本人"
+          ],
+          "from": 153564,
+          "to": 145564,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳右政",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 272767,
+          "to": 267767,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳俊明",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 46000,
+          "to": 41000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

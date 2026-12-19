@@ -18495,7 +18495,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18514,9 +18514,9 @@
         ],
         "person": "兆豐國際商業銀行受託保管安宜國際股份有限公司投資專戶",
         "elected": 12597000,
-        "shares": 18377000,
+        "shares": 19092000,
         "pledged": 8297000,
-        "pledgePct": 45.15
+        "pledgePct": 43.46
       },
       {
         "roles": [
@@ -18585,6 +18585,16 @@
         "person": "新光資產管理股份有限公司",
         "elected": 413236,
         "shares": 413236,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "葉光威",
+        "elected": 0,
+        "shares": 156000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18692,16 +18702,16 @@
       }
     ],
     "totals": {
-      "people": 19,
-      "shares": 75378702,
+      "people": 20,
+      "shares": 76249702,
       "pledged": 8297000,
-      "pledgePct": 11.01
+      "pledgePct": 10.88
     },
     "boardTotals": {
       "people": 9,
-      "shares": 31114363,
+      "shares": 31829363,
       "pledged": 8297000,
-      "pledgePct": 26.67
+      "pledgePct": 26.07
     }
   },
   "insiderHoldingsHistory": {
@@ -18760,6 +18770,20 @@
         "pledged": 8297000,
         "pledgePct": 26.67
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 20,
+        "shares": 76249702,
+        "pledged": 8297000,
+        "pledgePct": 10.88
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 31829363,
+        "pledged": 8297000,
+        "pledgePct": 26.07
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18782,6 +18806,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "兆豐國際商業銀行受託保管安宜國際股份有限公司投資專戶",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 18377000,
+          "to": 19092000,
+          "pledgedFrom": 8297000,
+          "pledgedTo": 8297000
+        },
+        {
+          "person": "葉光威",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 156000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

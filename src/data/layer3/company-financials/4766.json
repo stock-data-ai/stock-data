@@ -18390,7 +18390,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18496,6 +18496,18 @@
       },
       {
         "roles": [
+          "協理本人",
+          "財務部門主管本人",
+          "會計部門主管本人"
+        ],
+        "person": "孫宇平",
+        "elected": 0,
+        "shares": 3000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事之法人代表人",
           "總經理本人"
         ],
@@ -18547,6 +18559,16 @@
       },
       {
         "roles": [
+          "獨立董事本人"
+        ],
+        "person": "曾院介",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "副總經理本人"
         ],
         "person": "劉國欽",
@@ -18564,28 +18586,16 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人",
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "孫宇平",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 18,
-      "shares": 16320931,
+      "people": 19,
+      "shares": 16323931,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 6,
+      "people": 7,
       "shares": 15939316,
       "pledged": 0,
       "pledgePct": 0.0
@@ -18647,6 +18657,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 16323931,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 15939316,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18669,6 +18693,33 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "孫宇平",
+          "roles": [
+            "協理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": 3000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "曾院介",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

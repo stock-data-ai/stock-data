@@ -19819,7 +19819,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19881,17 +19881,6 @@
         "person": "上恩投資股份有限公司",
         "elected": 496000,
         "shares": 496000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "王永志",
-        "elected": 0,
-        "shares": 42392,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20028,7 +20017,9 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "副總經理本人",
+          "財務部門主管本人",
+          "會計部門主管本人"
         ],
         "person": "陳建都",
         "elected": 0,
@@ -20038,8 +20029,8 @@
       }
     ],
     "totals": {
-      "people": 21,
-      "shares": 90043931,
+      "people": 20,
+      "shares": 90001539,
       "pledged": 14160000,
       "pledgePct": 15.73
     },
@@ -20106,6 +20097,20 @@
         "pledged": 14160000,
         "pledgePct": 15.73
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 20,
+        "shares": 90001539,
+        "pledged": 14160000,
+        "pledgePct": 15.73
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 89998913,
+        "pledged": 14160000,
+        "pledgePct": 15.73
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20116,6 +20121,22 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "王永志",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 42392,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

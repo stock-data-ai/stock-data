@@ -18425,7 +18425,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18467,16 +18467,6 @@
         "person": "林祐宇",
         "elected": 0,
         "shares": 3400084,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "林和村",
-        "elected": 0,
-        "shares": 2789869,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18581,13 +18571,23 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "李坤儒",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
       "people": 15,
-      "shares": 58746249,
+      "shares": 55956380,
       "pledged": 17827000,
-      "pledgePct": 30.35
+      "pledgePct": 31.86
     },
     "boardTotals": {
       "people": 6,
@@ -18652,6 +18652,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 55956380,
+        "pledged": 17827000,
+        "pledgePct": 31.86
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 30066259,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18671,6 +18685,31 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林和村",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 2789869,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "李坤儒",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

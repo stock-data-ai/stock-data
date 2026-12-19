@@ -11226,7 +11226,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -11276,6 +11276,16 @@
         "person": "賴彥達",
         "elected": 0,
         "shares": 1099000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "吳泰昇",
+        "elected": 0,
+        "shares": 815371,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -11404,8 +11414,8 @@
       }
     ],
     "totals": {
-      "people": 17,
-      "shares": 233309111,
+      "people": 18,
+      "shares": 234124482,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -11472,6 +11482,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 234124482,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 229023893,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -11482,6 +11506,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "吳泰昇",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 815371,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

@@ -20141,7 +20141,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20150,8 +20150,8 @@
         "person": "陳靖仁",
         "elected": 96556,
         "shares": 428399,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 380000,
+        "pledgePct": 88.7
       },
       {
         "roles": [
@@ -20180,9 +20180,9 @@
           "財務部門主管本人",
           "會計部門主管本人"
         ],
-        "person": "林沛珊",
+        "person": "林如溱",
         "elected": 0,
-        "shares": 581,
+        "shares": 4000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20250,15 +20250,15 @@
     ],
     "totals": {
       "people": 10,
-      "shares": 914980,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "shares": 918399,
+      "pledged": 380000,
+      "pledgePct": 41.38
     },
     "boardTotals": {
       "people": 7,
       "shares": 914399,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 380000,
+      "pledgePct": 41.56
     }
   },
   "insiderHoldingsHistory": {
@@ -20317,6 +20317,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 10,
+        "shares": 918399,
+        "pledged": 380000,
+        "pledgePct": 41.38
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 914399,
+        "pledged": 380000,
+        "pledgePct": 41.56
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20360,6 +20374,43 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林如溱",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 4000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林沛珊",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 581,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "陳靖仁",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 428399,
+          "to": 428399,
+          "pledgedFrom": 0,
+          "pledgedTo": 380000
+        }
+      ]
     }
   }
 }

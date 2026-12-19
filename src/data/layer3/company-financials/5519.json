@@ -18488,7 +18488,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18497,8 +18497,8 @@
         "person": "大進投資股份有限公司",
         "elected": 0,
         "shares": 43865752,
-        "pledged": 3000000,
-        "pledgePct": 6.84
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -18507,6 +18507,16 @@
         "person": "大虹投資股份有限公司",
         "elected": 20700000,
         "shares": 21735000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "鳳凰投資股份有限公司",
+        "elected": 1374000,
+        "shares": 2661950,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18523,21 +18533,11 @@
       },
       {
         "roles": [
-          "董事本人"
-        ],
-        "person": "鳳凰投資股份有限公司",
-        "elected": 1374000,
-        "shares": 2161950,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "董事之法人代表人"
         ],
         "person": "郭漢龍",
         "elected": 0,
-        "shares": 945949,
+        "shares": 812949,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18548,7 +18548,7 @@
         ],
         "person": "陳又齊",
         "elected": 626495,
-        "shares": 627628,
+        "shares": 637628,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18677,13 +18677,13 @@
     ],
     "totals": {
       "people": 18,
-      "shares": 71938414,
-      "pledged": 3000000,
-      "pledgePct": 4.17
+      "shares": 72315414,
+      "pledged": 0,
+      "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 26933940,
+      "shares": 27443940,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -18744,6 +18744,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 72315414,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 27443940,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18773,6 +18787,52 @@
           "from": 1050949,
           "to": 945949,
           "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "鳳凰投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 2161950,
+          "to": 2661950,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "郭漢龍",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 945949,
+          "to": 812949,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳又齊",
+          "roles": [
+            "副董事長本人",
+            "副總經理本人"
+          ],
+          "from": 627628,
+          "to": 637628,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "大進投資股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 43865752,
+          "to": 43865752,
+          "pledgedFrom": 3000000,
           "pledgedTo": 0
         }
       ]

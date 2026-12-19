@@ -17601,7 +17601,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17611,7 +17611,7 @@
         ],
         "person": "林慈環",
         "elected": 6305327,
-        "shares": 6305327,
+        "shares": 6185327,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17642,7 +17642,7 @@
         ],
         "person": "沈一慧",
         "elected": 0,
-        "shares": 124000,
+        "shares": 154000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17658,11 +17658,11 @@
       },
       {
         "roles": [
-          "董事本人"
+          "協理本人"
         ],
-        "person": "林繼成",
-        "elected": 27810,
-        "shares": 27810,
+        "person": "吳信威",
+        "elected": 0,
+        "shares": 60000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17672,7 +17672,17 @@
         ],
         "person": "陳信言",
         "elected": 0,
-        "shares": 17520,
+        "shares": 47520,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "林繼成",
+        "elected": 27810,
+        "shares": 27810,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17768,16 +17778,6 @@
       },
       {
         "roles": [
-          "協理本人"
-        ],
-        "person": "吳信威",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "財務部門主管本人",
           "會計部門主管本人"
         ],
@@ -17796,7 +17796,7 @@
     },
     "boardTotals": {
       "people": 9,
-      "shares": 11280038,
+      "shares": 11160038,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -17857,6 +17857,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 11422558,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 11160038,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -17875,6 +17889,53 @@
           "from": null,
           "to": 0,
           "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林慈環",
+          "roles": [
+            "董事本人",
+            "副總經理本人",
+            "大股東本人"
+          ],
+          "from": 6305327,
+          "to": 6185327,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "吳信威",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": 60000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "沈一慧",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 124000,
+          "to": 154000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳信言",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 17520,
+          "to": 47520,
+          "pledgedFrom": 0,
           "pledgedTo": 0
         }
       ]

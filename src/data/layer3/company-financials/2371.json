@@ -19604,7 +19604,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19623,8 +19623,8 @@
         "person": "欣同投資顧問有限公司",
         "elected": 29021550,
         "shares": 29021550,
-        "pledged": 12632150,
-        "pledgePct": 43.53
+        "pledged": 27832150,
+        "pledgePct": 95.9
       },
       {
         "roles": [
@@ -19761,6 +19761,16 @@
         "roles": [
           "副總經理本人"
         ],
+        "person": "李坤龍",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
         "person": "余信達",
         "elected": 0,
         "shares": 0,
@@ -19789,16 +19799,16 @@
       }
     ],
     "totals": {
-      "people": 18,
+      "people": 19,
       "shares": 115500948,
-      "pledged": 12632150,
-      "pledgePct": 10.94
+      "pledged": 27832150,
+      "pledgePct": 24.1
     },
     "boardTotals": {
       "people": 6,
       "shares": 113563948,
-      "pledged": 12632150,
-      "pledgePct": 11.12
+      "pledged": 27832150,
+      "pledgePct": 24.51
     }
   },
   "insiderHoldingsHistory": {
@@ -19857,6 +19867,20 @@
         "pledged": 12632150,
         "pledgePct": 11.12
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 115500948,
+        "pledged": 27832150,
+        "pledgePct": 24.1
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 113563948,
+        "pledged": 27832150,
+        "pledgePct": 24.51
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19867,6 +19891,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "欣同投資顧問有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 29021550,
+          "to": 29021550,
+          "pledgedFrom": 12632150,
+          "pledgedTo": 27832150
+        },
+        {
+          "person": "李坤龍",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

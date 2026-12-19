@@ -18167,13 +18167,13 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
           "大股東本人"
         ],
-        "person": "德商德意志銀行台北分行受託保管亞洲價值基金投資專戶",
+        "person": "德商德意志銀行台北分行受託保",
         "elected": 0,
         "shares": 6500000,
         "pledged": 0,
@@ -18411,6 +18411,20 @@
         "pledged": 3000000,
         "pledgePct": 25.03
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 19202706,
+        "pledged": 3000000,
+        "pledgePct": 15.62
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 11984349,
+        "pledged": 3000000,
+        "pledgePct": 25.03
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18421,6 +18435,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "德商德意志銀行台北分行受託保",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 6500000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "德商德意志銀行台北分行受託保管亞洲價值基金投資專戶",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 6500000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

@@ -1953,7 +1953,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1964,8 +1964,8 @@
         "person": "神盾股份有限公司",
         "elected": 17951977,
         "shares": 17951977,
-        "pledged": 2800000,
-        "pledgePct": 15.6
+        "pledged": 3800000,
+        "pledgePct": 21.17
       },
       {
         "roles": [
@@ -1981,19 +1981,9 @@
         "roles": [
           "副總經理本人"
         ],
-        "person": "徐達勇",
-        "elected": 0,
-        "shares": 50000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
         "person": "呂欣韻",
         "elected": 0,
-        "shares": 15972,
+        "shares": 39931,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -2110,6 +2100,8 @@
       },
       {
         "roles": [
+          "財務部門主管本人",
+          "會計部門主管本人",
           "其他"
         ],
         "person": "林友舜",
@@ -2120,16 +2112,16 @@
       }
     ],
     "totals": {
-      "people": 16,
-      "shares": 18216553,
-      "pledged": 2800000,
-      "pledgePct": 15.37
+      "people": 15,
+      "shares": 18190512,
+      "pledged": 3800000,
+      "pledgePct": 20.89
     },
     "boardTotals": {
       "people": 7,
       "shares": 17951977,
-      "pledged": 2800000,
-      "pledgePct": 15.6
+      "pledged": 3800000,
+      "pledgePct": 21.17
     }
   },
   "insiderHoldingsHistory": {
@@ -2187,6 +2179,20 @@
         "shares": 17951977,
         "pledged": 2800000,
         "pledgePct": 15.6
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 18190512,
+        "pledged": 3800000,
+        "pledgePct": 20.89
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 17951977,
+        "pledged": 3800000,
+        "pledgePct": 21.17
       }
     }
   },
@@ -3690,6 +3696,43 @@
           "to": 0,
           "pledgedFrom": null,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "徐達勇",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 50000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "呂欣韻",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 15972,
+          "to": 39931,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "神盾股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 17951977,
+          "to": 17951977,
+          "pledgedFrom": 2800000,
+          "pledgedTo": 3800000
         }
       ]
     }

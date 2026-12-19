@@ -17834,7 +17834,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17863,6 +17863,7 @@
         "roles": [
           "董事之法人代表人",
           "財務部門主管本人",
+          "會計部門主管本人",
           "其他"
         ],
         "person": "野島茂",
@@ -17931,20 +17932,10 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "會計部門主管本人"
-        ],
-        "person": "鄭宇迪",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 10,
+      "people": 9,
       "shares": 31403000,
       "pledged": 0,
       "pledgePct": 0.0
@@ -18012,6 +18003,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 9,
+        "shares": 31403000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 31200000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18022,6 +18027,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "鄭宇迪",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

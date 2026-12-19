@@ -16275,7 +16275,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -16285,27 +16285,18 @@
         ],
         "person": "宏碁股份有限公司",
         "elected": 12639874,
-        "shares": 12639874,
+        "shares": 12559874,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "董事長之法人代表人"
+          "董事長之法人代表人",
+          "總經理本人"
         ],
         "person": "施宣輝",
         "elected": 0,
         "shares": 581493,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "總經理本人"
-        ],
-        "person": "韓政達",
-        "elected": 0,
-        "shares": 297000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16382,14 +16373,14 @@
       }
     ],
     "totals": {
-      "people": 10,
-      "shares": 13550017,
+      "people": 9,
+      "shares": 13173017,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 5,
-      "shares": 12639874,
+      "shares": 12559874,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -16450,6 +16441,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 9,
+        "shares": 13173017,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 12559874,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -16460,6 +16465,33 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "韓政達",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 297000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "宏碁股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 12639874,
+          "to": 12559874,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

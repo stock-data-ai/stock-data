@@ -20204,7 +20204,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20214,8 +20214,8 @@
         "person": "陳志",
         "elected": 4682492,
         "shares": 5076409,
-        "pledged": 3500000,
-        "pledgePct": 68.95
+        "pledged": 3350000,
+        "pledgePct": 65.99
       },
       {
         "roles": [
@@ -20224,16 +20224,6 @@
         "person": "立熠投資股份有限公司",
         "elected": 1550000,
         "shares": 1821741,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "立齊投資有限公司",
-        "elected": 1676700,
-        "shares": 845700,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20286,16 +20276,6 @@
         "shares": 2000,
         "pledged": 0,
         "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "汪容",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       },
       {
         "roles": [
@@ -20379,16 +20359,16 @@
       }
     ],
     "totals": {
-      "people": 17,
-      "shares": 8059737,
-      "pledged": 3500000,
-      "pledgePct": 43.43
+      "people": 15,
+      "shares": 7214037,
+      "pledged": 3350000,
+      "pledgePct": 46.44
     },
     "boardTotals": {
-      "people": 8,
-      "shares": 8001273,
-      "pledged": 3500000,
-      "pledgePct": 43.74
+      "people": 7,
+      "shares": 7155573,
+      "pledged": 3350000,
+      "pledgePct": 46.82
     }
   },
   "insiderHoldingsHistory": {
@@ -20447,6 +20427,20 @@
         "pledged": 3500000,
         "pledgePct": 43.74
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 7214037,
+        "pledged": 3350000,
+        "pledgePct": 46.44
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 7155573,
+        "pledged": 3350000,
+        "pledgePct": 46.82
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20479,6 +20473,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "立齊投資有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 845700,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "陳志",
+          "roles": [
+            "董事長本人",
+            "其他"
+          ],
+          "from": 5076409,
+          "to": 5076409,
+          "pledgedFrom": 3500000,
+          "pledgedTo": 3350000
+        },
+        {
+          "person": "汪容",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

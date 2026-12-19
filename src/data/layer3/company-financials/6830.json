@@ -19386,7 +19386,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19396,8 +19396,8 @@
         "person": "順順投資股份有限公司",
         "elected": 2556815,
         "shares": 3176815,
-        "pledged": 750000,
-        "pledgePct": 23.61
+        "pledged": 1200000,
+        "pledgePct": 37.77
       },
       {
         "roles": [
@@ -19433,21 +19433,21 @@
       },
       {
         "roles": [
-          "董事本人"
-        ],
-        "person": "喬讚投資股份有限公司",
-        "elected": 793485,
-        "shares": 724091,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "董事之法人代表人"
         ],
         "person": "林信彩",
         "elected": 0,
         "shares": 718175,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "喬讚投資股份有限公司",
+        "elected": 793485,
+        "shares": 716091,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19609,15 +19609,15 @@
     ],
     "totals": {
       "people": 21,
-      "shares": 9498264,
-      "pledged": 750000,
-      "pledgePct": 7.9
+      "shares": 9490264,
+      "pledged": 1200000,
+      "pledgePct": 12.64
     },
     "boardTotals": {
       "people": 8,
-      "shares": 6663765,
-      "pledged": 750000,
-      "pledgePct": 11.25
+      "shares": 6655765,
+      "pledged": 1200000,
+      "pledgePct": 18.03
     }
   },
   "insiderHoldingsHistory": {
@@ -19675,6 +19675,20 @@
         "shares": 6663765,
         "pledged": 750000,
         "pledgePct": 11.25
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 21,
+        "shares": 9490264,
+        "pledged": 1200000,
+        "pledgePct": 12.64
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 6655765,
+        "pledged": 1200000,
+        "pledgePct": 18.03
       }
     }
   },
@@ -19809,6 +19823,32 @@
           "to": 176738,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "喬讚投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 724091,
+          "to": 716091,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "順順投資股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人"
+          ],
+          "from": 3176815,
+          "to": 3176815,
+          "pledgedFrom": 750000,
+          "pledgedTo": 1200000
         }
       ]
     }

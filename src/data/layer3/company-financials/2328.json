@@ -18471,7 +18471,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18489,7 +18489,7 @@
         ],
         "person": "蔡明峰",
         "elected": 0,
-        "shares": 296000,
+        "shares": 300000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18499,7 +18499,17 @@
         ],
         "person": "李光曜",
         "elected": 173000,
-        "shares": 200000,
+        "shares": 242000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "李皇輝",
+        "elected": 0,
+        "shares": 20000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18565,16 +18575,6 @@
       },
       {
         "roles": [
-          "副總經理本人"
-        ],
-        "person": "李皇輝",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "經理本人",
           "會計部門主管本人"
         ],
@@ -18597,13 +18597,13 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 108276864,
+      "shares": 108342864,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 204610,
+      "shares": 246610,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -18664,6 +18664,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 108342864,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 246610,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18681,6 +18695,41 @@
           ],
           "from": 280227,
           "to": 296000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李光曜",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 200000,
+          "to": 242000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "李皇輝",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 0,
+          "to": 20000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡明峰",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 296000,
+          "to": 300000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

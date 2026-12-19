@@ -17037,7 +17037,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17053,7 +17053,6 @@
       {
         "roles": [
           "董事本人",
-          "會計部門主管本人",
           "其他"
         ],
         "person": "陳文津",
@@ -17143,10 +17142,20 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "會計部門主管本人"
+        ],
+        "person": "黃秀珠",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 10,
+      "people": 11,
       "shares": 9818059,
       "pledged": 5427044,
       "pledgePct": 55.28
@@ -17214,6 +17223,20 @@
         "pledged": 5176000,
         "pledgePct": 54.87
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 9818059,
+        "pledged": 5427044,
+        "pledgePct": 55.28
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 9432540,
+        "pledged": 5176000,
+        "pledgePct": 54.87
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -17236,6 +17259,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃秀珠",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

@@ -17693,7 +17693,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17723,9 +17723,9 @@
         ],
         "person": "鄭光傑",
         "elected": 3412626,
-        "shares": 3440626,
+        "shares": 3468626,
         "pledged": 1668000,
-        "pledgePct": 48.48
+        "pledgePct": 48.09
       },
       {
         "roles": [
@@ -17749,7 +17749,8 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "副總經理本人",
+          "其他"
         ],
         "person": "李淑華",
         "elected": 0,
@@ -17831,10 +17832,9 @@
       {
         "roles": [
           "財務部門主管本人",
-          "會計部門主管本人",
-          "其他"
+          "會計部門主管本人"
         ],
-        "person": "石修瑋",
+        "person": "王亮鈞",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -17843,15 +17843,15 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 35121751,
+      "shares": 35149751,
       "pledged": 6168000,
-      "pledgePct": 17.56
+      "pledgePct": 17.55
     },
     "boardTotals": {
       "people": 7,
-      "shares": 21637626,
+      "shares": 21665626,
       "pledged": 1668000,
-      "pledgePct": 7.71
+      "pledgePct": 7.7
     }
   },
   "insiderHoldingsHistory": {
@@ -17910,6 +17910,20 @@
         "pledged": 1668000,
         "pledgePct": 7.71
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 35149751,
+        "pledged": 6168000,
+        "pledgePct": 17.55
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 21665626,
+        "pledged": 1668000,
+        "pledgePct": 7.7
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -17920,6 +17934,44 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "鄭光傑",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 3440626,
+          "to": 3468626,
+          "pledgedFrom": 1668000,
+          "pledgedTo": 1668000
+        },
+        {
+          "person": "王亮鈞",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "石修瑋",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人",
+            "其他"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

@@ -18401,7 +18401,7 @@
   ],
   "dividendsUpdated": "2026-12-19",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18452,7 +18452,7 @@
         ],
         "person": "陳雅健",
         "elected": 0,
-        "shares": 10202,
+        "shares": 8202,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18461,6 +18461,16 @@
           "協理本人"
         ],
         "person": "黃賀詩",
+        "elected": 0,
+        "shares": 2000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "徐鳳蓮",
         "elected": 0,
         "shares": 2000,
         "pledged": 0,
@@ -18566,16 +18576,6 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "徐鳳蓮",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
@@ -18647,6 +18647,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 119403795,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 81015901,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18668,6 +18682,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳雅健",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 10202,
+          "to": 8202,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "徐鳳蓮",
+          "roles": [
+            "其他"
+          ],
+          "from": 0,
+          "to": 2000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

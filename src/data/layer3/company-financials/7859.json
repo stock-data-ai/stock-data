@@ -1297,7 +1297,7 @@
   "companyName": "翰可能源股份有限公司",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1306,18 +1306,7 @@
         ],
         "person": "茂品投資有限公司",
         "elected": 7750741,
-        "shares": 6667741,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人",
-          "大股東本人"
-        ],
-        "person": "茂直投資有限公司",
-        "elected": 4098567,
-        "shares": 4098567,
+        "shares": 6718741,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1327,6 +1316,17 @@
           "大股東本人"
         ],
         "person": "茂務投資有限公司",
+        "elected": 4098567,
+        "shares": 4101567,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人",
+          "大股東本人"
+        ],
+        "person": "茂直投資有限公司",
         "elected": 4098567,
         "shares": 4098567,
         "pledged": 0,
@@ -1360,7 +1360,7 @@
         ],
         "person": "莊景名",
         "elected": 0,
-        "shares": 498710,
+        "shares": 510710,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1370,7 +1370,7 @@
         ],
         "person": "陳續壬",
         "elected": 0,
-        "shares": 250000,
+        "shares": 250010,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1443,7 +1443,7 @@
         ],
         "person": "陳洋淵",
         "elected": 0,
-        "shares": 22000,
+        "shares": 26000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1480,13 +1480,13 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 24360719,
+      "shares": 24430729,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 18863442,
+      "shares": 18917442,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -1505,6 +1505,80 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 24430729,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 18917442,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    }
+  },
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "茂品投資有限公司",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 6667741,
+          "to": 6718741,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "莊景名",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 498710,
+          "to": 510710,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳洋淵",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 22000,
+          "to": 26000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "茂務投資有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 4098567,
+          "to": 4101567,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳續壬",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 250000,
+          "to": 250010,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

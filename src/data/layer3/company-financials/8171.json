@@ -18867,7 +18867,7 @@
   ],
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18887,9 +18887,9 @@
         ],
         "person": "天振投資有限公司",
         "elected": 4725509,
-        "shares": 4654509,
+        "shares": 4575509,
         "pledged": 2360000,
-        "pledgePct": 50.7
+        "pledgePct": 51.58
       },
       {
         "roles": [
@@ -18924,20 +18924,20 @@
       },
       {
         "roles": [
-          "協理本人"
+          "財務部門主管本人",
+          "會計部門主管本人"
         ],
-        "person": "林文進",
+        "person": "孫欣玫",
         "elected": 0,
-        "shares": 13000,
+        "shares": 18000,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
+          "協理本人"
         ],
-        "person": "孫欣玫",
+        "person": "林文進",
         "elected": 0,
         "shares": 13000,
         "pledged": 0,
@@ -18949,7 +18949,7 @@
         ],
         "person": "郭元興",
         "elected": 0,
-        "shares": 6041,
+        "shares": 12041,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18959,19 +18959,9 @@
         ],
         "person": "馬震偉",
         "elected": 0,
-        "shares": 0,
+        "shares": 6000,
         "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "陳姵錡",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -18979,6 +18969,26 @@
           "副總經理本人"
         ],
         "person": "趙煥光",
+        "elected": 0,
+        "shares": 6000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "總經理本人"
+        ],
+        "person": "劉奇威",
+        "elected": 0,
+        "shares": 6000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事之法人代表人"
+        ],
+        "person": "陳姵錡",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -19016,16 +19026,6 @@
       },
       {
         "roles": [
-          "總經理本人"
-        ],
-        "person": "劉奇威",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "協理本人"
         ],
         "person": "吳承祐",
@@ -19047,15 +19047,15 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 44041518,
+      "shares": 43991518,
       "pledged": 4160000,
-      "pledgePct": 9.45
+      "pledgePct": 9.46
     },
     "boardTotals": {
       "people": 7,
-      "shares": 43814994,
+      "shares": 43735994,
       "pledged": 4160000,
-      "pledgePct": 9.49
+      "pledgePct": 9.51
     }
   },
   "insiderHoldingsHistory": {
@@ -19114,6 +19114,20 @@
         "pledged": 4160000,
         "pledgePct": 9.49
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 43991518,
+        "pledged": 4160000,
+        "pledgePct": 9.46
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 43735994,
+        "pledged": 4160000,
+        "pledgePct": 9.51
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19133,6 +19147,73 @@
           "to": 4654509,
           "pledgedFrom": 2360000,
           "pledgedTo": 2360000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "天振投資有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 4654509,
+          "to": 4575509,
+          "pledgedFrom": 2360000,
+          "pledgedTo": 2360000
+        },
+        {
+          "person": "郭元興",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 6041,
+          "to": 12041,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "馬震偉",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 0,
+          "to": 6000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "趙煥光",
+          "roles": [
+            "董事之法人代表人",
+            "副總經理本人"
+          ],
+          "from": 0,
+          "to": 6000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "劉奇威",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 0,
+          "to": 6000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "孫欣玫",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 13000,
+          "to": 18000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

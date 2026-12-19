@@ -10531,7 +10531,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -10552,9 +10552,9 @@
         ],
         "person": "許雅雯",
         "elected": 6598467,
-        "shares": 7897897,
+        "shares": 7896897,
         "pledged": 1850000,
-        "pledgePct": 23.42
+        "pledgePct": 23.43
       },
       {
         "roles": [
@@ -10563,7 +10563,7 @@
         ],
         "person": "魏鴻文",
         "elected": 357445,
-        "shares": 423509,
+        "shares": 414509,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -10573,7 +10573,7 @@
         ],
         "person": "丁毓麟(Ting,Juk Ling)",
         "elected": 27000,
-        "shares": 310228,
+        "shares": 311228,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -10649,7 +10649,9 @@
       },
       {
         "roles": [
-          "協理本人"
+          "協理本人",
+          "財務部門主管本人",
+          "會計部門主管本人"
         ],
         "person": "楊蓓玟",
         "elected": 0,
@@ -10660,15 +10662,15 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 17529827,
+      "shares": 17520827,
       "pledged": 4934000,
-      "pledgePct": 28.15
+      "pledgePct": 28.16
     },
     "boardTotals": {
       "people": 7,
-      "shares": 17358041,
+      "shares": 17349041,
       "pledged": 4934000,
-      "pledgePct": 28.42
+      "pledgePct": 28.44
     }
   },
   "insiderHoldingsHistory": {
@@ -10727,6 +10729,20 @@
         "pledged": 4934000,
         "pledgePct": 28.42
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 17520827,
+        "pledged": 4934000,
+        "pledgePct": 28.16
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 17349041,
+        "pledged": 4934000,
+        "pledgePct": 28.44
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -10780,6 +10796,44 @@
           "from": null,
           "to": 0,
           "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "魏鴻文",
+          "roles": [
+            "董事本人",
+            "副總經理本人"
+          ],
+          "from": 423509,
+          "to": 414509,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許雅雯",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 7897897,
+          "to": 7896897,
+          "pledgedFrom": 1850000,
+          "pledgedTo": 1850000
+        },
+        {
+          "person": "丁毓麟(Ting,Juk Ling)",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": 310228,
+          "to": 311228,
+          "pledgedFrom": 0,
           "pledgedTo": 0
         }
       ]

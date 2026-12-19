@@ -6087,7 +6087,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -6096,7 +6096,7 @@
         ],
         "person": "得順股份有限公司",
         "elected": 7000000,
-        "shares": 6500000,
+        "shares": 6425000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6107,7 +6107,7 @@
         ],
         "person": "胤盛股份有限公司",
         "elected": 6280000,
-        "shares": 6130000,
+        "shares": 6055000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6119,7 +6119,7 @@
         ],
         "person": "智煜股份有限公司",
         "elected": 6462000,
-        "shares": 6012000,
+        "shares": 5937000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6129,7 +6129,18 @@
         ],
         "person": "詹煜碩",
         "elected": 0,
-        "shares": 100000,
+        "shares": 145000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事長之法人代表人",
+          "總經理本人"
+        ],
+        "person": "詹家榮",
+        "elected": 0,
+        "shares": 121001,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6157,12 +6168,21 @@
       },
       {
         "roles": [
-          "董事長之法人代表人",
-          "總經理本人"
+          "經理本人"
         ],
-        "person": "詹家榮",
+        "person": "潘德義",
         "elected": 0,
-        "shares": 1,
+        "shares": 10000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "蕭惠媛",
+        "elected": 0,
+        "shares": 5000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6265,37 +6285,17 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
-        "person": "潘德義",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
-        "person": "蕭惠媛",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 19,
-      "shares": 18812001,
+      "shares": 18768001,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 18642000,
+      "shares": 18417000,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -6356,6 +6356,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 18768001,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 18417000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -6366,6 +6380,86 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "詹家榮",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人"
+          ],
+          "from": 1,
+          "to": 121001,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "得順股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 6500000,
+          "to": 6425000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "胤盛股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 6130000,
+          "to": 6055000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "智煜股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 6012000,
+          "to": 5937000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "詹煜碩",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 100000,
+          "to": 145000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "潘德義",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 0,
+          "to": 10000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蕭惠媛",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 0,
+          "to": 5000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-12"

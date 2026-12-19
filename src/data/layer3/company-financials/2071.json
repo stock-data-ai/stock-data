@@ -8550,7 +8550,7 @@
   "companyName": "震南鐵線股份有限公司",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -8582,7 +8582,17 @@
         ],
         "person": "蔡婉玲",
         "elected": 0,
-        "shares": 88079,
+        "shares": 94079,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "葉秀惠",
+        "elected": 0,
+        "shares": 50000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8598,32 +8608,12 @@
       },
       {
         "roles": [
-          "協理本人"
-        ],
-        "person": "何秋華",
-        "elected": 0,
-        "shares": 35000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "經理本人",
           "其他"
         ],
         "person": "謝寶卿",
         "elected": 0,
         "shares": 33669,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "葉秀惠",
-        "elected": 0,
-        "shares": 30000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8699,14 +8689,14 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 25037055,
+      "people": 13,
+      "shares": 25028055,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 9,
-      "shares": 24834767,
+      "shares": 24854767,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -8767,6 +8757,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 25028055,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 24854767,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -8785,6 +8789,42 @@
           ],
           "from": 85079,
           "to": 88079,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "何秋華",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 35000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "葉秀惠",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 30000,
+          "to": 50000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡婉玲",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 88079,
+          "to": 94079,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

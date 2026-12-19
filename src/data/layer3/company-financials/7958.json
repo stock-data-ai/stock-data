@@ -1848,7 +1848,7 @@
   "companyName": "六俊電機儀具股份有限公司",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1898,7 +1898,7 @@
         ],
         "person": "黃惠瓊",
         "elected": 593564,
-        "shares": 443385,
+        "shares": 447385,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1964,6 +1964,17 @@
       },
       {
         "roles": [
+          "財務部門主管本人",
+          "其他"
+        ],
+        "person": "吳苡榕",
+        "elected": 0,
+        "shares": 20000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "協理本人"
         ],
         "person": "許家榮",
@@ -1984,17 +1995,6 @@
       },
       {
         "roles": [
-          "財務部門主管本人",
-          "其他"
-        ],
-        "person": "吳苡榕",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "會計部門主管本人"
         ],
         "person": "吳漢雄",
@@ -2006,13 +2006,13 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 16284502,
+      "shares": 16308502,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 5,
-      "shares": 15048664,
+      "shares": 15052664,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -2031,6 +2031,48 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 16308502,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 15052664,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    }
+  },
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "吳苡榕",
+          "roles": [
+            "財務部門主管本人",
+            "其他"
+          ],
+          "from": 0,
+          "to": 20000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃惠瓊",
+          "roles": [
+            "監察人本人"
+          ],
+          "from": 443385,
+          "to": 447385,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

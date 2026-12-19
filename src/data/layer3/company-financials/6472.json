@@ -18465,7 +18465,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18475,8 +18475,8 @@
         "person": "保雷國際有限公司",
         "elected": 22442026,
         "shares": 22442026,
-        "pledged": 4250000,
-        "pledgePct": 18.94
+        "pledged": 4450000,
+        "pledgePct": 19.83
       },
       {
         "roles": [
@@ -18555,9 +18555,9 @@
         "roles": [
           "副總經理本人"
         ],
-        "person": "劉念華",
+        "person": "陳家駒",
         "elected": 0,
-        "shares": 27497,
+        "shares": 26062,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18575,9 +18575,9 @@
         "roles": [
           "副總經理本人"
         ],
-        "person": "陳家駒",
+        "person": "劉念華",
         "elected": 0,
-        "shares": 6062,
+        "shares": 13497,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18644,15 +18644,15 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 43045529,
-      "pledged": 4250000,
-      "pledgePct": 9.87
+      "shares": 43051529,
+      "pledged": 4450000,
+      "pledgePct": 10.34
     },
     "boardTotals": {
       "people": 7,
       "shares": 29093518,
-      "pledged": 4250000,
-      "pledgePct": 14.61
+      "pledged": 4450000,
+      "pledgePct": 15.3
     }
   },
   "insiderHoldingsHistory": {
@@ -18711,6 +18711,20 @@
         "pledged": 4250000,
         "pledgePct": 14.61
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 43051529,
+        "pledged": 4450000,
+        "pledgePct": 10.34
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 29093518,
+        "pledged": 4450000,
+        "pledgePct": 15.3
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18721,6 +18735,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳家駒",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 6062,
+          "to": 26062,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "劉念華",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 27497,
+          "to": 13497,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "保雷國際有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 22442026,
+          "to": 22442026,
+          "pledgedFrom": 4250000,
+          "pledgedTo": 4450000
+        }
+      ]
     }
   }
 }

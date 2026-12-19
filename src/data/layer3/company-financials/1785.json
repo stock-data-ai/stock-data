@@ -20195,7 +20195,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20215,8 +20215,8 @@
         "person": "昇原投資股份有限公司",
         "elected": 10405064,
         "shares": 10405064,
-        "pledged": 500000,
-        "pledgePct": 4.81
+        "pledged": 1300000,
+        "pledgePct": 12.49
       },
       {
         "roles": [
@@ -20241,19 +20241,19 @@
       },
       {
         "roles": [
-          "協理本人"
+          "會計部門主管本人"
         ],
-        "person": "黃明山",
+        "person": "顏英哲",
         "elected": 0,
-        "shares": 13000,
+        "shares": 10000,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "會計部門主管本人"
+          "協理本人"
         ],
-        "person": "顏英哲",
+        "person": "黃明山",
         "elected": 0,
         "shares": 5000,
         "pledged": 0,
@@ -20343,15 +20343,15 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 55934526,
-      "pledged": 1820000,
-      "pledgePct": 3.25
+      "shares": 55931526,
+      "pledged": 2620000,
+      "pledgePct": 4.68
     },
     "boardTotals": {
       "people": 7,
       "shares": 55872526,
-      "pledged": 1820000,
-      "pledgePct": 3.26
+      "pledged": 2620000,
+      "pledgePct": 4.69
     }
   },
   "insiderHoldingsHistory": {
@@ -20410,6 +20410,20 @@
         "pledged": 1820000,
         "pledgePct": 3.26
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 55931526,
+        "pledged": 2620000,
+        "pledgePct": 4.68
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 55872526,
+        "pledged": 2620000,
+        "pledgePct": 4.69
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20429,6 +20443,41 @@
           "to": 5000,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃明山",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 13000,
+          "to": 5000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "顏英哲",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": 5000,
+          "to": 10000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "昇原投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 10405064,
+          "to": 10405064,
+          "pledgedFrom": 500000,
+          "pledgedTo": 1300000
         }
       ]
     }

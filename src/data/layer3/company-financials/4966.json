@@ -20269,7 +20269,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20309,8 +20309,8 @@
         "person": "黃大倫",
         "elected": 347007,
         "shares": 617007,
-        "pledged": 617000,
-        "pledgePct": 100.0
+        "pledged": 417000,
+        "pledgePct": 67.58
       },
       {
         "roles": [
@@ -20428,14 +20428,14 @@
     "totals": {
       "people": 15,
       "shares": 4943721,
-      "pledged": 787000,
-      "pledgePct": 15.92
+      "pledged": 587000,
+      "pledgePct": 11.87
     },
     "boardTotals": {
       "people": 7,
       "shares": 3610859,
-      "pledged": 787000,
-      "pledgePct": 21.8
+      "pledged": 587000,
+      "pledgePct": 16.26
     }
   },
   "insiderHoldingsHistory": {
@@ -20494,6 +20494,20 @@
         "pledged": 787000,
         "pledgePct": 21.8
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 4943721,
+        "pledged": 587000,
+        "pledgePct": 11.87
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 3610859,
+        "pledged": 587000,
+        "pledgePct": 16.26
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20515,6 +20529,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃大倫",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 617007,
+          "to": 617007,
+          "pledgedFrom": 617000,
+          "pledgedTo": 417000
+        }
+      ]
     }
   }
 }

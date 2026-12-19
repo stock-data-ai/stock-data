@@ -19704,7 +19704,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19714,7 +19714,7 @@
         ],
         "person": "宏碁股份有限公司",
         "elected": 15561992,
-        "shares": 15561992,
+        "shares": 15518992,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19735,7 +19735,7 @@
         ],
         "person": "譚百良",
         "elected": 0,
-        "shares": 100000,
+        "shares": 92000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19765,7 +19765,7 @@
         ],
         "person": "金珊如",
         "elected": 0,
-        "shares": 6961,
+        "shares": 5961,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19832,13 +19832,13 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 16018637,
+      "shares": 15966637,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 5,
-      "shares": 15561992,
+      "shares": 15518992,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -19899,6 +19899,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 15966637,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 15518992,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19921,6 +19935,44 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "宏碁股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 15561992,
+          "to": 15518992,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "譚百良",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 100000,
+          "to": 92000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "金珊如",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 6961,
+          "to": 5961,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

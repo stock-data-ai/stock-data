@@ -7990,7 +7990,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -8049,7 +8049,7 @@
         ],
         "person": "陳志忠",
         "elected": 0,
-        "shares": 460600,
+        "shares": 561000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8076,21 +8076,11 @@
       },
       {
         "roles": [
-          "經理本人"
-        ],
-        "person": "許嘉玲",
-        "elected": 0,
-        "shares": 90000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "其他"
         ],
         "person": "王建元",
         "elected": 0,
-        "shares": 1000,
+        "shares": 13600,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8156,8 +8146,8 @@
       }
     ],
     "totals": {
-      "people": 16,
-      "shares": 8032600,
+      "people": 15,
+      "shares": 8055600,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -8215,6 +8205,20 @@
       "totals": {
         "people": 16,
         "shares": 8032600,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 3527000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 8055600,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8288,6 +8292,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳志忠",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 460600,
+          "to": 561000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許嘉玲",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 90000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "王建元",
+          "roles": [
+            "其他"
+          ],
+          "from": 1000,
+          "to": 13600,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

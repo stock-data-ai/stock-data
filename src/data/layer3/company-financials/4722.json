@@ -19796,7 +19796,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19806,8 +19806,8 @@
         "person": "朝建投資股份有限公司",
         "elected": 12680757,
         "shares": 12680757,
-        "pledged": 1300000,
-        "pledgePct": 10.25
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -19831,8 +19831,7 @@
       },
       {
         "roles": [
-          "董事本人",
-          "總經理本人"
+          "董事本人"
         ],
         "person": "王海城",
         "elected": 1347820,
@@ -19965,7 +19964,7 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "總經理本人"
         ],
         "person": "鍾丰元",
         "elected": 0,
@@ -19987,14 +19986,14 @@
     "totals": {
       "people": 18,
       "shares": 22356922,
-      "pledged": 1450000,
-      "pledgePct": 6.49
+      "pledged": 150000,
+      "pledgePct": 0.67
     },
     "boardTotals": {
       "people": 10,
       "shares": 21581477,
-      "pledged": 1450000,
-      "pledgePct": 6.72
+      "pledged": 150000,
+      "pledgePct": 0.7
     }
   },
   "insiderHoldingsHistory": {
@@ -20053,6 +20052,20 @@
         "pledged": 1450000,
         "pledgePct": 6.72
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 22356922,
+        "pledged": 150000,
+        "pledgePct": 0.67
+      },
+      "boardTotals": {
+        "people": 10,
+        "shares": 21581477,
+        "pledged": 150000,
+        "pledgePct": 0.7
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20071,6 +20084,22 @@
           "from": null,
           "to": 0,
           "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "朝建投資股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 12680757,
+          "to": 12680757,
+          "pledgedFrom": 1300000,
           "pledgedTo": 0
         }
       ]

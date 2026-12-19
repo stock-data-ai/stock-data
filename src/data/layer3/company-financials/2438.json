@@ -19635,7 +19635,7 @@
   ],
   "dividendsUpdated": "2026-05-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19788,20 +19788,10 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "戴文川",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 16,
+      "people": 15,
       "shares": 4920274,
       "pledged": 1750000,
       "pledgePct": 35.57
@@ -19869,6 +19859,20 @@
         "pledged": 1750000,
         "pledgePct": 60.42
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 4920274,
+        "pledged": 1750000,
+        "pledgePct": 35.57
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 2896274,
+        "pledged": 1750000,
+        "pledgePct": 60.42
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19879,6 +19883,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "戴文川",
+          "roles": [
+            "其他"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

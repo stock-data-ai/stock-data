@@ -18425,7 +18425,7 @@
   ],
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18476,6 +18476,16 @@
         "person": "陳徹",
         "elected": 0,
         "shares": 918763,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "黃馴龍",
+        "elected": 0,
+        "shares": 9000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18544,16 +18554,6 @@
           "總經理本人"
         ],
         "person": "陳文康",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "黃馴龍",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -18632,7 +18632,7 @@
     ],
     "totals": {
       "people": 20,
-      "shares": 35032108,
+      "shares": 35041108,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18699,6 +18699,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 20,
+        "shares": 35041108,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 25684515,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18720,6 +18734,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃馴龍",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 0,
+          "to": 9000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

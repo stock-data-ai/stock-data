@@ -18290,7 +18290,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18320,7 +18320,7 @@
         ],
         "person": "褚學忠",
         "elected": 901317,
-        "shares": 936116,
+        "shares": 969116,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18332,7 +18332,7 @@
         ],
         "person": "施玉珍",
         "elected": 0,
-        "shares": 225654,
+        "shares": 270654,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18352,7 +18352,17 @@
         ],
         "person": "魏名君",
         "elected": 0,
-        "shares": 36035,
+        "shares": 56246,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "會計部門主管本人"
+        ],
+        "person": "廖鴻璘",
+        "elected": 0,
+        "shares": 3000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18415,29 +18425,19 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "會計部門主管本人"
-        ],
-        "person": "廖鴻璘",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 13,
-      "shares": 53316349,
+      "shares": 53417560,
       "pledged": 11006000,
-      "pledgePct": 20.64
+      "pledgePct": 20.6
     },
     "boardTotals": {
       "people": 6,
-      "shares": 50994127,
+      "shares": 51027127,
       "pledged": 11006000,
-      "pledgePct": 21.58
+      "pledgePct": 21.57
     }
   },
   "insiderHoldingsHistory": {
@@ -18496,6 +18496,20 @@
         "pledged": 11006000,
         "pledgePct": 21.58
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 53417560,
+        "pledged": 11006000,
+        "pledgePct": 20.6
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 51027127,
+        "pledged": 11006000,
+        "pledgePct": 21.57
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18506,6 +18520,54 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "施玉珍",
+          "roles": [
+            "副總經理本人",
+            "財務部門主管本人",
+            "其他"
+          ],
+          "from": 225654,
+          "to": 270654,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "褚學忠",
+          "roles": [
+            "董事長本人",
+            "總經理本人"
+          ],
+          "from": 936116,
+          "to": 969116,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "魏名君",
+          "roles": [
+            "其他"
+          ],
+          "from": 36035,
+          "to": 56246,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "廖鴻璘",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": 3000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

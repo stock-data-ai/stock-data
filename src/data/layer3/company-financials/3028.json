@@ -20161,7 +20161,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20170,16 +20170,6 @@
         "person": "增德投資股份有限公司",
         "elected": 9862828,
         "shares": 10651850,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "增寶科技投資股份有限公司",
-        "elected": 8705916,
-        "shares": 10002385,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20206,8 +20196,7 @@
       {
         "roles": [
           "董事之法人代表人",
-          "總經理本人",
-          "其他"
+          "總經理本人"
         ],
         "person": "周俊賢",
         "elected": 0,
@@ -20262,7 +20251,7 @@
         ],
         "person": "胡書維",
         "elected": 0,
-        "shares": 25670,
+        "shares": 27670,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20298,26 +20287,6 @@
       },
       {
         "roles": [
-          "會計部門主管本人"
-        ],
-        "person": "葉秀琦",
-        "elected": 0,
-        "shares": 19071,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人"
-        ],
-        "person": "梁麗綸",
-        "elected": 0,
-        "shares": 19000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "副總經理本人"
         ],
         "person": "夏書賢",
@@ -20328,7 +20297,10 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "副總經理本人",
+          "財務部門主管本人",
+          "會計部門主管本人",
+          "其他"
         ],
         "person": "游勝雄",
         "elected": 0,
@@ -20398,14 +20370,14 @@
       }
     ],
     "totals": {
-      "people": 23,
-      "shares": 43785635,
+      "people": 20,
+      "shares": 33747179,
       "pledged": 1800000,
-      "pledgePct": 4.11
+      "pledgePct": 5.33
     },
     "boardTotals": {
-      "people": 10,
-      "shares": 35391397,
+      "people": 9,
+      "shares": 25389012,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20463,6 +20435,20 @@
       "boardTotals": {
         "people": 10,
         "shares": 35391397,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 20,
+        "shares": 33747179,
+        "pledged": 1800000,
+        "pledgePct": 5.33
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 25389012,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -20659,6 +20645,51 @@
           "from": null,
           "to": 0,
           "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "增寶科技投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 10002385,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "葉秀琦",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": 19071,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "梁麗綸",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 19000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "胡書維",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 25670,
+          "to": 27670,
+          "pledgedFrom": 0,
           "pledgedTo": 0
         }
       ]

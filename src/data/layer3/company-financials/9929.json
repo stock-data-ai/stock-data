@@ -16638,7 +16638,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -16696,7 +16696,7 @@
         ],
         "person": "陳鴻璸",
         "elected": 0,
-        "shares": 147000,
+        "shares": 150000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16722,8 +16722,6 @@
       },
       {
         "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人",
           "其他"
         ],
         "person": "廖妤恬",
@@ -16791,11 +16789,22 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "財務部門主管本人",
+          "會計部門主管本人"
+        ],
+        "person": "孫逸汝",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 15,
-      "shares": 34810555,
+      "people": 16,
+      "shares": 34813555,
       "pledged": 5022000,
       "pledgePct": 14.43
     },
@@ -16862,6 +16871,20 @@
         "pledged": 5022000,
         "pledgePct": 34.41
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 34813555,
+        "pledged": 5022000,
+        "pledgePct": 14.43
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 14596462,
+        "pledged": 5022000,
+        "pledgePct": 34.41
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -16885,6 +16908,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳鴻璸",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 147000,
+          "to": 150000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "孫逸汝",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-09"

@@ -19893,7 +19893,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19929,8 +19929,7 @@
       },
       {
         "roles": [
-          "董事之法人代表人",
-          "總經理本人"
+          "董事長之法人代表人"
         ],
         "person": "刁秀華",
         "elected": 0,
@@ -19940,11 +19939,12 @@
       },
       {
         "roles": [
-          "董事長之法人代表人"
+          "董事之法人代表人",
+          "總經理本人"
         ],
-        "person": "廖俊（吉吉）",
+        "person": "蘇政隆",
         "elected": 0,
-        "shares": 640,
+        "shares": 1887,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20021,7 +20021,7 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 38534604,
+      "shares": 38535851,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20088,6 +20088,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 38535851,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 4,
+        "shares": 38457105,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20098,6 +20112,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "蘇政隆",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": null,
+          "to": 1887,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "廖俊（吉吉）",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 640,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

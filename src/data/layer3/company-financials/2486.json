@@ -19963,7 +19963,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19971,9 +19971,9 @@
         ],
         "person": "周萬順",
         "elected": 23032644,
-        "shares": 23032644,
-        "pledged": 10681000,
-        "pledgePct": 46.37
+        "shares": 23082644,
+        "pledged": 12981000,
+        "pledgePct": 56.24
       },
       {
         "roles": [
@@ -20012,7 +20012,17 @@
         ],
         "person": "黃培峰",
         "elected": 0,
-        "shares": 105139,
+        "shares": 135139,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "財務部門主管本人"
+        ],
+        "person": "楊柏榮",
+        "elected": 0,
+        "shares": 95203,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20028,31 +20038,21 @@
       },
       {
         "roles": [
+          "協理本人"
+        ],
+        "person": "盧宗煒",
+        "elected": 0,
+        "shares": 77000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "副總經理本人"
         ],
         "person": "劉秀興",
         "elected": 0,
         "shares": 72920,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人"
-        ],
-        "person": "楊柏榮",
-        "elected": 0,
-        "shares": 70203,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "盧宗煒",
-        "elected": 0,
-        "shares": 67000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20170,6 +20170,16 @@
         "roles": [
           "協理本人"
         ],
+        "person": "李明倫",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
         "person": "王昱朝",
         "elected": 0,
         "shares": 0,
@@ -20208,16 +20218,16 @@
       }
     ],
     "totals": {
-      "people": 24,
-      "shares": 38757967,
-      "pledged": 14081000,
-      "pledgePct": 36.33
+      "people": 25,
+      "shares": 38872967,
+      "pledged": 16381000,
+      "pledgePct": 42.14
     },
     "boardTotals": {
       "people": 9,
-      "shares": 38211164,
-      "pledged": 14081000,
-      "pledgePct": 36.85
+      "shares": 38261164,
+      "pledged": 16381000,
+      "pledgePct": 42.81
     }
   },
   "insiderHoldingsHistory": {
@@ -20276,6 +20286,20 @@
         "pledged": 14081000,
         "pledgePct": 36.85
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 25,
+        "shares": 38872967,
+        "pledged": 16381000,
+        "pledgePct": 42.14
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 38261164,
+        "pledged": 16381000,
+        "pledgePct": 42.81
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20297,6 +20321,61 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "周萬順",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 23032644,
+          "to": 23082644,
+          "pledgedFrom": 10681000,
+          "pledgedTo": 12981000
+        },
+        {
+          "person": "黃培峰",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 105139,
+          "to": 135139,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊柏榮",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 70203,
+          "to": 95203,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "盧宗煒",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 67000,
+          "to": 77000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "李明倫",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

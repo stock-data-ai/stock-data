@@ -19872,7 +19872,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19890,15 +19890,13 @@
         ],
         "person": "徐明恩",
         "elected": 6147038,
-        "shares": 6147038,
+        "shares": 6119704,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "董事長本人",
-          "副總經理本人",
-          "財務部門主管本人"
+          "董事長本人"
         ],
         "person": "徐錫愷",
         "elected": 1648600,
@@ -19923,7 +19921,7 @@
         ],
         "person": "徐陳惠聰",
         "elected": 1017992,
-        "shares": 1017992,
+        "shares": 951326,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19959,6 +19957,17 @@
       },
       {
         "roles": [
+          "協理本人"
+        ],
+        "person": "徐士&#23791;",
+        "elected": 0,
+        "shares": 10000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "財務部門主管本人",
           "會計部門主管本人"
         ],
         "person": "鄭雅勻",
@@ -20026,29 +20035,19 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "徐士&#23791;",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 16,
-      "shares": 19862313,
+      "shares": 19778313,
       "pledged": 900000,
-      "pledgePct": 4.53
+      "pledgePct": 4.55
     },
     "boardTotals": {
       "people": 8,
-      "shares": 19225096,
+      "shares": 19131096,
       "pledged": 900000,
-      "pledgePct": 4.68
+      "pledgePct": 4.7
     }
   },
   "insiderHoldingsHistory": {
@@ -20107,6 +20106,20 @@
         "pledged": 900000,
         "pledgePct": 4.68
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 19778313,
+        "pledged": 900000,
+        "pledgePct": 4.55
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 19131096,
+        "pledged": 900000,
+        "pledgePct": 4.7
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20134,6 +20147,41 @@
           ],
           "from": 25000,
           "to": 0,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "徐陳惠聰",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1017992,
+          "to": 951326,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "徐明恩",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 6147038,
+          "to": 6119704,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "徐士&#23791;",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": 10000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

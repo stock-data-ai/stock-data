@@ -18013,17 +18013,27 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "世豐螺絲股份有限公司",
+        "elected": 0,
+        "shares": 6269199,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
       {
         "roles": [
           "董事長本人"
         ],
         "person": "杜泰源",
         "elected": 3243000,
-        "shares": 3465000,
+        "shares": 3811499,
         "pledged": 1402000,
-        "pledgePct": 40.46
+        "pledgePct": 36.78
       },
       {
         "roles": [
@@ -18032,7 +18042,7 @@
         ],
         "person": "林上安",
         "elected": 783758,
-        "shares": 783758,
+        "shares": 862133,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18042,7 +18052,7 @@
         ],
         "person": "劉瑭鯤",
         "elected": 679325,
-        "shares": 679325,
+        "shares": 747257,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18052,7 +18062,7 @@
         ],
         "person": "蔡青城",
         "elected": 0,
-        "shares": 163373,
+        "shares": 179710,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18062,7 +18072,7 @@
         ],
         "person": "陳駿彥",
         "elected": 62619,
-        "shares": 62619,
+        "shares": 68880,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18075,7 +18085,7 @@
         ],
         "person": "鄭守傑",
         "elected": 0,
-        "shares": 10000,
+        "shares": 10999,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18085,7 +18095,7 @@
         ],
         "person": "馬玉玲",
         "elected": 0,
-        "shares": 5149,
+        "shares": 5663,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18095,7 +18105,7 @@
         ],
         "person": "張呈洋",
         "elected": 0,
-        "shares": 5000,
+        "shares": 5499,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18131,16 +18141,16 @@
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 5174224,
+      "people": 12,
+      "shares": 11960839,
       "pledged": 1402000,
-      "pledgePct": 27.1
+      "pledgePct": 11.72
     },
     "boardTotals": {
       "people": 7,
-      "shares": 4990702,
+      "shares": 5489769,
       "pledged": 1402000,
-      "pledgePct": 28.09
+      "pledgePct": 25.54
     }
   },
   "insiderHoldingsHistory": {
@@ -18199,6 +18209,20 @@
         "pledged": 1402000,
         "pledgePct": 28.09
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 11960839,
+        "pledged": 1402000,
+        "pledgePct": 11.72
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 5489769,
+        "pledged": 1402000,
+        "pledgePct": 25.54
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18218,6 +18242,105 @@
           "to": 3465000,
           "pledgedFrom": 1282000,
           "pledgedTo": 1402000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "世豐螺絲股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 6269199,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "杜泰源",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 3465000,
+          "to": 3811499,
+          "pledgedFrom": 1402000,
+          "pledgedTo": 1402000
+        },
+        {
+          "person": "林上安",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 783758,
+          "to": 862133,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "劉瑭鯤",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 679325,
+          "to": 747257,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡青城",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 163373,
+          "to": 179710,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳駿彥",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 62619,
+          "to": 68880,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄭守傑",
+          "roles": [
+            "副總經理本人",
+            "財務部門主管本人",
+            "會計部門主管本人",
+            "其他"
+          ],
+          "from": 10000,
+          "to": 10999,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "馬玉玲",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 5149,
+          "to": 5663,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "張呈洋",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 5000,
+          "to": 5499,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

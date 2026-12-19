@@ -18450,7 +18450,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18459,8 +18459,8 @@
         "person": "燁聯鋼鐵股份有限公司",
         "elected": 126928184,
         "shares": 323554814,
-        "pledged": 186800000,
-        "pledgePct": 57.73
+        "pledged": 192300000,
+        "pledgePct": 59.43
       },
       {
         "roles": [
@@ -18530,16 +18530,6 @@
         "person": "田文中",
         "elected": 14416,
         "shares": 147777,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "楊國琳",
-        "elected": 398,
-        "shares": 130913,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18812,16 +18802,6 @@
         "person": "謝政言",
         "elected": 16755,
         "shares": 501,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "總經理本人"
-        ],
-        "person": "陳維誠",
-        "elected": 222,
-        "shares": 364,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19215,13 +19195,23 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "林祺桓",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 76,
-      "shares": 633708456,
-      "pledged": 308237000,
-      "pledgePct": 48.64
+      "people": 75,
+      "shares": 633577179,
+      "pledged": 313737000,
+      "pledgePct": 49.52
     },
     "boardTotals": {
       "people": 5,
@@ -19286,6 +19276,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 75,
+        "shares": 633577179,
+        "pledged": 313737000,
+        "pledgePct": 49.52
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 88284494,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19324,6 +19328,51 @@
           ],
           "from": null,
           "to": 116,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "楊國琳",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 130913,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "陳維誠",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 364,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "燁聯鋼鐵股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 323554814,
+          "to": 323554814,
+          "pledgedFrom": 186800000,
+          "pledgedTo": 192300000
+        },
+        {
+          "person": "林祺桓",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
           "pledgedFrom": null,
           "pledgedTo": 0
         }

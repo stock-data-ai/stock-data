@@ -19919,7 +19919,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20002,6 +20002,16 @@
         "person": "許坤樹",
         "elected": 0,
         "shares": 19073,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "羅瑞寧",
+        "elected": 0,
+        "shares": 18848,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20230,16 +20240,6 @@
         "roles": [
           "經理本人"
         ],
-        "person": "賴美如",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
         "person": "郭福星",
         "elected": 0,
         "shares": 0,
@@ -20259,7 +20259,7 @@
     ],
     "totals": {
       "people": 33,
-      "shares": 3476126809,
+      "shares": 3476145657,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20326,6 +20326,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 33,
+        "shares": 3476145657,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 10,
+        "shares": 3475370151,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20367,6 +20381,31 @@
           "to": 0,
           "pledgedFrom": null,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "羅瑞寧",
+          "roles": [
+            "經理本人"
+          ],
+          "from": null,
+          "to": 18848,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "賴美如",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
         }
       ]
     }

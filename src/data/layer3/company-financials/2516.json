@@ -18380,15 +18380,16 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
-          "董事本人"
+          "董事本人",
+          "大股東本人"
         ],
         "person": "國統國際股份有限公司",
         "elected": 5543000,
-        "shares": 20130000,
+        "shares": 25433000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18409,7 +18410,7 @@
         ],
         "person": "鄒仁斌",
         "elected": 4660609,
-        "shares": 5083609,
+        "shares": 5114609,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18538,13 +18539,13 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 43108102,
+      "shares": 48442102,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 8,
-      "shares": 38140299,
+      "shares": 43474299,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -18602,6 +18603,20 @@
       "boardTotals": {
         "people": 8,
         "shares": 38140299,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 48442102,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 43474299,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -18677,6 +18692,33 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "國統國際股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 20130000,
+          "to": 25433000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄒仁斌",
+          "roles": [
+            "董事本人",
+            "副總經理本人"
+          ],
+          "from": 5083609,
+          "to": 5114609,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

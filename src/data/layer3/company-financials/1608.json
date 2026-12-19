@@ -20131,7 +20131,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20192,16 +20192,6 @@
         "person": "陳昆金",
         "elected": 0,
         "shares": 1617,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "魯秀英",
-        "elected": 0,
-        "shares": 15,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20297,8 +20287,8 @@
       }
     ],
     "totals": {
-      "people": 16,
-      "shares": 239868858,
+      "people": 15,
+      "shares": 239868843,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20365,6 +20355,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 239868843,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 212500556,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20375,6 +20379,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "魯秀英",
+          "roles": [
+            "其他"
+          ],
+          "from": 15,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

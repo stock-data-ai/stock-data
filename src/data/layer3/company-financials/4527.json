@@ -17985,19 +17985,8 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
-      {
-        "roles": [
-          "董事本人",
-          "大股東本人"
-        ],
-        "person": "東元電機股份有限公司",
-        "elected": 11131642,
-        "shares": 9599077,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
       {
         "roles": [
           "董事本人"
@@ -18021,13 +18010,14 @@
       {
         "roles": [
           "董事長本人",
-          "總經理本人"
+          "總經理本人",
+          "大股東本人"
         ],
         "person": "曾仲國",
         "elected": 2423351,
         "shares": 2181015,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 2181015,
+        "pledgePct": 100.0
       },
       {
         "roles": [
@@ -18084,16 +18074,6 @@
       },
       {
         "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "蔡尚育",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "獨立董事本人"
         ],
         "person": "洪麗蓉",
@@ -18134,16 +18114,16 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 19838676,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "people": 12,
+      "shares": 10239599,
+      "pledged": 2181015,
+      "pledgePct": 21.3
     },
     "boardTotals": {
-      "people": 9,
-      "shares": 19465635,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "people": 8,
+      "shares": 9866558,
+      "pledged": 2181015,
+      "pledgePct": 22.11
     }
   },
   "insiderHoldingsHistory": {
@@ -18201,6 +18181,20 @@
         "shares": 19465635,
         "pledged": 0,
         "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 10239599,
+        "pledged": 2181015,
+        "pledgePct": 21.3
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 9866558,
+        "pledged": 2181015,
+        "pledgePct": 22.11
       }
     }
   },
@@ -18306,6 +18300,44 @@
           "to": 9000,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "東元電機股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 9599077,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "曾仲國",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 2181015,
+          "to": 2181015,
+          "pledgedFrom": 0,
+          "pledgedTo": 2181015
+        },
+        {
+          "person": "蔡尚育",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
         }
       ]
     }

@@ -9419,7 +9419,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -9450,7 +9450,7 @@
         ],
         "person": "林孟慧",
         "elected": 0,
-        "shares": 982753,
+        "shares": 973753,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -9472,17 +9472,6 @@
         "person": "劉原智",
         "elected": 0,
         "shares": 101000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "施金妹",
-        "elected": 0,
-        "shares": 20000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -9568,8 +9557,8 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 21498662,
+      "people": 13,
+      "shares": 21469662,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -9636,6 +9625,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 21469662,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 19827909,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -9689,6 +9692,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "施金妹",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 20000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "林孟慧",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 982753,
+          "to": 973753,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

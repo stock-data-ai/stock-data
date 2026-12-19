@@ -18410,7 +18410,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18488,19 +18488,9 @@
         "roles": [
           "副總經理本人"
         ],
-        "person": "葉智隆",
+        "person": "陳界行",
         "elected": 0,
-        "shares": 45000,
-        "pledged": 45000,
-        "pledgePct": 100.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人"
-        ],
-        "person": "黃千毓",
-        "elected": 0,
-        "shares": 32842,
+        "shares": 31604,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18508,9 +18498,9 @@
         "roles": [
           "副總經理本人"
         ],
-        "person": "陳界行",
+        "person": "葉智隆",
         "elected": 0,
-        "shares": 31604,
+        "shares": 31000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18526,11 +18516,21 @@
       },
       {
         "roles": [
+          "財務部門主管本人"
+        ],
+        "person": "黃千毓",
+        "elected": 0,
+        "shares": 27000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "會計部門主管本人"
         ],
         "person": "陳雅雯",
         "elected": 0,
-        "shares": 22000,
+        "shares": 20000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18607,9 +18607,9 @@
     ],
     "totals": {
       "people": 19,
-      "shares": 19081583,
-      "pledged": 2705424,
-      "pledgePct": 14.18
+      "shares": 19059741,
+      "pledged": 2660424,
+      "pledgePct": 13.96
     },
     "boardTotals": {
       "people": 7,
@@ -18667,6 +18667,20 @@
         "shares": 19081583,
         "pledged": 2705424,
         "pledgePct": 14.18
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 18583672,
+        "pledged": 2470000,
+        "pledgePct": 13.29
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 19059741,
+        "pledged": 2660424,
+        "pledgePct": 13.96
       },
       "boardTotals": {
         "people": 7,
@@ -18735,6 +18749,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "葉智隆",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 45000,
+          "to": 31000,
+          "pledgedFrom": 45000,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃千毓",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 32842,
+          "to": 27000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳雅雯",
+          "roles": [
+            "會計部門主管本人"
+          ],
+          "from": 22000,
+          "to": 20000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

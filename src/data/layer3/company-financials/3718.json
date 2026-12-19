@@ -4514,8 +4514,18 @@
   "companyName": "中光電投資控股股份有限公司",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "焱元投資股份有限公司",
+        "elected": 0,
+        "shares": 41474000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
       {
         "roles": [
           "董事長本人"
@@ -4580,6 +4590,16 @@
       },
       {
         "roles": [
+          "其他"
+        ],
+        "person": "薛建秋",
+        "elected": 0,
+        "shares": 20406,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "監察人本人"
         ],
         "person": "林健鴻",
@@ -4627,13 +4647,23 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "陳奎廷",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 24207286,
+      "people": 14,
+      "shares": 65701692,
       "pledged": 3900000,
-      "pledgePct": 16.11
+      "pledgePct": 5.94
     },
     "boardTotals": {
       "people": 7,
@@ -4670,12 +4700,61 @@
         "pledged": 3900000,
         "pledgePct": 16.2
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 65701692,
+        "pledged": 3900000,
+        "pledgePct": 5.94
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 24076178,
+        "pledged": 3900000,
+        "pledgePct": 16.2
+      }
     }
   },
   "insiderHoldingsChanges": {
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "焱元投資股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 41474000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "薛建秋",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 20406,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳奎廷",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

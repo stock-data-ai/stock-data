@@ -3906,7 +3906,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -3916,7 +3916,7 @@
         ],
         "person": "吳逸文",
         "elected": 2549000,
-        "shares": 2753000,
+        "shares": 2767000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -3998,7 +3998,7 @@
         ],
         "person": "楊黃龍",
         "elected": 30000,
-        "shares": 41000,
+        "shares": 45000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -4042,27 +4042,17 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "吳振羽",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 7710513,
+      "people": 13,
+      "shares": 7728513,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 10,
-      "shares": 7475513,
+      "shares": 7493513,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -4123,6 +4113,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 7728513,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 10,
+        "shares": 7493513,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -4133,6 +4137,43 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "吳逸文",
+          "roles": [
+            "董事本人",
+            "副總經理本人",
+            "大股東本人"
+          ],
+          "from": 2753000,
+          "to": 2767000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊黃龍",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 41000,
+          "to": 45000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "吳振羽",
+          "roles": [
+            "其他"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

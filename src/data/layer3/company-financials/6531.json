@@ -20138,7 +20138,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20148,8 +20148,8 @@
         "person": "山一投資有限公司",
         "elected": 27008668,
         "shares": 27008668,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 3000000,
+        "pledgePct": 11.11
       },
       {
         "roles": [
@@ -20209,7 +20209,7 @@
         ],
         "person": "洪書陵",
         "elected": 0,
-        "shares": 30515,
+        "shares": 33515,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20226,21 +20226,21 @@
       },
       {
         "roles": [
-          "協理本人"
+          "副總經理本人"
         ],
-        "person": "林志聰",
+        "person": "劉宗寧",
         "elected": 0,
-        "shares": 8393,
+        "shares": 12354,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "副總經理本人"
+          "協理本人"
         ],
-        "person": "劉宗寧",
+        "person": "林志聰",
         "elected": 0,
-        "shares": 8354,
+        "shares": 8393,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20357,15 +20357,15 @@
     ],
     "totals": {
       "people": 21,
-      "shares": 27850264,
-      "pledged": 119000,
-      "pledgePct": 0.43
+      "shares": 27857264,
+      "pledged": 3119000,
+      "pledgePct": 11.2
     },
     "boardTotals": {
       "people": 8,
       "shares": 27435812,
-      "pledged": 119000,
-      "pledgePct": 0.43
+      "pledged": 3119000,
+      "pledgePct": 11.37
     }
   },
   "insiderHoldingsHistory": {
@@ -20424,6 +20424,20 @@
         "pledged": 119000,
         "pledgePct": 0.43
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 21,
+        "shares": 27857264,
+        "pledged": 3119000,
+        "pledgePct": 11.2
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 27435812,
+        "pledged": 3119000,
+        "pledgePct": 11.37
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20443,6 +20457,42 @@
           "to": 8393,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "劉宗寧",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 8354,
+          "to": 12354,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "洪書陵",
+          "roles": [
+            "其他"
+          ],
+          "from": 30515,
+          "to": 33515,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "山一投資有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 27008668,
+          "to": 27008668,
+          "pledgedFrom": 0,
+          "pledgedTo": 3000000
         }
       ]
     }

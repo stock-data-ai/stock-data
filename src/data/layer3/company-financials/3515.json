@@ -18495,7 +18495,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18516,8 +18516,8 @@
         "person": "許隆倫",
         "elected": 0,
         "shares": 1696350,
-        "pledged": 500000,
-        "pledgePct": 29.48
+        "pledged": 900000,
+        "pledgePct": 53.06
       },
       {
         "roles": [
@@ -18525,7 +18525,7 @@
         ],
         "person": "周建新",
         "elected": 0,
-        "shares": 998231,
+        "shares": 985231,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18581,8 +18581,7 @@
       },
       {
         "roles": [
-          "副總經理本人",
-          "財務部門主管本人"
+          "副總經理本人"
         ],
         "person": "陳健宏",
         "elected": 0,
@@ -18607,6 +18606,16 @@
         "person": "蕭旭宏",
         "elected": 0,
         "shares": 10500,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "財務部門主管本人"
+        ],
+        "person": "羅獻文",
+        "elected": 0,
+        "shares": 7600,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18672,10 +18681,10 @@
       }
     ],
     "totals": {
-      "people": 17,
-      "shares": 60941555,
-      "pledged": 500000,
-      "pledgePct": 0.82
+      "people": 18,
+      "shares": 60936155,
+      "pledged": 900000,
+      "pledgePct": 1.48
     },
     "boardTotals": {
       "people": 5,
@@ -18740,6 +18749,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 60936155,
+        "pledged": 900000,
+        "pledgePct": 1.48
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 57217754,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18761,6 +18784,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "周建新",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 998231,
+          "to": 985231,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "羅獻文",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": null,
+          "to": 7600,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許隆倫",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 1696350,
+          "to": 1696350,
+          "pledgedFrom": 500000,
+          "pledgedTo": 900000
+        }
+      ]
     }
   }
 }

@@ -7257,7 +7257,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -7294,12 +7294,31 @@
       },
       {
         "roles": [
-          "董事之法人代表人",
           "副總經理本人"
         ],
         "person": "吳瑞聰",
         "elected": 0,
-        "shares": 145845,
+        "shares": 127845,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "葉正浩",
+        "elected": 0,
+        "shares": 19350,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事之法人代表人"
+        ],
+        "person": "王佩佩",
+        "elected": 0,
+        "shares": 2000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -7347,7 +7366,8 @@
         "roles": [
           "協理本人",
           "財務部門主管本人",
-          "會計部門主管本人"
+          "會計部門主管本人",
+          "其他"
         ],
         "person": "張麗君",
         "elected": 0,
@@ -7357,8 +7377,8 @@
       }
     ],
     "totals": {
-      "people": 9,
-      "shares": 5788635,
+      "people": 11,
+      "shares": 5791985,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -7425,6 +7445,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 5791985,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 5642790,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -7467,6 +7501,41 @@
           "from": 187845,
           "to": 145845,
           "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "葉正浩",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 19350,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "吳瑞聰",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 145845,
+          "to": 127845,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王佩佩",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": null,
+          "to": 2000,
+          "pledgedFrom": null,
           "pledgedTo": 0
         }
       ]

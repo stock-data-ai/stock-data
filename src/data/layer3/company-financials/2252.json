@@ -10633,7 +10633,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -10665,16 +10665,6 @@
         "person": "洪元通",
         "elected": 0,
         "shares": 233090,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "黃建宏",
-        "elected": 15000,
-        "shares": 15000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -10733,7 +10723,7 @@
           "財務部門主管本人",
           "會計部門主管本人"
         ],
-        "person": "胡雅雯",
+        "person": "劉婉華",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -10741,14 +10731,14 @@
       }
     ],
     "totals": {
-      "people": 10,
-      "shares": 57668326,
+      "people": 9,
+      "shares": 57653326,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 5,
-      "shares": 54608256,
+      "people": 4,
+      "shares": 54593256,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -10809,6 +10799,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 9,
+        "shares": 57653326,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 4,
+        "shares": 54593256,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -10830,6 +10834,43 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃建宏",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 15000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "劉婉華",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "胡雅雯",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

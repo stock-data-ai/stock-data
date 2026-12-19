@@ -18469,7 +18469,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18528,7 +18528,7 @@
         ],
         "person": "王宏元",
         "elected": 0,
-        "shares": 137000,
+        "shares": 160000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18538,7 +18538,17 @@
         ],
         "person": "張筱玉",
         "elected": 0,
-        "shares": 10608,
+        "shares": 60608,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "許成煌",
+        "elected": 0,
+        "shares": 10000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18581,21 +18591,11 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "許成煌",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 12,
-      "shares": 11041800,
+      "shares": 11124800,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18662,6 +18662,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 11124800,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 10892192,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18679,6 +18693,41 @@
           ],
           "from": 100000,
           "to": 137000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張筱玉",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 10608,
+          "to": 60608,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王宏元",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 137000,
+          "to": 160000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許成煌",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": 10000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

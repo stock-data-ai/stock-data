@@ -19909,7 +19909,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19918,9 +19918,9 @@
         ],
         "person": "陳政隆",
         "elected": 14797057,
-        "shares": 14797057,
+        "shares": 14722057,
         "pledged": 1000000,
-        "pledgePct": 6.76
+        "pledgePct": 6.79
       },
       {
         "roles": [
@@ -20145,11 +20145,9 @@
       },
       {
         "roles": [
-          "協理本人",
-          "財務部門主管本人",
-          "會計部門主管本人"
+          "協理本人"
         ],
-        "person": "黃千綺",
+        "person": "黃修治",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -20157,9 +20155,11 @@
       },
       {
         "roles": [
-          "協理本人"
+          "協理本人",
+          "財務部門主管本人",
+          "會計部門主管本人"
         ],
-        "person": "黃修治",
+        "person": "陳思媚",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -20178,15 +20178,15 @@
     ],
     "totals": {
       "people": 26,
-      "shares": 33723339,
+      "shares": 33648339,
       "pledged": 4732721,
-      "pledgePct": 14.03
+      "pledgePct": 14.07
     },
     "boardTotals": {
       "people": 9,
-      "shares": 33572735,
+      "shares": 33497735,
       "pledged": 4732721,
-      "pledgePct": 14.1
+      "pledgePct": 14.13
     }
   },
   "insiderHoldingsHistory": {
@@ -20245,6 +20245,20 @@
         "pledged": 4732721,
         "pledgePct": 14.1
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 26,
+        "shares": 33648339,
+        "pledged": 4732721,
+        "pledgePct": 14.07
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 33497735,
+        "pledged": 4732721,
+        "pledgePct": 14.13
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20277,6 +20291,46 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳政隆",
+          "roles": [
+            "董事長本人",
+            "總經理本人"
+          ],
+          "from": 14797057,
+          "to": 14722057,
+          "pledgedFrom": 1000000,
+          "pledgedTo": 1000000
+        },
+        {
+          "person": "陳思媚",
+          "roles": [
+            "協理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃千綺",
+          "roles": [
+            "協理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

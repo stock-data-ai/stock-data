@@ -18487,7 +18487,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18496,7 +18496,7 @@
         ],
         "person": "馬鴻方",
         "elected": 5705645,
-        "shares": 5805645,
+        "shares": 5830645,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18506,7 +18506,7 @@
         ],
         "person": "歐陽潔蘋",
         "elected": 5657344,
-        "shares": 5757344,
+        "shares": 5782344,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18518,17 +18518,6 @@
         "person": "林棟樑",
         "elected": 2546280,
         "shares": 2545280,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人",
-          "總經理本人"
-        ],
-        "person": "鄭明德",
-        "elected": 2473796,
-        "shares": 2473796,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18627,14 +18616,14 @@
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 19152546,
+      "people": 12,
+      "shares": 16728750,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 9,
-      "shares": 18402387,
+      "people": 8,
+      "shares": 15978591,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -18695,6 +18684,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 16728750,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 15978591,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18705,6 +18708,43 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "鄭明德",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 2473796,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "馬鴻方",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 5805645,
+          "to": 5830645,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "歐陽潔蘋",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 5757344,
+          "to": 5782344,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

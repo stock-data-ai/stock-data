@@ -9669,8 +9669,18 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "陳名(手+疌)",
+        "elected": 0,
+        "shares": 17254000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
       {
         "roles": [
           "董事本人"
@@ -9798,8 +9808,8 @@
       }
     ],
     "totals": {
-      "people": 12,
-      "shares": 9800669,
+      "people": 13,
+      "shares": 27054669,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -9866,6 +9876,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 27054669,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 9706869,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -9876,6 +9900,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳名(手+疌)",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 17254000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

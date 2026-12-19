@@ -18490,7 +18490,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18515,17 +18515,6 @@
       },
       {
         "roles": [
-          "總經理本人",
-          "其他"
-        ],
-        "person": "蕭哲彥",
-        "elected": 0,
-        "shares": 221017,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "董事本人"
         ],
         "person": "江康華",
@@ -18542,6 +18531,16 @@
         "person": "盧濟豐",
         "elected": 0,
         "shares": 53922,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "總經理本人"
+        ],
+        "person": "蔡昌明",
+        "elected": 0,
+        "shares": 52655,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18605,11 +18604,21 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "黃國彰",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 8397927,
+      "people": 12,
+      "shares": 8229565,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18667,6 +18676,20 @@
       "totals": {
         "people": 11,
         "shares": 8397927,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 2026147,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 8229565,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18751,6 +18774,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "蕭哲彥",
+          "roles": [
+            "總經理本人",
+            "其他"
+          ],
+          "from": 221017,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "蔡昌明",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": null,
+          "to": 52655,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃國彰",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

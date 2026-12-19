@@ -20037,7 +20037,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20124,16 +20124,6 @@
       },
       {
         "roles": [
-          "經理本人"
-        ],
-        "person": "陳正澔",
-        "elected": 0,
-        "shares": 51000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "副總經理本人"
         ],
         "person": "陳進賢",
@@ -20146,9 +20136,9 @@
         "roles": [
           "經理本人"
         ],
-        "person": "鄧孟桓",
+        "person": "陳正澔",
         "elected": 0,
-        "shares": 40000,
+        "shares": 38000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20160,6 +20150,16 @@
         "person": "楊珮欣",
         "elected": 0,
         "shares": 35000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "鄧孟桓",
+        "elected": 0,
+        "shares": 31000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20180,6 +20180,16 @@
         "person": "洪居鴻",
         "elected": 0,
         "shares": 23400,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "郭喜成",
+        "elected": 0,
+        "shares": 20548,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20242,21 +20252,11 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
-        "person": "吳亮成",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 21,
-      "shares": 81428048,
+      "shares": 81426596,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20323,6 +20323,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 21,
+        "shares": 81426596,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 61407136,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20363,6 +20377,51 @@
           "to": 13116,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "郭喜成",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 20548,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳正澔",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 51000,
+          "to": 38000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄧孟桓",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 40000,
+          "to": 31000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "吳亮成",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
         }
       ]
     }

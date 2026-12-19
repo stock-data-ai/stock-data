@@ -18444,7 +18444,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18453,19 +18453,9 @@
         ],
         "person": "豪富投資股份有限公司",
         "elected": 22497829,
-        "shares": 22430829,
+        "shares": 22313829,
         "pledged": 5955000,
-        "pledgePct": 26.55
-      },
-      {
-        "roles": [
-          "大股東本人"
-        ],
-        "person": "莊惠真",
-        "elected": 0,
-        "shares": 4331013,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledgePct": 26.69
       },
       {
         "roles": [
@@ -18473,9 +18463,9 @@
         ],
         "person": "李振寬",
         "elected": 3758466,
-        "shares": 3397466,
+        "shares": 3280466,
         "pledged": 1000000,
-        "pledgePct": 29.43
+        "pledgePct": 30.48
       },
       {
         "roles": [
@@ -18483,7 +18473,7 @@
         ],
         "person": "李若淳",
         "elected": 1955000,
-        "shares": 1463000,
+        "shares": 1434000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18561,16 +18551,16 @@
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 31795876,
+      "people": 10,
+      "shares": 27201863,
       "pledged": 6955000,
-      "pledgePct": 21.87
+      "pledgePct": 25.57
     },
     "boardTotals": {
       "people": 7,
-      "shares": 27464863,
+      "shares": 27201863,
       "pledged": 6955000,
-      "pledgePct": 25.32
+      "pledgePct": 25.57
     }
   },
   "insiderHoldingsHistory": {
@@ -18628,6 +18618,20 @@
         "shares": 27464863,
         "pledged": 6955000,
         "pledgePct": 25.32
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 10,
+        "shares": 27201863,
+        "pledged": 6955000,
+        "pledgePct": 25.57
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 27201863,
+        "pledged": 6955000,
+        "pledgePct": 25.57
       }
     }
   },
@@ -18689,6 +18693,52 @@
           ],
           "from": 1480000,
           "to": 1463000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "莊惠真",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 4331013,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "豪富投資股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 22430829,
+          "to": 22313829,
+          "pledgedFrom": 5955000,
+          "pledgedTo": 5955000
+        },
+        {
+          "person": "李振寬",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 3397466,
+          "to": 3280466,
+          "pledgedFrom": 1000000,
+          "pledgedTo": 1000000
+        },
+        {
+          "person": "李若淳",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1463000,
+          "to": 1434000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

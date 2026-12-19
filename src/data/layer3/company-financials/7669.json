@@ -7961,7 +7961,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -7980,7 +7980,7 @@
         ],
         "person": "楊允斌",
         "elected": 702000,
-        "shares": 637400,
+        "shares": 702000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8020,7 +8020,7 @@
         ],
         "person": "楊允魁",
         "elected": 0,
-        "shares": 54800,
+        "shares": 107000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8030,27 +8030,7 @@
         ],
         "person": "曾達元",
         "elected": 0,
-        "shares": 45266,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
-        "person": "楊裕隆",
-        "elected": 0,
-        "shares": 19800,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "林浩元",
-        "elected": 0,
-        "shares": 17000,
+        "shares": 70866,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8060,7 +8040,38 @@
         ],
         "person": "徐世宗",
         "elected": 0,
-        "shares": 10750,
+        "shares": 53350,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "楊裕隆",
+        "elected": 0,
+        "shares": 38200,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事之法人代表人"
+        ],
+        "person": "林浩元",
+        "elected": 0,
+        "shares": 25000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "會計部門主管本人",
+          "其他"
+        ],
+        "person": "陳炳欽",
+        "elected": 0,
+        "shares": 2,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -8113,28 +8124,17 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "會計部門主管本人",
-          "其他"
-        ],
-        "person": "陳炳欽",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
       "people": 16,
-      "shares": 3173758,
+      "shares": 3385160,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 9,
-      "shares": 3026142,
+      "shares": 3090742,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -8195,6 +8195,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 3385160,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 3090742,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -8212,6 +8226,83 @@
           ],
           "from": 0,
           "to": 17000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "楊允斌",
+          "roles": [
+            "董事長本人",
+            "總經理本人"
+          ],
+          "from": 637400,
+          "to": 702000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊允魁",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 54800,
+          "to": 107000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "徐世宗",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 10750,
+          "to": 53350,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "曾達元",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 45266,
+          "to": 70866,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊裕隆",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 19800,
+          "to": 38200,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林浩元",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 17000,
+          "to": 25000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳炳欽",
+          "roles": [
+            "會計部門主管本人",
+            "其他"
+          ],
+          "from": 0,
+          "to": 2,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

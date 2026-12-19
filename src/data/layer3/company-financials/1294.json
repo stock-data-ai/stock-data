@@ -16740,7 +16740,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -16760,8 +16760,8 @@
         "person": "漢畿投資股份有限公司",
         "elected": 0,
         "shares": 4684248,
-        "pledged": 2000000,
-        "pledgePct": 42.7
+        "pledged": 2450000,
+        "pledgePct": 52.3
       },
       {
         "roles": [
@@ -16769,7 +16769,7 @@
         ],
         "person": "李雨霖",
         "elected": 710357,
-        "shares": 925884,
+        "shares": 965904,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16929,13 +16929,13 @@
     ],
     "totals": {
       "people": 18,
-      "shares": 13741954,
-      "pledged": 2000000,
-      "pledgePct": 14.55
+      "shares": 13781974,
+      "pledged": 2450000,
+      "pledgePct": 17.78
     },
     "boardTotals": {
       "people": 9,
-      "shares": 7755610,
+      "shares": 7795630,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -16996,6 +16996,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 13781974,
+        "pledged": 2450000,
+        "pledgePct": 17.78
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 7795630,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -17006,6 +17020,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李雨霖",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 925884,
+          "to": 965904,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "漢畿投資股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 4684248,
+          "to": 4684248,
+          "pledgedFrom": 2000000,
+          "pledgedTo": 2450000
+        }
+      ]
     }
   }
 }

@@ -20138,7 +20138,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20197,7 +20197,7 @@
         ],
         "person": "陳冠華",
         "elected": 3005000,
-        "shares": 3155250,
+        "shares": 3115250,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20286,6 +20286,26 @@
         "roles": [
           "協理本人"
         ],
+        "person": "林隆藩",
+        "elected": 0,
+        "shares": 10500,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "鄭旭峰",
+        "elected": 0,
+        "shares": 9200,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
         "person": "蔡忠榮",
         "elected": 0,
         "shares": 5250,
@@ -20355,7 +20375,7 @@
       },
       {
         "roles": [
-          "協理本人"
+          "副總經理本人"
         ],
         "person": "陳通貴",
         "elected": 0,
@@ -20375,14 +20395,14 @@
       }
     ],
     "totals": {
-      "people": 23,
-      "shares": 110510484,
+      "people": 25,
+      "shares": 110490184,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 9,
-      "shares": 108490744,
+      "shares": 108450744,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20443,6 +20463,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 25,
+        "shares": 110490184,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 108450744,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20453,6 +20487,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳冠華",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 3155250,
+          "to": 3115250,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林隆藩",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 10500,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄭旭峰",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 9200,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

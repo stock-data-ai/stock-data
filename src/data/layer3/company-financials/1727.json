@@ -20151,7 +20151,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20160,8 +20160,8 @@
         "person": "干文元",
         "elected": 10689858,
         "shares": 10689858,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 2500000,
+        "pledgePct": 23.39
       },
       {
         "roles": [
@@ -20170,16 +20170,6 @@
         "person": "眾恩投資股份有限公司",
         "elected": 8207740,
         "shares": 8207740,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "干文中",
-        "elected": 0,
-        "shares": 5737690,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20199,7 +20189,7 @@
         ],
         "person": "陳銘崇",
         "elected": 0,
-        "shares": 9000,
+        "shares": 11000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20357,16 +20347,16 @@
       }
     ],
     "totals": {
-      "people": 20,
-      "shares": 30147655,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "people": 19,
+      "shares": 24411965,
+      "pledged": 2500000,
+      "pledgePct": 10.24
     },
     "boardTotals": {
       "people": 8,
       "shares": 24400965,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 2500000,
+      "pledgePct": 10.25
     }
   },
   "insiderHoldingsHistory": {
@@ -20425,6 +20415,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 24411965,
+        "pledged": 2500000,
+        "pledgePct": 10.24
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 24400965,
+        "pledged": 2500000,
+        "pledgePct": 10.25
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20435,6 +20439,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "干文中",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 5737690,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "陳銘崇",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 9000,
+          "to": 11000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "干文元",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 10689858,
+          "to": 10689858,
+          "pledgedFrom": 0,
+          "pledgedTo": 2500000
+        }
+      ]
     }
   }
 }

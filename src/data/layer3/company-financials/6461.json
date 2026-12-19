@@ -18052,7 +18052,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18098,22 +18098,22 @@
       },
       {
         "roles": [
-          "總經理本人",
-          "其他"
+          "協理本人"
         ],
-        "person": "CHAWLA MANISH",
+        "person": "皮先智",
         "elected": 0,
-        "shares": 261857,
+        "shares": 250276,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "協理本人"
+          "總經理本人",
+          "其他"
         ],
-        "person": "皮先智",
+        "person": "CHAWLA MANISH",
         "elected": 0,
-        "shares": 232276,
+        "shares": 93857,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18134,7 +18134,17 @@
         ],
         "person": "陳淑慧",
         "elected": 0,
-        "shares": 13422,
+        "shares": 15422,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "薄榮萍",
+        "elected": 0,
+        "shares": 12000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18207,31 +18217,11 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "財務部門主管本人"
-        ],
-        "person": "高國霖",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "薄榮萍",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 17,
-      "shares": 53212744,
+      "people": 16,
+      "shares": 53076744,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18289,6 +18279,20 @@
       "totals": {
         "people": 17,
         "shares": 53212744,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 51957172,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 53076744,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18464,6 +18468,63 @@
           "to": 0,
           "pledgedFrom": null,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "CHAWLA MANISH",
+          "roles": [
+            "總經理本人",
+            "其他"
+          ],
+          "from": 261857,
+          "to": 93857,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "皮先智",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 232276,
+          "to": 250276,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "薄榮萍",
+          "roles": [
+            "其他"
+          ],
+          "from": 0,
+          "to": 12000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳淑慧",
+          "roles": [
+            "會計部門主管本人",
+            "其他"
+          ],
+          "from": 13422,
+          "to": 15422,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "高國霖",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
         }
       ]
     }

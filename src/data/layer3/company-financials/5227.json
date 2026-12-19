@@ -19769,7 +19769,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-05-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19789,6 +19789,16 @@
         "person": "朱瑞陽",
         "elected": 183620,
         "shares": 244106,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "陳碧玉",
+        "elected": 0,
+        "shares": 5266,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19835,8 +19845,8 @@
       }
     ],
     "totals": {
-      "people": 6,
-      "shares": 564574,
+      "people": 7,
+      "shares": 569840,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -19903,6 +19913,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 7,
+        "shares": 569840,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 564574,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19913,6 +19937,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳碧玉",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 5266,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

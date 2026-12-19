@@ -19944,7 +19944,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19955,8 +19955,8 @@
         "person": "正展投資顧問股份有限公司",
         "elected": 52538398,
         "shares": 52538398,
-        "pledged": 30500000,
-        "pledgePct": 58.05
+        "pledged": 30840000,
+        "pledgePct": 58.7
       },
       {
         "roles": [
@@ -19991,21 +19991,21 @@
       },
       {
         "roles": [
-          "獨立董事本人"
+          "總經理本人"
         ],
-        "person": "吳天明",
-        "elected": 190568,
-        "shares": 190568,
+        "person": "張寶安",
+        "elected": 0,
+        "shares": 200000,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "總經理本人"
+          "獨立董事本人"
         ],
-        "person": "張寶安",
-        "elected": 0,
-        "shares": 160000,
+        "person": "吳天明",
+        "elected": 190568,
+        "shares": 190568,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20082,15 +20082,15 @@
     ],
     "totals": {
       "people": 13,
-      "shares": 61982476,
-      "pledged": 30500000,
-      "pledgePct": 49.21
+      "shares": 62022476,
+      "pledged": 30840000,
+      "pledgePct": 49.72
     },
     "boardTotals": {
       "people": 7,
       "shares": 60052091,
-      "pledged": 30500000,
-      "pledgePct": 50.79
+      "pledged": 30840000,
+      "pledgePct": 51.36
     }
   },
   "insiderHoldingsHistory": {
@@ -20149,6 +20149,20 @@
         "pledged": 30500000,
         "pledgePct": 50.79
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 62022476,
+        "pledged": 30840000,
+        "pledgePct": 49.72
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 60052091,
+        "pledged": 30840000,
+        "pledgePct": 51.36
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20181,6 +20195,33 @@
           "to": 160000,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張寶安",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 160000,
+          "to": 200000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "正展投資顧問股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 52538398,
+          "to": 52538398,
+          "pledgedFrom": 30500000,
+          "pledgedTo": 30840000
         }
       ]
     }

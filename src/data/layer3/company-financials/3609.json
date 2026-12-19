@@ -18431,7 +18431,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18452,16 +18452,6 @@
         "person": "魏聖航",
         "elected": 2900000,
         "shares": 2900000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "李美惠",
-        "elected": 0,
-        "shares": 209000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18497,6 +18487,17 @@
       },
       {
         "roles": [
+          "董事之法人代表人",
+          "其他"
+        ],
+        "person": "狄建暉",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "獨立董事本人"
         ],
         "person": "史碩明",
@@ -18525,11 +18526,21 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "王冠茹",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 9,
-      "shares": 6273800,
+      "people": 10,
+      "shares": 6064800,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18596,6 +18607,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 10,
+        "shares": 6064800,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 4,
+        "shares": 6062000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18606,6 +18631,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李美惠",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 209000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "狄建暉",
+          "roles": [
+            "董事之法人代表人",
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王冠茹",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-09"

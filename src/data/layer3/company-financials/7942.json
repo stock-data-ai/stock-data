@@ -3495,7 +3495,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -3513,28 +3513,8 @@
           "總經理本人"
         ],
         "person": "林宗德",
-        "elected": 1400821,
-        "shares": 1404821,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "監察人本人"
-        ],
-        "person": "林怡達",
-        "elected": 1273741,
-        "shares": 1273741,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "林正富",
-        "elected": 1122895,
-        "shares": 1122895,
+        "elected": 1404821,
+        "shares": 1433822,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -3544,19 +3524,20 @@
           "副總經理本人"
         ],
         "person": "曾坤成",
-        "elected": 1024653,
+        "elected": 1034653,
         "shares": 1034653,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
+          "董事本人",
           "協理本人",
           "財務部門主管本人",
           "會計部門主管本人"
         ],
         "person": "李芝穎",
-        "elected": 0,
+        "elected": 386972,
         "shares": 386972,
         "pledged": 0,
         "pledgePct": 0.0
@@ -3633,9 +3614,9 @@
       },
       {
         "roles": [
-          "董事本人"
+          "獨立董事本人"
         ],
-        "person": "何志偉",
+        "person": "林昌育",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -3643,9 +3624,19 @@
       },
       {
         "roles": [
-          "監察人本人"
+          "獨立董事本人"
         ],
-        "person": "鄭銘輝",
+        "person": "姚賀騰",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "獨立董事本人"
+        ],
+        "person": "黎文龍",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -3653,14 +3644,14 @@
       }
     ],
     "totals": {
-      "people": 15,
-      "shares": 11370600,
+      "people": 14,
+      "shares": 9002965,
       "pledged": 2632000,
-      "pledgePct": 23.15
+      "pledgePct": 29.23
     },
     "boardTotals": {
       "people": 7,
-      "shares": 5006697,
+      "shares": 3026034,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -3721,6 +3712,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 9002965,
+        "pledged": 2632000,
+        "pledgePct": 29.23
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 3026034,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "companyCode": "7942",
@@ -3734,6 +3739,92 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林怡達",
+          "roles": [
+            "監察人本人"
+          ],
+          "from": 1273741,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "林正富",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1122895,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "林宗德",
+          "roles": [
+            "董事長本人",
+            "總經理本人"
+          ],
+          "from": 1404821,
+          "to": 1433822,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林昌育",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "姚賀騰",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黎文龍",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "何志偉",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "鄭銘輝",
+          "roles": [
+            "監察人本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

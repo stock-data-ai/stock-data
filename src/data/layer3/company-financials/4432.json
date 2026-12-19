@@ -18080,7 +18080,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18089,7 +18089,7 @@
         ],
         "person": "源國投資股份有限公司",
         "elected": 19345445,
-        "shares": 19350445,
+        "shares": 19352445,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18196,10 +18196,20 @@
       },
       {
         "roles": [
+          "副總經理本人"
+        ],
+        "person": "蔡慶源",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "財務部門主管本人",
           "會計部門主管本人"
         ],
-        "person": "陳慶霖",
+        "person": "劉仲嘉",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -18207,14 +18217,14 @@
       }
     ],
     "totals": {
-      "people": 12,
-      "shares": 23175500,
+      "people": 13,
+      "shares": 23177500,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 21859752,
+      "shares": 21861752,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -18275,6 +18285,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 23177500,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 21861752,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18285,6 +18309,54 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "源國投資股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 19350445,
+          "to": 19352445,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡慶源",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "劉仲嘉",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳慶霖",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

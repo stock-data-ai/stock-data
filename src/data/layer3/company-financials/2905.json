@@ -18296,7 +18296,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18322,13 +18322,12 @@
       },
       {
         "roles": [
-          "董事本人",
-          "大股東本人"
+          "董事本人"
         ],
         "person": "孚盛投資有限公司",
         "elected": 112000000,
-        "shares": 112000000,
-        "pledged": 112000000,
+        "shares": 98000000,
+        "pledged": 98000000,
         "pledgePct": 100.0
       },
       {
@@ -18457,15 +18456,15 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 535382644,
-      "pledged": 350081000,
-      "pledgePct": 65.39
+      "shares": 521382644,
+      "pledged": 336081000,
+      "pledgePct": 64.46
     },
     "boardTotals": {
       "people": 8,
-      "shares": 485300438,
-      "pledged": 333541000,
-      "pledgePct": 68.73
+      "shares": 471300438,
+      "pledged": 319541000,
+      "pledgePct": 67.8
     }
   },
   "insiderHoldingsHistory": {
@@ -18524,6 +18523,20 @@
         "pledged": 333541000,
         "pledgePct": 68.73
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 521382644,
+        "pledged": 336081000,
+        "pledgePct": 64.46
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 471300438,
+        "pledged": 319541000,
+        "pledgePct": 67.8
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18534,6 +18547,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "孚盛投資有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 112000000,
+          "to": 98000000,
+          "pledgedFrom": 112000000,
+          "pledgedTo": 98000000
+        }
+      ]
     }
   }
 }

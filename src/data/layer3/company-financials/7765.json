@@ -16629,7 +16629,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -16670,7 +16670,7 @@
         ],
         "person": "劉叡",
         "elected": 0,
-        "shares": 223000,
+        "shares": 205000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16720,7 +16720,7 @@
         ],
         "person": "彭卉逸",
         "elected": 0,
-        "shares": 61000,
+        "shares": 52000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16743,16 +16743,6 @@
         "person": "?雅茹",
         "elected": 0,
         "shares": 15000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "邱永興",
-        "elected": 0,
-        "shares": 11000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16815,11 +16805,21 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "邱永興",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
       "people": 18,
-      "shares": 24647260,
+      "shares": 24609260,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -16877,6 +16877,20 @@
       "totals": {
         "people": 18,
         "shares": 24647260,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 23058000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 24609260,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17010,6 +17024,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "劉叡",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 223000,
+          "to": 205000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "邱永興",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 11000,
+          "to": 0,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "彭卉逸",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 61000,
+          "to": 52000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

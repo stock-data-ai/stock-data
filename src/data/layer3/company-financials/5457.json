@@ -20205,7 +20205,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20214,9 +20214,19 @@
         ],
         "person": "香港商聯滔電子有限公司",
         "elected": 42989551,
-        "shares": 39989551,
+        "shares": 35989551,
         "pledged": 0,
         "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "悅思創藝有限公司",
+        "elected": 0,
+        "shares": 22784000,
+        "pledged": 12098000,
+        "pledgePct": 53.1
       },
       {
         "roles": [
@@ -20226,8 +20236,8 @@
         "person": "立康企管顧問股份有限公司",
         "elected": 12352369,
         "shares": 12352369,
-        "pledged": 8510000,
-        "pledgePct": 68.89
+        "pledged": 12352369,
+        "pledgePct": 100.0
       },
       {
         "roles": [
@@ -20247,8 +20257,8 @@
         "person": "蔡鎮隆",
         "elected": 0,
         "shares": 638513,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 638513,
+        "pledgePct": 100.0
       },
       {
         "roles": [
@@ -20334,16 +20344,16 @@
       }
     ],
     "totals": {
-      "people": 12,
-      "shares": 54634516,
-      "pledged": 8510000,
-      "pledgePct": 15.58
+      "people": 13,
+      "shares": 73418516,
+      "pledged": 25088882,
+      "pledgePct": 34.17
     },
     "boardTotals": {
       "people": 6,
-      "shares": 52446920,
-      "pledged": 8510000,
-      "pledgePct": 16.23
+      "shares": 48446920,
+      "pledged": 12352369,
+      "pledgePct": 25.5
     }
   },
   "insiderHoldingsHistory": {
@@ -20402,6 +20412,20 @@
         "pledged": 8510000,
         "pledgePct": 16.23
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 73418516,
+        "pledged": 25088882,
+        "pledgePct": 34.17
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 48446920,
+        "pledged": 12352369,
+        "pledgePct": 25.5
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20412,6 +20436,54 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "悅思創藝有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 22784000,
+          "pledgedFrom": null,
+          "pledgedTo": 12098000
+        },
+        {
+          "person": "香港商聯滔電子有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 39989551,
+          "to": 35989551,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "立康企管顧問股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人"
+          ],
+          "from": 12352369,
+          "to": 12352369,
+          "pledgedFrom": 8510000,
+          "pledgedTo": 12352369
+        },
+        {
+          "person": "蔡鎮隆",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人"
+          ],
+          "from": 638513,
+          "to": 638513,
+          "pledgedFrom": 0,
+          "pledgedTo": 638513
+        }
+      ]
     }
   }
 }

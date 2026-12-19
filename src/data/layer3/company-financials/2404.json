@@ -20137,7 +20137,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20167,16 +20167,6 @@
         "person": "許俊源",
         "elected": 0,
         "shares": 30000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "宋學仁",
-        "elected": 0,
-        "shares": 23000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20256,6 +20246,16 @@
         "roles": [
           "董事本人"
         ],
+        "person": "宋學仁",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
         "person": "蕭淑云",
         "elected": 0,
         "shares": 0,
@@ -20295,13 +20295,13 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 18253667,
+      "shares": 18230667,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 8,
-      "shares": 18118467,
+      "shares": 18095467,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20362,6 +20362,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 18230667,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 18095467,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20372,6 +20386,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "宋學仁",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 23000,
+          "to": 0,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

@@ -15597,7 +15597,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -15659,6 +15659,16 @@
         "person": "顏昌人",
         "elected": 0,
         "shares": 95424,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "梁凱強",
+        "elected": 0,
+        "shares": 69692,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -15826,8 +15836,7 @@
       {
         "roles": [
           "財務部門主管本人",
-          "會計部門主管本人",
-          "其他"
+          "會計部門主管本人"
         ],
         "person": "陳寧亞",
         "elected": 0,
@@ -15847,8 +15856,8 @@
       }
     ],
     "totals": {
-      "people": 24,
-      "shares": 25352085,
+      "people": 25,
+      "shares": 25421777,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -15915,6 +15924,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 25,
+        "shares": 25421777,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 23885133,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -15947,6 +15970,21 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "梁凱強",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 69692,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

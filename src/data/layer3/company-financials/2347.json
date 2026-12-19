@@ -20138,7 +20138,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20148,8 +20148,8 @@
         "person": "神通電腦股份有限公司",
         "elected": 260521054,
         "shares": 260521054,
-        "pledged": 23000000,
-        "pledgePct": 8.83
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -20170,8 +20170,8 @@
         "person": "杜書伍",
         "elected": 36156381,
         "shares": 18656381,
-        "pledged": 4600000,
-        "pledgePct": 24.66
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -20329,14 +20329,14 @@
     "totals": {
       "people": 18,
       "shares": 340304905,
-      "pledged": 46243074,
-      "pledgePct": 13.59
+      "pledged": 18643074,
+      "pledgePct": 5.48
     },
     "boardTotals": {
       "people": 9,
       "shares": 311586712,
-      "pledged": 46243074,
-      "pledgePct": 14.84
+      "pledged": 18643074,
+      "pledgePct": 5.98
     }
   },
   "insiderHoldingsHistory": {
@@ -20395,6 +20395,20 @@
         "pledged": 46243074,
         "pledgePct": 14.84
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 340304905,
+        "pledged": 18643074,
+        "pledgePct": 5.48
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 311586712,
+        "pledged": 18643074,
+        "pledgePct": 5.98
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20424,6 +20438,33 @@
           "from": 100787,
           "to": 82787,
           "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "神通電腦股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 260521054,
+          "to": 260521054,
+          "pledgedFrom": 23000000,
+          "pledgedTo": 0
+        },
+        {
+          "person": "杜書伍",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 18656381,
+          "to": 18656381,
+          "pledgedFrom": 4600000,
           "pledgedTo": 0
         }
       ]

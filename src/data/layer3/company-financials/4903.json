@@ -18398,7 +18398,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18458,6 +18458,26 @@
         "person": "陳禮煥",
         "elected": 0,
         "shares": 10000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "姜弘柏",
+        "elected": 0,
+        "shares": 5000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "王宗斌",
+        "elected": 0,
+        "shares": 1000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18574,8 +18594,8 @@
       }
     ],
     "totals": {
-      "people": 17,
-      "shares": 38525919,
+      "people": 19,
+      "shares": 38531919,
       "pledged": 15000000,
       "pledgePct": 38.93
     },
@@ -18642,6 +18662,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 38531919,
+        "pledged": 15000000,
+        "pledgePct": 38.93
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 8159319,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18669,6 +18703,31 @@
           ],
           "from": null,
           "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "姜弘柏",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 5000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王宗斌",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 1000,
           "pledgedFrom": null,
           "pledgedTo": 0
         }

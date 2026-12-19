@@ -3492,7 +3492,7 @@
   "companyName": "捷立康生物科技股份有限公司",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -3511,7 +3511,7 @@
           "大股東本人"
         ],
         "person": "優式資本股份有限公司",
-        "elected": 2000000,
+        "elected": 5622591,
         "shares": 5622591,
         "pledged": 0,
         "pledgePct": 0.0
@@ -3522,7 +3522,7 @@
           "總經理本人"
         ],
         "person": "曾昱嘉",
-        "elected": 2250000,
+        "elected": 2109000,
         "shares": 2109000,
         "pledged": 0,
         "pledgePct": 0.0
@@ -3561,16 +3561,6 @@
       },
       {
         "roles": [
-          "監察人本人"
-        ],
-        "person": "廖文滋",
-        "elected": 0,
-        "shares": 10000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "經理本人"
         ],
         "person": "李嘉振",
@@ -3581,9 +3571,9 @@
       },
       {
         "roles": [
-          "董事本人"
+          "獨立董事本人"
         ],
-        "person": "陳宗權",
+        "person": "王珮軒",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -3591,9 +3581,9 @@
       },
       {
         "roles": [
-          "董事之法人代表人"
+          "獨立董事本人"
         ],
-        "person": "傅楸善",
+        "person": "蒲若芳",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -3601,9 +3591,19 @@
       },
       {
         "roles": [
-          "監察人本人"
+          "獨立董事本人"
         ],
-        "person": "薛友茹",
+        "person": "詹文男",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "獨立董事本人"
+        ],
+        "person": "陳宥杉",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -3642,13 +3642,13 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 32803905,
+      "shares": 32793905,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 5,
-      "shares": 7741591,
+      "people": 6,
+      "shares": 7731591,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -3695,6 +3695,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 32793905,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 7731591,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -3705,6 +3719,91 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "廖文滋",
+          "roles": [
+            "監察人本人"
+          ],
+          "from": 10000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "王珮軒",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蒲若芳",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "詹文男",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳宥杉",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳宗權",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "傅楸善",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "薛友茹",
+          "roles": [
+            "監察人本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

@@ -11161,7 +11161,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -11186,23 +11186,23 @@
       },
       {
         "roles": [
+          "董事長本人",
+          "大股東本人"
+        ],
+        "person": "邱見泰",
+        "elected": 665999,
+        "shares": 681999,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事本人",
           "總經理本人"
         ],
         "person": "蕭賢德",
         "elected": 670869,
         "shares": 670869,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事長本人",
-          "大股東本人"
-        ],
-        "person": "邱見泰",
-        "elected": 665999,
-        "shares": 665999,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -11238,21 +11238,21 @@
       },
       {
         "roles": [
-          "經理本人"
-        ],
-        "person": "王宣復",
-        "elected": 0,
-        "shares": 100000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "副總經理本人"
         ],
         "person": "李文",
         "elected": 0,
         "shares": 97462,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "王宣復",
+        "elected": 0,
+        "shares": 80000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -11272,7 +11272,7 @@
         ],
         "person": "王國倫",
         "elected": 0,
-        "shares": 44000,
+        "shares": 54000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -11351,13 +11351,13 @@
     ],
     "totals": {
       "people": 18,
-      "shares": 4705643,
+      "shares": 4711643,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 3974517,
+      "shares": 3990517,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -11415,6 +11415,20 @@
       "boardTotals": {
         "people": 7,
         "shares": 3974517,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 4711643,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 3990517,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -11516,6 +11530,42 @@
           ],
           "from": 27962,
           "to": 26962,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "王宣復",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 100000,
+          "to": 80000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "邱見泰",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 665999,
+          "to": 681999,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王國倫",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 44000,
+          "to": 54000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

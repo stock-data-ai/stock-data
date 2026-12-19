@@ -18318,7 +18318,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18349,8 +18349,8 @@
         "person": "元屹資本股份有限公司",
         "elected": 20000000,
         "shares": 24079000,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 980000,
+        "pledgePct": 4.07
       },
       {
         "roles": [
@@ -18438,14 +18438,14 @@
     "totals": {
       "people": 11,
       "shares": 195124072,
-      "pledged": 9360000,
-      "pledgePct": 4.8
+      "pledged": 10340000,
+      "pledgePct": 5.3
     },
     "boardTotals": {
       "people": 5,
       "shares": 91681536,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 980000,
+      "pledgePct": 1.07
     }
   },
   "insiderHoldingsHistory": {
@@ -18504,6 +18504,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 195124072,
+        "pledged": 10340000,
+        "pledgePct": 5.3
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 91681536,
+        "pledged": 980000,
+        "pledgePct": 1.07
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18525,6 +18539,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "元屹資本股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 24079000,
+          "to": 24079000,
+          "pledgedFrom": 0,
+          "pledgedTo": 980000
+        }
+      ]
     }
   }
 }

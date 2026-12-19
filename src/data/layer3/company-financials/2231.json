@@ -18500,7 +18500,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18532,8 +18532,8 @@
         "person": "尤山泉",
         "elected": 0,
         "shares": 9014575,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 1400000,
+        "pledgePct": 15.53
       },
       {
         "roles": [
@@ -18563,6 +18563,16 @@
         "person": "洪元通",
         "elected": 0,
         "shares": 9403,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "曾安裕",
+        "elected": 0,
+        "shares": 3104,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18670,10 +18680,10 @@
       }
     ],
     "totals": {
-      "people": 16,
-      "shares": 46610688,
-      "pledged": 6400000,
-      "pledgePct": 13.73
+      "people": 17,
+      "shares": 46613792,
+      "pledged": 7800000,
+      "pledgePct": 16.73
     },
     "boardTotals": {
       "people": 9,
@@ -18738,6 +18748,20 @@
         "pledged": 6400000,
         "pledgePct": 17.03
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 46613792,
+        "pledged": 7800000,
+        "pledgePct": 16.73
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 37584619,
+        "pledged": 6400000,
+        "pledgePct": 17.03
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18779,6 +18803,32 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "曾安裕",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 3104,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "尤山泉",
+          "roles": [
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 9014575,
+          "to": 9014575,
+          "pledgedFrom": 0,
+          "pledgedTo": 1400000
         }
       ]
     }

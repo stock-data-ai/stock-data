@@ -17455,7 +17455,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17464,9 +17464,9 @@
         ],
         "person": "昇祈投資有限公司",
         "elected": 18167648,
-        "shares": 21142648,
-        "pledged": 5580000,
-        "pledgePct": 26.39
+        "shares": 19192648,
+        "pledged": 3630000,
+        "pledgePct": 18.91
       },
       {
         "roles": [
@@ -17496,8 +17496,8 @@
         "person": "許庭",
         "elected": 3906479,
         "shares": 3906479,
-        "pledged": 1368000,
-        "pledgePct": 35.02
+        "pledged": 1220000,
+        "pledgePct": 31.23
       },
       {
         "roles": [
@@ -17508,8 +17508,8 @@
         "person": "吳柏樺",
         "elected": 1919856,
         "shares": 1919856,
-        "pledged": 858000,
-        "pledgePct": 44.69
+        "pledged": 710000,
+        "pledgePct": 36.98
       },
       {
         "roles": [
@@ -17527,7 +17527,7 @@
         ],
         "person": "胡仁盈",
         "elected": 0,
-        "shares": 33599,
+        "shares": 30599,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -17536,18 +17536,6 @@
           "副總經理本人"
         ],
         "person": "熊金鐸",
-        "elected": 0,
-        "shares": 1000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "副總經理本人",
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "林濬涵",
         "elected": 0,
         "shares": 1000,
         "pledged": 0,
@@ -17623,19 +17611,30 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "財務部門主管本人",
+          "會計部門主管本人"
+        ],
+        "person": "何燕明",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
       "people": 16,
-      "shares": 48242075,
-      "pledged": 9175000,
-      "pledgePct": 19.02
+      "shares": 46288075,
+      "pledged": 6929000,
+      "pledgePct": 14.97
     },
     "boardTotals": {
       "people": 9,
-      "shares": 33241476,
-      "pledged": 9175000,
-      "pledgePct": 27.6
+      "shares": 31291476,
+      "pledged": 6929000,
+      "pledgePct": 22.14
     }
   },
   "insiderHoldingsHistory": {
@@ -17693,6 +17692,20 @@
         "shares": 33241476,
         "pledged": 9175000,
         "pledgePct": 27.6
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 46288075,
+        "pledged": 6929000,
+        "pledgePct": 14.97
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 31291476,
+        "pledged": 6929000,
+        "pledgePct": 22.14
       }
     }
   },
@@ -17764,6 +17777,77 @@
           "to": 3906479,
           "pledgedFrom": 2828000,
           "pledgedTo": 1368000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "昇祈投資有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 21142648,
+          "to": 19192648,
+          "pledgedFrom": 5580000,
+          "pledgedTo": 3630000
+        },
+        {
+          "person": "胡仁盈",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 33599,
+          "to": 30599,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林濬涵",
+          "roles": [
+            "副總經理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 1000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "許庭",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 3906479,
+          "to": 3906479,
+          "pledgedFrom": 1368000,
+          "pledgedTo": 1220000
+        },
+        {
+          "person": "吳柏樺",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "其他"
+          ],
+          "from": 1919856,
+          "to": 1919856,
+          "pledgedFrom": 858000,
+          "pledgedTo": 710000
+        },
+        {
+          "person": "何燕明",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

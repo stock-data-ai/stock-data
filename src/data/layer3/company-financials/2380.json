@@ -14143,7 +14143,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -14189,32 +14189,11 @@
       },
       {
         "roles": [
-          "協理本人"
-        ],
-        "person": "蔣禎明",
-        "elected": 0,
-        "shares": 8297,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "副總經理本人"
         ],
         "person": "王又朗",
         "elected": 0,
         "shares": 2014,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "盧冠嶧",
-        "elected": 0,
-        "shares": 108,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -14277,11 +14256,22 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "財務部門主管本人",
+          "會計部門主管本人"
+        ],
+        "person": "盧冠嶧",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 10669542,
+      "people": 12,
+      "shares": 10661137,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -14348,6 +14338,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 10661137,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 4696133,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -14358,6 +14362,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "蔣禎明",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 8297,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "盧冠嶧",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 108,
+          "to": 0,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

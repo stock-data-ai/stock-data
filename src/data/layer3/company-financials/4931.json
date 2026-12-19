@@ -20107,7 +20107,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20122,14 +20122,11 @@
       },
       {
         "roles": [
-          "董事本人",
-          "副總經理本人",
-          "財務部門主管本人",
-          "會計部門主管本人"
+          "董事本人"
         ],
         "person": "范貴鈞",
         "elected": 763766,
-        "shares": 816766,
+        "shares": 806766,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20140,6 +20137,17 @@
         "person": "戴正傑",
         "elected": 39480,
         "shares": 39480,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "財務部門主管本人",
+          "會計部門主管本人"
+        ],
+        "person": "陳柏閎",
+        "elected": 0,
+        "shares": 25162,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20205,14 +20213,14 @@
       }
     ],
     "totals": {
-      "people": 9,
-      "shares": 2287131,
+      "people": 10,
+      "shares": 2302293,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 2280631,
+      "shares": 2270631,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20273,6 +20281,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 10,
+        "shares": 2302293,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 2270631,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20283,6 +20305,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳柏閎",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 25162,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "范貴鈞",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 816766,
+          "to": 806766,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

@@ -18485,7 +18485,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18562,6 +18562,16 @@
       },
       {
         "roles": [
+          "副總經理本人"
+        ],
+        "person": "胡銘琦",
+        "elected": 0,
+        "shares": 20000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "協理本人"
         ],
         "person": "卓哲宇",
@@ -18586,7 +18596,17 @@
         "roles": [
           "協理本人"
         ],
-        "person": "吳世琳",
+        "person": "蔡維峰",
+        "elected": 0,
+        "shares": 7000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "朱文琇",
         "elected": 0,
         "shares": 5000,
         "pledged": 0,
@@ -18596,7 +18616,7 @@
         "roles": [
           "協理本人"
         ],
-        "person": "蔡維峰",
+        "person": "吳世琳",
         "elected": 0,
         "shares": 5000,
         "pledged": 0,
@@ -18765,8 +18785,8 @@
       }
     ],
     "totals": {
-      "people": 27,
-      "shares": 403193075,
+      "people": 29,
+      "shares": 403220075,
       "pledged": 6357610,
       "pledgePct": 1.58
     },
@@ -18833,6 +18853,20 @@
         "pledged": 6357610,
         "pledgePct": 1.72
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 29,
+        "shares": 403220075,
+        "pledged": 6357610,
+        "pledgePct": 1.58
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 368881965,
+        "pledged": 6357610,
+        "pledgePct": 1.72
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18852,6 +18886,41 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "胡銘琦",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 20000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "朱文琇",
+          "roles": [
+            "經理本人"
+          ],
+          "from": null,
+          "to": 5000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡維峰",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 5000,
+          "to": 7000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

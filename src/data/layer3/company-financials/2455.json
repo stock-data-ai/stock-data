@@ -20127,7 +20127,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20147,8 +20147,8 @@
         "person": "宸茂投資股份有限公司",
         "elected": 13000,
         "shares": 2013000,
-        "pledged": 1210000,
-        "pledgePct": 60.11
+        "pledged": 1532000,
+        "pledgePct": 76.11
       },
       {
         "roles": [
@@ -20179,18 +20179,8 @@
         "person": "陳懋常",
         "elected": 0,
         "shares": 1043216,
-        "pledged": 798750,
-        "pledgePct": 76.57
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "金宇中",
-        "elected": 0,
-        "shares": 112500,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 598750,
+        "pledgePct": 57.39
       },
       {
         "roles": [
@@ -20201,6 +20191,16 @@
         "person": "蔣志青",
         "elected": 0,
         "shares": 110000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "金宇中",
+        "elected": 0,
+        "shares": 95500,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20297,15 +20297,15 @@
     ],
     "totals": {
       "people": 16,
-      "shares": 9226918,
-      "pledged": 4229750,
-      "pledgePct": 45.84
+      "shares": 9209918,
+      "pledged": 4351750,
+      "pledgePct": 47.25
     },
     "boardTotals": {
       "people": 9,
       "shares": 6823090,
-      "pledged": 2310000,
-      "pledgePct": 33.86
+      "pledged": 2632000,
+      "pledgePct": 38.57
     }
   },
   "insiderHoldingsHistory": {
@@ -20364,6 +20364,20 @@
         "pledged": 2310000,
         "pledgePct": 33.86
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 9209918,
+        "pledged": 4351750,
+        "pledgePct": 47.25
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 6823090,
+        "pledged": 2632000,
+        "pledgePct": 38.57
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20416,6 +20430,42 @@
           "to": 112500,
           "pledgedFrom": 0,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "金宇中",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 112500,
+          "to": 95500,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "宸茂投資股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人"
+          ],
+          "from": 2013000,
+          "to": 2013000,
+          "pledgedFrom": 1210000,
+          "pledgedTo": 1532000
+        },
+        {
+          "person": "陳懋常",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 1043216,
+          "to": 1043216,
+          "pledgedFrom": 798750,
+          "pledgedTo": 598750
         }
       ]
     }

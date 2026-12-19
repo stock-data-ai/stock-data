@@ -20142,7 +20142,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20193,7 +20193,7 @@
         ],
         "person": "沈俞君",
         "elected": 0,
-        "shares": 45000,
+        "shares": 55000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20203,9 +20203,9 @@
         ],
         "person": "林鴻鈞",
         "elected": 0,
-        "shares": 0,
+        "shares": 47000,
         "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -20301,7 +20301,7 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 32577330,
+      "shares": 32634330,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20368,6 +20368,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 32634330,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 32366330,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20389,6 +20403,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林鴻鈞",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": 47000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "沈俞君",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 45000,
+          "to": 55000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

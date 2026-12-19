@@ -20161,7 +20161,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20183,6 +20183,16 @@
         "person": "臺灣塑膠工業股份有限公司",
         "elected": 112707716,
         "shares": 112707716,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "王瑞華",
+        "elected": 0,
+        "shares": 190000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20221,16 +20231,6 @@
           "董事本人"
         ],
         "person": "王文淵",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "王瑞華",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -20312,7 +20312,7 @@
         "roles": [
           "財務部門主管本人"
         ],
-        "person": "三輪稔",
+        "person": "橋本岳秋",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -20321,13 +20321,13 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 260090604,
+      "shares": 260280604,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 260090578,
+      "shares": 260280578,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20388,6 +20388,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 260280604,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 260280578,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20398,6 +20412,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "王瑞華",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 0,
+          "to": 190000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "橋本岳秋",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "三輪稔",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

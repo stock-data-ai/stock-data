@@ -18517,7 +18517,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18582,11 +18582,22 @@
       },
       {
         "roles": [
+          "董事之法人代表人",
+          "總經理本人"
+        ],
+        "person": "周心鵬",
+        "elected": 0,
+        "shares": 1347382,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事本人"
         ],
         "person": "陳國隆",
         "elected": 1290311,
-        "shares": 1290311,
+        "shares": 1280311,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18629,17 +18640,6 @@
         "person": "周秋玲",
         "elected": 371101,
         "shares": 371101,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事之法人代表人",
-          "總經理本人"
-        ],
-        "person": "周心鵬",
-        "elected": 0,
-        "shares": 347382,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18730,7 +18730,7 @@
         ],
         "person": "許佳瑛",
         "elected": 0,
-        "shares": 32000,
+        "shares": 29000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18807,15 +18807,15 @@
     ],
     "totals": {
       "people": 28,
-      "shares": 26186553,
+      "shares": 27173553,
       "pledged": 1890000,
-      "pledgePct": 7.22
+      "pledgePct": 6.96
     },
     "boardTotals": {
       "people": 15,
-      "shares": 22958408,
+      "shares": 22948408,
       "pledged": 1890000,
-      "pledgePct": 8.23
+      "pledgePct": 8.24
     }
   },
   "insiderHoldingsHistory": {
@@ -18874,6 +18874,20 @@
         "pledged": 1890000,
         "pledgePct": 8.23
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 28,
+        "shares": 27173553,
+        "pledged": 1890000,
+        "pledgePct": 6.96
+      },
+      "boardTotals": {
+        "people": 15,
+        "shares": 22948408,
+        "pledged": 1890000,
+        "pledgePct": 8.24
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18917,6 +18931,42 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "周心鵬",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 347382,
+          "to": 1347382,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳國隆",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1290311,
+          "to": 1280311,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許佳瑛",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 32000,
+          "to": 29000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

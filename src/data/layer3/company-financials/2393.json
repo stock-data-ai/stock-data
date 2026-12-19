@@ -18927,7 +18927,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18952,6 +18952,16 @@
       },
       {
         "roles": [
+          "董事本人"
+        ],
+        "person": "劉邦言",
+        "elected": 112884,
+        "shares": 562884,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事本人",
           "副總經理本人"
         ],
@@ -18963,11 +18973,11 @@
       },
       {
         "roles": [
-          "董事本人"
+          "總經理本人"
         ],
-        "person": "劉邦言",
-        "elected": 112884,
-        "shares": 321884,
+        "person": "鄭貞茂",
+        "elected": 0,
+        "shares": 1000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19053,7 +19063,6 @@
       },
       {
         "roles": [
-          "副理本人",
           "財務部門主管本人",
           "會計部門主管本人"
         ],
@@ -19065,14 +19074,14 @@
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 24090437,
+      "people": 14,
+      "shares": 24332437,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 8,
-      "shares": 24090437,
+      "shares": 24331437,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -19133,6 +19142,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 24332437,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 24331437,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19186,6 +19209,31 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "劉邦言",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 321884,
+          "to": 562884,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄭貞茂",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": null,
+          "to": 1000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

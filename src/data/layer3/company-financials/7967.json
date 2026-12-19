@@ -300,7 +300,7 @@
   "lastUpdated": "2026-12-19",
   "dataQuality": "high",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -328,7 +328,7 @@
         ],
         "person": "陳鵬旭",
         "elected": 3170156,
-        "shares": 26372561,
+        "shares": 25662561,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -448,13 +448,13 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 163929739,
+      "shares": 163219739,
       "pledged": 50000000,
-      "pledgePct": 30.5
+      "pledgePct": 30.63
     },
     "boardTotals": {
       "people": 7,
-      "shares": 85445381,
+      "shares": 84735381,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -470,6 +470,20 @@
       "boardTotals": {
         "people": 7,
         "shares": 85445381,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 163219739,
+        "pledged": 50000000,
+        "pledgePct": 30.63
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 84735381,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -1274,5 +1288,22 @@
       "shares": 0,
       "ratio_pct": 0.0
     }
-  ]
+  ],
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳鵬旭",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 26372561,
+          "to": 25662561,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    }
+  }
 }

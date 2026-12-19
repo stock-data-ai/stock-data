@@ -1779,7 +1779,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1790,7 +1790,7 @@
         ],
         "person": "有懋企業股份有限公司",
         "elected": 17415000,
-        "shares": 15780161,
+        "shares": 15786161,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1830,7 +1830,7 @@
         "roles": [
           "大股東本人"
         ],
-        "person": "林彥承",
+        "person": "林彥丞",
         "elected": 0,
         "shares": 332363,
         "pledged": 0,
@@ -1921,13 +1921,13 @@
     ],
     "totals": {
       "people": 13,
-      "shares": 21299268,
+      "shares": 21305268,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 3,
-      "shares": 15780161,
+      "shares": 15786161,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -1946,6 +1946,60 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 21305268,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 3,
+        "shares": 15786161,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    }
+  },
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林彥丞",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 332363,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林彥承",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 332363,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "有懋企業股份有限公司",
+          "roles": [
+            "董事長本人",
+            "副董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 15780161,
+          "to": 15786161,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

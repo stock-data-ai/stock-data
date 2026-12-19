@@ -9613,7 +9613,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -9643,8 +9643,8 @@
         "person": "梁晃千",
         "elected": 2335754,
         "shares": 2335754,
-        "pledged": 1216344,
-        "pledgePct": 52.08
+        "pledged": 1216000,
+        "pledgePct": 52.06
       },
       {
         "roles": [
@@ -9783,13 +9783,13 @@
     "totals": {
       "people": 16,
       "shares": 21612062,
-      "pledged": 2156344,
+      "pledged": 2156000,
       "pledgePct": 9.98
     },
     "boardTotals": {
       "people": 7,
       "shares": 16010281,
-      "pledged": 2156344,
+      "pledged": 2156000,
       "pledgePct": 13.47
     }
   },
@@ -9849,6 +9849,20 @@
         "pledged": 2156344,
         "pledgePct": 13.47
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 21612062,
+        "pledged": 2156000,
+        "pledgePct": 9.98
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 16010281,
+        "pledged": 2156000,
+        "pledgePct": 13.47
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -9859,6 +9873,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "梁晃千",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 2335754,
+          "to": 2335754,
+          "pledgedFrom": 1216344,
+          "pledgedTo": 1216000
+        }
+      ]
     }
   }
 }

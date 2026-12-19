@@ -1401,7 +1401,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1411,7 +1411,7 @@
         ],
         "person": "洪國庭",
         "elected": 0,
-        "shares": 6400576,
+        "shares": 6687576,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1583,7 +1583,7 @@
         "roles": [
           "經理本人"
         ],
-        "person": "黃昱儒",
+        "person": "劉建宏",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -1592,7 +1592,7 @@
     ],
     "totals": {
       "people": 18,
-      "shares": 12543799,
+      "shares": 12830799,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -1617,10 +1617,63 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 12830799,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 5060166,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "dividendsUpdated": "2026-12-12",
   "companyCode": "7848",
   "companyName": "騏億鑫科技股份有限公司",
-  "dataQuality": "high"
+  "dataQuality": "high",
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "洪國庭",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 6400576,
+          "to": 6687576,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "劉建宏",
+          "roles": [
+            "經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃昱儒",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
+    }
+  }
 }

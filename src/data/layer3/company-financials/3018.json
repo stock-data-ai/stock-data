@@ -14966,11 +14966,11 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
-          "董事長之法人代表人",
+          "董事之法人代表人",
           "總經理本人",
           "大股東本人"
         ],
@@ -15024,6 +15024,16 @@
       },
       {
         "roles": [
+          "董事長之法人代表人"
+        ],
+        "person": "李學真",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "董事之法人代表人"
         ],
         "person": "曹餘祥",
@@ -15037,16 +15047,6 @@
           "董事之法人代表人"
         ],
         "person": "樊方智",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "周季平",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -15193,6 +15193,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 33581544,
+        "pledged": 10000000,
+        "pledgePct": 29.78
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 14359016,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -15235,6 +15249,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李學真",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "周季平",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-09"

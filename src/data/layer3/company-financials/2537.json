@@ -18403,7 +18403,7 @@
   ],
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18422,8 +18422,8 @@
         "person": "聯捷建設有限公司",
         "elected": 9122546,
         "shares": 9122546,
-        "pledged": 4750000,
-        "pledgePct": 52.07
+        "pledged": 5500000,
+        "pledgePct": 60.29
       },
       {
         "roles": [
@@ -18440,23 +18440,23 @@
       },
       {
         "roles": [
-          "董事之法人代表人",
-          "總經理本人"
-        ],
-        "person": "李志明",
-        "elected": 0,
-        "shares": 364686,
-        "pledged": 250000,
-        "pledgePct": 68.55
-      },
-      {
-        "roles": [
           "董事長之法人代表人",
           "大股東本人"
         ],
         "person": "蘇永義",
         "elected": 0,
         "shares": 327137,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事之法人代表人",
+          "總經理本人"
+        ],
+        "person": "李志明",
+        "elected": 0,
+        "shares": 186686,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18543,15 +18543,15 @@
     ],
     "totals": {
       "people": 13,
-      "shares": 69988374,
-      "pledged": 21950000,
-      "pledgePct": 31.36
+      "shares": 69810374,
+      "pledged": 22450000,
+      "pledgePct": 32.16
     },
     "boardTotals": {
       "people": 5,
       "shares": 68628252,
-      "pledged": 21700000,
-      "pledgePct": 31.62
+      "pledged": 22450000,
+      "pledgePct": 32.71
     }
   },
   "insiderHoldingsHistory": {
@@ -18610,6 +18610,20 @@
         "pledged": 21700000,
         "pledgePct": 31.62
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 69810374,
+        "pledged": 22450000,
+        "pledgePct": 32.16
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 68628252,
+        "pledged": 22450000,
+        "pledgePct": 32.71
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18630,6 +18644,32 @@
           "to": 364686,
           "pledgedFrom": 400000,
           "pledgedTo": 250000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "李志明",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 364686,
+          "to": 186686,
+          "pledgedFrom": 250000,
+          "pledgedTo": 0
+        },
+        {
+          "person": "聯捷建設有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 9122546,
+          "to": 9122546,
+          "pledgedFrom": 4750000,
+          "pledgedTo": 5500000
         }
       ]
     }

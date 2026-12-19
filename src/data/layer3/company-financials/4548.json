@@ -1635,19 +1635,8 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
-      {
-        "roles": [
-          "董事本人",
-          "大股東本人"
-        ],
-        "person": "弘塑科技股份有限公司",
-        "elected": 4000000,
-        "shares": 4720000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
       {
         "roles": [
           "董事長本人",
@@ -1656,17 +1645,18 @@
         ],
         "person": "羅遠瑋",
         "elected": 3584351,
-        "shares": 4591410,
+        "shares": 4350410,
         "pledged": 0,
         "pledgePct": 0.0
       },
       {
         "roles": [
-          "董事本人"
+          "董事本人",
+          "大股東本人"
         ],
-        "person": "艾瑪投資股份有限公司",
-        "elected": 890387,
-        "shares": 1050656,
+        "person": "弘塑科技股份有限公司",
+        "elected": 4000000,
+        "shares": 4340000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1676,7 +1666,17 @@
         ],
         "person": "陳清雲",
         "elected": 815035,
-        "shares": 1020741,
+        "shares": 950741,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "艾瑪投資股份有限公司",
+        "elected": 890387,
+        "shares": 944171,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -1814,13 +1814,13 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 14167016,
+      "shares": 13369531,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 9,
-      "shares": 12319705,
+      "shares": 11522220,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -1839,9 +1839,73 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 13369531,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 11522220,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "companyCode": "4548",
   "companyName": "名超企業股份有限公司",
-  "dataQuality": "high"
+  "dataQuality": "high",
+  "insiderHoldingsChanges": {
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "弘塑科技股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 4720000,
+          "to": 4340000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "羅遠瑋",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 4591410,
+          "to": 4350410,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "艾瑪投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1050656,
+          "to": 944171,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳清雲",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1020741,
+          "to": 950741,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    }
+  }
 }

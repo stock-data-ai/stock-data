@@ -20235,7 +20235,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20245,7 +20245,7 @@
         ],
         "person": "張鴻泰",
         "elected": 3625338,
-        "shares": 3611338,
+        "shares": 3411338,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20297,35 +20297,35 @@
         ],
         "person": "鍾時俊",
         "elected": 0,
-        "shares": 0,
+        "shares": 1000,
         "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
           "獨立董事本人"
         ],
-        "person": "陳俊合",
-        "elected": 0,
-        "shares": 0,
+        "person": "邱昱誠",
+        "elected": 6,
+        "shares": 6,
         "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "獨立董事本人"
-        ],
-        "person": "施聖亭",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
           "獨立董事本人"
         ],
         "person": "何幼梅",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "獨立董事本人"
+        ],
+        "person": "李松山",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -20354,13 +20354,13 @@
     ],
     "totals": {
       "people": 11,
-      "shares": 7326012,
+      "shares": 7127018,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 7311012,
+      "shares": 7111018,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20421,6 +20421,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 7127018,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 7111018,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20431,6 +20445,74 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張鴻泰",
+          "roles": [
+            "董事長本人",
+            "大股東本人",
+            "其他"
+          ],
+          "from": 3611338,
+          "to": 3411338,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鍾時俊",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 0,
+          "to": 1000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "邱昱誠",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 6,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "李松山",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳俊合",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "施聖亭",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

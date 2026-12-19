@@ -16108,7 +16108,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -16122,23 +16122,23 @@
       },
       {
         "roles": [
+          "董事長本人",
+          "大股東本人"
+        ],
+        "person": "楊連傳",
+        "elected": 1294380,
+        "shares": 2013167,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事本人",
           "總經理本人"
         ],
         "person": "楊三連",
         "elected": 1466133,
         "shares": 1875557,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事長本人",
-          "大股東本人"
-        ],
-        "person": "楊連傳",
-        "elected": 1294380,
-        "shares": 1838167,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16278,15 +16278,15 @@
     ],
     "totals": {
       "people": 16,
-      "shares": 11820883,
+      "shares": 11995883,
       "pledged": 300000,
-      "pledgePct": 2.54
+      "pledgePct": 2.5
     },
     "boardTotals": {
       "people": 9,
-      "shares": 5708033,
+      "shares": 5883033,
       "pledged": 300000,
-      "pledgePct": 5.26
+      "pledgePct": 5.1
     }
   },
   "insiderHoldingsHistory": {
@@ -16345,6 +16345,20 @@
         "pledged": 300000,
         "pledgePct": 5.26
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 11995883,
+        "pledged": 300000,
+        "pledgePct": 2.5
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 5883033,
+        "pledged": 300000,
+        "pledgePct": 5.1
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -16388,6 +16402,22 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "楊連傳",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 1838167,
+          "to": 2013167,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

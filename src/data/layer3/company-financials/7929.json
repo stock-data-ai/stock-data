@@ -1952,7 +1952,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1983,8 +1983,8 @@
         "person": "合通企業股份有限公司",
         "elected": 0,
         "shares": 2368818,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 850000,
+        "pledgePct": 35.88
       },
       {
         "roles": [
@@ -2094,8 +2094,8 @@
     "totals": {
       "people": 13,
       "shares": 13624498,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 850000,
+      "pledgePct": 6.24
     },
     "boardTotals": {
       "people": 8,
@@ -2153,6 +2153,20 @@
         "shares": 13624498,
         "pledged": 0,
         "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 10364358,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 13624498,
+        "pledged": 850000,
+        "pledgePct": 6.24
       },
       "boardTotals": {
         "people": 8,
@@ -3591,6 +3605,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "合通企業股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 2368818,
+          "to": 2368818,
+          "pledgedFrom": 0,
+          "pledgedTo": 850000
+        }
+      ]
     }
   }
 }

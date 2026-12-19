@@ -19030,7 +19030,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19057,23 +19057,23 @@
       },
       {
         "roles": [
-          "董事本人",
-          "總經理本人"
-        ],
-        "person": "曾建程",
-        "elected": 149000,
-        "shares": 149000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "董事之法人代表人",
           "總經理本人"
         ],
         "person": "周谷樺",
         "elected": 0,
         "shares": 145000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人",
+          "總經理本人"
+        ],
+        "person": "曾建程",
+        "elected": 149000,
+        "shares": 99000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19222,15 +19222,15 @@
     ],
     "totals": {
       "people": 18,
-      "shares": 18613400,
+      "shares": 18563400,
       "pledged": 2806700,
-      "pledgePct": 15.08
+      "pledgePct": 15.12
     },
     "boardTotals": {
       "people": 8,
-      "shares": 18170400,
+      "shares": 18120400,
       "pledged": 2806700,
-      "pledgePct": 15.45
+      "pledgePct": 15.49
     }
   },
   "insiderHoldingsHistory": {
@@ -19289,6 +19289,20 @@
         "pledged": 2806700,
         "pledgePct": 15.45
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 18563400,
+        "pledged": 2806700,
+        "pledgePct": 15.12
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 18120400,
+        "pledged": 2806700,
+        "pledgePct": 15.49
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19327,6 +19341,22 @@
           ],
           "from": 0,
           "to": 1000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "曾建程",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 149000,
+          "to": 99000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

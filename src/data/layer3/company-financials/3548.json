@@ -19894,18 +19894,8 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "旭日東升投資股份有限公司",
-        "elected": 6100000,
-        "shares": 6252500,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
       {
         "roles": [
           "董事長本人"
@@ -19913,6 +19903,16 @@
         "person": "德爾森投資股份有限公司",
         "elected": 3864000,
         "shares": 4011600,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "旭日東升投資股份有限公司",
+        "elected": 6100000,
+        "shares": 3202501,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19928,7 +19928,8 @@
       },
       {
         "roles": [
-          "副董事長之法人代表人"
+          "副董事長之法人代表人",
+          "大股東本人"
         ],
         "person": "劉光華",
         "elected": 0,
@@ -20061,13 +20062,13 @@
     ],
     "totals": {
       "people": 16,
-      "shares": 14202782,
+      "shares": 11152783,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 11852850,
+      "shares": 8802851,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20125,6 +20126,20 @@
       "boardTotals": {
         "people": 7,
         "shares": 11852850,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 11152783,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 8802851,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -20200,6 +20215,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "旭日東升投資股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 6252500,
+          "to": 3202501,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

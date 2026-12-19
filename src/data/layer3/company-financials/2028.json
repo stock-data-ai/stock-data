@@ -18475,7 +18475,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18484,8 +18484,8 @@
         "person": "惠淳投資股份有限公司",
         "elected": 0,
         "shares": 42099000,
-        "pledged": 38500000,
-        "pledgePct": 91.45
+        "pledged": 39500000,
+        "pledgePct": 93.83
       },
       {
         "roles": [
@@ -18505,7 +18505,7 @@
         ],
         "person": "郭素惠",
         "elected": 0,
-        "shares": 13547719,
+        "shares": 13819719,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18613,9 +18613,9 @@
     ],
     "totals": {
       "people": 13,
-      "shares": 90961393,
-      "pledged": 38500000,
-      "pledgePct": 42.33
+      "shares": 91233393,
+      "pledged": 39500000,
+      "pledgePct": 43.3
     },
     "boardTotals": {
       "people": 6,
@@ -18680,6 +18680,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 91233393,
+        "pledged": 39500000,
+        "pledgePct": 43.3
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 35099438,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18702,6 +18716,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "郭素惠",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人"
+          ],
+          "from": 13547719,
+          "to": 13819719,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "惠淳投資股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 42099000,
+          "to": 42099000,
+          "pledgedFrom": 38500000,
+          "pledgedTo": 39500000
+        }
+      ]
     }
   }
 }

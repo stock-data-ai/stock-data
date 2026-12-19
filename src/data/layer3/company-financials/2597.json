@@ -20140,7 +20140,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20171,8 +20171,8 @@
         "person": "潤華染織廠股份有限公司",
         "elected": 5947334,
         "shares": 5947334,
-        "pledged": 1163000,
-        "pledgePct": 19.55
+        "pledged": 900000,
+        "pledgePct": 15.13
       },
       {
         "roles": [
@@ -20211,7 +20211,7 @@
         ],
         "person": "張坤隆",
         "elected": 259776,
-        "shares": 232776,
+        "shares": 223776,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20269,16 +20269,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "陳容笛",
-        "elected": 80000,
-        "shares": 85000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "徐翠梨",
         "elected": 35000,
         "shares": 80556,
@@ -20287,11 +20277,11 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "協理本人"
         ],
-        "person": "莊傳業",
-        "elected": 70000,
-        "shares": 71448,
+        "person": "陳容笛",
+        "elected": 80000,
+        "shares": 80000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20302,6 +20292,16 @@
         "person": "陳雪玲",
         "elected": 30000,
         "shares": 69048,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "莊傳業",
+        "elected": 70000,
+        "shares": 68448,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20474,16 +20474,6 @@
         "person": "吳佳如",
         "elected": 0,
         "shares": 1680,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "潘正善",
-        "elected": 0,
-        "shares": 1000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20722,6 +20712,16 @@
         "roles": [
           "協理本人"
         ],
+        "person": "潘正善",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
         "person": "李榮哲",
         "elected": 0,
         "shares": 0,
@@ -20791,15 +20791,15 @@
     ],
     "totals": {
       "people": 64,
-      "shares": 150144675,
-      "pledged": 2450000,
-      "pledgePct": 1.63
+      "shares": 150126675,
+      "pledged": 2187000,
+      "pledgePct": 1.46
     },
     "boardTotals": {
       "people": 7,
       "shares": 147914298,
-      "pledged": 2450000,
-      "pledgePct": 1.66
+      "pledged": 2187000,
+      "pledgePct": 1.48
     }
   },
   "insiderHoldingsHistory": {
@@ -20858,6 +20858,20 @@
         "pledged": 2450000,
         "pledgePct": 1.66
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 64,
+        "shares": 150126675,
+        "pledged": 2187000,
+        "pledgePct": 1.46
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 147914298,
+        "pledged": 2187000,
+        "pledgePct": 1.48
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20889,6 +20903,62 @@
           "to": 0,
           "pledgedFrom": null,
           "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張坤隆",
+          "roles": [
+            "董事之法人代表人",
+            "副總經理本人"
+          ],
+          "from": 232776,
+          "to": 223776,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳容笛",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 85000,
+          "to": 80000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "莊傳業",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 71448,
+          "to": 68448,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "潘正善",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 1000,
+          "to": 0,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "潤華染織廠股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 5947334,
+          "to": 5947334,
+          "pledgedFrom": 1163000,
+          "pledgedTo": 900000
         }
       ]
     }

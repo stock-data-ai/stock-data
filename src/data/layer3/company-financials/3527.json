@@ -20211,7 +20211,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20240,7 +20240,7 @@
         ],
         "person": "郭莎玲",
         "elected": 1018391,
-        "shares": 1018391,
+        "shares": 1053641,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20251,17 +20251,6 @@
         "person": "林益勝",
         "elected": 0,
         "shares": 61940,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "經理本人",
-          "會計部門主管本人"
-        ],
-        "person": "陳巧綾",
-        "elected": 0,
-        "shares": 1000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20358,14 +20347,14 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 5986974,
+      "people": 13,
+      "shares": 6021224,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 8,
-      "shares": 5924004,
+      "shares": 5959254,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -20426,6 +20415,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 6021224,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 5959254,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20436,6 +20439,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "郭莎玲",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1018391,
+          "to": 1053641,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳巧綾",
+          "roles": [
+            "經理本人",
+            "會計部門主管本人"
+          ],
+          "from": 1000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

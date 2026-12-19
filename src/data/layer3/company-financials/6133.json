@@ -19768,7 +19768,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19885,26 +19885,6 @@
       },
       {
         "roles": [
-          "總經理本人"
-        ],
-        "person": "蔣德山",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "姜中偉",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "協理本人"
         ],
         "person": "吳俊昌",
@@ -19927,7 +19907,7 @@
       }
     ],
     "totals": {
-      "people": 15,
+      "people": 13,
       "shares": 17827325,
       "pledged": 3900000,
       "pledgePct": 21.88
@@ -19995,6 +19975,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 17827325,
+        "pledged": 3900000,
+        "pledgePct": 21.88
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 2531357,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20005,6 +19999,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "蔣德山",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "姜中偉",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

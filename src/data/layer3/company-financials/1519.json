@@ -19822,7 +19822,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19883,8 +19883,8 @@
         "person": "厚德資本股份有限公司",
         "elected": 2629046,
         "shares": 2891950,
-        "pledged": 1400000,
-        "pledgePct": 48.41
+        "pledged": 1700000,
+        "pledgePct": 58.78
       },
       {
         "roles": [
@@ -19903,8 +19903,8 @@
         "person": "許逸民",
         "elected": 0,
         "shares": 1327274,
-        "pledged": 1280000,
-        "pledgePct": 96.44
+        "pledged": 500000,
+        "pledgePct": 37.67
       },
       {
         "roles": [
@@ -19941,6 +19941,16 @@
         "roles": [
           "其他"
         ],
+        "person": "林振錦",
+        "elected": 0,
+        "shares": 2015,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "其他"
+        ],
         "person": "陳盟岳",
         "elected": 0,
         "shares": 335,
@@ -19954,16 +19964,6 @@
         "person": "朱慧龍",
         "elected": 0,
         "shares": 332,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "林振錦",
-        "elected": 0,
-        "shares": 15,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20050,15 +20050,15 @@
     ],
     "totals": {
       "people": 22,
-      "shares": 59953762,
-      "pledged": 2680000,
-      "pledgePct": 4.47
+      "shares": 59955762,
+      "pledged": 2200000,
+      "pledgePct": 3.67
     },
     "boardTotals": {
       "people": 9,
       "shares": 45250309,
-      "pledged": 1400000,
-      "pledgePct": 3.09
+      "pledged": 1700000,
+      "pledgePct": 3.76
     }
   },
   "insiderHoldingsHistory": {
@@ -20117,6 +20117,20 @@
         "pledged": 1400000,
         "pledgePct": 3.09
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 22,
+        "shares": 59955762,
+        "pledged": 2200000,
+        "pledgePct": 3.67
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 45250309,
+        "pledged": 1700000,
+        "pledgePct": 3.76
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20157,6 +20171,41 @@
           "to": 1327274,
           "pledgedFrom": 1200000,
           "pledgedTo": 1280000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林振錦",
+          "roles": [
+            "其他"
+          ],
+          "from": 15,
+          "to": 2015,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "厚德資本股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 2891950,
+          "to": 2891950,
+          "pledgedFrom": 1400000,
+          "pledgedTo": 1700000
+        },
+        {
+          "person": "許逸民",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 1327274,
+          "to": 1327274,
+          "pledgedFrom": 1280000,
+          "pledgedTo": 500000
         }
       ]
     }

@@ -18495,8 +18495,18 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "秋記投資開發股份有限公司",
+        "elected": 0,
+        "shares": 51064000,
+        "pledged": 44390000,
+        "pledgePct": 86.93
+      },
       {
         "roles": [
           "董事長本人",
@@ -18715,16 +18725,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "施怡伶",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "段欣妤",
         "elected": 0,
         "shares": 0,
@@ -18754,9 +18754,9 @@
     ],
     "totals": {
       "people": 25,
-      "shares": 80564208,
-      "pledged": 39100000,
-      "pledgePct": 48.53
+      "shares": 131628208,
+      "pledged": 83490000,
+      "pledgePct": 63.43
     },
     "boardTotals": {
       "people": 7,
@@ -18821,6 +18821,20 @@
         "pledged": 39100000,
         "pledgePct": 49.16
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 25,
+        "shares": 131628208,
+        "pledged": 83490000,
+        "pledgePct": 63.43
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 79532423,
+        "pledged": 39100000,
+        "pledgePct": 49.16
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18833,6 +18847,31 @@
       "changes": [
         {
           "person": "沈汝康",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "秋記投資開發股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 51064000,
+          "pledgedFrom": null,
+          "pledgedTo": 44390000
+        },
+        {
+          "person": "施怡伶",
           "roles": [
             "協理本人"
           ],

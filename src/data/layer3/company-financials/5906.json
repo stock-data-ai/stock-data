@@ -15525,7 +15525,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -15544,7 +15544,7 @@
         ],
         "person": "高青開發股份有限公司",
         "elected": 6307308,
-        "shares": 6755126,
+        "shares": 6480126,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -15561,30 +15561,30 @@
       },
       {
         "roles": [
+          "董事之法人代表人",
+          "總經理本人"
+        ],
+        "person": "陳慧姝",
+        "elected": 0,
+        "shares": 98000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事長本人"
         ],
         "person": "楊青",
         "elected": 0,
-        "shares": 0,
+        "shares": 15000,
         "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
           "董事之法人代表人"
         ],
         "person": "王芳瓊",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "董事之法人代表人",
-          "總經理本人"
-        ],
-        "person": "陳慧姝",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -15674,13 +15674,13 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 23390612,
+      "shares": 23228612,
       "pledged": 11059583,
-      "pledgePct": 47.28
+      "pledgePct": 47.61
     },
     "boardTotals": {
       "people": 6,
-      "shares": 11778050,
+      "shares": 11518050,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -15741,6 +15741,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 23228612,
+        "pledged": 11059583,
+        "pledgePct": 47.61
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 11518050,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -15784,6 +15798,43 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "高青開發股份有限公司",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 6755126,
+          "to": 6480126,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳慧姝",
+          "roles": [
+            "董事之法人代表人",
+            "總經理本人"
+          ],
+          "from": 0,
+          "to": 98000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊青",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 0,
+          "to": 15000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

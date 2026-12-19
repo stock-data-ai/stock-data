@@ -20091,7 +20091,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20206,7 +20206,7 @@
         ],
         "person": "連勝武",
         "elected": 25000,
-        "shares": 25000,
+        "shares": 15000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20293,13 +20293,13 @@
     ],
     "totals": {
       "people": 19,
-      "shares": 877545864,
+      "shares": 877535864,
       "pledged": 368228000,
       "pledgePct": 41.96
     },
     "boardTotals": {
       "people": 13,
-      "shares": 874951229,
+      "shares": 874941229,
       "pledged": 368228000,
       "pledgePct": 42.09
     }
@@ -20360,6 +20360,20 @@
         "pledged": 368228000,
         "pledgePct": 42.09
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 877535864,
+        "pledged": 368228000,
+        "pledgePct": 41.96
+      },
+      "boardTotals": {
+        "people": 13,
+        "shares": 874941229,
+        "pledged": 368228000,
+        "pledgePct": 42.09
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20370,6 +20384,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "連勝武",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 25000,
+          "to": 15000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

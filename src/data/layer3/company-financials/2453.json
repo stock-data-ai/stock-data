@@ -19909,7 +19909,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20049,16 +20049,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "楊美玲",
-        "elected": 0,
-        "shares": 6601,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "邱坤廷",
         "elected": 0,
         "shares": 6421,
@@ -20072,6 +20062,16 @@
         "person": "陳志忠",
         "elected": 0,
         "shares": 4750,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "楊美玲",
+        "elected": 0,
+        "shares": 4601,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -21504,11 +21504,31 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "楊美意",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "何祥丞",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 159,
-      "shares": 28633782,
+      "people": 161,
+      "shares": 28631782,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -21575,6 +21595,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 161,
+        "shares": 28631782,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 28367116,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -21606,6 +21640,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "楊美玲",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 6601,
+          "to": 4601,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊美意",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "何祥丞",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

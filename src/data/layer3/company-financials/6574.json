@@ -13173,7 +13173,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -13250,22 +13250,13 @@
       },
       {
         "roles": [
-          "財務部門主管本人"
+          "財務部門主管本人",
+          "會計部門主管本人",
+          "其他"
         ],
         "person": "徐瑞雯",
         "elected": 0,
         "shares": 8000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "會計部門主管本人",
-          "其他"
-        ],
-        "person": "楊涵晴",
-        "elected": 0,
-        "shares": 3000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -13311,8 +13302,8 @@
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 14467806,
+      "people": 12,
+      "shares": 14464806,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -13379,6 +13370,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 14464806,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 9846671,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -13389,6 +13394,22 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "楊涵晴",
+          "roles": [
+            "會計部門主管本人",
+            "其他"
+          ],
+          "from": 3000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

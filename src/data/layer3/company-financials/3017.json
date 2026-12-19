@@ -19819,7 +19819,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19838,9 +19838,9 @@
         ],
         "person": "星合投資股份有限公司",
         "elected": 6964120,
-        "shares": 5164174,
+        "shares": 5084174,
         "pledged": 1180000,
-        "pledgePct": 22.85
+        "pledgePct": 23.21
       },
       {
         "roles": [
@@ -19866,6 +19866,17 @@
       },
       {
         "roles": [
+          "協理本人",
+          "會計部門主管本人"
+        ],
+        "person": "林淑華",
+        "elected": 0,
+        "shares": 41000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事本人"
         ],
         "person": "顯彥投資股份有限公司",
@@ -19878,19 +19889,9 @@
         "roles": [
           "協理本人"
         ],
-        "person": "郭惠英",
+        "person": "陳彥良",
         "elected": 0,
-        "shares": 40000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "會計部門主管本人"
-        ],
-        "person": "林淑華",
-        "elected": 0,
-        "shares": 31000,
+        "shares": 10000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19999,13 +20000,13 @@
     ],
     "totals": {
       "people": 17,
-      "shares": 54316654,
+      "shares": 54216654,
       "pledged": 1180000,
-      "pledgePct": 2.17
+      "pledgePct": 2.18
     },
     "boardTotals": {
       "people": 9,
-      "shares": 53948867,
+      "shares": 53868867,
       "pledged": 1180000,
       "pledgePct": 2.19
     }
@@ -20066,6 +20067,20 @@
         "pledged": 1180000,
         "pledgePct": 2.19
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 54216654,
+        "pledged": 1180000,
+        "pledgePct": 2.18
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 53868867,
+        "pledged": 1180000,
+        "pledgePct": 2.19
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20106,6 +20121,52 @@
           "to": 5164174,
           "pledgedFrom": 1180000,
           "pledgedTo": 1180000
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "星合投資股份有限公司",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 5164174,
+          "to": 5084174,
+          "pledgedFrom": 1180000,
+          "pledgedTo": 1180000
+        },
+        {
+          "person": "郭惠英",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 40000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "林淑華",
+          "roles": [
+            "協理本人",
+            "會計部門主管本人"
+          ],
+          "from": 31000,
+          "to": 41000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳彥良",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 10000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

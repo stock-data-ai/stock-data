@@ -17517,7 +17517,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -17546,8 +17546,8 @@
         "person": "ＭＩＬＥＨＩＧＨＩＮＶＥＳＴＭＥＮＴＳＨＯＬＤＩＮＧＬＩＭＩＴＥＤ嵩高投資控股有限公司",
         "elected": 24378395,
         "shares": 24378395,
-        "pledged": 11945413,
-        "pledgePct": 49.0
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -17695,14 +17695,14 @@
     "totals": {
       "people": 17,
       "shares": 144810300,
-      "pledged": 32536711,
-      "pledgePct": 22.47
+      "pledged": 20591298,
+      "pledgePct": 14.22
     },
     "boardTotals": {
       "people": 7,
       "shares": 89025215,
-      "pledged": 32536711,
-      "pledgePct": 36.55
+      "pledged": 20591298,
+      "pledgePct": 23.13
     }
   },
   "insiderHoldingsHistory": {
@@ -17761,6 +17761,20 @@
         "pledged": 32536711,
         "pledgePct": 36.55
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 17,
+        "shares": 144810300,
+        "pledged": 20591298,
+        "pledgePct": 14.22
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 89025215,
+        "pledged": 20591298,
+        "pledgePct": 23.13
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -17771,6 +17785,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "ＭＩＬＥＨＩＧＨＩＮＶＥＳＴＭＥＮＴＳＨＯＬＤＩＮＧＬＩＭＩＴＥＤ嵩高投資控股有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 24378395,
+          "to": 24378395,
+          "pledgedFrom": 11945413,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

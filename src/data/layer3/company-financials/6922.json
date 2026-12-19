@@ -17994,7 +17994,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18027,9 +18027,9 @@
         ],
         "person": "胡正濤",
         "elected": 1941713,
-        "shares": 1755500,
+        "shares": 1746500,
         "pledged": 700000,
-        "pledgePct": 39.87
+        "pledgePct": 40.08
       },
       {
         "roles": [
@@ -18065,23 +18065,14 @@
       {
         "roles": [
           "財務部門主管本人",
-          "會計部門主管本人"
+          "會計部門主管本人",
+          "其他"
         ],
         "person": "石宇君",
         "elected": 0,
         "shares": 46113,
         "pledged": 40000,
         "pledgePct": 86.74
-      },
-      {
-        "roles": [
-          "其他"
-        ],
-        "person": "呂依凌",
-        "elected": 0,
-        "shares": 10249,
-        "pledged": 0,
-        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -18145,16 +18136,16 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 8090026,
+      "people": 13,
+      "shares": 8070777,
       "pledged": 740000,
-      "pledgePct": 9.15
+      "pledgePct": 9.17
     },
     "boardTotals": {
       "people": 9,
-      "shares": 7730945,
+      "shares": 7721945,
       "pledged": 700000,
-      "pledgePct": 9.05
+      "pledgePct": 9.07
     }
   },
   "insiderHoldingsHistory": {
@@ -18213,6 +18204,20 @@
         "pledged": 700000,
         "pledgePct": 9.05
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 8070777,
+        "pledged": 740000,
+        "pledgePct": 9.17
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 7721945,
+        "pledged": 700000,
+        "pledgePct": 9.07
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18236,6 +18241,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "呂依凌",
+          "roles": [
+            "其他"
+          ],
+          "from": 10249,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "胡正濤",
+          "roles": [
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 1755500,
+          "to": 1746500,
+          "pledgedFrom": 700000,
+          "pledgedTo": 700000
+        }
+      ]
     }
   }
 }

@@ -20142,7 +20142,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20163,6 +20163,16 @@
         "person": "范錦華",
         "elected": 0,
         "shares": 45875,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "林聖軒",
+        "elected": 0,
+        "shares": 27566,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20519,8 +20529,8 @@
       }
     ],
     "totals": {
-      "people": 37,
-      "shares": 50067121,
+      "people": 38,
+      "shares": 50094687,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20587,6 +20597,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 38,
+        "shares": 50094687,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 4,
+        "shares": 49973336,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20616,6 +20640,21 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林聖軒",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 27566,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

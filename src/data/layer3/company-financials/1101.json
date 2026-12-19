@@ -19810,7 +19810,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19818,7 +19818,7 @@
         ],
         "person": "嘉新水泥股份有限公司",
         "elected": 239629776,
-        "shares": 279426776,
+        "shares": 284226776,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20159,16 +20159,6 @@
       },
       {
         "roles": [
-          "經理本人"
-        ],
-        "person": "陳振源",
-        "elected": 0,
-        "shares": 5000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "獨立董事本人"
         ],
         "person": "周玲臺",
@@ -20296,17 +20286,27 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "江舜婕",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
       "people": 48,
-      "shares": 655406269,
+      "shares": 660201269,
       "pledged": 4100000,
-      "pledgePct": 0.63
+      "pledgePct": 0.62
     },
     "boardTotals": {
       "people": 14,
-      "shares": 639835495,
+      "shares": 644635495,
       "pledged": 4100000,
       "pledgePct": 0.64
     }
@@ -20367,6 +20367,20 @@
         "pledged": 4100000,
         "pledgePct": 0.64
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 48,
+        "shares": 660201269,
+        "pledged": 4100000,
+        "pledgePct": 0.62
+      },
+      "boardTotals": {
+        "people": 14,
+        "shares": 644635495,
+        "pledged": 4100000,
+        "pledgePct": 0.64
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20406,6 +20420,41 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "嘉新水泥股份有限公司",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 279426776,
+          "to": 284226776,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳振源",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 5000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "江舜婕",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

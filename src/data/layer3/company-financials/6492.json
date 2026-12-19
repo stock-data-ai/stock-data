@@ -18377,7 +18377,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18417,7 +18417,18 @@
         ],
         "person": "張小萍",
         "elected": 0,
-        "shares": 3675,
+        "shares": 103675,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "總經理本人",
+          "副總經理本人"
+        ],
+        "person": "黃品諺",
+        "elected": 0,
+        "shares": 100000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18493,17 +18504,6 @@
       },
       {
         "roles": [
-          "總經理本人",
-          "副總經理本人"
-        ],
-        "person": "黃品諺",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "經理本人"
         ],
         "person": "高子昱",
@@ -18535,7 +18535,7 @@
     ],
     "totals": {
       "people": 15,
-      "shares": 9127258,
+      "shares": 9327258,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18602,6 +18602,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 9327258,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 9121583,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18631,6 +18645,34 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張小萍",
+          "roles": [
+            "副總經理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 3675,
+          "to": 103675,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃品諺",
+          "roles": [
+            "總經理本人",
+            "副總經理本人"
+          ],
+          "from": 0,
+          "to": 100000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

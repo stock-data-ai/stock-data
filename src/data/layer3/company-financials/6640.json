@@ -19767,7 +19767,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19797,7 +19797,17 @@
         ],
         "person": "石敦智",
         "elected": 221000,
-        "shares": 221000,
+        "shares": 296000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "協理本人"
+        ],
+        "person": "黃良印",
+        "elected": 0,
+        "shares": 128000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19810,16 +19820,6 @@
         "shares": 115000,
         "pledged": 50000,
         "pledgePct": 43.48
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "黃良印",
-        "elected": 0,
-        "shares": 103000,
-        "pledged": 0,
-        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -19895,15 +19895,15 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 17117250,
+      "shares": 17217250,
       "pledged": 383000,
-      "pledgePct": 2.24
+      "pledgePct": 2.22
     },
     "boardTotals": {
       "people": 8,
-      "shares": 16885750,
+      "shares": 16960750,
       "pledged": 333000,
-      "pledgePct": 1.97
+      "pledgePct": 1.96
     }
   },
   "insiderHoldingsHistory": {
@@ -19962,6 +19962,20 @@
         "pledged": 333000,
         "pledgePct": 1.97
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 17217250,
+        "pledged": 383000,
+        "pledgePct": 2.22
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 16960750,
+        "pledged": 333000,
+        "pledgePct": 1.96
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19989,6 +20003,32 @@
           ],
           "from": 9750,
           "to": 13500,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "石敦智",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 221000,
+          "to": 296000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "黃良印",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 103000,
+          "to": 128000,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

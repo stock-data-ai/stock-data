@@ -18495,7 +18495,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18631,6 +18631,16 @@
       },
       {
         "roles": [
+          "協理本人"
+        ],
+        "person": "許俊明",
+        "elected": 0,
+        "shares": 85,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事之法人代表人"
         ],
         "person": "徐國玲",
@@ -18664,16 +18674,6 @@
           "董事之法人代表人"
         ],
         "person": "梁錦琳",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "獨立董事本人"
-        ],
-        "person": "魏永篤",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -18782,6 +18782,16 @@
       },
       {
         "roles": [
+          "協理本人"
+        ],
+        "person": "古勝偉",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "財務部門主管本人"
         ],
         "person": "李詩柔",
@@ -18792,13 +18802,13 @@
       }
     ],
     "totals": {
-      "people": 29,
-      "shares": 326616357,
+      "people": 30,
+      "shares": 326616442,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 8,
+      "people": 7,
       "shares": 325420760,
       "pledged": 0,
       "pledgePct": 0.0
@@ -18860,6 +18870,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 30,
+        "shares": 326616442,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 325420760,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18870,6 +18894,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "許俊明",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 85,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "古勝偉",
+          "roles": [
+            "協理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "魏永篤",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

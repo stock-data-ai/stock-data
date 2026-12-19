@@ -19531,11 +19531,10 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
-          "董事長本人",
           "董事本人",
           "大股東本人"
         ],
@@ -19568,16 +19567,6 @@
       },
       {
         "roles": [
-          "董事長之法人代表人"
-        ],
-        "person": "朱敏",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
           "董事之法人代表人"
         ],
         "person": "莊東杰",
@@ -19591,6 +19580,16 @@
           "董事之法人代表人"
         ],
         "person": "黃崑濱",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
+          "董事之法人代表人"
+        ],
+        "person": "洪志維",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -19736,6 +19735,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 582710153,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 4,
+        "shares": 582673153,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19746,6 +19759,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "洪志維",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "朱敏",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

@@ -20154,7 +20154,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20201,13 +20201,23 @@
       {
         "roles": [
           "董事本人",
-          "協理本人",
+          "副總經理本人",
           "財務部門主管本人",
           "會計部門主管本人"
         ],
         "person": "劉燕珍",
         "elected": 167786,
         "shares": 167786,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "廖世宏",
+        "elected": 0,
+        "shares": 83144,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20303,8 +20313,8 @@
       }
     ],
     "totals": {
-      "people": 14,
-      "shares": 44840807,
+      "people": 15,
+      "shares": 44923951,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20371,6 +20381,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 44923951,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 44816071,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20381,6 +20405,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "廖世宏",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 83144,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

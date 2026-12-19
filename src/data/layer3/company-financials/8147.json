@@ -19868,7 +19868,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19907,8 +19907,8 @@
         "person": "陳言成",
         "elected": 1227663,
         "shares": 1241663,
-        "pledged": 600000,
-        "pledgePct": 48.32
+        "pledged": 450000,
+        "pledgePct": 36.24
       },
       {
         "roles": [
@@ -19917,8 +19917,8 @@
         "person": "徐季麟",
         "elected": 1078871,
         "shares": 1078871,
-        "pledged": 300000,
-        "pledgePct": 27.81
+        "pledged": 550000,
+        "pledgePct": 50.98
       },
       {
         "roles": [
@@ -19938,8 +19938,8 @@
         "person": "蘇侯安",
         "elected": 0,
         "shares": 406776,
-        "pledged": 365000,
-        "pledgePct": 89.73
+        "pledged": 405000,
+        "pledgePct": 99.56
       },
       {
         "roles": [
@@ -19948,8 +19948,8 @@
         "person": "劉偉豪",
         "elected": 0,
         "shares": 301891,
-        "pledged": 180000,
-        "pledgePct": 59.62
+        "pledged": 210000,
+        "pledgePct": 69.56
       },
       {
         "roles": [
@@ -19993,6 +19993,16 @@
       },
       {
         "roles": [
+          "財務部門主管本人"
+        ],
+        "person": "陳瑞玲",
+        "elected": 0,
+        "shares": 134317,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "經理本人"
         ],
         "person": "吳永立",
@@ -20000,16 +20010,6 @@
         "shares": 125060,
         "pledged": 60000,
         "pledgePct": 47.98
-      },
-      {
-        "roles": [
-          "財務部門主管本人"
-        ],
-        "person": "陳瑞玲",
-        "elected": 0,
-        "shares": 124317,
-        "pledged": 0,
-        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -20038,8 +20038,8 @@
         "person": "吳冠誼",
         "elected": 0,
         "shares": 82000,
-        "pledged": 48000,
-        "pledgePct": 58.54
+        "pledged": 64000,
+        "pledgePct": 78.05
       },
       {
         "roles": [
@@ -20234,15 +20234,15 @@
     ],
     "totals": {
       "people": 36,
-      "shares": 15637615,
-      "pledged": 2652500,
-      "pledgePct": 16.96
+      "shares": 15647615,
+      "pledged": 2838500,
+      "pledgePct": 18.14
     },
     "boardTotals": {
       "people": 7,
       "shares": 4788584,
-      "pledged": 1520000,
-      "pledgePct": 31.74
+      "pledged": 1620000,
+      "pledgePct": 33.83
     }
   },
   "insiderHoldingsHistory": {
@@ -20301,6 +20301,20 @@
         "pledged": 1520000,
         "pledgePct": 31.74
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 36,
+        "shares": 15647615,
+        "pledged": 2838500,
+        "pledgePct": 18.14
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 4788584,
+        "pledged": 1620000,
+        "pledgePct": 33.83
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20352,6 +20366,71 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "陳瑞玲",
+          "roles": [
+            "財務部門主管本人"
+          ],
+          "from": 124317,
+          "to": 134317,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳言成",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 1241663,
+          "to": 1241663,
+          "pledgedFrom": 600000,
+          "pledgedTo": 450000
+        },
+        {
+          "person": "徐季麟",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 1078871,
+          "to": 1078871,
+          "pledgedFrom": 300000,
+          "pledgedTo": 550000
+        },
+        {
+          "person": "蘇侯安",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 406776,
+          "to": 406776,
+          "pledgedFrom": 365000,
+          "pledgedTo": 405000
+        },
+        {
+          "person": "劉偉豪",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 301891,
+          "to": 301891,
+          "pledgedFrom": 180000,
+          "pledgedTo": 210000
+        },
+        {
+          "person": "吳冠誼",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 82000,
+          "to": 82000,
+          "pledgedFrom": 48000,
+          "pledgedTo": 64000
+        }
+      ]
     }
   }
 }

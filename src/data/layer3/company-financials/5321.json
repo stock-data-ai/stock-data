@@ -19732,7 +19732,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19740,9 +19740,9 @@
         ],
         "person": "藤美資本管理顧問股份有限公司",
         "elected": 0,
-        "shares": 10564001,
-        "pledged": 8352000,
-        "pledgePct": 79.06
+        "shares": 10555001,
+        "pledged": 7833000,
+        "pledgePct": 74.21
       },
       {
         "roles": [
@@ -19751,7 +19751,7 @@
         ],
         "person": "廖承豪",
         "elected": 7044210,
-        "shares": 7498525,
+        "shares": 7485525,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19848,17 +19848,28 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "協理本人",
+          "其他"
+        ],
+        "person": "曾瑞智",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 24425873,
-      "pledged": 8352000,
-      "pledgePct": 34.19
+      "people": 12,
+      "shares": 24403873,
+      "pledged": 7833000,
+      "pledgePct": 32.1
     },
     "boardTotals": {
       "people": 7,
-      "shares": 7498525,
+      "shares": 7485525,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -19919,6 +19930,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 24403873,
+        "pledged": 7833000,
+        "pledgePct": 32.1
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 7485525,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19949,6 +19974,43 @@
           "from": 7524525,
           "to": 7498525,
           "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "廖承豪",
+          "roles": [
+            "董事長本人",
+            "大股東本人"
+          ],
+          "from": 7498525,
+          "to": 7485525,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "藤美資本管理顧問股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": 10564001,
+          "to": 10555001,
+          "pledgedFrom": 8352000,
+          "pledgedTo": 7833000
+        },
+        {
+          "person": "曾瑞智",
+          "roles": [
+            "協理本人",
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
           "pledgedTo": 0
         }
       ]

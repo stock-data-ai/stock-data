@@ -10365,7 +10365,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -10386,8 +10386,8 @@
         "person": "陳萬富",
         "elected": 1872676,
         "shares": 1907676,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 1500000,
+        "pledgePct": 78.63
       },
       {
         "roles": [
@@ -10397,8 +10397,8 @@
         "person": "王永池",
         "elected": 1301917,
         "shares": 1321917,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 500000,
+        "pledgePct": 37.82
       },
       {
         "roles": [
@@ -10424,9 +10424,9 @@
         "roles": [
           "協理本人"
         ],
-        "person": "張櫻鐘",
+        "person": "蕭印宏",
         "elected": 0,
-        "shares": 40000,
+        "shares": 35000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -10434,9 +10434,9 @@
         "roles": [
           "協理本人"
         ],
-        "person": "蕭印宏",
+        "person": "張櫻鐘",
         "elected": 0,
-        "shares": 35000,
+        "shares": 28000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -10513,15 +10513,15 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 9087788,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "shares": 9075788,
+      "pledged": 2000000,
+      "pledgePct": 22.04
     },
     "boardTotals": {
       "people": 7,
       "shares": 4143891,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 2000000,
+      "pledgePct": 48.26
     }
   },
   "insiderHoldingsHistory": {
@@ -10580,6 +10580,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 9075788,
+        "pledged": 2000000,
+        "pledgePct": 22.04
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 4143891,
+        "pledged": 2000000,
+        "pledgePct": 48.26
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -10590,6 +10604,44 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張櫻鐘",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 40000,
+          "to": 28000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳萬富",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 1907676,
+          "to": 1907676,
+          "pledgedFrom": 0,
+          "pledgedTo": 1500000
+        },
+        {
+          "person": "王永池",
+          "roles": [
+            "董事本人",
+            "副總經理本人"
+          ],
+          "from": 1321917,
+          "to": 1321917,
+          "pledgedFrom": 0,
+          "pledgedTo": 500000
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-12"

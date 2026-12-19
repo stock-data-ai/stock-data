@@ -18471,18 +18471,8 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
-      {
-        "roles": [
-          "董事長之法人代表人"
-        ],
-        "person": "吳東進",
-        "elected": 0,
-        "shares": 31294455,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
       {
         "roles": [
           "董事長本人",
@@ -18493,6 +18483,16 @@
         "shares": 28590761,
         "pledged": 8000000,
         "pledgePct": 27.98
+      },
+      {
+        "roles": [
+          "董事長之法人代表人"
+        ],
+        "person": "吳東進",
+        "elected": 0,
+        "shares": 20994455,
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -18739,9 +18739,9 @@
     ],
     "totals": {
       "people": 26,
-      "shares": 73991954,
+      "shares": 63691954,
       "pledged": 18215000,
-      "pledgePct": 24.62
+      "pledgePct": 28.6
     },
     "boardTotals": {
       "people": 9,
@@ -18806,6 +18806,20 @@
         "pledged": 17815000,
         "pledgePct": 42.25
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 26,
+        "shares": 63691954,
+        "pledged": 18215000,
+        "pledgePct": 28.6
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 42169338,
+        "pledged": 17815000,
+        "pledgePct": 42.25
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18816,6 +18830,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "吳東進",
+          "roles": [
+            "董事長之法人代表人"
+          ],
+          "from": 31294455,
+          "to": 20994455,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

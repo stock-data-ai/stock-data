@@ -16210,13 +16210,13 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
           "董事之法人代表人",
-          "總經理本人",
-          "大股東本人"
+          "大股東本人",
+          "其他"
         ],
         "person": "陳伯勳",
         "elected": 0,
@@ -16231,8 +16231,8 @@
         "person": "元源控股股份有限公司",
         "elected": 5007541,
         "shares": 5647602,
-        "pledged": 0,
-        "pledgePct": 0.0
+        "pledged": 1950000,
+        "pledgePct": 34.53
       },
       {
         "roles": [
@@ -16243,8 +16243,8 @@
         "person": "林聖澤",
         "elected": 0,
         "shares": 3114753,
-        "pledged": 1826000,
-        "pledgePct": 58.62
+        "pledged": 2675000,
+        "pledgePct": 85.88
       },
       {
         "roles": [
@@ -16299,6 +16299,16 @@
       },
       {
         "roles": [
+          "副總經理本人"
+        ],
+        "person": "張力夫",
+        "elected": 0,
+        "shares": 1000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "董事之法人代表人"
         ],
         "person": "李光斌",
@@ -16346,19 +16356,29 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "總經理本人"
+        ],
+        "person": "黃敏助",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 18629538,
-      "pledged": 1826000,
-      "pledgePct": 9.8
+      "people": 15,
+      "shares": 18630538,
+      "pledged": 4625000,
+      "pledgePct": 24.82
     },
     "boardTotals": {
       "people": 6,
       "shares": 8156818,
-      "pledged": 0,
-      "pledgePct": 0.0
+      "pledged": 1950000,
+      "pledgePct": 23.91
     }
   },
   "insiderHoldingsHistory": {
@@ -16416,6 +16436,20 @@
         "shares": 8156818,
         "pledged": 0,
         "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 15,
+        "shares": 18630538,
+        "pledged": 4625000,
+        "pledgePct": 24.82
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 8156818,
+        "pledged": 1950000,
+        "pledgePct": 23.91
       }
     }
   },
@@ -16489,6 +16523,53 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張力夫",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 1000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "元源控股股份有限公司",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 5647602,
+          "to": 5647602,
+          "pledgedFrom": 0,
+          "pledgedTo": 1950000
+        },
+        {
+          "person": "林聖澤",
+          "roles": [
+            "董事長之法人代表人",
+            "大股東本人",
+            "其他"
+          ],
+          "from": 3114753,
+          "to": 3114753,
+          "pledgedFrom": 1826000,
+          "pledgedTo": 2675000
+        },
+        {
+          "person": "黃敏助",
+          "roles": [
+            "總經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

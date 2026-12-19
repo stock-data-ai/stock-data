@@ -6196,7 +6196,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -6204,7 +6204,17 @@
         ],
         "person": "遠瞻管理顧問有限公司",
         "elected": 6208360,
-        "shares": 6208360,
+        "shares": 7583812,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "大股東本人"
+        ],
+        "person": "晟德大藥廠股份有限公司",
+        "elected": 0,
+        "shares": 5164066,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6216,7 +6226,7 @@
         ],
         "person": "陳彥宇",
         "elected": 0,
-        "shares": 650380,
+        "shares": 1070380,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6228,17 +6238,7 @@
         ],
         "person": "黃舒蘭",
         "elected": 0,
-        "shares": 220000,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
-        "person": "陳冠廷",
-        "elected": 0,
-        "shares": 135422,
+        "shares": 230000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -6325,13 +6325,13 @@
     ],
     "totals": {
       "people": 12,
-      "shares": 7401676,
+      "shares": 14235772,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 7,
-      "shares": 6208360,
+      "shares": 7583812,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -6392,6 +6392,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 14235772,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 7,
+        "shares": 7583812,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -6402,6 +6416,65 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "晟德大藥廠股份有限公司",
+          "roles": [
+            "大股東本人"
+          ],
+          "from": null,
+          "to": 5164066,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "遠瞻管理顧問有限公司",
+          "roles": [
+            "董事長本人"
+          ],
+          "from": 6208360,
+          "to": 7583812,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳彥宇",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 650380,
+          "to": 1070380,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳冠廷",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 135422,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "黃舒蘭",
+          "roles": [
+            "協理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 220000,
+          "to": 230000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

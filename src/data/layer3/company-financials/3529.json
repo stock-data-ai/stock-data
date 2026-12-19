@@ -20235,7 +20235,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -20244,8 +20244,8 @@
         "person": "陳莉菁",
         "elected": 2338000,
         "shares": 2215000,
-        "pledged": 500000,
-        "pledgePct": 22.57
+        "pledged": 544000,
+        "pledgePct": 24.56
       },
       {
         "roles": [
@@ -20334,7 +20334,7 @@
         ],
         "person": "林俊宏",
         "elected": 0,
-        "shares": 200,
+        "shares": 600,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -20401,15 +20401,15 @@
     ],
     "totals": {
       "people": 16,
-      "shares": 6155167,
-      "pledged": 500000,
-      "pledgePct": 8.12
+      "shares": 6155567,
+      "pledged": 544000,
+      "pledgePct": 8.84
     },
     "boardTotals": {
       "people": 9,
       "shares": 6093533,
-      "pledged": 500000,
-      "pledgePct": 8.21
+      "pledged": 544000,
+      "pledgePct": 8.93
     }
   },
   "insiderHoldingsHistory": {
@@ -20468,6 +20468,20 @@
         "pledged": 500000,
         "pledgePct": 8.21
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 6155567,
+        "pledged": 544000,
+        "pledgePct": 8.84
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 6093533,
+        "pledged": 544000,
+        "pledgePct": 8.93
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20478,6 +20492,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林俊宏",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 200,
+          "to": 600,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "陳莉菁",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 2215000,
+          "to": 2215000,
+          "pledgedFrom": 500000,
+          "pledgedTo": 544000
+        }
+      ]
     }
   }
 }

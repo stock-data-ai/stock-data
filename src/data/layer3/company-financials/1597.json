@@ -19947,7 +19947,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19957,8 +19957,8 @@
         "person": "許明哲",
         "elected": 6127271,
         "shares": 6127271,
-        "pledged": 1700000,
-        "pledgePct": 27.74
+        "pledged": 2130000,
+        "pledgePct": 34.76
       },
       {
         "roles": [
@@ -19994,16 +19994,6 @@
       },
       {
         "roles": [
-          "董事本人"
-        ],
-        "person": "王陳碧霞",
-        "elected": 610890,
-        "shares": 610890,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "協理本人"
         ],
         "person": "彭瓊茵",
@@ -20011,6 +20001,16 @@
         "shares": 601040,
         "pledged": 385000,
         "pledgePct": 64.06
+      },
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "王陳碧霞",
+        "elected": 610890,
+        "shares": 510890,
+        "pledged": 0,
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -20086,15 +20086,15 @@
     ],
     "totals": {
       "people": 13,
-      "shares": 14424681,
-      "pledged": 3622000,
-      "pledgePct": 25.11
+      "shares": 14324681,
+      "pledged": 4052000,
+      "pledgePct": 28.29
     },
     "boardTotals": {
       "people": 9,
-      "shares": 13756604,
-      "pledged": 3237000,
-      "pledgePct": 23.53
+      "shares": 13656604,
+      "pledged": 3667000,
+      "pledgePct": 26.85
     }
   },
   "insiderHoldingsHistory": {
@@ -20153,6 +20153,20 @@
         "pledged": 3237000,
         "pledgePct": 23.53
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 13,
+        "shares": 14324681,
+        "pledged": 4052000,
+        "pledgePct": 28.29
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 13656604,
+        "pledged": 3667000,
+        "pledgePct": 26.85
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20163,6 +20177,32 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "王陳碧霞",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 610890,
+          "to": 510890,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許明哲",
+          "roles": [
+            "董事本人",
+            "總經理本人"
+          ],
+          "from": 6127271,
+          "to": 6127271,
+          "pledgedFrom": 1700000,
+          "pledgedTo": 2130000
+        }
+      ]
     }
   }
 }

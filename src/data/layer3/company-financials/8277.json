@@ -19168,12 +19168,11 @@
   ],
   "dividendsUpdated": "2026-05-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
-          "董事長本人",
-          "大股東本人"
+          "董事長本人"
         ],
         "person": "泰芯股份有限公司",
         "elected": 4000000,
@@ -19188,6 +19187,17 @@
         "person": "姜長安",
         "elected": 577290,
         "shares": 248862,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事長之法人代表人",
+          "總經理本人"
+        ],
+        "person": "林進財",
+        "elected": 0,
+        "shares": 70000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19210,17 +19220,6 @@
         "shares": 4310,
         "pledged": 0,
         "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事長之法人代表人",
-          "總經理本人"
-        ],
-        "person": "林進財",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       },
       {
         "roles": [
@@ -19274,6 +19273,16 @@
       },
       {
         "roles": [
+          "經理本人"
+        ],
+        "person": "林怡瑄",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "協理本人",
           "財務部門主管本人",
           "會計部門主管本人"
@@ -19286,8 +19295,8 @@
       }
     ],
     "totals": {
-      "people": 11,
-      "shares": 4579663,
+      "people": 12,
+      "shares": 4649663,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -19345,6 +19354,20 @@
       "totals": {
         "people": 11,
         "shares": 4579663,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 4575049,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 12,
+        "shares": 4649663,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19446,6 +19469,32 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林進財",
+          "roles": [
+            "董事長之法人代表人",
+            "總經理本人"
+          ],
+          "from": 0,
+          "to": 70000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林怡瑄",
+          "roles": [
+            "經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
         }
       ]
     }

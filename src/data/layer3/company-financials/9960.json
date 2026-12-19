@@ -15903,7 +15903,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -15957,16 +15957,6 @@
         "person": "王順生",
         "elected": 0,
         "shares": 11298,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "獨立董事本人"
-        ],
-        "person": "吳錦文",
-        "elected": 1,
-        "shares": 1,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -16032,14 +16022,14 @@
       }
     ],
     "totals": {
-      "people": 12,
-      "shares": 10905519,
+      "people": 11,
+      "shares": 10905518,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
-      "people": 4,
-      "shares": 10000001,
+      "people": 3,
+      "shares": 10000000,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -16100,6 +16090,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 10905518,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 3,
+        "shares": 10000000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -16110,6 +16114,21 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "吳錦文",
+          "roles": [
+            "獨立董事本人"
+          ],
+          "from": 1,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

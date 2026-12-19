@@ -19789,7 +19789,7 @@
   "dataQuality": "high",
   "dividendsUpdated": "2026-12-09",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19833,6 +19833,16 @@
       },
       {
         "roles": [
+          "董事之法人代表人"
+        ],
+        "person": "林郁昌",
+        "elected": 0,
+        "shares": 100000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
           "總經理本人"
         ],
         "person": "仲崇國",
@@ -19866,16 +19876,6 @@
           "董事之法人代表人"
         ],
         "person": "王炯棻",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "董事之法人代表人"
-        ],
-        "person": "王彩碧",
         "elected": 0,
         "shares": 0,
         "pledged": 0,
@@ -19986,7 +19986,7 @@
     ],
     "totals": {
       "people": 19,
-      "shares": 22738646,
+      "shares": 22838646,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20053,6 +20053,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 19,
+        "shares": 22838646,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 8,
+        "shares": 22559000,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20063,6 +20077,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林郁昌",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": null,
+          "to": 100000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王彩碧",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

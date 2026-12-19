@@ -19697,12 +19697,12 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
           "董事本人",
-          "副總經理本人"
+          "總經理本人"
         ],
         "person": "夏紹安",
         "elected": 376617,
@@ -19744,11 +19744,21 @@
       },
       {
         "roles": [
-          "副總經理本人"
+          "總經理本人"
         ],
         "person": "卓建男",
         "elected": 0,
         "shares": 18587,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
+        "person": "黃于家",
+        "elected": 0,
+        "shares": 2000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19824,6 +19834,16 @@
       },
       {
         "roles": [
+          "副總經理本人"
+        ],
+        "person": "林嘉賢",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
+      },
+      {
+        "roles": [
           "財務部門主管本人",
           "會計部門主管本人"
         ],
@@ -19832,11 +19852,21 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "王威祥",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 13,
-      "shares": 4058820,
+      "people": 16,
+      "shares": 4060820,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -19903,6 +19933,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 16,
+        "shares": 4060820,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 4038233,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19913,6 +19957,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "黃于家",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 2000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "林嘉賢",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "王威祥",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

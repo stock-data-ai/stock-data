@@ -18471,7 +18471,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18528,17 +18528,6 @@
       },
       {
         "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "林朝祥",
-        "elected": 0,
-        "shares": 182602,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "副總經理本人"
         ],
         "person": "王富平",
@@ -18569,13 +18558,15 @@
       },
       {
         "roles": [
-          "董事之法人代表人"
+          "副總經理本人",
+          "財務部門主管本人",
+          "會計部門主管本人"
         ],
-        "person": "潘志浩",
+        "person": "邱德溥",
         "elected": 0,
-        "shares": 0,
+        "shares": 4000,
         "pledged": 0,
-        "pledgePct": null
+        "pledgePct": 0.0
       },
       {
         "roles": [
@@ -18629,8 +18620,8 @@
       }
     ],
     "totals": {
-      "people": 15,
-      "shares": 42246404,
+      "people": 14,
+      "shares": 42067802,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -18697,6 +18688,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 42067802,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 6,
+        "shares": 38641862,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18718,6 +18723,44 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林朝祥",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 182602,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "邱德溥",
+          "roles": [
+            "副總經理本人",
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": null,
+          "to": 4000,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        },
+        {
+          "person": "潘志浩",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

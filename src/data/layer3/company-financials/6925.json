@@ -18584,7 +18584,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18604,17 +18604,7 @@
         ],
         "person": "蕭玉中",
         "elected": 0,
-        "shares": 529847,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "副總經理本人"
-        ],
-        "person": "張建文",
-        "elected": 0,
-        "shares": 518972,
+        "shares": 513847,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18633,9 +18623,19 @@
         "roles": [
           "副總經理本人"
         ],
+        "person": "張建文",
+        "elected": 0,
+        "shares": 458972,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "副總經理本人"
+        ],
         "person": "沈政傑",
         "elected": 0,
-        "shares": 505452,
+        "shares": 451452,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18704,9 +18704,9 @@
     ],
     "totals": {
       "people": 11,
-      "shares": 9813774,
+      "shares": 9683774,
       "pledged": 622000,
-      "pledgePct": 6.34
+      "pledgePct": 6.42
     },
     "boardTotals": {
       "people": 5,
@@ -18771,6 +18771,20 @@
         "pledged": 622000,
         "pledgePct": 8.12
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 11,
+        "shares": 9683774,
+        "pledged": 622000,
+        "pledgePct": 6.42
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 7659953,
+        "pledged": 622000,
+        "pledgePct": 8.12
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18781,6 +18795,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張建文",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 518972,
+          "to": 458972,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "沈政傑",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 505452,
+          "to": 451452,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蕭玉中",
+          "roles": [
+            "副總經理本人"
+          ],
+          "from": 529847,
+          "to": 513847,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }

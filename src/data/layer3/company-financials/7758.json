@@ -5577,7 +5577,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -5587,7 +5587,7 @@
         ],
         "person": "加百裕工業股份有限公司",
         "elected": 8600000,
-        "shares": 10773530,
+        "shares": 11160130,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -5597,7 +5597,7 @@
         ],
         "person": "蔡丞陽",
         "elected": 0,
-        "shares": 421929,
+        "shares": 412929,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -5670,28 +5670,17 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
-      },
-      {
-        "roles": [
-          "財務部門主管本人",
-          "會計部門主管本人"
-        ],
-        "person": "楊惠安",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
       }
     ],
     "totals": {
-      "people": 10,
-      "shares": 11558005,
+      "people": 9,
+      "shares": 11935605,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 5,
-      "shares": 10973530,
+      "shares": 11360130,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -5752,6 +5741,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 9,
+        "shares": 11935605,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 11360130,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -5762,6 +5765,44 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "加百裕工業股份有限公司",
+          "roles": [
+            "董事長本人",
+            "董事本人",
+            "大股東本人"
+          ],
+          "from": 10773530,
+          "to": 11160130,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "蔡丞陽",
+          "roles": [
+            "董事之法人代表人"
+          ],
+          "from": 421929,
+          "to": 412929,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "楊惠安",
+          "roles": [
+            "財務部門主管本人",
+            "會計部門主管本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   },
   "dividendsUpdated": "2026-12-12"

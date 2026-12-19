@@ -19626,7 +19626,7 @@
   },
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -19708,7 +19708,7 @@
         ],
         "person": "林佳蓁",
         "elected": 0,
-        "shares": 27000,
+        "shares": 22000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19968,16 +19968,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "鄭傳宗",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "王克銘",
         "elected": 0,
         "shares": 0,
@@ -20066,8 +20056,8 @@
       }
     ],
     "totals": {
-      "people": 43,
-      "shares": 257285063,
+      "people": 42,
+      "shares": 257280063,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -20134,6 +20124,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 42,
+        "shares": 257280063,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 5,
+        "shares": 257036962,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -20144,6 +20148,31 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "林佳蓁",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 27000,
+          "to": 22000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "鄭傳宗",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        }
+      ]
     }
   }
 }

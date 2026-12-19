@@ -18295,7 +18295,7 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -18446,7 +18446,17 @@
         ],
         "person": "許文玲",
         "elected": 0,
-        "shares": 22286,
+        "shares": 22516,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "經理本人"
+        ],
+        "person": "洪士堯",
+        "elected": 0,
+        "shares": 21000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18472,11 +18482,11 @@
       },
       {
         "roles": [
-          "經理本人"
+          "協理本人"
         ],
-        "person": "洪士堯",
+        "person": "李進益",
         "elected": 0,
-        "shares": 11000,
+        "shares": 10000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -19114,16 +19124,6 @@
         "roles": [
           "協理本人"
         ],
-        "person": "李進益",
-        "elected": 0,
-        "shares": 0,
-        "pledged": 0,
-        "pledgePct": null
-      },
-      {
-        "roles": [
-          "協理本人"
-        ],
         "person": "徐慧君",
         "elected": 0,
         "shares": 0,
@@ -19303,7 +19303,7 @@
     ],
     "totals": {
       "people": 100,
-      "shares": 581596022,
+      "shares": 581616252,
       "pledged": 0,
       "pledgePct": 0.0
     },
@@ -19370,6 +19370,20 @@
         "pledged": 0,
         "pledgePct": 0.0
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 100,
+        "shares": 581616252,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 10,
+        "shares": 114419153,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -19418,6 +19432,41 @@
           ],
           "from": 22132,
           "to": 22286,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "洪士堯",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 11000,
+          "to": 21000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "李進益",
+          "roles": [
+            "協理本人"
+          ],
+          "from": 0,
+          "to": 10000,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "許文玲",
+          "roles": [
+            "其他"
+          ],
+          "from": 22286,
+          "to": 22516,
           "pledgedFrom": 0,
           "pledgedTo": 0
         }

@@ -1952,7 +1952,7 @@
     }
   ],
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
       {
         "roles": [
@@ -1966,24 +1966,24 @@
       },
       {
         "roles": [
-          "董事之法人代表人",
-          "副總經理本人"
-        ],
-        "person": "葉佩盈",
-        "elected": 0,
-        "shares": 278235,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
           "董事長本人",
           "總經理本人",
           "大股東本人"
         ],
         "person": "張希寧",
         "elected": 280000,
-        "shares": 210420,
+        "shares": 419120,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      {
+        "roles": [
+          "董事之法人代表人",
+          "副總經理本人"
+        ],
+        "person": "葉佩盈",
+        "elected": 0,
+        "shares": 293353,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -2100,13 +2100,13 @@
     ],
     "totals": {
       "people": 14,
-      "shares": 12791846,
+      "shares": 13015664,
       "pledged": 0,
       "pledgePct": 0.0
     },
     "boardTotals": {
       "people": 9,
-      "shares": 12120520,
+      "shares": 12329220,
       "pledged": 0,
       "pledgePct": 0.0
     }
@@ -2164,6 +2164,20 @@
       "boardTotals": {
         "people": 9,
         "shares": 12120520,
+        "pledged": 0,
+        "pledgePct": 0.0
+      }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 14,
+        "shares": 13015664,
+        "pledged": 0,
+        "pledgePct": 0.0
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 12329220,
         "pledged": 0,
         "pledgePct": 0.0
       }
@@ -2523,6 +2537,34 @@
           "to": null,
           "pledgedFrom": 0,
           "pledgedTo": null
+        }
+      ]
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "張希寧",
+          "roles": [
+            "董事長本人",
+            "總經理本人",
+            "大股東本人"
+          ],
+          "from": 210420,
+          "to": 419120,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
+        },
+        {
+          "person": "葉佩盈",
+          "roles": [
+            "董事之法人代表人",
+            "副總經理本人"
+          ],
+          "from": 278235,
+          "to": 293353,
+          "pledgedFrom": 0,
+          "pledgedTo": 0
         }
       ]
     }

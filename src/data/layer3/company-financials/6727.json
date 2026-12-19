@@ -18092,8 +18092,18 @@
   ],
   "dividendsUpdated": "2026-12-12",
   "insiderHoldingsRecent": {
-    "month": "2026-10",
+    "month": "2026-11",
     "insiders": [
+      {
+        "roles": [
+          "董事本人"
+        ],
+        "person": "鄒永豪",
+        "elected": 801656,
+        "shares": 906656,
+        "pledged": 400000,
+        "pledgePct": 44.12
+      },
       {
         "roles": [
           "董事長本人",
@@ -18104,16 +18114,6 @@
         "shares": 893272,
         "pledged": 0,
         "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "董事本人"
-        ],
-        "person": "鄒永豪",
-        "elected": 801656,
-        "shares": 801656,
-        "pledged": 400000,
-        "pledgePct": 49.9
       },
       {
         "roles": [
@@ -18185,16 +18185,6 @@
         "person": "林勇志",
         "elected": 0,
         "shares": 17423,
-        "pledged": 0,
-        "pledgePct": 0.0
-      },
-      {
-        "roles": [
-          "經理本人"
-        ],
-        "person": "陳宥渝",
-        "elected": 0,
-        "shares": 10000,
         "pledged": 0,
         "pledgePct": 0.0
       },
@@ -18277,19 +18267,29 @@
         "shares": 0,
         "pledged": 0,
         "pledgePct": null
+      },
+      {
+        "roles": [
+          "其他"
+        ],
+        "person": "吳冠霖",
+        "elected": 0,
+        "shares": 0,
+        "pledged": 0,
+        "pledgePct": null
       }
     ],
     "totals": {
       "people": 18,
-      "shares": 3102489,
+      "shares": 3197489,
       "pledged": 400000,
-      "pledgePct": 12.89
+      "pledgePct": 12.51
     },
     "boardTotals": {
       "people": 9,
-      "shares": 2956066,
+      "shares": 3061066,
       "pledged": 400000,
-      "pledgePct": 13.53
+      "pledgePct": 13.07
     }
   },
   "insiderHoldingsHistory": {
@@ -18348,6 +18348,20 @@
         "pledged": 400000,
         "pledgePct": 13.53
       }
+    },
+    "2026-11": {
+      "totals": {
+        "people": 18,
+        "shares": 3197489,
+        "pledged": 400000,
+        "pledgePct": 12.51
+      },
+      "boardTotals": {
+        "people": 9,
+        "shares": 3061066,
+        "pledged": 400000,
+        "pledgePct": 13.07
+      }
     }
   },
   "insiderHoldingsChanges": {
@@ -18358,6 +18372,41 @@
     "2026-10": {
       "prev": "2026-09",
       "changes": []
+    },
+    "2026-11": {
+      "prev": "2026-10",
+      "changes": [
+        {
+          "person": "鄒永豪",
+          "roles": [
+            "董事本人"
+          ],
+          "from": 801656,
+          "to": 906656,
+          "pledgedFrom": 400000,
+          "pledgedTo": 400000
+        },
+        {
+          "person": "陳宥渝",
+          "roles": [
+            "經理本人"
+          ],
+          "from": 10000,
+          "to": null,
+          "pledgedFrom": 0,
+          "pledgedTo": null
+        },
+        {
+          "person": "吳冠霖",
+          "roles": [
+            "其他"
+          ],
+          "from": null,
+          "to": 0,
+          "pledgedFrom": null,
+          "pledgedTo": 0
+        }
+      ]
     }
   }
 }
