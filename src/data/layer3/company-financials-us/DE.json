@@ -3,19 +3,41 @@
   "companyName": "Deere & Company",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 12608000000,
-    "yoy": 4.9,
+    "quarter": 4,
+    "revenue": 12115000000,
+    "yoy": -2.3,
     "grossMargin": null,
     "operatingMargin": null,
-    "netMargin": 10.94,
-    "eps": 5.1,
-    "pe": 35.05,
-    "pb": 6.01,
-    "marketCap": 169653698560
+    "netMargin": 8.68,
+    "eps": 3.89,
+    "pe": 34.16,
+    "pb": 5.94,
+    "marketCap": 167897595904
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-11-01",
+        "revenue": 47704000000,
+        "grossProfit": null,
+        "operatingIncome": null,
+        "netIncome": 4860000000,
+        "eps": 17.95,
+        "grossMargin": null,
+        "operatingMargin": null,
+        "netMargin": 10.19,
+        "preTaxIncome": 6397000000,
+        "incomeTax": 1584000000,
+        "researchAndDevelopment": 2360000000,
+        "ocf": 5978000000,
+        "capex": -1144000000,
+        "fcf": 4834000000,
+        "inventory": 7566000000,
+        "cashAndEquivalents": 7211000000,
+        "debtRatio": 73.24,
+        "revenueYoY": 4.4
+      },
       {
         "year": 2025,
         "periodEnd": "2025-11-02",
@@ -231,6 +253,29 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-11-01",
+        "revenue": 12115000000,
+        "grossProfit": null,
+        "operatingIncome": null,
+        "netIncome": 1052000000,
+        "eps": 3.89,
+        "grossMargin": null,
+        "operatingMargin": null,
+        "netMargin": 8.68,
+        "preTaxIncome": 1386000000,
+        "incomeTax": 341000000,
+        "researchAndDevelopment": 656000000,
+        "ocf": 2728000000,
+        "capex": -428000000,
+        "fcf": 2300000000,
+        "inventory": 7566000000,
+        "cashAndEquivalents": 7211000000,
+        "debtRatio": 73.24,
+        "revenueYoY": -2.3
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -1154,7 +1199,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-20",
   "dataSource": "sec-edgar+yahoo-finance",
   "financialCurrency": "USD",
   "periodBasis": "fiscal",

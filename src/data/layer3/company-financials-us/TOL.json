@@ -3,19 +3,38 @@
   "companyName": "Toll Brothers, Inc.",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 2658781000,
-    "yoy": -9.7,
+    "quarter": 4,
+    "revenue": 3633862000,
+    "yoy": 6.1,
     "grossMargin": null,
-    "operatingMargin": 13.51,
-    "netMargin": 10.54,
-    "eps": 2.97,
-    "pe": 11.54,
-    "pb": 1.45,
-    "marketCap": 12452401152
+    "operatingMargin": 12.76,
+    "netMargin": 10.5,
+    "eps": 4.07,
+    "pe": 10.88,
+    "pb": 1.36,
+    "marketCap": 11743728640
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-10-31",
+        "revenue": 10969500000,
+        "grossProfit": null,
+        "operatingIncome": 1388586000,
+        "netIncome": 1133044000,
+        "eps": 11.94,
+        "grossMargin": null,
+        "operatingMargin": 12.66,
+        "netMargin": 10.33,
+        "incomeTax": 380878000,
+        "ocf": 1241809000,
+        "capex": -101798000,
+        "fcf": 1140011000,
+        "cashAndEquivalents": 1655688000,
+        "debtRatio": 40.24,
+        "revenueYoY": 0.0
+      },
       {
         "year": 2025,
         "periodEnd": "2025-10-31",
@@ -208,6 +227,26 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-10-31",
+        "revenue": 3633862000,
+        "grossProfit": null,
+        "operatingIncome": 463743000,
+        "netIncome": 381376000,
+        "eps": 4.07,
+        "grossMargin": null,
+        "operatingMargin": 12.76,
+        "netMargin": 10.5,
+        "incomeTax": 133826000,
+        "ocf": 849749000,
+        "capex": -27767000,
+        "fcf": 821982000,
+        "cashAndEquivalents": 1655688000,
+        "debtRatio": 40.24,
+        "revenueYoY": 6.1
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -923,7 +962,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-20",
   "dataSource": "sec-edgar+yahoo-finance",
   "financialCurrency": "USD",
   "periodBasis": "fiscal",

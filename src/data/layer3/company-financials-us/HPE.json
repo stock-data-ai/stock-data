@@ -3,19 +3,42 @@
   "companyName": "Hewlett Packard Enterprise Company",
   "latest": {
     "year": 2026,
-    "quarter": 3,
-    "revenue": 12213000000,
-    "yoy": 33.7,
+    "quarter": 4,
+    "revenue": 14547000000,
+    "yoy": 50.3,
     "grossMargin": null,
-    "operatingMargin": 11.41,
-    "netMargin": 12.61,
-    "eps": 1.06,
-    "pe": 13.73,
-    "pb": 2.01,
-    "marketCap": 55456239616
+    "operatingMargin": 13.43,
+    "netMargin": 12.49,
+    "eps": 1.25,
+    "pe": 15.74,
+    "pb": 2.31,
+    "marketCap": 63472033792
   },
   "historical": {
     "annual": [
+      {
+        "year": 2026,
+        "periodEnd": "2026-10-31",
+        "revenue": 46739000000,
+        "grossProfit": null,
+        "operatingIncome": 4564000000,
+        "netIncome": 4433000000,
+        "eps": 3.07,
+        "grossMargin": null,
+        "operatingMargin": 9.76,
+        "netMargin": 9.48,
+        "preTaxIncome": 4904000000,
+        "incomeTax": 471000000,
+        "researchAndDevelopment": 3887000000,
+        "ocf": 6566000000,
+        "capex": -2704000000,
+        "fcf": 3862000000,
+        "accountsReceivable": 6929000000,
+        "inventory": 14094000000,
+        "cashAndEquivalents": 5753000000,
+        "currentRatio": 105.03,
+        "revenueYoY": 36.3
+      },
       {
         "year": 2025,
         "periodEnd": "2025-10-31",
@@ -236,6 +259,30 @@
       }
     ],
     "quarterly": [
+      {
+        "year": 2026,
+        "quarter": 4,
+        "periodEnd": "2026-10-31",
+        "revenue": 14547000000,
+        "grossProfit": null,
+        "operatingIncome": 1954000000,
+        "netIncome": 1817000000,
+        "eps": 1.25,
+        "grossMargin": null,
+        "operatingMargin": 13.43,
+        "netMargin": 12.49,
+        "preTaxIncome": 2010000000,
+        "incomeTax": 193000000,
+        "researchAndDevelopment": 1063000000,
+        "ocf": 2337000000,
+        "capex": -807000000,
+        "fcf": 1530000000,
+        "accountsReceivable": 6929000000,
+        "inventory": 14094000000,
+        "cashAndEquivalents": 5753000000,
+        "currentRatio": 105.03,
+        "revenueYoY": 50.3
+      },
       {
         "year": 2026,
         "quarter": 3,
@@ -1185,7 +1232,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-20",
   "dataSource": "sec-edgar+yahoo-finance",
   "financialCurrency": "USD",
   "periodBasis": "fiscal",
