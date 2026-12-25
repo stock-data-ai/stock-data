@@ -64,13 +64,13 @@ jobs:
               {'label': '13:45 Margin Snapshot｜融資快照（補班）',    'workflow_name': 'Margin Snapshot｜融資快照（開放資料）', 'hour': 13, 'minute': 45, 'days': [2,3,4,5,6]},
               {'label': '07:30 Company Roster｜名冊快照',             'workflow_name': 'Company Roster｜名冊快照（上市櫃公司基本資料）', 'hour': 7, 'minute': 30, 'tw_trading_day_only': True},
               # 平日每日更新、融資融券：worker 每 10 分鐘問 FinMind，資料到齊才 dispatch（最晚 21:00／22:30
-              # 照派一班），所以視窗從開始等的時間算起。籌碼題材接在每日更新成功之後（workflow_run）。
-              {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},
-              {'label': '17:00– Generate Chip Topic（接在每日更新之後）', 'workflow_name': 'Generate Chip Topic｜生成籌碼題材',                         'hour': 17, 'minute': 0,  'days': [1,2,3,4,5]},
+              # 照派一班；台股休市日不派），所以視窗從開始等的時間算起。籌碼題材接在每日更新成功之後（workflow_run）。
+              {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
+              {'label': '17:00– Generate Chip Topic（接在每日更新之後）', 'workflow_name': 'Generate Chip Topic｜生成籌碼題材',                         'hour': 17, 'minute': 0,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '週六 19:30 Daily Update（外資持股補正）',    'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 19, 'minute': 30, 'days': [6]},
               {'label': '21:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 21, 'minute': 0, 'tw_trading_day_only': True},
               {'label': '20:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 20, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
-              {'label': '20:30–22:30 Margin & Lending Update（資料到齊才跑）', 'workflow_name': 'Margin Trading Update｜融資融券與借券更新',              'hour': 20, 'minute': 30, 'days': [1,2,3,4,5]},
+              {'label': '20:30–22:30 Margin & Lending Update（資料到齊才跑）', 'workflow_name': 'Margin Trading Update｜融資融券與借券更新',              'hour': 20, 'minute': 30, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '21:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               # 備援班補的是「款7（融資融券）」，實測跑 7~10 分鐘。原排 23:30、比 23:00 健康檢查晚，
               # 所以長期不在清單裡（2026-08-17 那班失敗過一整天沒人發現）；已提前到 22:30 並納入檢查。

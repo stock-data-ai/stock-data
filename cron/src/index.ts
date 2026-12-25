@@ -98,8 +98,8 @@ const HEALTH_CHECK_JOB: CronJob = { workflow: 'health-check.yml', inputs: { sour
 // 以前每日更新排 19:30＋21:05、籌碼題材 19:45、融資 21:30，全是猜上游幾點公布
 // （19:30 是依單一觀測點推的）。現在每 10 分鐘問一次 FinMind「今天的資料有了嗎」：
 // 只查一檔（2330），一個請求不到 1KB，不開 Actions；有了才 dispatch，同一天成功過就不再派。
-// 到了 deadline 不管有沒有到齊都派一班——休市日（workflow 自己會跳過）與 FinMind 故障時，
-// 照舊有一班跑、照舊被 23:00 健康檢查看到。
+// 到了 deadline 不管有沒有到齊都派一班——FinMind 故障時照舊有一班跑、照舊被 23:00 健康檢查看到。
+// 台股休市日不等也不派（同 twTradingDayOnly）；health-check.yml 的這幾班要標 `tw_trading_day_only`。
 interface WaitJob {
   workflow: string;
   inputs?: Record<string, string>;
@@ -194,6 +194,10 @@ export function waitDecision(job: WaitJob, minutes: number, todayRuns: { status:
 }
 
 async function waitForData(env: Env, now = new Date()) {
+  if (await isTwClosedToday(now)) {
+    console.log('skip 等資料到齊: 台股休市日');
+    return;
+  }
   const { day, minutes, startUtc } = taiwanClock(now);
   const errors: string[] = [];
   for (const job of WAIT_JOBS) {
