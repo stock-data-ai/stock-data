@@ -6,45 +6,34 @@
   "managementFee": 0.69,
   "dividendFrequency": "不配息",
   "inceptionDate": "2016-10-05",
-  "fundSize": 256.64,
+  "fundSize": 260.26,
   "issuer": "富邦投信",
-  "beneficiaryCount": 19947,
+  "beneficiaryCount": 19753,
   "description": "",
   "references": [],
   "topHoldings": [
     {
       "name": "台股指數期貨",
-      "weight": 198.99,
-      "shares": 6653,
+      "weight": 199.57,
+      "shares": 6806,
       "foreignCode": "202701WTXF7F",
-      "previousWeight": 96.69,
-      "weightChange": 102.3,
-      "previousShares": 3000,
-      "sharesChange": 3653
+      "previousWeight": 198.99,
+      "weightChange": 0.58,
+      "previousShares": 6653,
+      "sharesChange": 153
     },
     {
       "name": "富邦吉祥貨幣市場",
-      "weight": 4.36,
+      "weight": 4.33,
       "shares": 67139533,
       "foreignCode": "97980579",
-      "previousWeight": 4.96,
-      "weightChange": -0.6,
+      "previousWeight": 4.36,
+      "weightChange": -0.03,
       "previousShares": 67139533,
       "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "2026/06台股指數期貨",
-        "weight": 200.24
-      },
-      {
-        "name": "富邦吉祥貨幣市場",
-        "weight": 3.22,
-        "shares": 67139533
-      }
-    ],
     "2026-06-12": [
       {
         "name": "2026/06台股指數期貨",
@@ -432,9 +421,23 @@
         "shares": 67139533,
         "foreignCode": "97980579"
       }
+    ],
+    "2026-12-24": [
+      {
+        "name": "台股指數期貨",
+        "weight": 199.57,
+        "shares": 6806,
+        "foreignCode": "202701WTXF7F"
+      },
+      {
+        "name": "富邦吉祥貨幣市場",
+        "weight": 4.33,
+        "shares": 67139533,
+        "foreignCode": "97980579"
+      }
     ]
   },
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-24",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-18"
+  "fundSizeDate": "2026-12-24"
 }

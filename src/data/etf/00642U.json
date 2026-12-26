@@ -5,9 +5,9 @@
   "managementFee": 1.15,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-09-07",
-  "fundSize": 13.16,
+  "fundSize": 12.94,
   "issuer": "元大投信",
-  "beneficiaryCount": 6640,
+  "beneficiaryCount": 6424,
   "description": "期元大S&P石油 (00642U) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00642U.TW"
@@ -15,23 +15,16 @@
   "topHoldings": [
     {
       "name": "輕原油",
-      "weight": 99.94,
-      "shares": 494,
+      "weight": 99.93,
+      "shares": 483,
       "foreignCode": "202702CL",
-      "previousWeight": 99.88,
-      "weightChange": 0.06,
-      "previousShares": 500,
-      "sharesChange": -6
+      "previousWeight": 99.94,
+      "weightChange": -0.01,
+      "previousShares": 494,
+      "sharesChange": -11
     }
   ],
   "holdingsHistory": {
-    "2026-05-28": [
-      {
-        "name": "輕原油 202607",
-        "weight": 100.0,
-        "shares": 1137
-      }
-    ],
     "2026-06-04": [
       {
         "name": "CleanSpark C/WTS 29/12/2028",
@@ -302,9 +295,17 @@
         "shares": 494,
         "foreignCode": "202702CL"
       }
+    ],
+    "2026-12-23": [
+      {
+        "name": "輕原油",
+        "weight": 99.93,
+        "shares": 483,
+        "foreignCode": "202702CL"
+      }
     ]
   },
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-23",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-18"
+  "fundSizeDate": "2026-12-24"
 }

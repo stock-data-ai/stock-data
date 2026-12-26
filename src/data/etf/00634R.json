@@ -9,41 +9,31 @@
   "inceptionDate": "2014-11-25",
   "fundSize": 1.48,
   "issuer": "富邦投信",
-  "beneficiaryCount": 706,
+  "beneficiaryCount": 701,
   "description": null,
   "topHoldings": [
     {
       "name": "富時中國A50指數",
-      "weight": 88.48,
-      "shares": -311,
+      "weight": 88.47,
+      "shares": -316,
       "foreignCode": "202612SFCZ6F",
-      "previousWeight": 88.49,
+      "previousWeight": 88.48,
       "weightChange": -0.01,
-      "previousShares": -317,
-      "sharesChange": 6
+      "previousShares": -311,
+      "sharesChange": -5
     },
     {
       "name": "富邦上証ETF期貨",
-      "weight": 11.92,
+      "weight": 11.69,
       "shares": -45,
       "foreignCode": "202701WOAFF7F",
-      "previousWeight": 0,
-      "weightChange": 11.92,
-      "previousShares": 0,
-      "sharesChange": -45
+      "previousWeight": 11.92,
+      "weightChange": -0.23,
+      "previousShares": -45,
+      "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "2026/06富時中國A50指數",
-        "weight": 85.98
-      },
-      {
-        "name": "2026/06富邦上証ETF期貨",
-        "weight": 13.7
-      }
-    ],
     "2026-06-12": [
       {
         "name": "2026/06富時中國A50指數",
@@ -445,9 +435,23 @@
         "shares": -45,
         "foreignCode": "202701WOAFF7F"
       }
+    ],
+    "2026-12-24": [
+      {
+        "name": "富時中國A50指數",
+        "weight": 88.47,
+        "shares": -316,
+        "foreignCode": "202612SFCZ6F"
+      },
+      {
+        "name": "富邦上証ETF期貨",
+        "weight": 11.69,
+        "shares": -45,
+        "foreignCode": "202701WOAFF7F"
+      }
     ]
   },
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-24",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-18"
+  "fundSizeDate": "2026-12-24"
 }

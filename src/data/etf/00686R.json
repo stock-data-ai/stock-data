@@ -7,29 +7,23 @@
   "managementFee": 0.34,
   "dividendFrequency": "不配息",
   "inceptionDate": "2017-03-30",
-  "fundSize": 2.73,
+  "fundSize": 2.72,
   "issuer": "群益投信",
-  "beneficiaryCount": 1759,
+  "beneficiaryCount": 1859,
   "description": null,
   "topHoldings": [
     {
       "name": "小台指期",
-      "weight": 100.62,
-      "shares": -140,
+      "weight": 100.31,
+      "shares": -142,
       "foreignCode": "202701MTX",
-      "previousWeight": 0,
-      "weightChange": 100.62,
-      "previousShares": 0,
-      "sharesChange": -140
+      "previousWeight": 100.62,
+      "weightChange": -0.31,
+      "previousShares": -140,
+      "sharesChange": -2
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "小台指期202606",
-        "weight": 99.86
-      }
-    ],
     "2026-06-12": [
       {
         "name": "小台指期202607",
@@ -259,9 +253,17 @@
         "shares": -140,
         "foreignCode": "202701MTX"
       }
+    ],
+    "2026-12-24": [
+      {
+        "name": "小台指期",
+        "weight": 100.31,
+        "shares": -142,
+        "foreignCode": "202701MTX"
+      }
     ]
   },
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-24",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-18"
+  "fundSizeDate": "2026-12-24"
 }

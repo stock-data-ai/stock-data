@@ -6,62 +6,54 @@
   "managementFee": 1.22,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-05-18",
-  "fundSize": 131.16,
+  "fundSize": 129.06,
   "issuer": "元大投信",
-  "beneficiaryCount": 12404,
+  "beneficiaryCount": 12330,
   "description": "",
   "references": [],
   "topHoldings": [
     {
       "name": "富時中國A50指數期貨",
-      "weight": 189.09,
-      "shares": 58900,
+      "weight": 128.25,
+      "shares": 40000,
+      "foreignCode": "202701CN",
+      "previousWeight": 0,
+      "weightChange": 128.25,
+      "previousShares": 0,
+      "sharesChange": 40000
+    },
+    {
+      "name": "富時中國A50指數期貨",
+      "weight": 61.1,
+      "shares": 18900,
       "foreignCode": "202612CN",
-      "previousWeight": 190.51,
-      "weightChange": -1.42,
-      "previousShares": 59400,
-      "sharesChange": -500
+      "previousWeight": 189.09,
+      "weightChange": -127.99,
+      "previousShares": 58900,
+      "sharesChange": -40000
     },
     {
       "name": "CHINAAMC ETF SERIES - CH-HKD",
       "weight": 9.31,
       "shares": 6000000,
       "foreignCode": "3188 HK",
-      "previousWeight": 9.4,
-      "weightChange": -0.09,
+      "previousWeight": 9.31,
+      "weightChange": 0.0,
       "previousShares": 6000000,
       "sharesChange": 0
     },
     {
       "name": "元大寶滬深",
-      "weight": 1.27,
+      "weight": 1.28,
       "shares": 7611000,
       "code": "0061",
-      "previousWeight": 1.44,
-      "weightChange": -0.17,
-      "previousShares": 8511000,
-      "sharesChange": -900000
+      "previousWeight": 1.27,
+      "weightChange": 0.01,
+      "previousShares": 7611000,
+      "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "CNO Financial Group 5.125% SUB D",
-        "weight": 191.36,
-        "shares": 61300
-      },
-      {
-        "name": "華夏滬深三百",
-        "weight": 8.94,
-        "shares": 6000000
-      },
-      {
-        "name": "元大寶滬深",
-        "weight": 1.53,
-        "shares": 9511000,
-        "code": "0061"
-      }
-    ],
     "2026-06-12": [
       {
         "name": "CNO Financial Group 5.125% SUB D",
@@ -632,9 +624,35 @@
         "shares": 7611000,
         "code": "0061"
       }
+    ],
+    "2026-12-24": [
+      {
+        "name": "富時中國A50指數期貨",
+        "weight": 128.25,
+        "shares": 40000,
+        "foreignCode": "202701CN"
+      },
+      {
+        "name": "富時中國A50指數期貨",
+        "weight": 61.1,
+        "shares": 18900,
+        "foreignCode": "202612CN"
+      },
+      {
+        "name": "CHINAAMC ETF SERIES - CH-HKD",
+        "weight": 9.31,
+        "shares": 6000000,
+        "foreignCode": "3188 HK"
+      },
+      {
+        "name": "元大寶滬深",
+        "weight": 1.28,
+        "shares": 7611000,
+        "code": "0061"
+      }
     ]
   },
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-24",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-18"
+  "fundSizeDate": "2026-12-24"
 }

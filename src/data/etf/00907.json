@@ -5,9 +5,9 @@
   "managementFee": 0.485,
   "dividendFrequency": "雙月配",
   "inceptionDate": "2022-05-24",
-  "fundSize": 24.45,
+  "fundSize": 24.14,
   "issuer": "永豐投信",
-  "beneficiaryCount": 20302,
+  "beneficiaryCount": 20598,
   "description": "永豐優息存股 (00907) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00907.TW"
@@ -15,488 +15,306 @@
   "topHoldings": [
     {
       "name": "長榮",
-      "weight": 7.1,
-      "shares": 687484,
+      "weight": 7.22,
+      "shares": 680661,
       "code": "2603",
-      "previousWeight": 7.11,
-      "weightChange": -0.01,
+      "previousWeight": 7.1,
+      "weightChange": 0.12,
       "previousShares": 687484,
-      "sharesChange": 0
+      "sharesChange": -6823
     },
     {
       "name": "長榮航",
-      "weight": 5.54,
-      "shares": 3000033,
+      "weight": 5.6,
+      "shares": 2970257,
       "code": "2618",
-      "previousWeight": 5.27,
-      "weightChange": 0.27,
+      "previousWeight": 5.54,
+      "weightChange": 0.06,
       "previousShares": 3000033,
-      "sharesChange": 0
-    },
-    {
-      "name": "玉山金",
-      "weight": 4.44,
-      "shares": 2849089,
-      "code": "2884",
-      "previousWeight": 4.58,
-      "weightChange": -0.14,
-      "previousShares": 2849089,
-      "sharesChange": 0
+      "sharesChange": -29776
     },
     {
       "name": "凱基金",
-      "weight": 4.43,
-      "shares": 3850648,
+      "weight": 4.52,
+      "shares": 3812431,
       "code": "2883",
-      "previousWeight": 4.46,
-      "weightChange": -0.03,
+      "previousWeight": 4.43,
+      "weightChange": 0.09,
       "previousShares": 3850648,
-      "sharesChange": 0
+      "sharesChange": -38217
     },
     {
       "name": "億豐",
-      "weight": 4.29,
-      "shares": 298943,
+      "weight": 4.36,
+      "shares": 295976,
       "code": "8464",
-      "previousWeight": 4.45,
-      "weightChange": -0.16,
+      "previousWeight": 4.29,
+      "weightChange": 0.07,
       "previousShares": 298943,
-      "sharesChange": 0
+      "sharesChange": -2967
+    },
+    {
+      "name": "玉山金",
+      "weight": 4.28,
+      "shares": 2820812,
+      "code": "2884",
+      "previousWeight": 4.44,
+      "weightChange": -0.16,
+      "previousShares": 2849089,
+      "sharesChange": -28277
     },
     {
       "name": "儒鴻",
-      "weight": 3.99,
-      "shares": 249275,
+      "weight": 3.95,
+      "shares": 246801,
       "code": "1476",
-      "previousWeight": 4.04,
-      "weightChange": -0.05,
+      "previousWeight": 3.99,
+      "weightChange": -0.04,
       "previousShares": 249275,
-      "sharesChange": 0
-    },
-    {
-      "name": "兆豐金",
-      "weight": 3.91,
-      "shares": 2132177,
-      "code": "2886",
-      "previousWeight": 4.1,
-      "weightChange": -0.19,
-      "previousShares": 2132177,
-      "sharesChange": 0
-    },
-    {
-      "name": "亞泥",
-      "weight": 3.85,
-      "shares": 2908957,
-      "code": "1102",
-      "previousWeight": 3.78,
-      "weightChange": 0.07,
-      "previousShares": 2908957,
-      "sharesChange": 0
-    },
-    {
-      "name": "華航",
-      "weight": 3.83,
-      "shares": 4382806,
-      "code": "2610",
-      "previousWeight": 3.72,
-      "weightChange": 0.11,
-      "previousShares": 4382806,
-      "sharesChange": 0
+      "sharesChange": -2474
     },
     {
       "name": "和泰車",
-      "weight": 3.82,
-      "shares": 167125,
+      "weight": 3.85,
+      "shares": 165466,
       "code": "2207",
-      "previousWeight": 3.71,
-      "weightChange": 0.11,
+      "previousWeight": 3.82,
+      "weightChange": 0.03,
       "previousShares": 167125,
-      "sharesChange": 0
+      "sharesChange": -1659
+    },
+    {
+      "name": "正新",
+      "weight": 3.82,
+      "shares": 3082221,
+      "code": "2105",
+      "previousWeight": 3.6,
+      "weightChange": 0.22,
+      "previousShares": 3113118,
+      "sharesChange": -30897
+    },
+    {
+      "name": "亞泥",
+      "weight": 3.8,
+      "shares": 2880086,
+      "code": "1102",
+      "previousWeight": 3.85,
+      "weightChange": -0.05,
+      "previousShares": 2908957,
+      "sharesChange": -28871
+    },
+    {
+      "name": "華航",
+      "weight": 3.76,
+      "shares": 4339307,
+      "code": "2610",
+      "previousWeight": 3.83,
+      "weightChange": -0.07,
+      "previousShares": 4382806,
+      "sharesChange": -43499
+    },
+    {
+      "name": "兆豐金",
+      "weight": 3.73,
+      "shares": 2111015,
+      "code": "2886",
+      "previousWeight": 3.91,
+      "weightChange": -0.18,
+      "previousShares": 2132177,
+      "sharesChange": -21162
+    },
+    {
+      "name": "萬海",
+      "weight": 3.67,
+      "shares": 861116,
+      "code": "2615",
+      "previousWeight": 3.51,
+      "weightChange": 0.16,
+      "previousShares": 869748,
+      "sharesChange": -8632
     },
     {
       "name": "彰銀",
-      "weight": 3.79,
-      "shares": 3899206,
+      "weight": 3.67,
+      "shares": 3860506,
       "code": "2801",
-      "previousWeight": 4.01,
-      "weightChange": -0.22,
+      "previousWeight": 3.79,
+      "weightChange": -0.12,
       "previousShares": 3899206,
-      "sharesChange": 0
+      "sharesChange": -38700
+    },
+    {
+      "name": "國泰金",
+      "weight": 3.63,
+      "shares": 919774,
+      "code": "2882",
+      "previousWeight": 3.59,
+      "weightChange": 0.04,
+      "previousShares": 928994,
+      "sharesChange": -9220
     },
     {
       "name": "寶成",
       "weight": 3.63,
-      "shares": 3679742,
+      "shares": 3643221,
       "code": "9904",
-      "previousWeight": 3.68,
-      "weightChange": -0.05,
+      "previousWeight": 3.63,
+      "weightChange": 0.0,
       "previousShares": 3679742,
-      "sharesChange": 0
+      "sharesChange": -36521
     },
     {
       "name": "富邦金",
-      "weight": 3.61,
-      "shares": 684718,
+      "weight": 3.49,
+      "shares": 677923,
       "code": "2881",
-      "previousWeight": 3.34,
-      "weightChange": 0.27,
-      "previousShares": 684718,
-      "sharesChange": 0
-    },
-    {
-      "name": "正新",
-      "weight": 3.6,
-      "shares": 3113118,
-      "code": "2105",
-      "previousWeight": 3.69,
-      "weightChange": -0.09,
-      "previousShares": 3113118,
-      "sharesChange": 0
-    },
-    {
-      "name": "國泰金",
-      "weight": 3.59,
-      "shares": 928994,
-      "code": "2882",
-      "previousWeight": 3.56,
-      "weightChange": 0.03,
-      "previousShares": 928994,
-      "sharesChange": 0
-    },
-    {
-      "name": "萬海",
-      "weight": 3.51,
-      "shares": 869748,
-      "code": "2615",
-      "previousWeight": 3.53,
-      "weightChange": -0.02,
-      "previousShares": 869748,
-      "sharesChange": 0
-    },
-    {
-      "name": "永豐金",
-      "weight": 3.44,
-      "shares": 2430411,
-      "code": "2890",
       "previousWeight": 3.61,
-      "weightChange": -0.17,
-      "previousShares": 2430411,
-      "sharesChange": 0
+      "weightChange": -0.12,
+      "previousShares": 684718,
+      "sharesChange": -6795
     },
     {
       "name": "陽明",
-      "weight": 3.38,
-      "shares": 1403811,
+      "weight": 3.47,
+      "shares": 1389879,
       "code": "2609",
-      "previousWeight": 3.19,
-      "weightChange": 0.19,
+      "previousWeight": 3.38,
+      "weightChange": 0.09,
       "previousShares": 1403811,
-      "sharesChange": 0
+      "sharesChange": -13932
+    },
+    {
+      "name": "永豐金",
+      "weight": 3.25,
+      "shares": 2406289,
+      "code": "2890",
+      "previousWeight": 3.44,
+      "weightChange": -0.19,
+      "previousShares": 2430411,
+      "sharesChange": -24122
     },
     {
       "name": "大成鋼",
-      "weight": 3.26,
-      "shares": 1685660,
+      "weight": 3.23,
+      "shares": 1668929,
       "code": "2027",
-      "previousWeight": 3.13,
-      "weightChange": 0.13,
+      "previousWeight": 3.26,
+      "weightChange": -0.03,
       "previousShares": 1685660,
-      "sharesChange": 0
+      "sharesChange": -16731
     },
     {
       "name": "統一超",
       "weight": 3.16,
-      "shares": 383111,
+      "shares": 379309,
       "code": "2912",
-      "previousWeight": 3.21,
-      "weightChange": -0.05,
+      "previousWeight": 3.16,
+      "weightChange": 0.0,
       "previousShares": 383111,
-      "sharesChange": 0
-    },
-    {
-      "name": "合庫金",
-      "weight": 3.13,
-      "shares": 3061595,
-      "code": "5880",
-      "previousWeight": 3.2,
-      "weightChange": -0.07,
-      "previousShares": 3061595,
-      "sharesChange": 0
+      "sharesChange": -3802
     },
     {
       "name": "中信金",
-      "weight": 2.88,
-      "shares": 1331466,
+      "weight": 3.08,
+      "shares": 1318251,
       "code": "2891",
-      "previousWeight": 3.12,
-      "weightChange": -0.24,
+      "previousWeight": 2.88,
+      "weightChange": 0.2,
       "previousShares": 1331466,
-      "sharesChange": 0
+      "sharesChange": -13215
+    },
+    {
+      "name": "合庫金",
+      "weight": 3.07,
+      "shares": 3031209,
+      "code": "5880",
+      "previousWeight": 3.13,
+      "weightChange": -0.06,
+      "previousShares": 3061595,
+      "sharesChange": -30386
     },
     {
       "name": "元大金",
-      "weight": 2.46,
-      "shares": 1027329,
+      "weight": 2.44,
+      "shares": 1017133,
       "code": "2885",
-      "previousWeight": 2.51,
-      "weightChange": -0.05,
+      "previousWeight": 2.46,
+      "weightChange": -0.02,
       "previousShares": 1027329,
-      "sharesChange": 0
+      "sharesChange": -10196
     },
     {
       "name": "中興電",
-      "weight": 2.4,
-      "shares": 421912,
+      "weight": 2.41,
+      "shares": 417725,
       "code": "1513",
-      "previousWeight": 2.33,
-      "weightChange": 0.07,
+      "previousWeight": 2.4,
+      "weightChange": 0.01,
       "previousShares": 421912,
-      "sharesChange": 0
+      "sharesChange": -4187
     },
     {
       "name": "東元",
-      "weight": 1.64,
-      "shares": 693138,
+      "weight": 1.7,
+      "shares": 686258,
       "code": "1504",
-      "previousWeight": 1.6,
-      "weightChange": 0.04,
+      "previousWeight": 1.64,
+      "weightChange": 0.06,
       "previousShares": 693138,
-      "sharesChange": 0
+      "sharesChange": -6880
     },
     {
       "name": "臺企銀",
-      "weight": 1.52,
-      "shares": 2369791,
+      "weight": 1.51,
+      "shares": 2346271,
       "code": "2834",
-      "previousWeight": 1.54,
-      "weightChange": -0.02,
+      "previousWeight": 1.52,
+      "weightChange": -0.01,
       "previousShares": 2369791,
-      "sharesChange": 0
+      "sharesChange": -23520
     },
     {
       "name": "台中銀",
       "weight": 1.48,
-      "shares": 2383024,
+      "shares": 2359373,
       "code": "2812",
-      "previousWeight": 1.5,
-      "weightChange": -0.02,
+      "previousWeight": 1.48,
+      "weightChange": 0.0,
       "previousShares": 2383024,
-      "sharesChange": 0
+      "sharesChange": -23651
     },
     {
       "name": "群益證",
       "weight": 0.58,
-      "shares": 594968,
+      "shares": 589063,
       "code": "6005",
-      "previousWeight": 0.57,
-      "weightChange": 0.01,
+      "previousWeight": 0.58,
+      "weightChange": 0.0,
       "previousShares": 594968,
-      "sharesChange": 0
-    },
-    {
-      "name": "高力",
-      "weight": 0.37,
-      "shares": 6634,
-      "code": "8996",
-      "previousWeight": 0.33,
-      "weightChange": 0.04,
-      "previousShares": 6634,
-      "sharesChange": 0
+      "sharesChange": -5905
     },
     {
       "name": "上銀",
-      "weight": 0.37,
-      "shares": 25764,
+      "weight": 0.42,
+      "shares": 25508,
       "code": "2049",
-      "previousWeight": 0.3,
-      "weightChange": 0.07,
+      "previousWeight": 0.37,
+      "weightChange": 0.05,
       "previousShares": 25764,
-      "sharesChange": 0
+      "sharesChange": -256
+    },
+    {
+      "name": "高力",
+      "weight": 0.33,
+      "shares": 6568,
+      "code": "8996",
+      "previousWeight": 0.37,
+      "weightChange": -0.04,
+      "previousShares": 6634,
+      "sharesChange": -66
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "長榮",
-        "weight": 8.77,
-        "shares": 1099690,
-        "code": "2603"
-      },
-      {
-        "name": "元大金",
-        "weight": 7.5,
-        "shares": 3339651,
-        "code": "2885"
-      },
-      {
-        "name": "中信金",
-        "weight": 6.49,
-        "shares": 2833704,
-        "code": "2891"
-      },
-      {
-        "name": "富邦金",
-        "weight": 5.74,
-        "shares": 1413592,
-        "code": "2881"
-      },
-      {
-        "name": "群益證",
-        "weight": 5.09,
-        "shares": 3283572,
-        "code": "6005"
-      },
-      {
-        "name": "陽明",
-        "weight": 4.56,
-        "shares": 2433574,
-        "code": "2609"
-      },
-      {
-        "name": "東元",
-        "weight": 4.39,
-        "shares": 1628580,
-        "code": "1504"
-      },
-      {
-        "name": "永豐金",
-        "weight": 4.13,
-        "shares": 3672852,
-        "code": "2890"
-      },
-      {
-        "name": "長榮航",
-        "weight": 3.84,
-        "shares": 2956928,
-        "code": "2618"
-      },
-      {
-        "name": "聚陽",
-        "weight": 3.62,
-        "shares": 461517,
-        "code": "1477"
-      },
-      {
-        "name": "寶成",
-        "weight": 3.27,
-        "shares": 3590474,
-        "code": "9904"
-      },
-      {
-        "name": "玉山金",
-        "weight": 3.22,
-        "shares": 2806034,
-        "code": "2884"
-      },
-      {
-        "name": "兆豐金",
-        "weight": 3.02,
-        "shares": 2092427,
-        "code": "2886"
-      },
-      {
-        "name": "中興電",
-        "weight": 2.42,
-        "shares": 412047,
-        "code": "1513"
-      },
-      {
-        "name": "彰銀",
-        "weight": 2.39,
-        "shares": 3240733,
-        "code": "2801"
-      },
-      {
-        "name": "上海商銀",
-        "weight": 2.39,
-        "shares": 1707837,
-        "code": "5876"
-      },
-      {
-        "name": "台灣高鐵",
-        "weight": 2.34,
-        "shares": 2664485,
-        "code": "2633"
-      },
-      {
-        "name": "儒鴻",
-        "weight": 2.3,
-        "shares": 187721,
-        "code": "1476"
-      },
-      {
-        "name": "華航",
-        "weight": 2.3,
-        "shares": 3348961,
-        "code": "2610"
-      },
-      {
-        "name": "亞泥",
-        "weight": 2.29,
-        "shares": 1936901,
-        "code": "1102"
-      },
-      {
-        "name": "統一超",
-        "weight": 2.26,
-        "shares": 283449,
-        "code": "2912"
-      },
-      {
-        "name": "正新",
-        "weight": 2.24,
-        "shares": 1912009,
-        "code": "2105"
-      },
-      {
-        "name": "東陽",
-        "weight": 2.16,
-        "shares": 639833,
-        "code": "1319"
-      },
-      {
-        "name": "合庫金",
-        "weight": 2.08,
-        "shares": 2573495,
-        "code": "5880"
-      },
-      {
-        "name": "豐泰",
-        "weight": 1.88,
-        "shares": 710289,
-        "code": "9910"
-      },
-      {
-        "name": "萬海",
-        "weight": 1.83,
-        "shares": 616919,
-        "code": "2615"
-      },
-      {
-        "name": "億豐",
-        "weight": 1.8,
-        "shares": 159004,
-        "code": "8464"
-      },
-      {
-        "name": "台中銀",
-        "weight": 1.35,
-        "shares": 2037347,
-        "code": "2812"
-      },
-      {
-        "name": "臺企銀",
-        "weight": 1.17,
-        "shares": 2004434,
-        "code": "2834"
-      },
-      {
-        "name": "上銀",
-        "weight": 1.16,
-        "shares": 97899,
-        "code": "2049"
-      }
-    ],
     "2026-06-12": [
       {
         "name": "長榮",
@@ -5849,9 +5667,191 @@
         "shares": 25764,
         "code": "2049"
       }
+    ],
+    "2026-12-24": [
+      {
+        "name": "長榮",
+        "weight": 7.22,
+        "shares": 680661,
+        "code": "2603"
+      },
+      {
+        "name": "長榮航",
+        "weight": 5.6,
+        "shares": 2970257,
+        "code": "2618"
+      },
+      {
+        "name": "凱基金",
+        "weight": 4.52,
+        "shares": 3812431,
+        "code": "2883"
+      },
+      {
+        "name": "億豐",
+        "weight": 4.36,
+        "shares": 295976,
+        "code": "8464"
+      },
+      {
+        "name": "玉山金",
+        "weight": 4.28,
+        "shares": 2820812,
+        "code": "2884"
+      },
+      {
+        "name": "儒鴻",
+        "weight": 3.95,
+        "shares": 246801,
+        "code": "1476"
+      },
+      {
+        "name": "和泰車",
+        "weight": 3.85,
+        "shares": 165466,
+        "code": "2207"
+      },
+      {
+        "name": "正新",
+        "weight": 3.82,
+        "shares": 3082221,
+        "code": "2105"
+      },
+      {
+        "name": "亞泥",
+        "weight": 3.8,
+        "shares": 2880086,
+        "code": "1102"
+      },
+      {
+        "name": "華航",
+        "weight": 3.76,
+        "shares": 4339307,
+        "code": "2610"
+      },
+      {
+        "name": "兆豐金",
+        "weight": 3.73,
+        "shares": 2111015,
+        "code": "2886"
+      },
+      {
+        "name": "萬海",
+        "weight": 3.67,
+        "shares": 861116,
+        "code": "2615"
+      },
+      {
+        "name": "彰銀",
+        "weight": 3.67,
+        "shares": 3860506,
+        "code": "2801"
+      },
+      {
+        "name": "國泰金",
+        "weight": 3.63,
+        "shares": 919774,
+        "code": "2882"
+      },
+      {
+        "name": "寶成",
+        "weight": 3.63,
+        "shares": 3643221,
+        "code": "9904"
+      },
+      {
+        "name": "富邦金",
+        "weight": 3.49,
+        "shares": 677923,
+        "code": "2881"
+      },
+      {
+        "name": "陽明",
+        "weight": 3.47,
+        "shares": 1389879,
+        "code": "2609"
+      },
+      {
+        "name": "永豐金",
+        "weight": 3.25,
+        "shares": 2406289,
+        "code": "2890"
+      },
+      {
+        "name": "大成鋼",
+        "weight": 3.23,
+        "shares": 1668929,
+        "code": "2027"
+      },
+      {
+        "name": "統一超",
+        "weight": 3.16,
+        "shares": 379309,
+        "code": "2912"
+      },
+      {
+        "name": "中信金",
+        "weight": 3.08,
+        "shares": 1318251,
+        "code": "2891"
+      },
+      {
+        "name": "合庫金",
+        "weight": 3.07,
+        "shares": 3031209,
+        "code": "5880"
+      },
+      {
+        "name": "元大金",
+        "weight": 2.44,
+        "shares": 1017133,
+        "code": "2885"
+      },
+      {
+        "name": "中興電",
+        "weight": 2.41,
+        "shares": 417725,
+        "code": "1513"
+      },
+      {
+        "name": "東元",
+        "weight": 1.7,
+        "shares": 686258,
+        "code": "1504"
+      },
+      {
+        "name": "臺企銀",
+        "weight": 1.51,
+        "shares": 2346271,
+        "code": "2834"
+      },
+      {
+        "name": "台中銀",
+        "weight": 1.48,
+        "shares": 2359373,
+        "code": "2812"
+      },
+      {
+        "name": "群益證",
+        "weight": 0.58,
+        "shares": 589063,
+        "code": "6005"
+      },
+      {
+        "name": "上銀",
+        "weight": 0.42,
+        "shares": 25508,
+        "code": "2049"
+      },
+      {
+        "name": "高力",
+        "weight": 0.33,
+        "shares": 6568,
+        "code": "8996"
+      }
     ]
   },
-  "lastUpdated": "2026-12-18",
-  "trailingYield": 7.47,
-  "fundSizeDate": "2026-12-18"
+  "lastUpdated": "2026-12-24",
+  "trailingYield": 8.45,
+  "fundSizeDate": "2026-12-24"
 }
