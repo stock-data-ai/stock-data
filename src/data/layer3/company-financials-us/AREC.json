@@ -3,16 +3,16 @@
   "companyName": "American Resources Corporation",
   "latest": {
     "year": 2026,
-    "quarter": 2,
-    "revenue": 31484,
+    "quarter": 3,
+    "revenue": 65039,
     "yoy": null,
     "grossMargin": null,
-    "operatingMargin": -16800.94,
-    "netMargin": -17504.04,
+    "operatingMargin": -6794.1,
+    "netMargin": -8189.16,
     "eps": -0.05,
     "pe": null,
-    "pb": 1.66,
-    "marketCap": 134820544
+    "pb": 2.36,
+    "marketCap": 191530768
   },
   "historical": {
     "annual": [
@@ -235,6 +235,24 @@
     "quarterly": [
       {
         "year": 2026,
+        "quarter": 3,
+        "periodEnd": "2026-09-30",
+        "revenue": 65039,
+        "grossProfit": null,
+        "operatingIncome": -4418812,
+        "netIncome": -5326148,
+        "eps": -0.05,
+        "grossMargin": null,
+        "operatingMargin": -6794.1,
+        "netMargin": -8189.16,
+        "ocf": -4523614,
+        "accountsReceivable": 67463,
+        "cashAndEquivalents": 8300000,
+        "currentRatio": 244.5,
+        "debtRatio": 25.59
+      },
+      {
+        "year": 2026,
         "quarter": 2,
         "periodEnd": "2026-06-30",
         "revenue": 31484,
@@ -295,25 +313,24 @@
         "year": 2025,
         "quarter": 3,
         "periodEnd": "2025-09-30",
-        "revenue": 165,
+        "revenue": 0,
         "grossProfit": null,
-        "operatingIncome": -4383626,
+        "operatingIncome": -578997,
         "netIncome": -7700713,
-        "eps": -0.05,
+        "eps": 0,
         "grossMargin": null,
-        "operatingMargin": -2656743.03,
-        "netMargin": -4667098.79,
+        "operatingMargin": null,
+        "netMargin": null,
+        "ocf": 1772650,
         "inventory": 1078289,
         "cashAndEquivalents": 2081780,
         "currentRatio": 9.9,
         "debtRatio": 146.98,
         "researchAndDevelopment": 385451,
-        "ocf": -536416,
         "fcf": -1410466,
         "accountsReceivable": 1225467,
         "totalDebt": 228598088,
-        "inventoryDays": 1392.6,
-        "revenueYoY": -99.9
+        "inventoryDays": 1392.6
       },
       {
         "year": 2025,
@@ -1017,7 +1034,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-27",
   "dataSource": "sec-edgar+yahoo-finance",
   "financialCurrency": "USD",
   "periodBasis": "fiscal",
