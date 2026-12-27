@@ -151,3 +151,29 @@ def test_no_yield_for_etf_listed_under_one_year(monkeypatch):
     out = basics.compute("00991B", date(2026, 11, 4), funds={"00991B": {"listed": "2026-08-03", "units": 1e9}},
                          closes={"00991B": {"close": 15.2}}, tdcc={}, current={})
     assert out["trailingYield"] == basics.CLEAR, "上市 3 個月只配一次，近一年殖利率不算，而且要清掉舊值"
+
+
+FEE_HEADER = "年月,基金統編,基金名稱,月經理費_比率,月保管費_比率,月其他費用_比率\n"
+
+
+def test_parse_fees_annualizes_management_plus_custody():
+    out = basics.parse_fees(FEE_HEADER + "202611,00583395,統一台股增長主動式ETF基金,0.08347,0.00835,0.00084\n"
+                            "202611,11111111,費用缺值,,0.00300,0\n202611,22222222,費用為零,0.00000,0.00300,0\n")
+    assert out == {"00583395": {"fee": 1.117, "month": "2026-11-01"}}, "只收保管費的不可當成內扣費用"
+
+
+def test_load_fees_joins_listed_and_otc_and_skips_partial_month(monkeypatch):
+    fees = FEE_HEADER + "".join(f"202611,{i},x,0.05000,0.01000,0\n" for i in ("A", "B", "C"))
+    otc = "基金代號,基金統一編號,成立日期\n00998A,B,1150331\n"
+    monkeypatch.setattr(basics, "get_bytes", lambda url: (otc if url == basics.TPEX_FUNDS_URL else fees).encode("utf-8-sig"))
+    out = basics.load_fees({
+        "0050": {"taxId": "A", "founded": "2003-06-25"},
+        "00499A": {"taxId": "C", "founded": "2026-11-12"},
+        "00635U": {"taxId": "Z", "founded": "2015-03-23"},
+    })
+    assert set(out) == {"0050", "00998A"}, "當月才成立的等下個月；期貨信託沒有資料就不動"
+
+
+def test_compute_keeps_fee_when_source_has_none():
+    out = basics.compute("00635U", date(2026, 12, 27), {}, {}, {}, {"managementFee": 1.15}, {})
+    assert out["managementFee"] is None

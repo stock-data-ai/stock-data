@@ -76,8 +76,8 @@ CFG = {
     "TPEx": {"k1": {"std1": 30.0, "std2": 23.0, "gap": 40.0, "pre": 27.0},
              "k2": {30: (100.0, 80.0), 60: (130.0, 80.0), 90: (160.0, 80.0)},
              "k2_low": {30: 120.0, 60: 180.0, 90: 240.0},   # 收盤<5元 上櫃特別門檻
-             "pe_hi": 65.0,                        # **上櫃是 65 倍不是 60**（櫃買原文「達六十五倍」）
-             # 上櫃款4 沒有「高於全市場 5pp」：櫃買公告自述週轉率 437 筆最低 5.01%（全市場約 0.8%，差 4.2pp）。
+             "pe_hi": 65.0,                        # 2026-12-17 以前是 65 倍（櫃買原文「達六十五倍」），12-18 起 60
+             # 2026-12-17 以前上櫃款4 沒有「高於全市場 5pp」：櫃買公告自述週轉率 437 筆最低 5.01%（全市場約 0.8%，差 4.2pp）。
              # 沿用 5pp 時有效門檻變成約 6%，5～6% 的全漏（2026-12-10 對帳 9/16～11/3：FN 14→1、FP 0→0）。
              "k4_turn": 5.0, "k4_spread": 0.0},
 }
@@ -93,16 +93,29 @@ RULE_2026_08_10 = "20260810"
 # ── 2026-12-18 新制（金管會 2026-12-17 公告，證交所／櫃買同步，自 2026/12/18 施行）──────
 #   款1 只剩高標一條：6 日累積漲跌幅 上市 32→**35**、上櫃 30→**35**；
 #   與全體及同類平均的差幅 20→**30**；低標＋起迄價差（上市 25%＋50 元、上櫃 23%＋40 元）**刪除**。
-#   公告只講款1。款3/4/7 前置（pre＋20 差幅）與款2 豁免的門檻未見修正，先維持舊值，
-#   新制滿幾天後用 reconcile 對官方名單確認，有證據再動。
+#   上櫃同時把其他款次改成與上市一致（TPEX_2026_12_18）；前置的 20 差幅兩市場都沒改。
+#   依據：媒體報導（款4 週轉率 5%→10%、前置 27%→25%）＋ 12/18～12/24 官方名單：款4 自述週轉率最低值
+#   由 5.02% 跳到 10.59%、款3 出現 25.84% 的個股；本益比 62.92 的 3558 仍列款1（同類差幅 27%＝免比同類）。
+#   套用後 5 日對帳：款4 誤報 17→0，款1／3／4 漏報 7→3。
 #   與 RULE_2026_08_10 相同：只對資料日 >= 施行日生效，歷史對帳仍走舊制。
 RULE_2026_12_18 = "20261218"
 K1_2026_12_18 = {"std1": 35.0, "std2": None, "gap": None, "diff": 30.0}
 
+TPEX_2026_12_18 = {"pre": 25.0, "pe_hi": 60.0, "k4_turn": 10.0, "k4_spread": 5.0}
+
+def market_cfg(market, date):
+    """market 在資料日 date（YYYYMMDD）適用的各款門檻；款1 的漲跌幅與差幅另由 k1_cfg 依日期給。"""
+    cfg = CFG[market]
+    if market != "TPEx" or date < RULE_2026_12_18:
+        return cfg
+    new = {**cfg, **TPEX_2026_12_18}
+    new["k1"] = {**cfg["k1"], "pre": new.pop("pre")}
+    return new
+
 def k1_cfg(market, date):
     """market 在資料日 date（YYYYMMDD）適用的款1 門檻：std1／std2／gap／pre／diff。
     std2、gap 為 None 表示沒有低標＋價差那條路徑。"""
-    t = {**CFG[market]["k1"], "diff": DIFF}
+    t = {**market_cfg(market, date)["k1"], "diff": DIFF}
     if date >= RULE_2026_12_18:
         t.update(K1_2026_12_18)
     return t
@@ -125,12 +138,12 @@ def _k1_base_ok(t, a, g):
 
 DIFF = 20.0                    # 款1 6日雙差幅門檻（舊制）；款2 豁免與款3/4/7 前置沿用此值
 PRICE_FLOOR = 5.0             # 收盤<5元 除外（款1，連帶其前置款3/4/7）
-PE_LO = 0.0                  # 款1 類股比較豁免：PE<0；上限見 CFG[market]["pe_hi"]（市場不同）
+PE_LO = 0.0                  # 款1 類股比較豁免：PE<0；上限見 market_cfg 的 pe_hi（市場、日期不同）
 MIN_PEERS = 5                # 款1 類股比較豁免：同類<5檔
 # 款3（量能）
 K3_VOLX, K3_XSPREAD = 5.0, 4.0            # 當日量/近60均量 ≥5；放大倍數 − 全市場 ≥4
 K3_EX_TURN, K3_EX_VOL = 0.1, 500_000      # 除外：週轉<0.1% 或 量<500張(=50萬股)
-# 款4（週轉率）：門檻與「高於全市場平均幾個百分點」都依市場不同，見 CFG 的 k4_turn／k4_spread
+# 款4（週轉率）：門檻與「高於全市場平均幾個百分點」都依市場、日期不同，見 market_cfg 的 k4_turn／k4_spread
 # 款6（PE/PB）
 K6_PE, K6_PB, K6_MULT = 60.0, 6.0, 2.0
 K6_TURN, K6_VOL, K6_SECPB_MULT = 5.0, 3_000_000, 4.0   # 量≥3000張=300萬股
@@ -663,7 +676,7 @@ def _cap_wavg(pairs):
 def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
                       official_hist, disposed):
     loader = mi_index if market == "TWSE" else tpex_daily
-    cfg = CFG[market]
+    cfg = market_cfg(market, market_date)
     k1_today = k1_cfg(market, market_date)
     # 觸發價估的是「下一個交易日」→ 用隔天的門檻。施行日本身是交易日，比隔一個日曆天就夠。
     k1_next = k1_cfg(market, (datetime.datetime.strptime(market_date, "%Y%m%d")
@@ -789,7 +802,7 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
             # k1_25：符合款1「25%版」門檻（供款3/4/7 前置）。
             # 刻意不套價差／2026-08 新制的高價股限制——這是對帳校準出來的寬鬆前置，
             # 綁上款1 的完整條件會連動改變款3/4/7 的命中率，需另行校準才能動。
-            # 前置的差幅沿用舊制 20（新制公告只改款1，見 RULE_2026_12_18）。
+            # 前置的差幅仍是 20（新制只改款1 的差幅，見 RULE_2026_12_18）。
             m_pre = mdiff is not None and mdiff >= DIFF
             p_pre = (pdiff is not None and pdiff >= DIFF) if papp else True
             k1_25 = (abs(a) > t["pre"]) and m_pre and p_pre
@@ -839,7 +852,7 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
                     abs(r6) <= K2_EX_DISPOSED_RET or _small(K2_EX_DISPOSED_DIFF) or r6 * r < 0):
                 continue
             # 第三款：近 30 營業日曾因款1 公布注意。
-            #   (一) 6 日累積未超過 25%(上市)/27%(上櫃)  (二) 超過但差幅均未達 20%  (三) 方向相反
+            #   (一) 6 日累積未超過 25%（上櫃 2026-12-17 以前 27%）  (二) 超過但差幅均未達 20%  (三) 方向相反
             # 原本用 k1_25 判斷，那是「任一差幅未達就除外」，比條文寬；這裡照條文寫。
             if c in k1_recent and (r6 is None or abs(r6) <= cfg["k1"].get("pre", cfg["k1"]["std2"])
                                    or _small(DIFF) or r6 * r < 0):

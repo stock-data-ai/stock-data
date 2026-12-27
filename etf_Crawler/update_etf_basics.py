@@ -8,10 +8,12 @@ ETF 基本資料（雲端版，週六「ETF 週更」）：只用官方開放資
   fundSize          規模（億元）    發行單位數 × 最近收盤價。單位數優先用證交所的發行單位數，沒有（上櫃）用集保合計股數；
                                    收盤價用證交所／櫃買 OpenAPI 盤後收盤。**是市值估算，不是淨值規模**，與投信公布的淨資產略有差距
   trailingYield     近一年殖利率    最近一年份的配息 ÷ 最近收盤 × 100；上市未滿一年不算（配息讀 src/data/etf/dividends，FinMind 更新）
+  managementFee     內扣費用（%）    投信投顧公會每月「境內基金各項費用資料」：（月經理費＋月保管費比率）換算成一年。
+                                   是實際收取的費率，規模級距已反映在內；用基金統一編號對到 ETF 代號（上市、上櫃都有）。
+                                   期貨信託（00635U 等）不在這份資料，維持原值；2026-12-27 起取代人工 CSV（主動式只列保管費）
   dividendFrequency 配息頻率        由最近幾次除息的間隔推算；上市滿 2 年、近 3 年沒配過標「不配息」；配息不到 3 次的新 ETF 不動
 
-不更新：管理費（沒有公開 API，人工維護：本機排程每月提醒整理 CSV，用 compare_etf_fees.py 對照）、
-發行商、名稱、分類（靜態，已存）。新 ETF：stock_map index.json 加條目後，--skeletons-only 建骨架檔（排程在抓持股前先跑）。
+不更新：發行商、名稱、分類（靜態，已存）。新 ETF：stock_map index.json 加條目後，--skeletons-only 建骨架檔（排程在抓持股前先跑）。
 
 2026-11-04 起取代本機 Playwright 爬玩股網／MoneyDJ 的 sync_etf_metadata.py。
 
@@ -22,6 +24,7 @@ ETF 基本資料（雲端版，週六「ETF 週更」）：只用官方開放資
     uv run python etf_Crawler/update_etf_basics.py --skeletons-only  # 只替 index.json 有、detail 沒有的新 ETF 建骨架
 """
 
+import calendar
 import csv
 import io
 import json
@@ -30,10 +33,12 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from finance_tools.core.timezone import taipei_today  # noqa: E402
 from finance_tools.core.roc_date import roc_to_iso  # noqa: E402
+from finance_tools.utils.http_fetch import get_bytes  # noqa: E402
 
 import requests
 
@@ -42,6 +47,10 @@ ETF_DIR = REPO_ROOT / "src/data/etf"
 DIV_DIR = ETF_DIR / "dividends"
 
 TWSE_FUNDS_URL = "https://openapi.twse.com.tw/v1/opendata/t187ap47_L"
+# 上櫃 ETF 的基本資料（欄位同上，公開資訊觀測站）；只取統一編號與成立日
+TPEX_FUNDS_URL = "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
+# 投信投顧公會「境內基金各項費用資料」（data.gov.tw 46443），每月中旬後更新上個月
+FEES_URL = "https://www.sitca.org.tw/MemberK0000/F/03/" + quote("46443投信投顧公會境內基金各項費用資料.csv")
 TWSE_CLOSE_URL = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
 TPEX_CLOSE_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
 # 集保開放資料兩個網域都提供同一份（約 2.4 MB）；opendata 約 3 秒、smart 約 20～60 秒且偶爾中途斷線，
@@ -49,7 +58,11 @@ TPEX_CLOSE_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_
 TDCC_URLS = ["https://opendata.tdcc.com.tw/getOD.ashx?id=1-5", "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5"]
 
 # fundSizeDate：規模用的收盤價日期，網站靜態頁顯示規模時一定要附上
-FIELDS = ["inceptionDate", "beneficiaryCount", "fundSize", "fundSizeDate", "trailingYield", "dividendFrequency"]
+FIELDS = ["inceptionDate", "beneficiaryCount", "fundSize", "fundSizeDate", "trailingYield", "dividendFrequency", "managementFee"]
+# 費率一次變動達這麼多個百分點就在執行摘要列出（照樣更新，只是讓人看一眼）
+FEE_NOTICE = 0.1
+# 費用資料的月份落後這麼多天就紅燈（正常落後 1～2 個月）
+FEE_STALE_DAYS = 100
 PAYMENTS_PER_YEAR = {"月配": 12, "雙月配": 6, "季配": 4, "半年配": 2, "年配": 1}
 # compute() 回這個＝明確清成 null（None 是「這次算不出來，不動原值」）
 CLEAR = "__clear__"
@@ -80,7 +93,42 @@ def _num(x) -> Optional[float]:
 
 def load_twse_funds() -> Dict[str, Dict]:
     rows = _get(TWSE_FUNDS_URL).json()
-    return {r["基金代號"].strip(): {"listed": roc_to_iso(r.get("上市日期")), "units": _num(r.get("發行單位數/轉換數"))} for r in rows}
+    return {r["基金代號"].strip(): {"listed": roc_to_iso(r.get("上市日期")), "units": _num(r.get("發行單位數/轉換數")),
+                                    **_fund_id(r)} for r in rows}
+
+
+def _fund_id(row: Dict) -> Dict:
+    return {"taxId": (row.get("基金統一編號") or "").strip(), "founded": roc_to_iso(row.get("成立日期"))}
+
+
+def load_tpex_fund_ids() -> Dict[str, Dict]:
+    """上櫃 ETF：代號 → {taxId, founded}。"""
+    text = get_bytes(TPEX_FUNDS_URL).decode("utf-8-sig")
+    return {r["基金代號"].strip(): _fund_id(r) for r in csv.DictReader(io.StringIO(text))}
+
+
+def parse_fees(text: str) -> Dict[str, Dict]:
+    """
+    基金統編 → {fee, month}。fee＝（月經理費比率＋月保管費比率）÷ 當月天數 × 365，單位 %。
+    月交易稅、手續費與其他費用不算在「內扣費用（經理＋保管）」裡。經理費缺值或 0 不收（缺值不是 0）。
+    """
+    out: Dict[str, Dict] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        ym, mgmt = r["年月"].strip(), _num(r["月經理費_比率"])
+        if mgmt is None or not r["月保管費_比率"].strip():
+            continue
+        year, month = int(ym[:4]), int(ym[4:])
+        fee = (mgmt + float(r["月保管費_比率"])) / calendar.monthrange(year, month)[1] * 365
+        out[r["基金統編"].strip()] = {"fee": round(fee, 3), "month": f"{year}-{month:02d}-01"}
+    return out
+
+
+def load_fees(funds: Dict[str, Dict]) -> Dict[str, Dict]:
+    """ETF 代號 → {fee, month}。當月才成立的基金只收了幾天費用，換算一年會失真，等下個月。"""
+    by_id = parse_fees(get_bytes(FEES_URL).decode("utf-8-sig"))
+    ids = {**load_tpex_fund_ids(), **funds}
+    return {code: by_id[f["taxId"]] for code, f in ids.items()
+            if f["taxId"] in by_id and f["founded"] and f["founded"] <= by_id[f["taxId"]]["month"]}
 
 
 def load_closes() -> Dict[str, Dict]:
@@ -144,7 +192,8 @@ def infer_frequency(dates: List[str]) -> Optional[str]:
     return None
 
 
-def compute(code: str, today: date, funds: Dict, closes: Dict, tdcc: Dict, current: Dict) -> Dict:
+def compute(code: str, today: date, funds: Dict, closes: Dict, tdcc: Dict, current: Dict,
+            fees: Optional[Dict] = None) -> Dict:
     """回傳要寫入的欄位（None＝這次算不出來，不動原值）。"""
     f = funds.get(code, {})
     t = tdcc.get(code, {})
@@ -155,6 +204,7 @@ def compute(code: str, today: date, funds: Dict, closes: Dict, tdcc: Dict, curre
 
     out: Dict = {k: None for k in FIELDS}
     out["inceptionDate"] = f.get("listed")
+    out["managementFee"] = (fees or {}).get(code, {}).get("fee")
     out["beneficiaryCount"] = t.get("holders")
     out["fundSize"] = round(units * px / 1e8, 2) if units and px else None
     out["fundSizeDate"] = closes.get(code, {}).get("date") if out["fundSize"] is not None else None
@@ -225,15 +275,24 @@ def main() -> None:
     except Exception as err:
         print(f"::error::ETF 基本資料來源抓取失敗：{err}")
         sys.exit(1)
-    print(f"來源：證交所基金 {len(funds)} 檔、收盤 {len(closes)} 檔、集保 {len(tdcc)} 檔")
+    # 費用資料每月才變一次：抓不到時其他欄位照常更新，最後才紅燈
+    fees, fee_error = {}, None
+    try:
+        fees = load_fees(funds)
+        fee_month = max((f["month"] for f in fees.values()), default="")
+        if fee_month < (today - timedelta(days=FEE_STALE_DAYS)).isoformat():
+            fee_error = f"費用資料太舊或對不到任何 ETF（最新月份 {fee_month[:7] or '無'}）"
+    except Exception as err:
+        fee_error = f"費用資料抓取失敗：{err}"
+    print(f"來源：證交所基金 {len(funds)} 檔、收盤 {len(closes)} 檔、集保 {len(tdcc)} 檔、費用 {len(fees)} 檔")
 
-    changed, missing = 0, []
+    changed, missing, fee_jumps = 0, [], []
     for code in codes:
         path = ETF_DIR / f"{code}.json"
         if not path.exists():
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        new = compute(code, today, funds, closes, tdcc, data)
+        new = compute(code, today, funds, closes, tdcc, data, fees)
         if new.get("beneficiaryCount") is None and new.get("fundSize") is None:
             missing.append(code)
         new = {k: (None if v == CLEAR else v) for k, v in new.items() if v is not None}
@@ -241,6 +300,10 @@ def main() -> None:
         if not diff:
             continue
         changed += 1
+        if "managementFee" in diff:
+            old_fee, new_fee = diff["managementFee"]
+            if old_fee is None or abs(new_fee - old_fee) >= FEE_NOTICE:
+                fee_jumps.append(f"{code} {'—' if old_fee is None else old_fee}→{new_fee}")
         if dry:
             print(code, json.dumps(diff, ensure_ascii=False))
             continue
@@ -256,11 +319,17 @@ def main() -> None:
     # 加掛外幣的 K 股（00636K 等）是同一檔基金的外幣版本，網站已有新台幣版，不收（2026-11-04 使用者決定）
     new_etfs = sorted(c for c in funds if c not in site_codes and c in closes and not c.endswith("K"))
     print(f"NEW_ETF 證交所上市、還在交易但網站沒有 {len(new_etfs)} 檔：{', '.join(new_etfs[:40])}{' …' if len(new_etfs) > 40 else ''}")
+    no_fee = [c for c in codes if c not in fees]
+    print(f"FEE 對到 {len(codes) - len(no_fee)} 檔；變動達 {FEE_NOTICE} 個百分點 {len(fee_jumps)} 檔：{', '.join(fee_jumps) or '無'}")
+    print(f"沒有費用資料、維持原值：{', '.join(no_fee) or '無'}")
     if missing:
         print(f"查無：{', '.join(missing)}")
     # 大量查無＝來源格式變了或抓錯日子：紅燈
     if codes and len(missing) / len(codes) > 0.2:
         print(f"::error::{len(missing)} 檔查無受益人數與規模，超過 20%")
+        sys.exit(1)
+    if fee_error:
+        print(f"::error::{fee_error}")
         sys.exit(1)
 
 

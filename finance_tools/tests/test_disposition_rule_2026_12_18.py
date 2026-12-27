@@ -17,7 +17,7 @@ def test_new_rule_from_effective_date():
         t = p.k1_cfg(mkt, "20261218")
         assert t["std1"] == 35.0 and t["diff"] == 30.0
         assert t["std2"] is None and t["gap"] is None
-        assert t["pre"] == p.CFG[mkt]["k1"]["pre"]      # 款3/4/7 前置未修正
+        assert t["pre"] == 25.0
 
 
 def test_low_route_removed():
@@ -34,3 +34,13 @@ def test_trigger_uses_new_threshold():
     assert old["threshold"] == 32.0
     new = p._trigger(s, "X", 125, p.k1_cfg("TWSE", "20261218"), 5.0, None, False)
     assert new is None                                  # 要 35%（大盤 5%+30%），一天漲停也到不了
+
+
+def test_tpex_other_clauses_aligned_with_twse_only_from_effective_date():
+    old, new, twse = p.market_cfg("TPEx", "20261217"), p.market_cfg("TPEx", "20261218"), p.CFG["TWSE"]
+    assert (old["pe_hi"], old["k4_turn"], old["k4_spread"], old["k1"]["pre"]) == (65.0, 5.0, 0.0, 27.0)
+    for key in ("pe_hi", "k4_turn", "k4_spread"):
+        assert new[key] == twse[key]
+    assert new["k1"]["pre"] == twse["k1"]["pre"]
+    assert new["k2"] == old["k2"] and new["k2_low"] == old["k2_low"]      # 款2 沒有改
+    assert p.market_cfg("TWSE", "20261218") is twse

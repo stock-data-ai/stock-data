@@ -96,6 +96,8 @@ jobs:
             echo ""
             echo "基本資料：$(grep -oP 'ETF 基本資料更新完成 — \K.*' /tmp/etf-basics.log 2>/dev/null | tail -1 || echo '—')"
             echo ""
+            echo "內扣費用：$(grep -oP 'FEE \K.*' /tmp/etf-basics.log 2>/dev/null | tail -1 || echo '—')"
+            echo ""
             echo "待上架：$(grep -oP 'NEW_ETF \K.*' /tmp/etf-basics.log 2>/dev/null | tail -1 || echo '—')"
           } >> $GITHUB_STEP_SUMMARY
 
