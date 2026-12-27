@@ -44,3 +44,17 @@ def test_tpex_other_clauses_aligned_with_twse_only_from_effective_date():
     assert new["k1"]["pre"] == twse["k1"]["pre"]
     assert new["k2"] == old["k2"] and new["k2_low"] == old["k2_low"]      # 款2 沒有改
     assert p.market_cfg("TWSE", "20261218") is twse
+
+
+def test_zero_pe_from_source_means_loss(monkeypatch, tmp_path):
+    """來源把虧損公司的本益比寫成 0：要變負值才會套用「虧損免比同類股」；缺值仍是 None。"""
+    monkeypatch.setattr(p, "CACHE", str(tmp_path))
+    monkeypatch.setattr(p, "fetch_finmind", lambda *a, **k: [
+        {"stock_id": "3664", "PER": 0.0, "PBR": 5.1},
+        {"stock_id": "2330", "PER": 25.0, "PBR": 8.0},
+        {"stock_id": "1101", "PER": None, "PBR": 1.0},
+    ])
+    out = p.pb_pe_daily("20261224")
+    assert out["3664"]["pe"] == p.LOSS_PE < p.PE_LO
+    assert out["2330"]["pe"] == 25.0
+    assert out["1101"]["pe"] is None

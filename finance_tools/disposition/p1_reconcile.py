@@ -94,7 +94,8 @@ RULE_2026_08_10 = "20260810"
 #   款1 只剩高標一條：6 日累積漲跌幅 上市 32→**35**、上櫃 30→**35**；
 #   與全體及同類平均的差幅 20→**30**；低標＋起迄價差（上市 25%＋50 元、上櫃 23%＋40 元）**刪除**。
 #   上櫃同時把其他款次改成與上市一致（TPEX_2026_12_18）；前置的 20 差幅兩市場都沒改。
-#   依據：媒體報導（款4 週轉率 5%→10%、前置 27%→25%）＋ 12/18～12/24 官方名單：款4 自述週轉率最低值
+#   原文（上市，115.12.17 版）：https://twse-regulation.twse.com.tw/m/LawContent.aspx?FID=FL007226
+#   上櫃新版原文尚未取得，依據：媒體報導（款4 週轉率 5%→10%、前置 27%→25%）＋ 12/18～12/24 官方名單：款4 自述週轉率最低值
 #   由 5.02% 跳到 10.59%、款3 出現 25.84% 的個股；本益比 62.92 的 3558 仍列款1（同類差幅 27%＝免比同類）。
 #   套用後 5 日對帳：款4 誤報 17→0，款1／3／4 漏報 7→3。
 #   與 RULE_2026_08_10 相同：只對資料日 >= 施行日生效，歷史對帳仍走舊制。
@@ -138,6 +139,7 @@ def _k1_base_ok(t, a, g):
 
 DIFF = 20.0                    # 款1 6日雙差幅門檻（舊制）；款2 豁免與款3/4/7 前置沿用此值
 PRICE_FLOOR = 5.0             # 收盤<5元 除外（款1，連帶其前置款3/4/7）
+LOSS_PE = -1.0               # 虧損公司的本益比代號（來源給 0，見 pb_pe_daily）；只看正負，不是真的本益比
 PE_LO = 0.0                  # 款1 類股比較豁免：PE<0；上限見 market_cfg 的 pe_hi（市場、日期不同）
 MIN_PEERS = 5                # 款1 類股比較豁免：同類<5檔
 # 款3（量能）
@@ -340,6 +342,9 @@ def pb_pe_daily(date):
 
     **不再抓證交所網頁端點**：2026-08-26 來函後移除，改用 FinMind 同口徑資料。
 
+    來源把虧損公司的本益比寫成 0（2026-12-24：435 檔為 0，432 檔近四季 EPS ≤ 0、負值 0 檔），
+    這裡一律換成 LOSS_PE（負值）；留著 0 會被當成「沒有虧損」或缺值，款1 的虧損豁免與款6 都失效。
+
     回 {code: {"pe","pb"}}；抓不到回 None 由呼叫端 fallback。
     """
     # 快取檔名與舊的 bwibbu_ 分開：欄位語意相同但來源不同，混用會讓回測分不清基準
@@ -357,7 +362,8 @@ def pb_pe_daily(date):
     for r in rows:
         c = str(r.get("stock_id", "")).strip()
         if is_tw_stock(c):
-            out[c] = {"pe": _f(r.get("PER")), "pb": _f(r.get("PBR"))}
+            pe = _f(r.get("PER"))
+            out[c] = {"pe": LOSS_PE if pe == 0 else pe, "pb": _f(r.get("PBR"))}
     return out or None
 
 def _bwibbu_all(cache_path, field, label):
@@ -744,7 +750,7 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
     # 2026-08-03 以官方案例校準（雙鍵 4764 07/28，官方明列「PB 9.93 達類股四倍以上」）：
     #   同業PB 市值加權 2.66 → ×4=10.66 > 9.93 判不過；簡單平均 2.29 → ×4=9.17 < 9.93 判過 ✓
     #   全市場PB 市值加權 8.54（被台積電等權值股灌爆）→ ×2=17.09；簡單平均 2.62 → ×2=5.24 ✓
-    mkt_pe_w = _mean([M[c]["pe"] for c in M])
+    mkt_pe_w = _mean([M[c]["pe"] for c in M if (M[c]["pe"] or 0) > 0])     # 虧損公司沒有本益比，不進平均
     mkt_pb_w = _mean([M[c]["pb"] for c in M])
     sec_pb_w = {}
     for c in M:
@@ -893,10 +899,10 @@ def rules_for_market(market, market_date, sector, pe_api, shares_tw, pb, margin,
             sec_ok = sec_pb_w.get(s) and m["pb"] >= sec_pb_w[s] * K6_SECPB_MULT
             if sec_ok:                                     # 三選一：僅同產業PB×4 可自算
                 add(c, {"clause": 6, "standard": "PE/PB+同業PB",
-                        "metrics": {"pe": m["pe"], "pb": m["pb"], "market_pb_w": round(mkt_pb_w, 2),
+                        "metrics": {"pe": m["pe"] if m["pe"] > 0 else None, "pb": m["pb"], "market_pb_w": round(mkt_pb_w, 2),
                                     "sector_pb_w": round(sec_pb_w[s], 2), "turnover": round(m["turnover"], 2)},
                         "thresholds": {"pb": K6_PB, "sector_pb_mult": K6_SECPB_MULT},
-                        "reason": f"PE={m['pe']}/PB={m['pb']}(≥6且≥市場2倍) 且 PB≥同業{K6_SECPB_MULT}倍 且 週轉{m['turnover']:.1f}%≥5、量≥3000張"})
+                        "reason": f"{'虧損（無本益比）' if m['pe'] < 0 else 'PE=' + str(m['pe'])}/PB={m['pb']}(≥6且≥市場2倍) 且 PB≥同業{K6_SECPB_MULT}倍 且 週轉{m['turnover']:.1f}%≥5、量≥3000張"})
 
         # ── 款7（券資比）── 前置：款1 25%版；margin 為最新日（forward 準）
         mg = margin.get(c)
