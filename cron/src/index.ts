@@ -46,10 +46,10 @@ const CRON_MAP: Record<string, CronJob> = {
   '0 3 * * 1':            { workflow: 'weekly-balance-sheet-update.yml' },                          // 台灣 11:00 週日
   // update-stock-tags 2026-10-28 起不排時間：接在 daily-update 等資料更新之後（workflow_run），見它的 yml。
   // 主動 ETF 持股只在交易日公布；漏掉的那天由下一個交易日最後一班 FinMind 往回補（LOOKBACK_DAYS）。
-  '0 8 * * *':            { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 16:00 交易日（第一次）
+  '45 9 * * *':            { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 17:45 交易日（第一次）
   '55 7 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 15:55 交易日（第一次）
   '55 8 * * 2,3,4,5,6':   { workflow: 'market-sentiment.yml', twTradingDayOnly: true },            // 台灣 16:55 交易日（第二次）
-  '55 9 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 17:55 交易日（第二次）
+  '45 10 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 18:45 交易日（第二次）
   // 平日的每日更新（三大法人）與融資融券改由下方 WAIT_FOR_DATA_CRON 在資料到齊時才 dispatch；
   // 籌碼題材接在每日更新成功之後（generate-chip-topic.yml 的 workflow_run）。
   // 週六只撿 FinMind 外資持股的補正（週五資料晚一天定案），沒有「今天」可等，維持固定一班。
@@ -63,7 +63,7 @@ const CRON_MAP: Record<string, CronJob> = {
   // stock_map 的題材訂閱通知也在 20:30，兩則推播撞在同一分鐘；且晚 30 分鐘資料更齊、
   // 推播前等 GitHub Pages 部署的重試次數更少（2026-08-25 實測 20:30 那輪等了 8 分鐘）。
   // 改這裡要同步改 health-check.yml 的『21:00 Active ETF』那筆，否則健康檢查每天報缺班。
-  '0 13 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 21:00 交易日（第三次）
+  '45 12 * * *':           { workflow: 'etf-active-daily.yml', twTradingDayOnly: true },             // 台灣 20:45 交易日（第三次）
   // 月營收（行事曆＋公司頁），做哪件事由 workflow 依日期判斷：
   // 1～13 號收集公布（申報截止 10 號，抓到 13 號接住假日順延與更正）；15～20 號月中核對（開放資料約 17 號發布）。
   // 觀測站彙總表約 09:00、19:00 重新產生（2026-11-11 實測 08:56、19:00），兩班各接一份：

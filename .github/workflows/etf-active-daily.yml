@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 不要每天都在同一分鐘去抓投信官網；手動指定代碼時不等
+      - name: 隨機晚 0～5 分鐘開始
+        if: inputs.codes == ''
+        run: sleep $((RANDOM % 300))
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -134,15 +139,8 @@ jobs:
             fi
           fi
 
-      # commit 之後才推：通知點進去要能看到當日數字。
-      # 彙總算法在 stock_map（與 App 的主動式 ETF 統計面板共用），這裡只負責觸發；
-      # 防重複由 endpoint 的 pushLog（key＝持股資料日期）把關，一天三輪只會推一次。
-      #
-      # **必須重試等 GitHub Pages 部署**：endpoint 讀的是 stock-data-ai.github.io 上的明細，
-      # 而 Pages 在 commit 後要數分鐘才重建。commit 完立刻打，endpoint 讀到的是「上一輪」的
-      # 快照（2026-08-24 實例：20:33 打過去回「僅 11/22 檔」＝17:55 那版，Pages 追上後其實是 16/22，
-      # 但那時已經沒人再打端點，當天整個沒推）。
-      # 這與 stock_map 規則引擎的 `live: { path, probe }`（輪詢 /live 等部署）是同一件事。
+      # 17:45 只抓；18:45 抓完就推；20:45 是備援，已推過的端點會擋掉。
+      # 彙總算法在 stock_map，這裡只負責觸發。Pages 要幾分鐘才更新，端點回「還沒更新」就等一分鐘再問。
       - name: 推播主動式 ETF 持股異動
         id: push_active_etf
         continue-on-error: true
@@ -151,6 +149,10 @@ jobs:
         run: |
           if [ -z "$CRON_SECRET" ]; then
             echo "缺 CRON_SECRET，跳過推播"
+            exit 0
+          fi
+          if [ "$(TZ=Asia/Taipei date +%H%M)" -lt 1830 ]; then
+            echo "第一班只抓資料，不推播"
             exit 0
           fi
           # 最多等 12 分鐘（Pages 重建通常 1~5 分鐘）
@@ -164,13 +166,13 @@ jobs:
             BODY=$(echo "$RESP" | sed '$d')
             echo "[$i/12] HTTP $CODE $BODY"
             [ "$CODE" = "200" ] || { echo "❌ 推播失敗 HTTP $CODE"; exit 1; }
-            # 「尚未到齊」＝Pages 還沒追上，等一分鐘再試；其餘結果（已推、已推過、無異動）即定案
+            # 「還沒更新」＝Pages 還沒追上；其餘結果（已推、已推過、無異動）即定案
             case "$BODY" in
-              *尚未到齊*) sleep 60 ;;
+              *還沒更新*) sleep 60 ;;
               *) echo "✅ 定案"; exit 0 ;;
             esac
           done
-          echo "⏱ 等滿 12 分鐘資料仍未到齊，本輪放棄（下一輪會再試）"
+          echo "⏱ 等滿 12 分鐘今天的持股仍沒更新，本輪放棄"
 
       # 上面幾步用 continue-on-error 是為了「壞一步不擋住後面」，不是為了放它們過關。
       # 這裡逐一複查，否則反向索引默默停更、燈還是全綠（etf-by-stock/ 會過期沒人知道）。

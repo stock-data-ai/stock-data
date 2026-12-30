@@ -51,9 +51,9 @@ jobs:
               # 只有這一筆假紅，每天寄一封「異常」信。現由 scripts/guards/check-cron-consistency.mjs
               # 擋住同類漂移：清單裡的 workflow_name 必須真的存在於 .github/workflows/。
               # 熱力圖現在由 stock_map 自己的 health-check.yml 監控三班，這裡不再列。
-              {'label': '16:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 16, 'minute': 0, 'tw_trading_day_only': True},
+              {'label': '17:45 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 17, 'minute': 45, 'tw_trading_day_only': True},
               {'label': '16:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 16, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
-              {'label': '17:55 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 17, 'minute': 55, 'tw_trading_day_only': True},
+              {'label': '18:45 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 18, 'minute': 45, 'tw_trading_day_only': True},
               # 注意本清單的 days 是 Python %w（0=Sun），與 Cloudflare cron 的 1=Sun 差一位。
               {'label': '20:00 MOPS Scraper｜重大訊息（每天一班）',    'workflow_name': 'MOPS Scraper｜公開資訊觀測站爬蟲',                             'hour': 20, 'minute': 0},
               {'label': '19:05 Generate Disposition Forecast',       'workflow_name': 'Generate Disposition Forecast｜生成處置股預警',                'hour': 19, 'minute': 5,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
@@ -68,7 +68,7 @@ jobs:
               {'label': '17:00–21:00 Daily Update（資料到齊才跑）',  'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 17, 'minute': 0,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '17:00– Generate Chip Topic（接在每日更新之後）', 'workflow_name': 'Generate Chip Topic｜生成籌碼題材',                         'hour': 17, 'minute': 0,  'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '週六 19:30 Daily Update（外資持股補正）',    'workflow_name': 'Daily Update｜每日更新（市值＋三大法人）',                      'hour': 19, 'minute': 30, 'days': [6]},
-              {'label': '21:00 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 21, 'minute': 0, 'tw_trading_day_only': True},
+              {'label': '20:45 Active ETF Holdings Update',          'workflow_name': 'Active ETF Holdings Update (Daily)｜主動型ETF持股（每日）',     'hour': 20, 'minute': 45, 'tw_trading_day_only': True},
               {'label': '20:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 20, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '20:30–22:30 Margin & Lending Update（資料到齊才跑）', 'workflow_name': 'Margin Trading Update｜融資融券與借券更新',              'hour': 20, 'minute': 30, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
               {'label': '21:55 Market Sentiment Update',             'workflow_name': 'Market Sentiment Update｜市場情緒更新',                        'hour': 21, 'minute': 55, 'days': [1,2,3,4,5], 'tw_trading_day_only': True},
