@@ -5,9 +5,9 @@
   "managementFee": 1.117,
   "dividendFrequency": "不配息",
   "inceptionDate": "2018-10-31",
-  "fundSize": 56.27,
+  "fundSize": 55.9,
   "issuer": "中國信託投信",
-  "beneficiaryCount": 12068,
+  "beneficiaryCount": 11996,
   "description": "中信中國50正2 (00753L) 是追蹤特定指數或產業的 ETF，提供投資人參與市場表現的管道。",
   "references": [
     "https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00753L.TW"
@@ -15,34 +15,26 @@
   "topHoldings": [
     {
       "name": "MSCI中國",
-      "weight": 189.77,
+      "weight": 191.69,
       "shares": 11959,
       "foreignCode": "202703MUR",
-      "previousWeight": 194.22,
-      "weightChange": -4.45,
+      "previousWeight": 189.77,
+      "weightChange": 1.92,
       "previousShares": 11959,
       "sharesChange": 0
     },
     {
       "name": "中國信託MSCI中外資自由50 ETF",
-      "weight": 7.69,
+      "weight": 7.73,
       "shares": 20260000,
       "code": "00752",
-      "previousWeight": 7.84,
-      "weightChange": -0.15,
-      "previousShares": 20760000,
-      "sharesChange": -500000
+      "previousWeight": 7.69,
+      "weightChange": 0.04,
+      "previousShares": 20260000,
+      "sharesChange": 0
     }
   ],
   "holdingsHistory": {
-    "2026-06-04": [
-      {
-        "name": "中信中國50",
-        "weight": 7.93,
-        "shares": 24760000,
-        "code": "00752"
-      }
-    ],
     "2026-06-11": [
       {
         "name": "MSCI中國",
@@ -447,9 +439,23 @@
         "shares": 20260000,
         "code": "00752"
       }
+    ],
+    "2026-12-29": [
+      {
+        "name": "MSCI中國",
+        "weight": 191.69,
+        "shares": 11959,
+        "foreignCode": "202703MUR"
+      },
+      {
+        "name": "中國信託MSCI中外資自由50 ETF",
+        "weight": 7.73,
+        "shares": 20260000,
+        "code": "00752"
+      }
     ]
   },
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-29",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-24"
+  "fundSizeDate": "2026-12-31"
 }

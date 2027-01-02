@@ -9,37 +9,21 @@
   "inceptionDate": "2016-01-27",
   "fundSize": 13.81,
   "issuer": "復華投信",
-  "beneficiaryCount": 2187,
+  "beneficiaryCount": 2174,
   "description": null,
   "topHoldings": [
     {
-      "name": "202612 恆生指數期貨",
-      "weight": 193.4,
-      "shares": 558,
-      "foreignCode": "202612HSI",
-      "previousWeight": 199.38,
-      "weightChange": -5.98,
-      "previousShares": 558,
-      "sharesChange": 0
-    },
-    {
       "name": "202701 恆生指數期貨",
-      "weight": 5.9,
-      "shares": 17,
+      "weight": 199.35,
+      "shares": 575,
       "foreignCode": "202701HSI",
-      "previousWeight": 0,
-      "weightChange": 5.9,
-      "previousShares": 0,
-      "sharesChange": 17
+      "previousWeight": 5.9,
+      "weightChange": 193.45,
+      "previousShares": 17,
+      "sharesChange": 558
     }
   ],
   "holdingsHistory": {
-    "2026-06-05": [
-      {
-        "name": "202606 恆生指數期貨",
-        "weight": 200.15
-      }
-    ],
     "2026-06-12": [
       {
         "name": "202606 恆生指數期貨",
@@ -287,9 +271,17 @@
         "shares": 17,
         "foreignCode": "202701HSI"
       }
+    ],
+    "2026-12-31": [
+      {
+        "name": "202701 恆生指數期貨",
+        "weight": 199.35,
+        "shares": 575,
+        "foreignCode": "202701HSI"
+      }
     ]
   },
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-31",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-24"
+  "fundSizeDate": "2026-12-31"
 }

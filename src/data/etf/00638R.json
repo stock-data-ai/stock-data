@@ -7,30 +7,23 @@
   "managementFee": 1.2,
   "dividendFrequency": "不配息",
   "inceptionDate": "2015-05-18",
-  "fundSize": 1.55,
+  "fundSize": 1.5,
   "issuer": "元大投信",
-  "beneficiaryCount": 416,
+  "beneficiaryCount": 413,
   "description": null,
   "topHoldings": [
     {
       "name": "富時中國A50指數期貨",
-      "weight": 98.24,
-      "shares": -365,
+      "weight": 100.12,
+      "shares": -355,
       "foreignCode": "202701CN",
-      "previousWeight": 0,
-      "weightChange": 98.24,
-      "previousShares": 0,
-      "sharesChange": -365
+      "previousWeight": 98.24,
+      "weightChange": 1.88,
+      "previousShares": -365,
+      "sharesChange": 10
     }
   ],
   "holdingsHistory": {
-    "2026-06-12": [
-      {
-        "name": "CNO Financial Group 5.125% SUB D",
-        "weight": 102.07,
-        "shares": -365
-      }
-    ],
     "2026-06-18": [
       {
         "name": "富時中國A50指數期貨",
@@ -280,9 +273,17 @@
         "shares": -365,
         "foreignCode": "202701CN"
       }
+    ],
+    "2026-12-31": [
+      {
+        "name": "富時中國A50指數期貨",
+        "weight": 100.12,
+        "shares": -355,
+        "foreignCode": "202701CN"
+      }
     ]
   },
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-31",
   "trailingYield": 0.0,
-  "fundSizeDate": "2026-12-24"
+  "fundSizeDate": "2026-12-31"
 }
